@@ -109,6 +109,7 @@ import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.CardSettingsScreen
+import app.ouilearn.ui.settings.DAILY_LIMITS
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.share.ShareCourseProgressScreen
@@ -458,6 +459,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
+            onLimits = { nav.openSettings(DAILY_LIMITS) },
             onRoutineStep = { openStep(it) },
             tilesMoving = tabs.tilesMoving,
         )

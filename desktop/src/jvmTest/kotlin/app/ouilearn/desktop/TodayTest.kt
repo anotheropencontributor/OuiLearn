@@ -31,6 +31,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performKeyInput
@@ -317,6 +318,21 @@ class TodayTest {
             click("Change this")
             waitFor("New cards per day")
             assertFalse(shows("AI disclosure"))
+        }
+        // On a phone the limits are further down than the page shows, also when the folder was left at its top.
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            click("Back")
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            click("Back")
+            click("Study")
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
         }
     }
 

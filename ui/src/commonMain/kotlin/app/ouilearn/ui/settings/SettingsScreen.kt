@@ -12,6 +12,7 @@
 package app.ouilearn.ui.settings
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,9 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.FewerNew
@@ -86,6 +90,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -282,7 +287,7 @@ fun SettingsScreen(
     onPasteRoutine: () -> Unit,
     onResetDone: () -> Unit,
     resetTick: Int = 0,
-    /** The folder to open at, by its name, or null for the list. */
+    /** The folder to open at, by its name, or [DAILY_LIMITS], or null for the list. */
     startAt: String? = null,
 ) {
     val vm = settingsViewModel()
@@ -391,14 +396,17 @@ fun SettingsScreen(
     // Kept while a page opened from a folder is on top, so Back from the routine or About returns to
     // that folder. The tab itself opens on the list, unless a page led to one folder ([startAt]).
     var query by rememberSaveable { mutableStateOf("") }
-    var openName by rememberSaveable { mutableStateOf(startAt) }
+    var openName by rememberSaveable { mutableStateOf(folderNamed(startAt)) }
+    val toLimits = rememberSaveable { mutableStateOf(startAt == DAILY_LIMITS) }
     var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     if (resetTick != handledResetTick) {
         handledResetTick = resetTick
         query = ""
-        openName = startAt
+        openName = folderNamed(startAt)
+        toLimits.value = startAt == DAILY_LIMITS
     }
     val folderAt = rememberSaveable(openName) { mutableIntStateOf(0) }
+    val limits = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val speed = LocalAnimationSpeed.current
@@ -425,7 +433,7 @@ fun SettingsScreen(
                 ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_body), onPasteRoutine)
             }
         }
-        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }
+        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm, Modifier.onPlaced { limits.value = it }) }
         Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
         Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
         Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, offersComputerVoice, s, vm) }
@@ -446,6 +454,8 @@ fun SettingsScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
     // With room for both, the folders stay listed beside the open one, as in a desktop app's preferences.
     val twoPane = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+    // What a search finds stands beside the list whichever folder is open. Alone, it stands on the list's own page, under the field.
+    LaunchedEffect(twoPane, trimmedQuery.isEmpty()) { if (!twoPane && trimmedQuery.isNotEmpty()) openName = null }
     // Beside the list, Back returns from a picked folder to the first one, then leaves Settings.
     BackInPlace(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
@@ -526,7 +536,7 @@ fun SettingsScreen(
                     ) { shown ->
                         val match = SearchMatch()
                         val nav = SettingsNav(trimmedQuery, shown, match)
-                        SettingsPage(rememberFolderScroll(shown, folderAt), busy) {
+                        SettingsPage(rememberFolderScroll(shown, folderAt).also { if (shown == SettingsFolder.Study) StartAtLimits(toLimits, limits.value, it) }, busy) {
                             if (shown != null) {
                                 Text(
                                     stringResource(shown.title),
@@ -556,7 +566,7 @@ fun SettingsScreen(
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
             if (shown == null) FocusComesBack(kept)
-            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
+            SettingsPage(rememberFolderScroll(shown, folderAt).also { if (shown == SettingsFolder.Study) StartAtLimits(toLimits, limits.value, it) }, busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
                 if (shown == null) searchField()
                 if (shown == null) rateCard()
                 if (nav.query.isEmpty() && shown == null) FolderRows(firstFolder, onOpen = { folder -> leave { openName = folder.name } }, onRoutine)
@@ -677,6 +687,23 @@ private fun rememberFolderScroll(shown: SettingsFolder?, at: MutableIntState): S
     if (shown != null) LaunchedEffect(scroll) { snapshotFlow { scroll.value }.collect { at.intValue = it } }
     return scroll
 }
+
+/** Takes the Study folder to its [limits] once, when a page led to them ([asked]). They are further down than a phone shows. */
+@Composable
+private fun StartAtLimits(asked: MutableState<Boolean>, limits: LayoutCoordinates?, scroll: ScrollState) {
+    if (!asked.value || limits == null) return
+    LaunchedEffect(limits) {
+        // The folder as it was last open is gone, and this one is about to say where its limits are.
+        if (!limits.isAttached) return@LaunchedEffect
+        scroll.scrollBy(limits.positionInParent().y)
+        asked.value = false
+    }
+}
+
+/** What opens Settings at the daily limits of the Study folder, in place of a folder's name. */
+internal const val DAILY_LIMITS = "DailyLimits"
+
+private fun folderNamed(startAt: String?): String? = if (startAt == DAILY_LIMITS) SettingsFolder.Study.name else startAt
 
 /** The groups Settings is split into, in the order they're listed. */
 internal enum class SettingsFolder(val title: StringResource, val summary: StringResource, val icon: ImageVector) {

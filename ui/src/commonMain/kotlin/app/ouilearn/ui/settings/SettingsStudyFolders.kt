@@ -295,6 +295,7 @@ internal fun GeneralFolder(
 internal fun StudyFolder(
     s: Settings,
     vm: SettingsViewModel,
+    limits: Modifier = Modifier,
 ) {
     ChoiceRow(
         stringResource(Res.string.settings_directions),
@@ -357,7 +358,7 @@ internal fun StudyFolder(
         { v -> vm.update { it.copy(studyDayIntervals = v) } },
         stringResource(Res.string.settings_study_days_help),
     )
-    SectionHeader(stringResource(Res.string.settings_limits))
+    SectionHeader(stringResource(Res.string.settings_limits), limits)
     SliderRow(stringResource(Res.string.settings_new_per_day), s.newPerDay.toFloat(), 0f..60f, 59, { "${it.roundToInt()}" }) { v ->
         vm.update { it.withNewPerDay(v.roundToInt()) }
     }

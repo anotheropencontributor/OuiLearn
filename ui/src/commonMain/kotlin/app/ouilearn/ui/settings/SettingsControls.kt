@@ -157,13 +157,13 @@ private val RowColors: ListItemColors
     @Composable get() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable
-fun SectionHeader(text: String) {
+fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     if (LocalSettingsFilter.current != null) return
     Text(
         text,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier
+        modifier = modifier
             .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 4.dp)
             .semantics { heading() },
     )

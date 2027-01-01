@@ -167,6 +167,7 @@ internal fun TodayScreen(
     onOpen: (Any) -> Unit,
     onLearn: (LearnSection) -> Unit,
     onSettings: (SettingsFolder) -> Unit,
+    onLimits: () -> Unit,
     onRoutineStep: (RoutineStep) -> Unit,
     /** Whether the practice tiles can be moved. */
     tilesMoving: MutableState<Boolean>,
@@ -200,7 +201,7 @@ internal fun TodayScreen(
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         openWord = { onOpen(EntryRoute(it)) },
-        changeLimits = { onSettings(SettingsFolder.Study) },
+        changeLimits = onLimits,
         chooseWords = { onSettings(SettingsFolder.Content) },
         stopSpread = { back ->
             vm.offers.answerSpread(back.from, perDay = null)

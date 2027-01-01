@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScrollCueBox
@@ -147,7 +148,7 @@ internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: 
                     Text(stringResource(Res.string.reset_confirm_body))
                     if (copies) Text(stringResource(Res.string.reset_copies))
                     OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.reset_backup_first))
+                        Text(stringResource(Res.string.reset_backup_first), textAlign = TextAlign.Center)
                     }
                     Row(
                         Modifier
@@ -230,7 +231,7 @@ internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackU
                 Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(body)
                     OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.reset_backup_first))
+                        Text(stringResource(Res.string.reset_backup_first), textAlign = TextAlign.Center)
                     }
                 }
             }

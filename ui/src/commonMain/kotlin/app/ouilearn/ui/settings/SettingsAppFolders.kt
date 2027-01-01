@@ -419,7 +419,7 @@ internal fun DataFolder(
         stringResource(Res.string.compress_backups_help),
     )
     ActionRow(stringResource(Res.string.backup_import), stringResource(Res.string.backup_import_help)) {
-        if (!importLauncher.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupFailed)
+        if (!importLauncher.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupUnreadable)
     }
     GoBackRow(vm)
     val taking = rememberTakeNotes()

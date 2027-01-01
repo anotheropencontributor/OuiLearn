@@ -85,6 +85,20 @@ class ResizedWindowTest {
         }
     }
 
+    /** Beside an open folder a search leaves it open. Alone, the page is the list's, or what was found would stand under the folder's name without the field. */
+    @Test
+    fun aSearchInSettingsKeepsItsFieldInANarrowWindow() = window { _, resize ->
+        resize(1280, 800)
+        click("Settings")
+        click("Appearance")
+        val field = hasSetTextAction() and hasText("Search settings")
+        waitUntil("the field", 30_000) { onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
+        onNode(field).performTextInput("accent")
+        resize(412, 900)
+        waitUntil("the field with what was typed", 30_000) { onAllNodes(hasSetTextAction() and hasText("accent")).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("Strict accents in search")
+    }
+
     /** The tiles on Today can still be moved after a turn, though the tabs go to the side then. */
     @Test
     fun theTilesStillMoveAfterATurn() = window { _, resize ->

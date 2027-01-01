@@ -12,6 +12,9 @@
 package app.ouilearn.ui.today
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,6 +71,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Settings
@@ -349,9 +353,16 @@ private fun PanelLink(label: String, onClick: () -> Unit) = TextButton(
     shapes = pressShapes(),
     contentPadding = PaddingValues(horizontal = Spacing.s),
     // The words stand level with the rest of the panel, and the press shows around them.
-    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).heightIn(min = 48.dp),
+    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).endsWithItsWords(MaterialTheme.typography.labelLarge.lineHeight).heightIn(min = 48.dp),
     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
 ) { Text(label) }
+
+/** Lets the height a button has under its words, in lines of [line], reach into the margin there. Otherwise the panel would look deeper at its foot. */
+private fun Modifier.endsWithItsWords(line: TextUnit): Modifier = layout { measurable, constraints ->
+    val button = measurable.measure(constraints)
+    val words = button[LastBaseline] - button[FirstBaseline] + line.roundToPx()
+    layout(button.width, button.height - ((button.height - words) / 2).coerceAtLeast(0)) { button.place(0, 0) }
+}
 
 /** The reviews that a spread keeps for other days, about how many days they take, and that new words wait as long, unless a few are back already. */
 @Composable

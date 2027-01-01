@@ -558,7 +558,7 @@ A class or a textbook hands out its words as a list, and typing thirty cards one
 
 A word that has a card in OuiLearn gets that card. It has the gender, the examples, and the checked meanings that a line of a list lacks, and two cards for one word would be asked twice. When the list gives a different meaning from the card, the learner sees both and can make a card of their own, since a teacher may want a sense the card doesn't have. The app never corrects a spelling by itself. It offers the nearest card and asks.
 
-Nothing is added before the learner has seen what each line gives, and Undo takes the whole list back, because a list read the wrong way round would otherwise put a hundred bad cards in the queue. The words come before other new words, easier ones too, at the usual number a day. While new words are paused for reviews, the page says that the list waits as well. A list isn't a deck of its own: its words are in the one queue, and the note that keeps the list can practise them apart.
+Nothing is added before the learner has seen what each line gives, and Undo takes the whole list back, because a list read the wrong way round would otherwise put a hundred bad cards in the queue. The list then waits as a draft with its answers, since most often one line of it is to be put right. The words come before other new words, easier ones too, at the usual number a day. While new words are paused for reviews, the page says that the list waits as well. A list isn't a deck of its own: its words are in the one queue, and the note that keeps the list can practise them apart.
 
 ### Personal notes
 

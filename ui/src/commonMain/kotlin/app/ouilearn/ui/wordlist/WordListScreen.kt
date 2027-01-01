@@ -168,6 +168,7 @@ import app.ouilearn.ui.res.list_unused
 import app.ouilearn.ui.res.list_waiting
 import app.ouilearn.ui.res.list_yours
 import app.ouilearn.ui.routine.Quiet
+import app.ouilearn.ui.sayKept
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
@@ -191,8 +192,15 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val note = stringResource(Res.string.list_note)
     val add = { check: ListCheck ->
-        vm.add(check, note) { added ->
-            open?.say(Res.string.list_added) { data.lookUps.removeCards(data.deck.lists.undo(added)) }
+        vm.add(check, note) { added, draft ->
+            open?.say(Res.string.list_added) {
+                data.lookUps.removeCards(data.deck.lists.undo(added))
+                // Most often a line is to be put right, and the list would have to be written again.
+                if (draft != null) {
+                    vm.keeper.putBack(draft)
+                    open.sayKept(data.forms, draft)
+                }
+            }
             onDone(added.noteId)
         }
     }

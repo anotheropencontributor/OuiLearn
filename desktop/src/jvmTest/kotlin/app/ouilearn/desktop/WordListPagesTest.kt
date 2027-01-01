@@ -108,6 +108,18 @@ class WordListPagesTest {
             waitFor { app.container.lookUps.current.value?.map { it.word } == listOf("lx-billet-noun") }
             waitFor("Add a card")
             assertEquals(WordPlace.Among, runBlocking { app.container.deck.lists.places(listOf("lx-billet-noun")) }.values.single())
+            // The list waits with its answers, to be put right and added again.
+            waitFor("Draft kept")
+            openList()
+            waitFor("Not saved yet")
+            onNode(hasSetTextAction() and hasText(LIST, substring = true)).assertExists()
+            click("Check the list")
+            waitFor("Add 7 cards")
+            waitFor("They come before other new words.")
+            click("Add 7 cards")
+            waitFor("List added")
+            assertEquals(3, app.own.size)
+            waitFor { runBlocking { app.container.forms.waiting.first() }.isEmpty() }
         }
     }
 

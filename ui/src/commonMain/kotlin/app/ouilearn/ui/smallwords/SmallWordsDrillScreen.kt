@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -293,6 +294,7 @@ fun SmallWordsDrillScreen(
         var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
+            Modifier.imePadding(),
             overview = if (turns.done) null else { { if (endless) EndlessOverview(correct, answered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
@@ -569,7 +571,7 @@ private fun Question(
             WordChoices(question, picked) { pick(it) }
         }
         if (result == null && question.typable) {
-            TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            TextButton(onClick = { stray = null; onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
         }

@@ -239,6 +239,19 @@ class WhichTensePagesTest : RoundTests() {
         }
     }
 
+    /** The answer that starts the typing once turned its own question into a typed one when the phone was turned. */
+    @Test
+    fun aQuestionWithChoicesKeepsThem() {
+        container.whichTenseSetup.choose(WhichTensePractice(setOf(TenseGroup.ImparfaitPasseCompose), TenseAnswering.ChooseThenType))
+        play({ Drill("imparfait-passe-compose", endless = true) }) {
+            until(TenseGroup.ImparfaitPasseCompose) { true }
+            repeat(WhichTensePractice.TYPED_AFTER) { container.whichTenseSetup.answered(TenseGroup.ImparfaitPasseCompose, true) }
+            leaveAndComeBack()
+            waitUntil(timeoutMillis = 60_000) { shows("Which tense fits the story?") }
+            assertTrue(onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty(), "${texts()}")
+        }
+    }
+
     @Test
     fun theFirstPageHasTheGroupsOfTheLevelAndTakesMore() {
         val started = ArrayList<Pair<String?, Boolean>>()

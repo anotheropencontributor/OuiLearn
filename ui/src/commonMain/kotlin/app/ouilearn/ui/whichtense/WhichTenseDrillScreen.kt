@@ -280,12 +280,14 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
                         }
                     }
                 }
+                // Counted before this question, and kept with it: its own answer can be the one that typing starts after.
+                val wentWell = rememberSaveable(key) { setup.rightIn(question.group) }
                 CompositionLocalProvider(LocalAside provides aside) {
                     when (question) {
                         is TenseQuestion.InStory -> InStory(
                             asking, question, key, s,
                             // A harder one is chosen, unless the learner said that they want to type.
-                            typing = typingNow ?: ((aside?.harder != true || practice.answering != null) && practice.types(question.group, s.startLevel, remember(key) { setup.rightIn(question.group) })),
+                            typing = typingNow ?: ((aside?.harder != true || practice.answering != null) && practice.types(question.group, s.startLevel, wentWell)),
                             whole = rounds.ofMissed,
                             last = rounds.ofMissed || question.at == question.story.gaps.lastIndex,
                             rule, onTyping = { typingNow = it }, onOpenLink, onAnswered, onNext,
@@ -466,7 +468,7 @@ private fun InStory(
             ) { pick(choices[it]) }
         }
         if (!done) {
-            TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            TextButton(onClick = { stray = null; onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
         }

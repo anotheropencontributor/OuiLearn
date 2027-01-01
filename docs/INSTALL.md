@@ -131,7 +131,7 @@ Unzip the file anywhere, such as a USB stick, and open `OuiLearn.exe` in the `Ou
 
 #### Updating
 
-Download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
+Download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again. The installer doesn’t remember a folder you chose yourself, so choose the same one again.
 
 #### Where your progress is
 

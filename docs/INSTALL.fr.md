@@ -131,7 +131,7 @@ Décompressez le fichier où vous voulez, par exemple sur une clé USB, et ouvre
 
 #### Mettre à jour
 
-Téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
+Téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation. L’installateur ne retient pas le dossier que vous aviez choisi : indiquez-le de nouveau.
 
 #### Où se trouve votre progression
 

@@ -432,8 +432,14 @@ class SeveralRoutinesTest {
             click("Your routine\u00A02")
             waitFor("Small words")
             click("Add a step")
-            click("Linking words")
-            waitFor("A step in “Your routine\u00A02”")
+            waitFor("Linking words")
+            waitForIdle()
+            // The line is there from the first frames, or the page would move down as it slides in.
+            mainClock.autoAdvance = false
+            inFront(hasText("Linking words") and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            repeat(3) { mainClock.advanceTimeByFrame() }
+            onNode(hasText("A step in “Your routine\u00A02”")).assertExists()
+            mainClock.autoAdvance = true
             click("Back")
             click("Close")
             click("Change")

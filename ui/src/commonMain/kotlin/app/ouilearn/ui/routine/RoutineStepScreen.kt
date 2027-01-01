@@ -193,8 +193,9 @@ internal fun RoutineStepScreen(at: OpenStep, onBack: () -> Unit, week: WeekOf? =
 @Composable
 private fun StepPage(step: RoutineStep, vm: RoutineViewModel, onBack: () -> Unit, week: WeekOf?, onPick: () -> Unit, onOpen: (RoutineStep) -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val own by vm.own.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
-    ComeInWith(ready = settings != null)
+    ComeInWith(ready = settings != null && own != null)
     PageScaffold(
         topBar = {
             BackBar(settings?.let { stepTitle(it, step) }.orEmpty(), onBack) {

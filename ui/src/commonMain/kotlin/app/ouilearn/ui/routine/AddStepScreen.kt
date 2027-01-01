@@ -162,7 +162,9 @@ fun AddStepScreen(onBack: () -> Unit, onSaved: () -> Unit, onOpen: (RoutineStep)
         picking = null
     }
     week?.let { BackWhenGone(vm, it, onBack) }
-    ComeInWith(ready = settings != null)
+    // Read before a step opens, whose first line names the routine.
+    val own by vm.own.collectAsStateWithLifecycle()
+    ComeInWith(ready = settings != null && own != null)
     SideSteps(if (picking != null) 1 else if (new != null) 2 else 0, picking to new, "add step") { _, (kind, item) ->
         if (kind != null) {
             val back = {

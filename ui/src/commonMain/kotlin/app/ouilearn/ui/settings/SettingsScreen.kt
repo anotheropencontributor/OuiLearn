@@ -12,7 +12,6 @@
 package app.ouilearn.ui.settings
 
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -247,6 +246,7 @@ import app.ouilearn.ui.res.theme_system_light
 import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -695,7 +695,8 @@ private fun StartAtLimits(asked: MutableState<Boolean>, limits: LayoutCoordinate
     LaunchedEffect(limits) {
         // The folder as it was last open is gone, and this one is about to say where its limits are.
         if (!limits.isAttached) return@LaunchedEffect
-        scroll.scrollBy(limits.positionInParent().y)
+        // The folder can still be open from before, scrolled to any place.
+        scroll.scrollTo(limits.positionInParent().y.roundToInt())
         asked.value = false
     }
 }

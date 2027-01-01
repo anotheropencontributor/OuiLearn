@@ -346,6 +346,12 @@ class TodayTest {
             click("Today")
             click("Change this")
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            // The folder is still open from there, scrolled to its limits.
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { shows("New cards per day") }
+            waitForIdle()
+            assertTrue(onAllNodes(hasText("New cards per day")).onFirst().isDisplayed())
         }
     }
 

@@ -52,6 +52,7 @@ import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
+import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
@@ -223,7 +224,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
         },
     ) { style ->
         when {
-            gap && answered -> FrenchText(highlighted(example!!), style, answered = true)
+            gap && answered -> FrenchText(highlighted(example!!, answerStyle()), style, answered = true)
             gap -> {
                 // Read aloud with a pause for the gap rather than the underscores.
                 val spoken = saidInFrench(withBlank(example!!, " … "))
@@ -245,16 +246,16 @@ private fun withBlank(example: PhraseExample, blank: String): String =
     fr(example.fr.substring(0, example.gapStart)) + blank + (if (example.elided && !blank.endsWith(' ')) " " else "") +
         fr(example.fr.substring(example.gapEnd))
 
-/** The example with the phrase in bold, or as it is when the phrase wasn't found in it. */
+/** The example with the phrase in bold, or in the [mark] of a question that is bold itself. As it is when the phrase wasn't found in it. */
 @Composable
-internal fun highlighted(example: PhraseExample): AnnotatedString {
+internal fun highlighted(example: PhraseExample, mark: SpanStyle = SpanStyle(fontWeight = FontWeight.SemiBold)): AnnotatedString {
     if (!example.hasGap) return AnnotatedString(fr(example.fr))
     val before = fr(example.fr.substring(0, example.gapStart))
     val missing = fr(example.missing)
     val after = fr(example.fr.substring(example.gapEnd))
     return buildAnnotatedString {
         append(before)
-        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(missing) }
+        withStyle(mark) { append(missing) }
         append(after)
     }
 }

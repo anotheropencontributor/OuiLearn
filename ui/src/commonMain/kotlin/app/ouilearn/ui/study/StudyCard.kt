@@ -752,7 +752,7 @@ private fun ListeningPrompt(
             )
         }
         TextButton(onClick = { shown = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.study_listening_show_word))
+            Text(stringResource(Res.string.study_listening_show_word), textAlign = TextAlign.Center)
         }
     }
 }

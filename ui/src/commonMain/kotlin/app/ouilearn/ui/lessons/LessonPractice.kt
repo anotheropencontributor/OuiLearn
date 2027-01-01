@@ -74,6 +74,7 @@ import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
@@ -263,7 +264,11 @@ internal fun ExerciseCard(
                     { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
                 },
             ) { style ->
-                if (gap || exercise.type == ExerciseType.Reply) FrenchText(shown, style, answered = result != null) else Text(shown, style = style)
+                when {
+                    gap && result != null -> FrenchText(filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer), style, answered = true)
+                    gap || exercise.type == ExerciseType.Reply -> FrenchText(shown, style, answered = result != null)
+                    else -> Text(shown, style = style)
+                }
             }
         },
     ) {
@@ -307,14 +312,14 @@ internal fun ExerciseCard(
                 if (result == null) {
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
                         OutlinedButton(onClick = { if (drag.held == null) change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
-                            Text(stringResource(Res.string.lesson_build_clear))
+                            Text(stringResource(Res.string.lesson_build_clear), textAlign = TextAlign.Center)
                         }
                         Button(
                             onClick = { check() },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
                             modifier = Modifier.heightIn(min = 52.dp).then(nextStop(CHECK)),
-                        ) { Text(stringResource(Res.string.study_check)) }
+                        ) { Text(stringResource(Res.string.study_check), textAlign = TextAlign.Center) }
                     }
                     // Under the buttons, so they stay in place when it comes.
                     val hint = when {

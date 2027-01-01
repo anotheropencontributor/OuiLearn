@@ -412,7 +412,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
         } else if (answer == null) {
             if (!revealed) {
                 Button(onClick = { revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(stringResource(Res.string.conj_show_answer))
+                    Text(stringResource(Res.string.conj_show_answer), textAlign = TextAlign.Center)
                     KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 10.dp))
                 }
             } else {
@@ -423,11 +423,11 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
                     OutlinedButton(onClick = { vm.selfGrade(knew = false) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 52.dp)) {
                         ChoiceKeyHint(0, Modifier.padding(end = 10.dp))
-                        Text(stringResource(Res.string.conj_not_yet))
+                        Text(stringResource(Res.string.conj_not_yet), textAlign = TextAlign.Center)
                     }
                     Button(onClick = { vm.selfGrade(knew = true) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 52.dp)) {
                         ChoiceKeyHint(1, Modifier.padding(end = 10.dp))
-                        Text(stringResource(Res.string.conj_knew_it))
+                        Text(stringResource(Res.string.conj_knew_it), textAlign = TextAlign.Center)
                     }
                 }
             }

@@ -36,7 +36,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -66,6 +65,7 @@ import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FoldHalves
@@ -351,7 +351,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
         // The Scaffold's padding already clears the navigation bar, which the buttons' own padding then leaves alone.
         Column(Modifier.padding(padding).consumeWindowInsets(padding).centredPage(halves = true)) {
             if (ui.loading) {
-                LinearProgressIndicator(Modifier.fillMaxWidth())
+                ComingBar()
                 return@Column
             }
             val entry = ui.entry

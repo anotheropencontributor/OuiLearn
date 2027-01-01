@@ -38,7 +38,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -81,6 +80,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FootOfPage
@@ -347,7 +347,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (ui.loading) {
-                LinearProgressIndicator(Modifier.fillMaxWidth())
+                ComingBar()
                 return@Column
             }
             val cueList = androidx.compose.foundation.lazy.rememberLazyListState()

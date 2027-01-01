@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
@@ -484,7 +485,7 @@ private fun StudyPage(
                 }
                 val goalDay = today.takeUnless { state.practice }
                 when {
-                    state.loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                    state.loading -> ComingBar()
                     state.finished -> {
                         // Confetti for the first finish only: each batch asked for after it ends quietly.
                         // Nor after the goal's own, for a card that ends the session and reaches the goal.

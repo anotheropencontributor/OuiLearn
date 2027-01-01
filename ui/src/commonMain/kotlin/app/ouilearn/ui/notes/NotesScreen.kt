@@ -85,9 +85,11 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.nowMillis
@@ -275,6 +277,10 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
     val list = rememberLazyListState()
     OpenRowStaysInView(list, open)
     val search = remember(query) { NoteSearch(query).takeUnless { it.isEmpty } }
+    // The list keeps still while a search is typed, and as it is cleared.
+    val last = remember { arrayOf(query) }
+    val motion = rememberRowMotion().takeIf { query.isEmpty() && last[0].isEmpty() }
+    SideEffect { last[0] = query }
     val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
     val firstDay = weekStart()
     val groups = if (grouped) lines.groupBy { weekOf(it.changed, day, firstDay) } else emptyMap()
@@ -284,12 +290,12 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
         verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
     ) {
         if (!grouped) {
-            items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
+            items(lines, key = { it.id }) { NoteCard(it, search, moving(motion), yellow = true) { onOpen(it) } }
             return@TabPageList
         }
         for ((week, notes) in groups) {
-            item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
-            items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
+            item(key = "week-$week") { GroupHeading(stringResource(week.label), moving(motion).padding(top = Spacing.s, bottom = Spacing.xs)) }
+            items(notes, key = { it.id }) { NoteCard(it, search, moving(motion), yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
         }
     }
 }
@@ -310,14 +316,14 @@ private fun weekOf(time: Long, day: StudyDay, firstDay: DayOfWeek): Week {
 
 /** One note in the list, with the line that [search] found in it. Beside the open note, only its own line is [yellow]. */
 @Composable
-private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
+private fun NoteCard(line: NoteLine, search: NoteSearch?, modifier: Modifier, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
     Surface(
         onClick = pressInList(chosen == true, onClick),
         color = if (yellow) LocalAccents.current.note else Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.large,
         border = panelOutline().takeIf { yellow },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
             role = Role.Button
             if (chosen != null) selected = chosen
         },

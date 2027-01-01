@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.routine
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -99,7 +101,6 @@ internal fun itemDays(item: RoutineItem, days: Set<Int>, today: Long?): String? 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DayButtons(days: Set<Int>, modifier: Modifier = Modifier, fill: Boolean = false, onToggle: (Int) -> Unit) {
-    val scheme = MaterialTheme.colorScheme
     BoxWithConstraints(modifier) {
         // Two rows that look alike, rather than one day alone under six.
         val rows = maxWidth < DAY * 7
@@ -110,29 +111,38 @@ internal fun DayButtons(days: Set<Int>, modifier: Modifier = Modifier, fill: Boo
             maxItemsInEachRow = if (rows) 4 else 7,
         ) {
             weekDays().forEach { iso ->
-                val on = iso in days
-                val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
-                Box(
-                    Modifier.size(DAY).clip(CircleShape).toggleable(on, null, ripple(focusRingShape = CircleShape), role = Role.Checkbox) { onToggle(iso) }.semantics { contentDescription = whole },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = if (on) scheme.primaryContainer else scheme.surface,
-                        contentColor = if (on) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
-                        border = BorderStroke(if (on) 2.dp else 1.dp, if (on) scheme.primary else scheme.outline),
-                        modifier = Modifier.size(DAY - DAY_INSET * 2),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                dayName(DayOfWeek(iso), DayNameStyle.Narrow),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
-                                modifier = Modifier.clearAndSetSemantics {},
-                            )
-                        }
-                    }
-                }
+                DayButton(iso, iso in days) { onToggle(iso) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DayButton(iso: Int, on: Boolean, onToggle: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val spec = MaterialTheme.motionScheme.fastEffectsSpec<Color>()
+    val container by animateColorAsState(if (on) scheme.primaryContainer else scheme.surface, spec, label = "day container")
+    val content by animateColorAsState(if (on) scheme.onPrimaryContainer else scheme.onSurfaceVariant, spec, label = "day content")
+    val edge by animateColorAsState(if (on) scheme.primary else scheme.outline, spec, label = "day edge")
+    val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
+    Box(
+        Modifier.size(DAY).clip(CircleShape).toggleable(on, null, ripple(focusRingShape = CircleShape), role = Role.Checkbox) { onToggle() }.semantics { contentDescription = whole },
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = container,
+            contentColor = content,
+            border = BorderStroke(if (on) 2.dp else 1.dp, edge),
+            modifier = Modifier.size(DAY - DAY_INSET * 2),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    dayName(DayOfWeek(iso), DayNameStyle.Narrow),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
             }
         }
     }

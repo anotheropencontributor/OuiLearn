@@ -179,7 +179,7 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
     }
 }
 
-/** How long the sheet waits for its numbers. Without them by then, it does without. */
+/** How long the sheet waits for its numbers. Without them by then, it does without, and only the learner's own cards still come in. */
 private const val COUNT_WAIT_MS = 300L
 
 @Composable
@@ -205,7 +205,8 @@ private fun FamilySheet(
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ChoiceChip(selected = picked == null, onClick = { close { onPick(null) } }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }
-                val own = FamilyChoice.own.takeIf { counts?.contains(it) == true || picked == it }
+                // It stands last, so it can come in late without moving the others.
+                val own = FamilyChoice.own.takeIf { now?.contains(it) == true || picked == it }
                 families.groupBy { it.group }.forEach { (group, ofGroup) ->
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(

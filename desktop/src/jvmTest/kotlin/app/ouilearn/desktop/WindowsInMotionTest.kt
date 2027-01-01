@@ -184,9 +184,13 @@ class WindowsInMotionTest {
         counts = null
         press("Family: All families")
         mainClock.advanceTimeBy(500)
-        counts = mapOf(FamilyChoice(PhraseFamily.Animals) to 12)
+        assertTrue(shows("Animals") && !shows("My own cards"))
+        val before = onNode(hasText("Animals")).fetchSemanticsNode().boundsInRoot
+        counts = mapOf(FamilyChoice(PhraseFamily.Animals) to 12, FamilyChoice.own to 3)
         mainClock.advanceTimeBy(500)
         assertTrue(shows("Animals") && !shows("Animals\u00A0·\u00A012"))
+        assertTrue(shows("My own cards"))
+        assertEquals(before, onNode(hasText("Animals")).fetchSemanticsNode().boundsInRoot)
     }
 
     private fun DesktopComposeUiTest.corner() = captureToImage().toPixelMap()[WIDTH - 4, 896]

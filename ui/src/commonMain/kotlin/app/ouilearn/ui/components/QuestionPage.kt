@@ -154,7 +154,7 @@ fun QuestionPage(
     ask: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val scroll = rememberScrollState()
+    val scroll = questionScroll(key)
     // They move from one layout to the other as they are, with what was typed, picked, or opened in them.
     val nowAsked by rememberUpdatedState(ask)
     val nowOffered by rememberUpdatedState(content)
@@ -181,7 +181,7 @@ fun QuestionPage(
         val keys = remember { KeysUnderFold() }
         val below = together && !keyboardFillsHalf(fold)
         FoldHalves(fold, swipes, first = {
-            HalfColumn(if (together) scroll else rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
+            HalfColumn(if (together) scroll else questionScroll(key), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
                 CompositionLocalProvider(LocalAloneInHalf provides !typed) { asked() }
                 if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
             }
@@ -195,7 +195,7 @@ fun QuestionPage(
                             CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
                         }
                     } else if (!answered) {
-                        HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
+                        HalfColumn(questionScroll(key), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
                     }
                 }
                 if (answered) Box(Modifier.takesAtMost(if (together) 1f else FOLDED_FEEDBACK_SHARE).pageFoot()) { told() }
@@ -215,7 +215,7 @@ fun QuestionPage(
         val moved = remember(cursor, besideText) { AnswerCursor(cursor.comesBack || typing[0], cursor.onMove).also { cursor.comesBack = false } }
         if (besideText) {
             Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
-                val textScroll = rememberScrollState()
+                val textScroll = questionScroll(key)
                 ScrollCueBox(textScroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
                     Column(
                         Modifier.fillMaxSize().verticalScroll(textScroll).entrance(arrival, rise = 16.dp, inPlace = true).padding(QUESTION_PADDING),
@@ -263,6 +263,10 @@ fun QuestionPage(
     }
 }
 
+/** A scroll position that starts at the top again with each question, which would otherwise open where the last one was left. */
+@Composable
+private fun questionScroll(key: Any?): ScrollState = rememberSaveable(key, saver = ScrollState.Saver) { ScrollState(0) }
+
 /** Limits what stands at the foot of a column to this [share] of the column's height. */
 private fun Modifier.takesAtMost(share: Float) = layout { measurable, room ->
     val foot = measurable.measure(room.copy(minHeight = 0, maxHeight = (room.maxHeight * share).roundToInt()))
@@ -275,6 +279,7 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
     val animate = LocalAnimations.current
     val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val margin = with(LocalDensity.current) { Spacing.m.roundToPx() }
+    val fade = with(LocalDensity.current) { FADE_ROOM.roundToPx() }
     var shown by rememberSaveable(key) { mutableStateOf(false) }
     LaunchedEffect(key, answered) {
         if (!answered || shown) return@LaunchedEffect
@@ -284,7 +289,8 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
         shown = true
         val target = when {
             low -> (span.first + span.last - scroll.viewportSize) / 2
-            span.last + margin > scroll.value + scroll.viewportSize -> span.last + margin - scroll.viewportSize
+            // Clear of the fade too, where there is more under it, but never so far that its top goes.
+            span.last + fade > scroll.value + scroll.viewportSize -> minOf(span.last + fade - scroll.viewportSize, span.first - margin)
             span.first - margin < scroll.value -> span.first - margin
             else -> return@LaunchedEffect
         }.coerceIn(0, scroll.maxValue)
@@ -373,8 +379,10 @@ fun AnswerPanel(
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = margin).entrance(rememberArrival(), rise = 12.dp),
     ) {
         // The end margin is each part's own, so that the scroll bar stands in it and not over the words.
-        Column(Modifier.padding(start = Spacing.l, top = Spacing.l, bottom = Spacing.l)) {
-            Row(Modifier.padding(end = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+        val buttons = onListen != null || links.size > LINKS_SHOWN
+        // A button's icon is smaller than its room to touch, and the title lower than its own, which would look like a wider margin.
+        Column(Modifier.padding(start = Spacing.l, top = if (buttons) Spacing.xs else Spacing.s, bottom = Spacing.l)) {
+            Row(Modifier.padding(end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 VerdictTitle(good.takeUnless { asked }, if (asked) stringResource(Res.string.verdict_shown) else title, tags, Modifier.weight(1f).heightIn(min = 40.dp))
                 if (onListen != null) {
                     val listen = stringResource(Res.string.action_listen)

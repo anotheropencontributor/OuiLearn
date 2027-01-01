@@ -632,9 +632,9 @@ class ListeningPageTest {
     fun aDeviceThatKeepsItsSoundIsExplained() = page(MILKMAID, listen = true) {
         waitFor("Paragraph 1 of 5")
         voice.ends(SpeechEnd.Busy)
-        waitFor("Your device is using its sound for something else")
+        waitFor("The sound is in use")
         assertTrue(shows("Paragraph 1 of 5"))
         press("Continue listening")
-        assertFalse(shows("Your device is using its sound"))
+        assertFalse(shows("The sound is in use"))
     }
 }

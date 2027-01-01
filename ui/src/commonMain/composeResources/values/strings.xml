@@ -2448,7 +2448,7 @@
     <string name="listen_no_voice_mac">No French voice on this device. Add one under “System voice”.</string>
     <string name="listen_no_voice_linux">No French voice on this device. Install eSpeak NG to add one.</string>
     <string name="listen_no_voice_help">Then come back here. Everything else works without it.</string>
-    <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
+    <string name="listen_busy">The sound is in use, maybe by a call.</string>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>

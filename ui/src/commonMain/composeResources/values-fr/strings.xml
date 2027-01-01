@@ -2510,7 +2510,7 @@
     <string name="listen_no_voice_mac">Aucune voix française sur cet appareil. Ajoutez-en une sous « Voix système ».</string>
     <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez eSpeak NG pour en ajouter une.</string>
     <string name="listen_no_voice_help">Revenez ensuite ici. Tout le reste fonctionne sans elle.</string>
-    <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
+    <string name="listen_busy">Le son est déjà utilisé, peut-être par un appel.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
     <string name="conj_mode_conjugate">Conjuguer</string>

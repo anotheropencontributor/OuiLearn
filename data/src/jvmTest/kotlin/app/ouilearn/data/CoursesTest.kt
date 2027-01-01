@@ -253,6 +253,11 @@ class CoursesTest {
         courses.rename(id, " Winter ")
         assertEquals("Winter", courses.get(id)!!.name)
         assertEquals("Winter", routine().name)
+        // Up to 2.3.1 a week in use could be given a name of its own.
+        settings.update { it.copy(routine = it.routine.copy(name = "Mondays")) }
+        courses.rename(id, "Spring")
+        assertEquals("Spring", courses.get(id)!!.name)
+        assertEquals("Spring", routine().name)
     }
 
     @Test

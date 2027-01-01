@@ -272,11 +272,12 @@ class Courses internal constructor(
         return changingInUse { it.moved() }.copy(savedRoutines = savedRoutines.map { it.moved() })
     }
 
+    /** Gives the routine [id] another [name], and with it the week of it in use, also one that was given a name of its own. */
     suspend fun rename(id: String, name: String): Unit = writing.withLock {
         val before = get(id) ?: return
         val named = before.copy(name = Routine.plainName(name) ?: return)
         save(id, named)
-        settings.update { s -> s.changingInUse { if (it.course == id && it.name == before.name) it.copy(name = named.name) else it } }
+        settings.update { s -> s.changingInUse { if (it.course == id) it.copy(name = named.name) else it } }
     }
 
     private suspend fun put(id: String, before: Course, after: Course) {

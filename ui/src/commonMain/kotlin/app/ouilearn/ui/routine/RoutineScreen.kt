@@ -543,7 +543,7 @@ private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, 
     if (naming) {
         // A week has the name of its whole routine, which the next one brings along.
         val kept = courses?.firstOrNull { it.id == s.routine.course }
-        RenameDialog((if (kept != null) kept.course.name else s.routine.name).orEmpty(), onDismiss = { naming = false }) { name ->
+        RenameDialog(s.routine.name.orEmpty(), onDismiss = { naming = false }) { name ->
             naming = false
             if (kept != null) vm.renameCourse(kept.id, name) else vm.routine { it.copy(name = name) }
         }

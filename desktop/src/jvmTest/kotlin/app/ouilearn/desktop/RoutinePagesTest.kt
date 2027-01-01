@@ -43,7 +43,9 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.ItemStatus
+import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
@@ -123,6 +125,23 @@ class RoutinePagesTest {
             click("Undo")
             waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif"), app.routine.items.last())
+        }
+    }
+
+    @Test
+    fun aGoalTakenOutComesBackWithItsNumber() = withApp { app ->
+        val goals = listOf(LongGoal(GoalKind.WordsKnown, 700), LongGoal(GoalKind.Lessons, 30))
+        runBlocking { app.container.settings.update { s -> s.copy(routine = s.routine.copy(goals = goals)) } }
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Long-term goals")
+            click("Remove Words known")
+            waitFor("Goal removed")
+            waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals.drop(1) }
+            click("Undo")
+            waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals }
         }
     }
 

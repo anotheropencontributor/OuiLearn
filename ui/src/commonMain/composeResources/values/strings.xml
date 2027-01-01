@@ -2617,6 +2617,7 @@
     <string name="routine_finished">Every step is finished</string>
     <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
+    <string name="routine_goal_removed">Goal removed</string>
     <string name="routine_remove">Remove %1$s</string>
     <string name="routine_reminders">Reminders</string>
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>

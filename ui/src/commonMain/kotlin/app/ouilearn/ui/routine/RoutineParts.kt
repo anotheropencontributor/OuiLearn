@@ -79,10 +79,12 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_decrease
 import app.ouilearn.ui.res.action_increase
 import app.ouilearn.ui.res.action_open_settings
+import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.progress_share
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_add_goal
 import app.ouilearn.ui.res.routine_goal_reached
+import app.ouilearn.ui.res.routine_goal_removed
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_goals_hint
 import app.ouilearn.ui.res.routine_remind_routine_days
@@ -113,7 +115,7 @@ fun RoutinePartScreen(part: RoutinePart, onBack: () -> Unit) {
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillPage()) {
             Column(Modifier.fillPage().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                 when (part) {
-                    RoutinePart.Goals -> Goals(s.routine, vm)
+                    RoutinePart.Goals -> Goals(s.routine, vm, snackbar)
                     RoutinePart.Reminder -> Reminder(s, vm, snackbar)
                 }
             }
@@ -122,8 +124,12 @@ fun RoutinePartScreen(part: RoutinePart, onBack: () -> Unit) {
 }
 
 @Composable
-private fun Goals(routine: Routine, vm: RoutineViewModel) {
+private fun Goals(routine: Routine, vm: RoutineViewModel, snackbar: SnackbarHostState) {
     val progress by vm.goals.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    val removed = stringResource(Res.string.routine_goal_removed)
+    val undo = stringResource(Res.string.action_undo)
+    val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     Quiet(stringResource(Res.string.routine_goals_hint), Modifier.padding(bottom = Spacing.s))
     routine.goals.forEachIndexed { i, goal ->
         if (i > 0) RowDivider()
@@ -138,7 +144,10 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
             val remove = stringResource(Res.string.routine_remove, label)
             Tip(remove) {
                 // The cross, and not its button's edge, stands in line with the divider's end.
-                IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }, modifier = Modifier.pastEnd(Spacing.m)) {
+                IconButton(onClick = {
+                    val putBack = vm.removeGoal(goal)
+                    scope.launch { if (snackbar.showNow(removed, undo, duration = saidFor) == SnackbarResult.ActionPerformed) putBack() }
+                }, modifier = Modifier.pastEnd(Spacing.m)) {
                     Icon(Icons.Outlined.Close, contentDescription = remove)
                 }
             }
@@ -224,7 +233,8 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             onAdd = { editing = -1 },
             modifier = Modifier.padding(top = Spacing.s),
         )
-        SwitchRow(stringResource(Res.string.routine_remind_routine_days), s.routine.remindOnRoutineDaysOnly) { on -> vm.routine { it.copy(remindOnRoutineDaysOnly = on) } }
+        // Without a routine to go by, the reminders come every day.
+        if (s.routine.enabled) SwitchRow(stringResource(Res.string.routine_remind_routine_days), s.routine.remindOnRoutineDaysOnly) { on -> vm.routine { it.copy(remindOnRoutineDaysOnly = on) } }
     }
     editing?.let { i ->
         ReminderTimeDialog(

@@ -20,6 +20,7 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
@@ -205,6 +206,13 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
                 data.routines.change(now.beside, putBack)
             }
         }
+    }
+
+    /** Takes [goal] out. Gives the way to put it back where it was. */
+    fun removeGoal(goal: LongGoal): () -> Unit {
+        var at = 0
+        routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }).also { at = r.goals.indexOfFirst { it.kind == goal.kind }.coerceAtLeast(0) } }
+        return { routine { r -> if (r.goals.size >= Routine.MAX_GOALS || r.goals.any { it.kind == goal.kind }) r else r.copy(goals = r.goals.take(at) + goal + r.goals.drop(at)) } }
     }
 
     /** Takes [day] off the days of [step] or adds it. A step needs one, so the last stays. */

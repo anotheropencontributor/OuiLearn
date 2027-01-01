@@ -2682,6 +2682,7 @@
     <string name="routine_finished">Toutes les étapes sont terminées</string>
     <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>
+    <string name="routine_goal_removed">Objectif retiré</string>
     <string name="routine_remove">Retirer «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminders">Rappels</string>
     <string name="routine_remind_routine_days">Seulement les jours de routine, avec ce qui reste</string>

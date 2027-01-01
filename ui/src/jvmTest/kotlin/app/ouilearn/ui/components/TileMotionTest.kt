@@ -78,4 +78,19 @@ class TileMotionTest {
         shift(null)
         assertFalse(motion.aloft)
     }
+
+    /** A row let go without having moved is placed again before it is on its way. */
+    @Test
+    fun aRowPutBackWhereItWasLiesDownToo() = runTest {
+        val motion = TileMotion()
+        val landed = CompletableDeferred<Unit>()
+        fun shift(at: IntOffset?) = motion.shift(at, false, this) { to -> landed.await(); snapTo(to) }
+        shift(finger)
+        shift(null)
+        assertEquals(finger, shift(null))
+        landed.complete(Unit)
+        runCurrent()
+        assertEquals(IntOffset.Zero, shift(null))
+        assertFalse(motion.aloft)
+    }
 }

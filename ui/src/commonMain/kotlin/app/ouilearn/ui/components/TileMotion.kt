@@ -45,7 +45,7 @@ internal class TileMotion {
         val dropped = held != null
         held = null
         val now = way
-        if (!animate && !dropped && now?.isRunning != true) {
+        if (!animate && !dropped && !aloft && now?.isRunning != true) {
             way = null
             last = target
             return IntOffset.Zero

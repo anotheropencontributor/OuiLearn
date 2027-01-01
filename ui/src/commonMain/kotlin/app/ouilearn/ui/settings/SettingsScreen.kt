@@ -770,11 +770,15 @@ private fun FolderRows(first: FocusRequester, onOpen: (SettingsFolder) -> Unit, 
     }
 }
 
+/** A name in the list beside the open folder. In large text it can take two lines, which keep clear of the rows around them. */
+@Composable
+private fun ListName(name: String) = Text(name, Modifier.padding(vertical = Spacing.s))
+
 /** A folder in the list beside the open one, marked while it is open. */
 @Composable
 private fun FolderItem(folder: SettingsFolder, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     NavigationDrawerItem(
-        label = { Text(stringResource(folder.title)) },
+        label = { ListName(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
         onClick = pressInList(selected, onClick),
@@ -786,7 +790,7 @@ private fun FolderItem(folder: SettingsFolder, selected: Boolean, modifier: Modi
 @Composable
 private fun RoutineItem(onClick: () -> Unit) {
     NavigationDrawerItem(
-        label = { Text(stringResource(Res.string.settings_routine)) },
+        label = { ListName(stringResource(Res.string.settings_routine)) },
         icon = { Icon(Icons.Outlined.EventRepeat, contentDescription = null) },
         badge = { Chevron() },
         selected = false,

@@ -344,8 +344,8 @@ LESSONS = [
             build("Il a annoncé qu'il démissionnerait.", "He announced he would resign.", extra=["démissionnera"],
                   why="After « il a annoncé », 'would resign' is the conditionnel: « démissionnerait ». « Démissionnera » is 'will resign'."),
             translate("She told me she was ill.", "Elle m'a dit qu'elle était malade.",
-                      accept=["Elle m'a dit être malade."],
-                      why="« Que » is required, and 'was ill' is a state in the past, so the imparfait: « qu'elle était malade »."),
+                      accept=["Elle m'a dit être malade.", "Elle m'a dit qu'elle est malade."],
+                      why="« Que » is required, and 'was ill' is a state in the past, so the imparfait: « qu'elle était malade ». If she is still ill, « qu'elle est malade » is right too."),
         ],
         more=[
             section("Time words shift too", "Les repères de temps changent aussi",

@@ -24,8 +24,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -85,6 +87,7 @@ import app.ouilearn.ui.res.family_want
 import app.ouilearn.ui.res.family_weather
 import app.ouilearn.ui.res.family_work
 import app.ouilearn.ui.res.phrase_count
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -165,20 +168,30 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
             onClick { open = true; true }
         },
     )
-    if (open) {
+    // The numbers are there in a moment. Arriving after the sheet, they would wrap its chips again under the finger.
+    var ready by remember { mutableStateOf(false) }
+    LaunchedEffect(open, counts != null) {
+        if (open && counts == null) delay(COUNT_WAIT_MS)
+        ready = open
+    }
+    if (open && ready) {
         FamilySheet(picked, families, counts, help, onDismiss = { open = false }, onPick)
     }
 }
+
+/** How long the sheet waits for its numbers. Without them by then, it does without. */
+private const val COUNT_WAIT_MS = 300L
 
 @Composable
 private fun FamilySheet(
     picked: FamilyChoice?,
     families: List<PhraseFamily>,
-    counts: Map<FamilyChoice, Int>?,
+    now: Map<FamilyChoice, Int>?,
     help: String,
     onDismiss: () -> Unit,
     onPick: (FamilyChoice?) -> Unit,
 ) {
+    val counts = remember { now }
     AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.family_title), fullHeight = true, size = WindowSize.Roomy, margin = 20.dp) {
         val scroll = rememberScrollState()
         val close = LocalCloseSheet.current

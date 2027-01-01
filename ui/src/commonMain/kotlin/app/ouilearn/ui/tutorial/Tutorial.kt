@@ -35,11 +35,13 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
@@ -190,6 +192,12 @@ private fun TabName(index: Int, label: String) {
     }
 }
 
+/** The height of what stands here, which isn't drawn and which a screen reader doesn't hear. */
+private fun Modifier.onlyItsHeight(): Modifier = layout { measurable, _ ->
+    val height = measurable.measure(Constraints()).height
+    layout(0, height) {}
+}
+
 /** The tour card's widest size: about a phone's width, so lines stay short on a tablet or desktop. */
 private val TOUR_MAX_WIDTH = 560.dp
 
@@ -321,7 +329,9 @@ fun TutorialDialog(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Row { pages[page].tabLabel?.let { TabName(pages[page].tabIndex, stringResource(it)) } }
+                        // The last page has no name. Its line is as high as the others, so that the text under it stays in place.
+                        val named = pages[page].takeIf { it.tabLabel != null } ?: pages.last { it.tabLabel != null }
+                        Row(if (named == pages[page]) Modifier else Modifier.onlyItsHeight()) { TabName(named.tabIndex, stringResource(named.tabLabel!!)) }
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
                     // In a low window the text gives way and scrolls, so the buttons under it always show.

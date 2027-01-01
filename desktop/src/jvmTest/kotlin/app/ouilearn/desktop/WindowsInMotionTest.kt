@@ -116,6 +116,7 @@ class WindowsInMotionTest {
             }
         }
         press("Family: All families")
+        waitUntil(timeoutMillis = 30_000) { shows("Animals") }
         waitForIdle()
         mainClock.autoAdvance = false
         press("Animals")
@@ -153,6 +154,39 @@ class WindowsInMotionTest {
         mainClock.autoAdvance = true
         waitForIdle()
         assertTrue(top("3 of 7") - midway > 4, "$midway, then ${top("3 of 7")}")
+    }
+
+    /** That page has no tab's name over its text, which must not move up for it. */
+    @Test
+    fun theTextOfTheTourStaysInPlaceOnItsLastPage() = runDesktopComposeUiTest(width = 1440, height = 900) {
+        setContent { OuiLearnTheme(Settings()) { TutorialDialog(onDone = {}, tabAt = { Rect(8f, 100f, 240f, 148f) }) } }
+        repeat(5) { press("Next") ; waitForIdle() }
+        val before = top("Settings and backups") - top("6 of 7")
+        press("Next")
+        waitForIdle()
+        assertEquals(before, top("Keyboard and mouse") - top("7 of 7"))
+    }
+
+    /** Numbers that came after the sheet wrapped its chips again under the finger. */
+    @Test
+    fun theFamiliesOpenWithTheirNumbersOrStayWithoutThem() = runDesktopComposeUiTest(width = 1440, height = 900) {
+        var counts by mutableStateOf<Map<FamilyChoice, Int>?>(null)
+        setContent { OuiLearnTheme(Settings()) { FamilyChip(null, listOf(PhraseFamily.Animals), counts, help = "") {} } }
+        mainClock.autoAdvance = false
+        press("Family: All families")
+        mainClock.advanceTimeBy(100)
+        assertTrue(!shows("Animals"))
+        counts = mapOf(FamilyChoice(PhraseFamily.Animals) to 12)
+        mainClock.advanceTimeBy(100)
+        assertTrue(shows("Animals\u00A0·\u00A012"))
+        press("Close")
+        mainClock.advanceTimeBy(500)
+        counts = null
+        press("Family: All families")
+        mainClock.advanceTimeBy(500)
+        counts = mapOf(FamilyChoice(PhraseFamily.Animals) to 12)
+        mainClock.advanceTimeBy(500)
+        assertTrue(shows("Animals") && !shows("Animals\u00A0·\u00A012"))
     }
 
     private fun DesktopComposeUiTest.corner() = captureToImage().toPixelMap()[WIDTH - 4, 896]

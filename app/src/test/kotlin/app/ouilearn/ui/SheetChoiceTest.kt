@@ -58,8 +58,9 @@ class SheetChoiceTest {
             }
         }
         compose.onNode(hasContentDescription("Family: All families")).performSemanticsAction(SemanticsActions.OnClick)
-        compose.waitForIdle()
         val animals = hasText("Animals") and hasClickAction()
+        compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(animals).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
         val body = hasText("The body") and hasClickAction()
         compose.mainClock.autoAdvance = false
         compose.onNode(animals).performSemanticsAction(SemanticsActions.OnClick)

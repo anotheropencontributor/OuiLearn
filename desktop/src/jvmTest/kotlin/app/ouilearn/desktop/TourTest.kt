@@ -25,8 +25,8 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
-import app.ouilearn.data.Settings
 import androidx.compose.ui.unit.Density
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagesReading

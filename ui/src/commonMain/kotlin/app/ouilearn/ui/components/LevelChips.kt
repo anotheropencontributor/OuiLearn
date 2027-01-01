@@ -54,10 +54,10 @@ import app.ouilearn.core.deck.Level
 fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp, tick: Boolean = true) =
     LevelButtons({ it == selected }, Role.RadioButton, onPick, modifier, Modifier.selectableGroup(), maxWidth, tick)
 
-/** The six levels as [LevelChips], any number of them [selected]. */
+/** The six levels as [LevelChips], any number of them [selected]. With a [tick] only where the choices around them have one. */
 @Composable
-fun LevelFilter(selected: Set<Level>, onToggle: (Level) -> Unit, modifier: Modifier = Modifier) =
-    LevelButtons({ it in selected }, Role.Checkbox, onToggle, modifier, Modifier, 420.dp, tick = true)
+fun LevelFilter(selected: Set<Level>, onToggle: (Level) -> Unit, modifier: Modifier = Modifier, tick: Boolean = true) =
+    LevelButtons({ it in selected }, Role.Checkbox, onToggle, modifier, Modifier, 420.dp, tick)
 
 @Composable
 private fun LevelButtons(on: (Level) -> Boolean, role: Role, onPick: (Level) -> Unit, modifier: Modifier, group: Modifier, maxWidth: Dp, tick: Boolean) {

@@ -127,7 +127,7 @@ fun AsideTag(aside: Aside) {
 
 /**
  * A card's tags, for a row that wraps. They come in the same order wherever a card is shown: whether it is
- * [new], its [level], where and how it is said, and then what kind of word it is.
+ * [new], its [level], where and how it is said, and then what kind of word it is. [onTint] is for a list's open row.
  */
 @Composable
 fun CardTags(
@@ -139,13 +139,14 @@ fun CardTags(
     pos: String? = null,
     type: EntryType? = null,
     own: Boolean = false,
+    onTint: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     if (new) Tag(stringResource(Res.string.study_new), colors.primaryContainer, colors.onPrimaryContainer)
     level?.let { Tag(it.name, colors.surfaceContainerHighest, colors.onSurfaceVariant) }
     RegionTag(region)
     register?.let { RegisterTag(it) }
-    gender?.let { GenderTag(it) }
+    gender?.let { GenderTag(it, onTint = onTint) }
     pos?.let { PosTag(it) }
     type?.let { Tag(typeLabel(it), colors.surfaceContainerHighest, colors.onSurfaceVariant) }
     if (own) Tag(stringResource(Res.string.word_my_card), colors.surfaceContainerHighest, colors.onSurfaceVariant)
@@ -219,13 +220,15 @@ fun RegionTag(region: Region, modifier: Modifier = Modifier) {
 /** The region a row of a word list belongs to, or null for a word both regions use. */
 fun EntryRow.regional(): Region? = Region.entries.firstOrNull { it.name == region && it != Region.All }
 
+/** [onTint] is for the ground of a list's open row, which a tag in the theme's own colours wouldn't stand out from. */
 @Composable
-fun GenderTag(gender: Gender, modifier: Modifier = Modifier) {
+fun GenderTag(gender: Gender, modifier: Modifier = Modifier, onTint: Boolean = false) {
     val colors = MaterialTheme.colorScheme
+    val plain = colors.surface to colors.onSurface
     val (container, content) = when (gender) {
-        Gender.Masculine, Gender.MasculinePlural -> colors.primaryContainer to colors.onPrimaryContainer
+        Gender.Masculine, Gender.MasculinePlural -> if (onTint) plain else colors.primaryContainer to colors.onPrimaryContainer
         Gender.Feminine, Gender.FemininePlural -> LocalAccents.current.let { it.feminine to it.onFeminine }
-        Gender.Both -> colors.secondaryContainer to colors.onSecondaryContainer
+        Gender.Both -> if (onTint) plain else colors.secondaryContainer to colors.onSecondaryContainer
     }
     Tag(genderLabel(gender), container, content, modifier)
 }

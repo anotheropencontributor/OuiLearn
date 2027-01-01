@@ -368,7 +368,7 @@ internal fun BrowseFilterSheet(
                     }
                 }
 
-                FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel) }
+                FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel, tick = false) }
 
                 FilterSection(stringResource(Res.string.browse_filter_region)) {
                     listOf(Region.France, Region.Quebec).forEach { r ->

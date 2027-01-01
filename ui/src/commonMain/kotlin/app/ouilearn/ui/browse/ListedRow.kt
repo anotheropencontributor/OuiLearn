@@ -141,7 +141,7 @@ internal fun ListedRow(
                         content = {
                             TermAndTags(fr(row.term), look.french) {
                                 // « fin de semaine » and « week-end » have the same meaning beside them.
-                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
+                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender }, onTint = open)
                             }
                         },
                         supportingContent = {

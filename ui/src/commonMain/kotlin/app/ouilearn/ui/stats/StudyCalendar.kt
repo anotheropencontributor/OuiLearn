@@ -269,7 +269,11 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
             }
             val detail = place.day?.let { date ->
                 val count = countsByDate[date] ?: 0
-                "${detailFormatter(date)} · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
+                listOfNotNull(
+                    detailFormatter(date),
+                    pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count)),
+                    if (date in goalDays) stringResource(Res.string.stats_calendar_goal_met) else null,
+                ).joinToString(" · ")
             } ?: stringResource(pointerWording(Res.string.stats_tap_day_hint))
             // The key goes under the line when the two don't fit side by side, as in French at large text sizes.
             FlowRow(

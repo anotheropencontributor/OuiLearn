@@ -783,7 +783,7 @@ The words known come first. What isn't about the next step is on pages of its ow
 - While the routine is flashcards every day or has no steps (`RoutineToday.followsGoal`), its week and streak are those of the daily goal, so Progress never shows two streaks that mean the same. With any other step, with rest days, or while a streak from a time with rest days is the longer one, the card shows the routine's own streak, and the row **Calendar and reviews** says how many days in a row the goal was met.
 - **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
 - `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points. A wide layout has the calendar, the last 30 days, and the lessons of each level on the page as well.
-- The calendar shows this month and the four before it (`StatsRepository.CALENDAR_MONTHS`), with weeks that start on the locale's first day. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
+- The calendar shows this month and the four before it (`StatsRepository.CALENDAR_MONTHS`), with weeks that start on the locale's first day. Under it, the day that was pressed has its date, its reviews, and whether its goal was reached. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
 
 ### Sharing progress
 

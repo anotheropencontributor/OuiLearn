@@ -3092,6 +3092,7 @@
     <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practises the forms they need. Change lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what one means, which one fits, or what job it does. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="settings_types_help">Expressions include idioms. Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant).</string>
+    <string name="settings_keep_one">Keep at least one. With none, there would be no new cards.</string>
     <string name="phrase_blank" translatable="false">_____</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d phrase</item>

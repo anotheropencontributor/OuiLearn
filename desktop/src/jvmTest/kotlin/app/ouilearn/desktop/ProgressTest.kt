@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -98,6 +99,25 @@ class ProgressTest {
             click("Back")
             click("Lessons and reading")
             waitFor("Stars and points")
+        }
+    }
+
+    /** The dot in the day says it to the eye alone, and a screen reader already hears it. */
+    @Test
+    fun aDayOfTheCalendarSaysThatItsGoalWasReached() = withApp { app ->
+        learn(app)
+        meetTheGoal(app, 2)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("Calendar and reviews")
+            waitFor("Goal reached", substring = true)
+            val met = hasContentDescription("Goal reached", substring = true) and hasClickAction()
+            waitUntil("the two days", 30_000) { onAllNodes(met).fetchSemanticsNodes().size == 2 }
+            onAllNodes(met).onFirst().performClick()
+            waitFor("· Goal reached", substring = true)
+            onAllNodes(hasContentDescription("0 reviews", substring = true) and hasClickAction() and !met).onFirst().performClick()
+            waitUntil("no goal on that day", 30_000) { !shows("· Goal reached", substring = true) }
         }
     }
 

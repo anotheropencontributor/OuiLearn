@@ -42,6 +42,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.selfcheck_a1
 import app.ouilearn.ui.res.selfcheck_a2
 import app.ouilearn.ui.res.selfcheck_apply
@@ -101,14 +102,15 @@ fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> 
             }
         },
         confirmButton = {
-            picked?.let { level ->
+            picked?.takeIf { it != current }?.let { level ->
                 Button(onClick = { onApply(level) }, shapes = pressShapes()) {
                     Text(stringResource(Res.string.selfcheck_apply, level.name))
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) }
+            // At the learner's own level there is nothing to set, and so nothing to cancel.
+            TextButton(onClick = onDismiss) { Text(stringResource(if (picked == current) Res.string.action_close else Res.string.action_cancel)) }
         },
     )
 }

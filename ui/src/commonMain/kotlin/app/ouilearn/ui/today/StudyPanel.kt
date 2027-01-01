@@ -262,7 +262,7 @@ internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (stat
 @Composable
 internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true, tight: Boolean = false) {
     if (state == StudyState.Done) {
-        DonePanel(ui, slipping, actions, modifier, inset)
+        DonePanel(ui, slipping, actions, modifier, spread, inset)
         return
     }
     val today = ui.today
@@ -673,15 +673,24 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     )
 }
 
-/** The day's cards are done. The day isn't over for that: the words that slip and a few new ones stay on offer. */
+/** The day's cards are done. The day isn't over for that: the words that slip and a few new ones stay on offer, at the foot where the panel is [spread]. */
 @Composable
-private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier, inset: Dp) {
+private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier, spread: Boolean, inset: Dp) {
     val today = ui.today
     val done = today.reviewedToday
     val streak = today.streak
     val fresh = today.more().fresh
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(headlineMargins(inset)), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column((if (spread) Modifier.weight(1f) else Modifier).padding(headlineMargins(inset)), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            val tomorrow = @Composable {
+                if (ui.tomorrow > 0) {
+                    Text(
+                        pluralStringResource(if (fresh > 0) Res.plurals.today_tomorrow_more else Res.plurals.today_tomorrow, ui.tomorrow, grouped(ui.tomorrow)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(32.dp))
                 Column {
@@ -709,6 +718,10 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
                     WordRows(slipping, actions.openWord)
                 }
             }
+            if (spread) {
+                tomorrow()
+                Spacer(Modifier.weight(1f))
+            }
             if (slipping.isNotEmpty() || fresh > 0) {
                 SideBySideOrStacked(Modifier.fillMaxWidth()) {
                     if (slipping.isNotEmpty()) PractiseButton(slipping, actions.practise)
@@ -717,13 +730,7 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
                     }
                 }
             }
-            if (ui.tomorrow > 0) {
-                Text(
-                    pluralStringResource(if (fresh > 0) Res.plurals.today_tomorrow_more else Res.plurals.today_tomorrow, ui.tomorrow, grouped(ui.tomorrow)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            if (!spread) tomorrow()
         }
     }
 }

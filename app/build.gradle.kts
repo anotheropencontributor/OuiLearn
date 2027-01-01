@@ -91,6 +91,14 @@ android {
         localeFilters += listOf("en", "en-rCA", "en-rUS", "fr", "fr-rCA")
     }
 
+    // Google Play would send a phone only the words of its own languages. For someone who picks French in the app
+    // on an English phone, the widget, the reminders, and the shortcuts would stay in English. The APK has them all.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

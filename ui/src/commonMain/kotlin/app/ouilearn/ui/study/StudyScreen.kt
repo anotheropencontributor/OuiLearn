@@ -487,7 +487,9 @@ private fun StudyPage(
                     state.loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
                     state.finished -> {
                         // Confetti for the first finish only: each batch asked for after it ends quietly.
-                        val first = remember { finishes == 0 }
+                        // Nor after the goal's own, for a card that ends the session and reaches the goal.
+                        var own by rememberSaveable { mutableStateOf(finishes == 0) }
+                        if (state.celebration != null) own = false
                         LaunchedEffect(Unit) {
                             finishes++
                             if (vm.direction != null && !state.practice) vm.countDirections()
@@ -498,7 +500,7 @@ private fun StudyPage(
                             if (vm.practisesDirection) StudyMode.All else mode,
                             state.practice,
                             dayQueue = plain,
-                            celebrations = state.settings.celebrations && state.celebration == null && first,
+                            celebrations = state.settings.celebrations && own,
                             hapticsEnabled = state.settings.haptics,
                             goalDay = goalDay,
                             dailyGoal = state.settings.dailyGoal,
@@ -532,10 +534,17 @@ private fun StudyPage(
                 }
                 // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
                 val onEnd = goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)
+                // The paper falls on when the note is put away.
+                var burst by remember { mutableStateOf(state.celebration) }
+                state.celebration?.let { burst = it }
+                burst?.let { if (state.settings.celebrations) Confetti(trigger = it) }
                 state.celebration?.let { c ->
                     val haptics = rememberHaptics(state.settings.haptics)
-                    LaunchedEffect(c) { haptics.confirm() }
-                    if (state.settings.celebrations) Confetti(trigger = c)
+                    var felt by rememberSaveable(c) { mutableStateOf(false) }
+                    LaunchedEffect(c) {
+                        if (!felt) haptics.confirm()
+                        felt = true
+                    }
                     if (onEnd) {
                         LaunchedEffect(c) {
                             delay(4_000)

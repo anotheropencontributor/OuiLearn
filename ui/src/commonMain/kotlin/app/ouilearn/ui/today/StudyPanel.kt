@@ -52,7 +52,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -79,6 +78,7 @@ import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ProgressSaver
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.arrowsStartHere
@@ -635,12 +635,10 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     // The bar fills from empty the first time the screen shows, and from where it was after a
     // study session, so the progress just made is visible.
     val animate = LocalAnimations.current
-    var shown by rememberSaveable { mutableFloatStateOf(0f) }
-    val progress = remember { Animatable(if (animate) shown else target) }
+    val progress = rememberSaveable(saver = ProgressSaver) { Animatable(0f) }
     val fillMs = animMs(800)
     LaunchedEffect(target, animate) {
         if (animate) progress.animateTo(target, tween(fillMs, easing = EmphasizedDecelerateEasing)) else progress.snapTo(target)
-        shown = target
     }
     val left = (goal - today.reviewedToday).coerceAtLeast(1)
     val line = when {
@@ -665,7 +663,7 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
     val outline = if (LocalHighContrast.current) Modifier.border(1.dp, MaterialTheme.colorScheme.onPrimaryContainer, CircleShape) else Modifier
     LinearProgressIndicator(
-        progress = { progress.value },
+        progress = { if (animate) progress.value else target },
         modifier = Modifier.fillMaxWidth().height(BAR).then(outline).semantics { contentDescription = reviewed },
         color = MaterialTheme.colorScheme.primary,
         trackColor = trackColor(),

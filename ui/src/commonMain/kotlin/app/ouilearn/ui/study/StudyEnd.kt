@@ -500,10 +500,10 @@ internal fun Finished(
     val haptics = rememberHaptics(hapticsEnabled)
     LaunchedEffect(Unit) {
         if (!played) {
+            played = true
             if (reviewed > 0) haptics.confirm()
             badge.animateTo(1f, bounce)
         }
-        played = true
     }
     // Cards of the day are still waiting, so what is done is this batch.
     val batch = onward.batch?.takeIf { !practice }

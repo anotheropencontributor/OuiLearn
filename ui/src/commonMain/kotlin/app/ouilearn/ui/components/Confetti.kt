@@ -50,7 +50,7 @@ private const val DURATION_MS = 2600
 /** A short burst of falling paper. Draws nothing when animations are off. */
 @Composable
 fun Confetti(trigger: Any, modifier: Modifier = Modifier) {
-    if (!LocalAnimations.current) return
+    val animate = LocalAnimations.current
     val scheme = MaterialTheme.colorScheme
     val palette = listOf(scheme.primary, scheme.tertiary, scheme.secondary, Color(0xFFF4B400), Color(0xFF0F9D58), Color(0xFFDB4437))
     val pieces = remember(trigger) {
@@ -70,7 +70,9 @@ fun Confetti(trigger: Any, modifier: Modifier = Modifier) {
     // Saved, so turning the device carries on from where the burst was instead of starting it again.
     var progress by rememberSaveable(trigger) { mutableFloatStateOf(0f) }
     val duration = animMs(DURATION_MS)
-    LaunchedEffect(trigger) {
+    LaunchedEffect(trigger, animate) {
+        // Turned on later, animations don't bring back a burst that is over.
+        if (!animate) progress = 1f
         val from = progress
         val start = withFrameNanos { it }
         while (progress < 1f) {
@@ -79,7 +81,7 @@ fun Confetti(trigger: Any, modifier: Modifier = Modifier) {
     }
     // Read only while drawing, so the page around it isn't composed again for every frame.
     val over by remember(trigger) { derivedStateOf { progress >= 1f } }
-    if (over) return
+    if (over || !animate) return
     Canvas(modifier.fillMaxSize()) {
         pieces.forEach { p ->
             val t = ((progress - p.delay) / (1f - p.delay)).coerceIn(0f, 1f)

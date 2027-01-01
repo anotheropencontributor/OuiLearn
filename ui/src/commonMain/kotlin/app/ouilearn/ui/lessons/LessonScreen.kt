@@ -838,9 +838,13 @@ private fun FinishedPage(
             EndScore(score.correct, score.total, said.joinToString("\n")) {
                 if (rewards) {
                     val animate = LocalAnimations.current
-                    val pop = remember { Animatable(if (animate) 0.4f else 1f) }
+                    var popped by rememberSaveable(ui.roundId) { mutableStateOf(false) }
+                    val pop = remember(ui.roundId) { Animatable(if (animate && !popped) 0.4f else 1f) }
                     val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
-                    LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
+                    LaunchedEffect(ui.roundId) {
+                        popped = true
+                        if (pop.value != 1f) pop.animateTo(1f, bounce)
+                    }
                     Stars(
                         score.stars,
                         size = 32.dp,

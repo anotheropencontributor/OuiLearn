@@ -121,14 +121,17 @@ fun RoutineCelebration() {
     }
     // On a slow phone the goal's note can come after this one. This one then makes way, and has its time again after it.
     val day = shown.takeUnless { GoalNote.shown }
+    // The paper falls on after the note has gone, and only once.
+    var burst by remember { mutableStateOf<Long?>(null) }
+    if (day != null) burst = day
+    LaunchedEffect(burst) { if (burst != null) haptics.confirm() }
     LaunchedEffect(day) {
         if (day == null) return@LaunchedEffect
-        haptics.confirm()
         delay(CELEBRATION_MS)
         shown = null
     }
     Box(Modifier.fillMaxSize()) {
-        if (day != null) Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
+        burst?.let { Confetti(trigger = "routine-$it", modifier = Modifier.fillMaxSize()) }
         PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp)) { RoutineDone(left) }
     }
 }

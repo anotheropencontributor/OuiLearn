@@ -871,7 +871,7 @@ Anything that animates should check `LocalAnimations`, which is false when anima
 
 | Piece | What it does |
 | --- | --- |
-| `rememberEntrance` | Blocks settle in from top to bottom the first time a screen shows, not on every return to a tab |
+| `rememberEntrance` | Blocks settle in from top to bottom the first time a screen shows, not on every return to a tab. On a page left halfway they go on from where they were, and so do an arrival and a chart |
 | `rememberArrival` | The next question or an answer's feedback rises into place |
 | `springProgress` | A step progress bar moves on a spring |
 | `Unfold` | A section opens from its first line and folds back |

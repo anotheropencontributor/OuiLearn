@@ -19,6 +19,7 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -43,6 +44,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -79,19 +81,27 @@ val EmphasizedDecelerateEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 @Composable
 fun rememberEntrance(index: Int): State<Float> {
     val animate = LocalAnimations.current
-    var played by rememberSaveable { mutableStateOf(false) }
-    val progress = remember { Animatable(if (animate && !played) 0f else 1f) }
+    val progress = rememberProgress(animate)
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val stagger = animMs(45)
     LaunchedEffect(Unit) {
-        if (progress.value < 1f) {
+        if (progress.value != 1f) {
             delay(stagger.toLong() * index)
             progress.animateTo(1f, settle)
         }
-        played = true
     }
     return progress.asState()
 }
+
+/**
+ * From 0 to 1, once for each [key], and there from the start unless it [moves]. It is saved with the page, so
+ * one left halfway goes on from there when the learner comes back.
+ */
+@Composable
+private fun rememberProgress(moves: Boolean, key: Any? = Unit): Animatable<Float, AnimationVector1D> =
+    rememberSaveable(key, saver = ProgressSaver) { Animatable(if (moves) 0f else 1f) }
+
+internal val ProgressSaver = Saver<Animatable<Float, AnimationVector1D>, Float>(save = { it.value }, restore = { Animatable(it) })
 
 /**
  * Whether the page has slid in, so that what is further down on a long one can wait until then. On
@@ -153,9 +163,9 @@ private const val SLIDE_LIMIT_MS = 2_000L
 @Composable
 fun rememberArrival(key: Any? = Unit): State<Float> {
     val animate = LocalAnimations.current
-    val progress = remember(key) { Animatable(if (animate) 0f else 1f) }
+    val progress = rememberProgress(animate, key)
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    LaunchedEffect(key) { if (progress.value < 1f) progress.animateTo(1f, settle) }
+    LaunchedEffect(key) { if (progress.value != 1f) progress.animateTo(1f, settle) }
     return progress.asState()
 }
 
@@ -209,12 +219,10 @@ fun <T> ChangingContent(
 @Composable
 fun rememberGrowth(durationMs: Int = 600): State<Float> {
     val animate = LocalAnimations.current
-    var played by rememberSaveable { mutableStateOf(false) }
-    val progress = remember { Animatable(if (animate && !played) 0f else 1f) }
+    val progress = rememberProgress(animate)
     val duration = animMs(durationMs)
     LaunchedEffect(Unit) {
         if (progress.value < 1f) progress.animateTo(1f, tween(duration, easing = EmphasizedDecelerateEasing))
-        played = true
     }
     return progress.asState()
 }

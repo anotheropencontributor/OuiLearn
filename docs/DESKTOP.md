@@ -37,6 +37,14 @@ The Microsoft Store copy keeps its progress apart from an installed `.msi` copy.
 
 Only one copy of OuiLearn opens the folder at a time. Opening the app a second time brings the open window to the front, or back from the tray if it is there.
 
+### Opening a backup
+
+A double-click on a `.ouilearn` file opens OuiLearn, and **Settings** asks before restoring it, as for a file picked there. In setup, before the first card, there is nothing to replace, so setup goes on from the backup at once. On setup's last pages and during the tour the file waits until they are done (`OpenedBackup`). A file that is no backup, or that has a password, is dealt with as if it had been picked in Settings.
+
+The system starts OuiLearn with the file's path. If a copy is open already, the second one hands the path over in the `.show` file by which it asks for the window (`SingleInstance.askToShow`), and ends. macOS hands over the file as an event instead (`Main.kt`). While a start problem is on screen, the file waits for the data to open. If the learner chooses a backup there, that one is asked about and the other is dropped.
+
+Each package tells its system of the file type, and takes it away again when it is uninstalled. The portable Windows versions change nothing on the computer, so there a backup opens by **Open with**.
+
 ## What is different from the phone
 
 The list of features is the same. This section covers what a computer adds or does its own way. The home-screen widget, launcher shortcuts, the choice of app icon, wallpaper colours, and vibration are only on phones.
@@ -232,6 +240,8 @@ The launcher of each package names it in the `ouilearn.package` property, for Ab
 | Portable Windows zip | `portable` | The Desktop packages workflow |
 | Portable Windows zip with a voice | `portable-voice` | The same, when it adds the voice |
 | Microsoft Store | `msix` | `msixLayout` |
+
+A backup's file type is `application/x-ouilearn-backup` on Linux and Windows, and `app.ouilearn.backup` on a Mac, as on iOS. jpackage writes it into the `.deb`, the `.rpm`, and the `.msi` (`fileAssociation` in `desktop/build.gradle.kts`), which also has the Mac's. The Flatpak has it in a `.mime.xml` file, and the Microsoft Store package in its manifest.
 
 The Mac app lists its languages in its `Info.plist` (`CFBundleLocalizations`, in `desktop/build.gradle.kts`). System Settings reads them there to offer OuiLearn a language of its own.
 

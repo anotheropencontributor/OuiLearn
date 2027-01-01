@@ -23,6 +23,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
  */
 class OpenedBackup {
     var file by mutableStateOf<String?>(null)
+
+    /** Whether Settings leaves it for later, as during the tour. */
+    var waits by mutableStateOf(false)
 }
 
 val LocalOpenedBackup = staticCompositionLocalOf { OpenedBackup() }

@@ -117,7 +117,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
@@ -147,12 +150,17 @@ private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L
  * OuiLearn's window: the shared screens under the system's own title bar, with a menu bar and the
  * window's size and place kept between runs. On Linux and Windows a tray icon (on unless turned
  * off) keeps the app and its reminders running while the window is minimised, and also while it is
- * closed if the learner chooses that; otherwise closing the window quits.
+ * closed if the learner chooses that; otherwise closing the window quits. [asked] is the backup that
+ * OuiLearn was opened with, whenever one comes.
  */
 @Composable
-fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
-    // A backup chosen in place of a damaged database is asked about in Settings.
-    var pending by remember { mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null) }
+fun ApplicationScope.OuiLearnWindow(app: DesktopApp, asked: MutableStateFlow<String?>) {
+    // A backup is asked about in Settings. One chosen in place of a damaged database goes before the one the app was opened with.
+    var pending by remember {
+        val file = asked.getAndUpdate { null }
+        if (app.openedBackup.file == null) app.openedBackup.file = file
+        mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null)
+    }
     var visible by remember { mutableStateOf(true) }
     // Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
     // older kind of tray, so the kind OuiLearn's own icon uses is looked for as well. An app that opens as
@@ -245,8 +253,20 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     // OuiLearn opened a second time asks this copy to show itself, from the tray if it is there.
     LaunchedEffect(Unit) {
         while (true) {
-            if (withContext(Dispatchers.IO) { SingleInstance.showRequested(app.folder) }) show()
+            val request = withContext(Dispatchers.IO) { SingleInstance.showRequested(app.folder) }
+            if (request != null) {
+                show()
+                request.backup?.let { asked.value = it }
+            }
             delay(500)
+        }
+    }
+
+    LaunchedEffect(asked) {
+        asked.filterNotNull().collect { file ->
+            asked.value = null
+            app.openedBackup.file = file
+            open(Launch.Page(SETTINGS_TAB))
         }
     }
 
@@ -526,14 +546,16 @@ private fun WindowState.widened(): Boolean {
     return true
 }
 
-/** Shown where the app would be while there is a [StartProblem], until [onOpened]. */
+/** Shown where the app would be while there is a [StartProblem], until [onOpened]. A backup that is [asked] for waits for the app. */
 @Composable
-fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+fun ApplicationScope.StartProblemWindow(start: DesktopStart, asked: MutableStateFlow<String?>, onOpened: (DesktopApp) -> Unit) {
     val prefs = remember { FileKeyValueStore(File(start.folder, "desktop.json").path) }
     var raise by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
-            if (withContext(Dispatchers.IO) { SingleInstance.showRequested(start.folder) }) raise++
+            val request = withContext(Dispatchers.IO) { SingleInstance.showRequested(start.folder) }
+            if (request != null) raise++
+            request?.backup?.let { asked.value = it }
             delay(500)
         }
     }

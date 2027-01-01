@@ -199,6 +199,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
+| For a moment, when OuiLearn is opened a second time: the request to show its window, with the path of a backup if it was opened with one | `.show` |
 | SQLite's library, only where the app's own copy can't be loaded and the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
 | A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
 | The progress there was before a restore, from 2.2.0 ([above](#the-copy-made-before-a-restore)) | `ouilearn-before-restore-<time>-<words>.ouilearn` |

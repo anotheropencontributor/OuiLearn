@@ -360,8 +360,8 @@ fun SettingsScreen(
     }
     // A backup opened from outside the app, or chosen in place of a damaged database, is asked about like a picked one.
     val opened = LocalOpenedBackup.current
-    LaunchedEffect(opened.file) {
-        val file = opened.file ?: return@LaunchedEffect
+    LaunchedEffect(opened.file, opened.waits) {
+        val file = opened.file?.takeIf { !opened.waits } ?: return@LaunchedEffect
         opened.file = null
         vm.pickedImport(file)
     }

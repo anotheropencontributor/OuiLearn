@@ -443,7 +443,7 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
             Changed("jpackage's $name", Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/$name")))
         }
         val entry = Changed(flatpakEntry.name, flatpakEntry.readText())
-        entry.change("\nExec=ouilearn\n", "\nExec=APPLICATION_LAUNCHER\n")
+        entry.change("\nExec=ouilearn %f\n", "\nExec=APPLICATION_LAUNCHER %f\n")
         entry.change("\nIcon=io.github.anotheropencontributor.ouilearn\n", "\nIcon=APPLICATION_ICON\n")
         val control = template("template.control")
         val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
@@ -522,9 +522,12 @@ compose.desktop {
                 rpmPackageVersion = appVersion.replace('-', '~')
                 rpmLicenseType = "GPL-3.0-only"
                 shortcut = true
+                // It has no icon, which jpackage's uninstall script would leave behind.
+                fileAssociation("application/x-ouilearn-backup", "ouilearn", "OuiLearn backup")
             }
             windows {
                 iconFile.set(project.file("packaging/ouilearn.ico"))
+                fileAssociation("application/x-ouilearn-backup", "ouilearn", "OuiLearn backup", project.file("packaging/ouilearn.ico"))
                 menuGroup = "OuiLearn"
                 perUserInstall = true
                 dirChooser = true
@@ -542,7 +545,8 @@ compose.desktop {
                 // The oldest macOS that the bundled Java and SQLite run on, and the first for Apple silicon.
                 minimumSystemVersion = "11.0"
                 appCategory = "public.app-category.education"
-                // The languages of the app, which System Settings offers for it under Language & Region.
+                // The languages of the app, which System Settings offers for it under Language & Region. Then its
+                // backups, a double-click on which opens it, under the same name as in ios/App/Info.plist.
                 infoPlist {
                     extraKeysRawXml = """
                         <key>CFBundleLocalizations</key>
@@ -550,6 +554,41 @@ compose.desktop {
                           <string>en</string>
                           <string>fr</string>
                           <string>fr-CA</string>
+                        </array>
+                        <key>CFBundleDocumentTypes</key>
+                        <array>
+                          <dict>
+                            <key>CFBundleTypeName</key>
+                            <string>OuiLearn backup</string>
+                            <key>CFBundleTypeRole</key>
+                            <string>Viewer</string>
+                            <key>LSHandlerRank</key>
+                            <string>Owner</string>
+                            <key>LSItemContentTypes</key>
+                            <array>
+                              <string>app.ouilearn.backup</string>
+                            </array>
+                          </dict>
+                        </array>
+                        <key>UTExportedTypeDeclarations</key>
+                        <array>
+                          <dict>
+                            <key>UTTypeConformsTo</key>
+                            <array>
+                              <string>public.data</string>
+                            </array>
+                            <key>UTTypeDescription</key>
+                            <string>OuiLearn backup</string>
+                            <key>UTTypeIdentifier</key>
+                            <string>app.ouilearn.backup</string>
+                            <key>UTTypeTagSpecification</key>
+                            <dict>
+                              <key>public.filename-extension</key>
+                              <array>
+                                <string>ouilearn</string>
+                              </array>
+                            </dict>
+                          </dict>
                         </array>
                     """.trimIndent()
                 }

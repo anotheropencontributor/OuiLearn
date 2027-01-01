@@ -143,6 +143,7 @@ import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.phrasebook.keepLearnTab
 import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.clearWindowDialog
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -356,7 +357,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             tourPage.intValue = 0
         }
     }
-    val touring = onboarded && !leavingSetup && !toured && tabIndex(destination) >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
+    val tourDue = onboarded && !toured && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen
+    // The tour leaves the tab that asks about a backup, and the question would go with it.
+    val backup = LocalOpenedBackup.current
+    SideEffect { backup.waits = tourDue || layoutSettings == null }
+    val touring = tourDue && !leavingSetup && tabIndex(destination) >= 0 &&
         openNotes.shared == null && openNotes.notRead == null && !opensWaiting
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
@@ -628,6 +633,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
         }
+    }
+
+    // A backup opened on setup's last pages, or during the tour, waits until both are done. Settings then asks about it.
+    LaunchedEffect(destination, launch, backup.file, backup.waits, leavingSetup) {
+        if (backup.file == null || backup.waits || !onboarded || launch != null || leavingSetup) return@LaunchedEffect
+        onceSlidIn { if (tabIndex(nav.currentDestination) in 0 until tabs.lastIndex) askForTab(tabs.lastIndex) }
     }
 
     // Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves.

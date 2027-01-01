@@ -35,10 +35,12 @@ import app.ouilearn.ui.platform.OpenedBackup
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.tutorial.TutorialDialog
 import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 
 /** The tabs the tour opens behind its card. */
 @OptIn(ExperimentalTestApi::class)
@@ -189,6 +191,23 @@ class TourTest {
             mainClock.autoAdvance = true
             onNode(hasText("Next")).performClick()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("2 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** Settings would take it while the tour is about to open another tab, and the question would be gone with it. */
+    @Test
+    fun aBackupThatOpensTheAppIsAskedAboutAfterTheTour() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false) }) { app ->
+        val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
+        runBlocking { app.container.backups.export(backup.path, null) }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            val opened = OpenedBackup().apply { file = backup.path }
+            var launch by mutableStateOf<Launch?>(Launch.Page(4))
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch, onLaunchHandled = { launch = null }) } }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isNotEmpty() && launch == null }
+            waitForIdle()
+            assertEquals(backup.path, opened.file)
+            onNode(hasContentDescription("Skip the tour")).performClick()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Replace progress on this device?")).fetchSemanticsNodes().isNotEmpty() }
         }
     }
 

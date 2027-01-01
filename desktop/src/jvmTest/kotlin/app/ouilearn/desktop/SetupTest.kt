@@ -482,6 +482,12 @@ class SetupTest {
             waitForIdle()
             assertTrue(shows("That’s your first card"))
             assertEquals("/mine.ouilearn", opened.file, "Settings asks about it, as it would replace the first word")
+            click("Go to Today")
+            waitFor("Skip the tour")
+            assertEquals("/mine.ouilearn", opened.file)
+            click("Skip the tour")
+            waitFor("Couldn’t read that file")
+            assertEquals(null, opened.file)
         }
     }
 

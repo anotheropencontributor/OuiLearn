@@ -17,10 +17,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.application
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.ThemeMode
+import java.awt.Desktop
+import java.io.File
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 
-/** The desktop app: one window on the learner's data folder, the same data the Android app keeps. */
-fun main() {
+/**
+ * The desktop app: one window on the learner's data folder, the same data the Android app keeps. Opened by
+ * a double-click on a backup, it has the file among its [args], or from macOS once it runs.
+ */
+fun main(args: Array<String>) {
     SystemTimeZone.noteStart()
     // Java takes a touchscreen's touches for itself, only to open a keyboard for its own text fields,
     // which OuiLearn has none of. Windows then no longer turns a finger's drag into scrolling.
@@ -42,15 +48,17 @@ fun main() {
         val theme = runBlocking { SettingsRepository(start.settingsStore).currentOrDefaults() }.theme
         System.setProperty(MAC_APPEARANCE, macAppearance(theme))
     }
+    val asked = MutableStateFlow(backupAmong(args))
+    if (mac) Desktop.getDesktop().setOpenFileHandler { event -> event.files.firstOrNull()?.let { asked.value = it.path } }
     var app by mutableStateOf(start.open())
     // Opening OuiLearn again brings back the open copy's window, even from the tray.
-    if (start.problem == StartProblem.AlreadyOpen && SingleInstance.askToShow(folder)) return
+    if (start.problem == StartProblem.AlreadyOpen && SingleInstance.askToShow(folder, asked.value)) return
     application(exitProcessOnExit = false) {
         val opened = app
         when {
-            opened != null -> OuiLearnWindow(opened)
+            opened != null -> OuiLearnWindow(opened, asked)
             start.problem == StartProblem.AlreadyOpen -> AlreadyOpenWindow()
-            else -> StartProblemWindow(start) { app = it }
+            else -> StartProblemWindow(start, asked) { app = it }
         }
     }
     app?.apply {
@@ -60,6 +68,9 @@ fun main() {
     start.release()
     kotlin.system.exitProcess(0)
 }
+
+/** The file OuiLearn was started with, or null. The system can add words of its own, which start with a dash. */
+internal fun backupAmong(args: Array<String>): String? = args.firstOrNull { it.isNotBlank() && !it.startsWith("-") }?.let { File(it).absolutePath }
 
 /**
  * What Java colours a Mac's title bars and file panels by. It reads this once, before the first window,

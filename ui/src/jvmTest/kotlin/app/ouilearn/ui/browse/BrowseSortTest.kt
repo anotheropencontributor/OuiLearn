@@ -569,6 +569,15 @@ class BrowseSortTest {
         assertEquals(BrowseSort.Alphabetical, BrowseFilter(query = "   ", sort = BrowseSort.BestMatch).shownSort)
     }
 
+    /** A search that finds nothing offers a card of the learner's own, unless a filter may be hiding the word. */
+    @Test
+    fun verbFormsLeaveNoCardOut() {
+        assertFalse(BrowseFilter(query = "zzqqxx", includeVerbForms = true).leavesOut)
+        assertTrue(BrowseFilter(includeVerbForms = true).canReset)
+        assertTrue(BrowseFilter(customOnly = true, includeVerbForms = true).leavesOut)
+        assertTrue(BrowseFilter(levels = setOf(Level.A2), includeVerbForms = true).leavesOut)
+    }
+
     @Test
     fun expressionsAndWordsAreTwoPartsOfOneList() = browse {
         val zigou = { it: String -> "zigou" in it }

@@ -148,6 +148,24 @@ Reminders come as desktop notifications at the times set in Settings, while OuiL
 
 On Linux and Windows, clicking a notification opens OuiLearn (on Linux through the desktop's notification service over D-Bus). On macOS the notification comes from Script Editor, and a click opens Script Editor instead, since only a signed app can send its own.
 
+### Starting with the computer
+
+**Start with the computer** is in **Settings > General**, under the reminders, and is off until the learner turns it on. At each login the computer then starts OuiLearn with `--background`, and it opens without its window: in the tray, or in the Dock on a Mac. A Linux desktop without a tray, or a learner who has turned the icon off, gets the window minimised. If OuiLearn is open already, nothing happens. A problem that keeps the data from opening still shows its window.
+
+The choice is kept by the computer and not by OuiLearn (`LoginStart.kt`), so its own settings can change it too, and Settings asks how it stands each time it shows the switch. Backups leave it out, and Reset turns it off.
+
+| Package | What starts it | When OuiLearn is uninstalled |
+| --- | --- | --- |
+| `.deb`, `.rpm` | `~/.config/autostart/ouilearn.desktop` | The file stays, as the folder with the progress does. Desktops pass over it, because the program it names (`TryExec`) is gone |
+| Flatpak | A file there that the desktop portal writes (`BackgroundPortal.kt`). A desktop whose portal can't do that has no switch | The file stays, and its command fails |
+| `.msi` | The value `OuiLearn` in the registry's `Run` key for the account | The uninstaller deletes it (`msiPackageFiles` in `desktop/build.gradle.kts`). An update keeps it |
+| Microsoft Store | The startup task in the package's manifest | Windows removes it. If the learner turned it off in Windows' own settings, only they can turn it on again, and there |
+| `.dmg` | `~/Library/LaunchAgents/io.github.anotheropencontributor.ouilearn.plist` | It deletes itself at the next login |
+
+The portable Windows versions have no switch. They may be on a stick that isn't there at the next login, and nothing would clear the entry once the folder is deleted. A Mac app opened from its disk image has none either, nor one that macOS runs from a temporary copy because it was never moved out of Downloads.
+
+On Windows and a Mac the entry has the path of the app, so a copy that was moved puts the new one in the next time it is opened.
+
 ### Speech
 
 The Linux packages bring a French voice, and so does one of the two portable Windows versions. Otherwise, speech on Windows and a Mac uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
@@ -212,6 +230,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
 | `MicrosoftStoreListing.kt` | Opens OuiLearn in the Microsoft Store for a review, in the Store copy only |
+| `LoginStart.kt`, `BackgroundPortal.kt` | Opens OuiLearn at a login, in the way of each system |
 | `StoredBackupOffer.kt` | Whether the Microsoft Store copy has made its one-time offer of daily backups (`BackupOfferDialog` in `ui`) |
 
 ### Packages

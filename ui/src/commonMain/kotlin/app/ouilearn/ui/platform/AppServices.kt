@@ -45,6 +45,9 @@ interface AppServices : DataServices {
     /** True where reminders only come while the app is open, as on the desktop; Settings then says so. */
     val remindersNeedApp: Boolean get() = false
 
+    /** Whether the app opens as the learner logs in to their computer, or null where this copy can't. */
+    val startsWithComputer: StartWithComputer? get() = null
+
     /**
      * True where the app hands the system its reminders days ahead, as on iOS, so they stop once the
      * app hasn't been opened for that long ([app.ouilearn.data.ReminderSchedule.DAYS]); Settings then says so.

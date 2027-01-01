@@ -92,6 +92,9 @@ enum class SettingsMessage {
 
     /** The device keeps its sound for something else, such as a call. */
     SoundInUse,
+
+    /** The computer didn't let the app start by itself, or stop doing so. */
+    StartRefused,
 }
 
 class SettingsViewModel(

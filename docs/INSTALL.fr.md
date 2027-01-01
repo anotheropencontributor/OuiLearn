@@ -195,6 +195,8 @@ Votre progression se trouve dans `~/.var/app/io.github.anotheropencontributor.ou
 
 #### Désinstaller
 
+Si vous utilisez **Démarrer avec l’ordinateur**, désactivez-le d’abord dans **Réglages**, **Général**.
+
 `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` retire l’application et garde votre progression ; ajoutez `--delete-data` pour effacer aussi votre progression.
 
 ### Paquets Debian, Ubuntu et Fedora
@@ -222,7 +224,7 @@ Votre progression se trouve dans `~/.local/share/ouilearn`.
 
 #### Désinstaller
 
-`sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
+`sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus. Si **Démarrer avec l’ordinateur** était activé, le fichier `~/.config/autostart/ouilearn.desktop` reste aussi. Il ne fait rien sans OuiLearn, et vous pouvez le supprimer.
 
 ## Transférer votre progression
 

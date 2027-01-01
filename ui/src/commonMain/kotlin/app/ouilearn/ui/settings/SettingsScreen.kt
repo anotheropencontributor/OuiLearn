@@ -180,6 +180,7 @@ import app.ouilearn.ui.res.autoplay_shown
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
+import app.ouilearn.ui.res.start_with_computer_refused
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.reset_failed
@@ -973,4 +974,5 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.NoFrenchVoice -> Res.string.listen_no_voice
         SettingsMessage.VoiceFailed -> Res.string.listen_voice_failed
         SettingsMessage.SoundInUse -> Res.string.listen_busy
+        SettingsMessage.StartRefused -> Res.string.start_with_computer_refused
     }

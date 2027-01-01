@@ -209,6 +209,8 @@ The small `.json` files are read once and rewritten whole on every change (`File
 
 Backups are the same files on both, so a backup from a phone restores on a computer and the other way round. As on Android, what only matters on one computer (the language, the window, and the sorting history) stays out of backups. Reset puts the language and spelling back to following the computer, as on Android, and leaves the window alone.
 
+Whether OuiLearn opens at a login is kept by the computer, outside this folder ([DESKTOP.md](DESKTOP.md#starting-with-the-computer)). Backups leave it out, and Reset turns it off.
+
 ## iPhone and iPad
 
 The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json`, `form_drafts.json`, and the copies made before a restore are in a folder of their own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.

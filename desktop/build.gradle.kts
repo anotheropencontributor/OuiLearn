@@ -471,6 +471,37 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
     inputs.files(linuxPackageFiles)
     freeArgs.addAll(linuxResources.map { listOf("--resource-dir", it.asFile.path) })
 }
+// Turned on in Settings, OuiLearn's place among what Windows starts at a login is a value it writes itself
+// (RunKeyEntry), which the installer knows nothing of. So jpackage's installer gets one more step, which deletes the
+// value when OuiLearn is removed, and not when a newer version replaces it.
+val msiResources = layout.buildDirectory.dir("msi-resources")
+val msiPackageFiles = tasks.register("msiPackageFiles") {
+    description = "Writes the .msi's main.wxs for jpackage."
+    enabled = windows
+    val javaHome = providers.systemProperty("java.home")
+    inputs.property("javaHome", javaHome)
+    inputs.property("javaVersion", providers.systemProperty("java.runtime.version"))
+    val folder = msiResources
+    outputs.dir(folder)
+    doLast {
+        val text = FileSystems.newFileSystem(URI.create("jrt:/"), mapOf("java.home" to javaHome.get())).use {
+            Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/main.wxs")).replace("\r\n", "\n")
+        }
+        val run = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion"
+        val delete = listOf("$run\\Run", "$run\\Explorer\\StartupApproved\\Run").joinToString(" &amp; ") { "reg.exe delete $it /v OuiLearn /f" }
+        val action = """    <CustomAction Id="ForgetLogin" Directory="TARGETDIR" ExeCommand="&quot;[%ComSpec]&quot; /d /c $delete" Return="ignore"/>"""
+        val step = """      <Custom Action="ForgetLogin" After="InstallFinalize">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>"""
+        val changed = listOf("    <UIRef Id=\"JpUI\"/>\n" to action, "      <RemoveExistingProducts Before=\"CostInitialize\"/>\n" to step).fold(text) { it, (line, added) ->
+            check(it.split(line).size == 2) { "jpackage's main.wxs (JDK ${System.getProperty("java.runtime.version")}) doesn't have this once:\n$line" }
+            it.replace(line, "$line$added\n")
+        }
+        File(folder.get().asFile, "main.wxs").writeText(changed)
+    }
+}
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Msi }.configureEach {
+    inputs.files(msiPackageFiles)
+    freeArgs.addAll(msiResources.map { listOf("--resource-dir", it.asFile.path) })
+}
 // Windows' list of apps links to the project from OuiLearn, and apt and dnf name its page.
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat in listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi) }.configureEach {
     freeArgs.addAll("--about-url", "https://github.com/anotheropencontributor/OuiLearn")

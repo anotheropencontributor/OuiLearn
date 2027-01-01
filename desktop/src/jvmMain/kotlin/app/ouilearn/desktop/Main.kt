@@ -24,7 +24,7 @@ import kotlinx.coroutines.runBlocking
 
 /**
  * The desktop app: one window on the learner's data folder, the same data the Android app keeps. Opened by
- * a double-click on a backup, it has the file among its [args], or from macOS once it runs.
+ * a double-click on a backup, it has the file among its [args], or from macOS once it runs. A login adds [BACKGROUND].
  */
 fun main(args: Array<String>) {
     SystemTimeZone.noteStart()
@@ -48,15 +48,16 @@ fun main(args: Array<String>) {
         val theme = runBlocking { SettingsRepository(start.settingsStore).currentOrDefaults() }.theme
         System.setProperty(MAC_APPEARANCE, macAppearance(theme))
     }
+    val quietly = BACKGROUND in args
     val asked = MutableStateFlow(backupAmong(args))
     if (mac) Desktop.getDesktop().setOpenFileHandler { event -> event.files.firstOrNull()?.let { asked.value = it.path } }
     var app by mutableStateOf(start.open())
-    // Opening OuiLearn again brings back the open copy's window, even from the tray.
-    if (start.problem == StartProblem.AlreadyOpen && SingleInstance.askToShow(folder, asked.value)) return
+    // Opening OuiLearn again brings back the open copy's window, even from the tray. A login leaves it as it is.
+    if (start.problem == StartProblem.AlreadyOpen && (quietly || SingleInstance.askToShow(folder, asked.value))) return
     application(exitProcessOnExit = false) {
         val opened = app
         when {
-            opened != null -> OuiLearnWindow(opened, asked)
+            opened != null -> OuiLearnWindow(opened, asked, quietly)
             start.problem == StartProblem.AlreadyOpen -> AlreadyOpenWindow()
             else -> StartProblemWindow(start, asked) { app = it }
         }

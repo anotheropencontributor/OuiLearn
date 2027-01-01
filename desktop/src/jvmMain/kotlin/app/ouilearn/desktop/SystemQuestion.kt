@@ -19,13 +19,13 @@ import java.util.concurrent.TimeUnit
 object SystemQuestion {
     /**
      * What [command] prints, or null when it says no, as `reg` and `defaults` do for a value that
-     * isn't set. Throws when the command can't be started or takes more than two seconds.
+     * isn't set. Throws when the command can't be started or takes more than [seconds].
      */
-    fun output(command: List<String>): String? {
+    fun output(command: List<String>, seconds: Long = 2): String? {
         val process = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         try {
             // Each answer is one short line, well within what the pipe holds before the program has to wait.
-            if (!process.waitFor(2, TimeUnit.SECONDS)) throw IOException("${command.first()} didn't answer in time")
+            if (!process.waitFor(seconds, TimeUnit.SECONDS)) throw IOException("${command.first()} didn't answer in time")
             return process.inputStream.bufferedReader().readText().takeIf { process.exitValue() == 0 }
         } finally {
             process.destroyForcibly()

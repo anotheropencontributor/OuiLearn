@@ -195,6 +195,8 @@ Your progress is in `~/.var/app/io.github.anotheropencontributor.ouilearn/data/o
 
 #### Uninstalling
 
+Turn off **Start with the computer** in **Settings**, **General** first, if you use it.
+
 `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` removes the app and keeps your progress. Add `--delete-data` to remove your progress too.
 
 ### Debian, Ubuntu, and Fedora packages
@@ -222,7 +224,7 @@ Your progress is in `~/.local/share/ouilearn`.
 
 #### Uninstalling
 
-`sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above.
+`sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above. If you had **Start with the computer** on, `~/.config/autostart/ouilearn.desktop` stays too. It does nothing without OuiLearn, and you can delete it.
 
 ## Moving your progress
 

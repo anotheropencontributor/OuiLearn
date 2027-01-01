@@ -153,7 +153,7 @@ jobs:
         shell: bash
         run: find desktop/build/compose/logs -name '*.txt' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \; || true
 
-      - name: Install the .msi, check it opens backups, and uninstall it
+      - name: Install the .msi, check it opens backups, and uninstall it with what it starts at a login
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -169,7 +169,17 @@ jobs:
           Invoke-Msi '/i'
           $opener = Get-Opener
           if ($opener -notlike '*OuiLearn.exe*"%1"*') { throw "A double-click on a backup runs: $opener" }
+          # As the switch in Settings writes them (RunKeyEntry).
+          $current = 'HKCU:\Software\Microsoft\Windows\CurrentVersion'
+          $keys = "$current\Run", "$current\Explorer\StartupApproved\Run"
+          foreach ($key in $keys) {
+            if (-not (Test-Path $key)) { New-Item -Force $key | Out-Null }
+            New-ItemProperty $key -Name OuiLearn -Value 'test' | Out-Null
+          }
           Invoke-Msi '/x'
+          foreach ($key in $keys) {
+            if ((Get-Item $key).GetValue('OuiLearn')) { throw "Uninstalling left OuiLearn in $key" }
+          }
           if (Get-Opener) { throw "Uninstalling left the kind of a backup: $(Get-Opener)" }
 
       # The Microsoft Store package, before the portable zip changes the app folder's launcher. Gradle

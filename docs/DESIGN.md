@@ -493,6 +493,10 @@ People who used the app before 2.0.0 see a page once, **A few things have moved*
 
 A copy from Google Play or the Microsoft Store can be rated there, and a learner who has had a week with the app is told so once. It is a card above the list in Settings and not a question over a page, because nothing should come between a learner and their cards. The card doesn't ask whether they like the app. It says where a rating can be left, and closing it is as good an answer as opening the store. The row under **Help and about** stays for later.
 
+### Starting with the computer
+
+On a computer, reminders only come while OuiLearn is open, so someone who counts on them has to remember to open it. OuiLearn can therefore start at a login. It is off until the learner asks for it, since a program that adds itself there is a nuisance, and it opens without a window, since the learner asked for reminders and not for a page. The computer's own list of such programs is the only record of the choice. A second one in the app's settings would be wrong as soon as the learner changed it in the system's settings.
+
 ### The reminder to look for an update
 
 A store updates its own copies. Someone who downloaded the file from GitHub hears of a new version only if they go and look, and the app can't look for them, since it doesn't connect to the internet. So once a month it says how long ago it was last updated and where the latest version is. It doesn't say that there is a newer one, because it can't know.

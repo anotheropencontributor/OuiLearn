@@ -42,9 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -485,16 +483,13 @@ private fun SourceNote(text: ReadingText) {
     }
 }
 
-/** A comprehension question: pick an answer, then see which was right and the line that says so. */
+/** A comprehension question: pick an answer, then see which was right and the line that says so. [picked] is null until then. */
 @Composable
-internal fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys: Boolean, onAnswered: () -> Unit) {
-    var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
+internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, english: Boolean, keys: Boolean, onPick: (String) -> Unit) {
     val choices = remember(key) { Choices.order(q.choices, key) }
     val colors = MaterialTheme.colorScheme
     fun pick(choice: String) {
-        if (picked != null) return
-        picked = choice
-        onAnswered()
+        if (picked == null) onPick(choice)
     }
     val active = keys && picked == null
     AnswerKeys(count = choices.size, choosing = true, onChoose = { pick(choices[it]) }, onNext = null, enabled = active)

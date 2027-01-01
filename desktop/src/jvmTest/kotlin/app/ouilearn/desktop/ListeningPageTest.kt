@@ -594,7 +594,27 @@ class ListeningPageTest {
             // The place has a line of its own, and the speed is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
             assertTrue(bounds("0.6×").top >= bounds("Paragraph 1 of 5").bottom - 1f)
+
         }
+    }
+
+    @Test
+    fun anAnswerIsStillThereAfterThePageIsTurned() = page(NECKLACE) {
+        val question = runBlocking { container.content.reading().texts.first { it.id == NECKLACE }.questions.first { it.page == 0 } }
+        val region = runBlocking { container.settings.current() }.region
+        val answer = Punctuation.display(question.answer, region)
+        val why = Punctuation.display(question.why, region)
+        fun goTo(text: String) = onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(text, substring = true))
+        waitFor("Listen to the whole text")
+        goTo(answer)
+        assertFalse(shows(why))
+        press(answer)
+        goTo(why)
+        press("Next page")
+        waitFor("Previous page")
+        press("Previous page")
+        waitFor("Listen to the whole text")
+        goTo(why)
     }
 
     private companion object {

@@ -226,7 +226,8 @@ private fun ReadingPage(
     var english by rememberSaveable { mutableStateOf(false) }
     // New on each visit, so the answers to Did you understand? aren't in the same places every time.
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
-    var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
+    // Kept here, as a page that is turned forgets what it held.
+    var answers by rememberSaveable(id, visit, stateSaver = ANSWERS) { mutableStateOf(emptyMap<Int, String>()) }
     val french = frenchUi()
     val points = ui.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }
     val culture = if (ui.text?.culture == null) emptyList() else listOf(AppLink(LinkKind.Culture, "", stringResource(Res.string.culture_title), asWritten = true))
@@ -582,11 +583,10 @@ private fun ReadingPage(
                                     val offset = pages.take(at).sumOf { it.questions.size }
                                     itemsIndexed(onPage.questions, key = { i, _ -> "question-${offset + i}" }) { i, q ->
                                         val n = offset + i
-                                        val done = answeredQuestions.split(',').mapNotNull { it.toIntOrNull() }
                                         // The number keys answer the first question still open on this page.
-                                        val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in done }
-                                        QuestionCard(q, key = "${text.id}-$visit-$n", english = english, keys = n == first) {
-                                            answeredQuestions = (done + n).joinToString(",")
+                                        val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in answers }
+                                        QuestionCard(q, key = "${text.id}-$visit-$n", picked = answers[n], english = english, keys = n == first) {
+                                            answers = answers + (n to it)
                                         }
                                     }
                                 }
@@ -637,7 +637,7 @@ private fun ReadingPage(
             // The bar counts the paragraphs that have come into view and the questions answered, so a
             // text short enough to show whole isn't finished the moment it opens.
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
-            val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
+            val taken = reached + answers.size
             if (book && halfTaken) OverviewPanel(true, readFirst = false) { Box(Modifier.fillMaxSize()) { otherHalf() } }
             else Overview(beside, foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
@@ -741,6 +741,12 @@ private fun OwnButtons(id: String, read: Boolean, beside: Boolean, onMarkRead: (
         ),
     )
 }
+
+/** The answer picked for each question of the text, by the question's number. */
+private val ANSWERS = listSaver<Map<Int, String>, String>(
+    save = { picked -> picked.map { (question, answer) -> "$question=$answer" } },
+    restore = { saved -> saved.associate { it.substringBefore('=').toInt() to it.substringAfter('=') } },
+)
 
 private val PAGE_KEYS = listOf(ShortcutAction.NextPage, ShortcutAction.PreviousPage)
 private val LISTEN_KEY = listOf(ShortcutAction.Listen)

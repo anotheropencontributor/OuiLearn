@@ -174,8 +174,22 @@ jobs:
           Copy-Item -Recurse "$layout/Assets" $tiles
           & "$tools\makepri.exe" createconfig /cf desktop/build/msix/priconfig.xml /dq en /pv 10.0.0 /o
           if ($LASTEXITCODE) { throw "makepri createconfig failed" }
+          # MakePri would put the tiles for screens at 200% in an index of their own, for a package of their
+          # own, and Windows reads only resources.pri from this one.
+          $config = Resolve-Path desktop/build/msix/priconfig.xml
+          [xml]$index = Get-Content $config -Raw
+          $split = $index.SelectSingleNode('/resources/packaging')
+          if ($split) { [void]$split.ParentNode.RemoveChild($split) }
+          $index.Save($config.Path)
           & "$tools\makepri.exe" new /pr $tiles /cf desktop/build/msix/priconfig.xml /mn "$layout/AppxManifest.xml" /of "$layout/resources.pri" /o
           if ($LASTEXITCODE) { throw "makepri new failed" }
+          $indexes = @(Get-ChildItem $layout -Filter *.pri | ForEach-Object Name)
+          if ("$indexes" -ne 'resources.pri') { throw "Windows reads only resources.pri, and MakePri made $indexes" }
+          # The names are in there with two bytes a letter.
+          $indexed = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes("$layout/resources.pri")).Replace("`0", '')
+          foreach ($tile in Get-ChildItem "$layout/Assets" -Filter *.png) {
+            if (-not $indexed.Contains($tile.Name)) { throw "$($tile.Name) isn't in resources.pri" }
+          }
 
           $out = 'desktop/build/compose/binaries/main/msix'
           New-Item -ItemType Directory -Force $out | Out-Null

@@ -9,7 +9,7 @@ OuiLearn is on the Store at [apps.microsoft.com/detail/9NLR0GPDM2P5](https://app
 Each GitHub release carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` with its `.sha256`. The Windows job of `.github/workflows/desktop.yml` builds it:
 
 1. `./gradlew :desktop:msixLayout` copies the app folder from `createDistributable` to `desktop/build/msix/OuiLearn`, adds `-Douilearn.package=msix` to its launcher settings, fills in `desktop/packaging/msix/AppxManifest.xml`, and copies the tiles from `desktop/packaging/msix/Assets`, which `tools/make_desktop_icons.py` draws.
-2. MakePri from the Windows SDK indexes the tiles' sizes into `resources.pri`, and MakeAppx packs the folder into the `.msix`.
+2. MakePri from the Windows SDK indexes the tiles' sizes into `resources.pri`, all in that one file, because Windows reads no other in a package without resource packages. Then MakeAppx packs the folder into the `.msix`.
 3. A copy signed with a certificate made for that run is installed, opened, and uninstalled. This checks that Windows takes the package, that the app starts, and that its progress is kept in the package's own folder and removed with it.
 
 The package itself is unsigned. Windows doesn't install an unsigned package from the file, so it is only for uploading. People on Windows install the `.msi`, a portable `.zip`, or the Store's copy.

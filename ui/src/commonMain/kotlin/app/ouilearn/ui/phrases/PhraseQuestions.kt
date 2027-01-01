@@ -40,6 +40,7 @@ import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
@@ -121,9 +122,12 @@ internal fun PhraseQuestionPage(vm: PhraseViewModel, settings: Settings, onOpen:
     LaunchedEffect(answer) {
         val a = answer ?: return@LaunchedEffect
         if (cued == a.right) return@LaunchedEffect
+        val first = cued == null
         cued = a.right
         feedback.answer(a.right)
         if (a.right) container.sounds.play(Sound.Correct, settings)
+        // Only after the answer, which it can give away.
+        if (first && settings.autoplay != Autoplay.Never) speak(q.item.term)
     }
 
     fun submit(given: String) = vm.answer(given, settings.strictAccents)

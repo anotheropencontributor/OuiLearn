@@ -284,6 +284,8 @@ Reads `mistakes.json`, shows the explanation and examples, and runs drills: a fi
 
 `Mistake.words` and `Mistake.grammarWords` name the cards and grammar words a mistake is about. The mistake's page links to them, and their pages link back.
 
+The French of an answered drill is read aloud when sound plays by itself, and the speaker in the panel says it again. For a question with English in it, that is the half after the arrow (`spokenAnswer`).
+
 After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. The round is saved with the drill's screen, so Back shows the same question with its answer. Conjugation has the same link to the lesson on the tense (`Lessons.teaching`), for the tenses that have one.
 
 ## Learn and topics

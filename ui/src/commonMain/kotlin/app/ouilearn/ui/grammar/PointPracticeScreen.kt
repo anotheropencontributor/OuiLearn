@@ -32,6 +32,7 @@ import app.ouilearn.core.lessons.PointQuestion
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.AppLink
@@ -187,6 +188,8 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                     rule = RuleLink(stringResource(Res.string.mistake_rule)) { onOpenMistake(question.mistake.id) },
                     onAnswered = answered,
                     onOverruled = overruled,
+                    onSpeak = speak,
+                    autoplay = chosen.autoplay != Autoplay.Never,
                     onNext = next,
                 )
                 is PointQuestion.OfLesson -> ExerciseCard(

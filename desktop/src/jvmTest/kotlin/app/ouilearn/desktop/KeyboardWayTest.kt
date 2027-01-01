@@ -42,6 +42,7 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.data.Autoplay
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.Launch
@@ -128,7 +129,7 @@ class KeyboardWayTest {
 
     /** The question moves aside for its answer in a low window, and the keyboard still goes on from there. */
     @Test
-    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440) {
+    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440, autoplay = Autoplay.Never) {
         waitFor("Conjugation")
         click("Conjugation")
         click("Start")
@@ -591,7 +592,8 @@ class KeyboardWayTest {
 
     private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
+    /** With [autoplay] on, a computer without a French voice says so once at the foot of the page, over what stands there. */
+    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, autoplay: Autoplay = Autoplay.WhenShown, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs, autoplay = autoplay) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = height) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher

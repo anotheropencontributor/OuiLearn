@@ -54,6 +54,7 @@ import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
@@ -321,12 +322,22 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     // Once per answer, and again only when "Count it as right" changes it: not each time the
     // question comes back on screen, after the verb's page or a rotation.
     var cued by rememberSaveable(asked?.number) { mutableStateOf<Boolean?>(null) }
+    var revealed by rememberSaveable(asked?.number) { mutableStateOf(false) }
+    val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
+    // Only once the answer is seen, which it can give away.
+    val autoplay = { if (settings.autoplay != Autoplay.Never) asked?.let { speak(it.question.french) } }
+    val reveal = {
+        revealed = true
+        autoplay()
+    }
     LaunchedEffect(answer) {
         val a = answer ?: return@LaunchedEffect
         if (cued == a.right) return@LaunchedEffect
+        val first = cued == null
         cued = a.right
         feedback.answer(a.right)
         if (a.right) container.sounds.play(Sound.Correct, settings)
+        if (first && !revealed) autoplay()
     }
 
     if (ranOut) {
@@ -338,8 +349,6 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     val key = current.number
     val options = current.options
     val lesson = remember(lessons, q.tense) { Lessons.teaching(q.tense, lessons) }
-    var revealed by rememberSaveable(key) { mutableStateOf(false) }
-    val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
 
     // With forms to choose from, their numbers pick one. Otherwise it is as on a study card: Space or Enter
     // shows the answer, 1 is Not yet and 2 is I knew it, then Space or Enter goes on.
@@ -349,7 +358,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
         when {
             answer != null -> event.isNextKey().also { if (it) vm.next() }
             choices.typing -> false
-            !revealed -> event.isNextKey().also { if (it) revealed = true }
+            !revealed -> event.isNextKey().also { if (it) reveal() }
             else -> when (event.choiceNumber(2)) {
                 0 -> { vm.selfGrade(knew = false); true }
                 1 -> { vm.selfGrade(knew = true); true }
@@ -411,7 +420,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
             ) { vm.submit(it, settings.strictAccents) }
         } else if (answer == null) {
             if (!revealed) {
-                Button(onClick = { revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Button(onClick = { reveal() }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text(stringResource(Res.string.conj_show_answer), textAlign = TextAlign.Center)
                     KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 10.dp))
                 }

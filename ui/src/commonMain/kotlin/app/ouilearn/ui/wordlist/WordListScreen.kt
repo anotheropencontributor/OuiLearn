@@ -387,7 +387,7 @@ private fun LazyListScope.groups(vm: WordListViewModel, check: ListCheck) {
         item(key = "among") {
             Column(Modifier.padding(bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 GroupHeading(stringResource(Res.string.list_among, grouped(among.size)))
-                Quiet(stringResource(Res.string.list_among_line, among.map { fr(it.found.withArticle()) }.joinToString(", ")))
+                Quiet(pluralStringResource(Res.plurals.list_among_line, among.size, among.map { fr(it.found.withArticle()) }.joinToString(", ")))
             }
         }
     }

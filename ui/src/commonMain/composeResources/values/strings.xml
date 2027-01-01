@@ -3339,7 +3339,10 @@
     <string name="list_new">New cards of your own · %1$s</string>
     <string name="list_new_unchecked">OuiLearn hasn’t checked the French on these.</string>
     <string name="list_among">Among your cards already · %1$s</string>
-    <string name="list_among_line">%1$s. Nothing changes for them.</string>
+    <plurals name="list_among_line">
+        <item quantity="one">%1$s. Nothing changes for it.</item>
+        <item quantity="other">%1$s. Nothing changes for them.</item>
+    </plurals>
     <string name="list_unused">Lines that give no card · %1$s</string>
     <string name="list_several">Several cards are spelled this way. Which do you want?</string>
     <string name="list_near">OuiLearn has no card written exactly this way. Did you mean this?</string>

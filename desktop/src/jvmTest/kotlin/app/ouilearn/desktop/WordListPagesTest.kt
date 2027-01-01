@@ -79,7 +79,7 @@ class WordListPagesTest {
             waitFor("To look at · 4")
             waitFor("Cards OuiLearn has · 2")
             waitFor("New cards of your own · 2")
-            waitFor("un billet. Nothing changes for them.")
+            waitFor("un billet. Nothing changes for it.")
             waitFor("Lines that give no card · 1")
             // The two cards the decks have, the two new ones, and the guichet, which has OuiLearn's card unless the learner says otherwise.
             waitFor("Add 5 cards")

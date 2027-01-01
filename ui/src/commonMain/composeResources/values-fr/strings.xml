@@ -3429,7 +3429,11 @@
     <string name="list_new">Vos nouvelles cartes · %1$s</string>
     <string name="list_new_unchecked">OuiLearn n’a pas vérifié le français de ces cartes.</string>
     <string name="list_among">Déjà parmi vos cartes · %1$s</string>
-    <string name="list_among_line">%1$s. Rien ne change pour ces mots.</string>
+    <plurals name="list_among_line">
+        <item quantity="one">%1$s. Rien ne change pour ce mot.</item>
+        <item quantity="many">%1$s. Rien ne change pour ces mots.</item>
+        <item quantity="other">%1$s. Rien ne change pour ces mots.</item>
+    </plurals>
     <string name="list_unused">Lignes qui ne donnent aucune carte · %1$s</string>
     <string name="list_several">Plusieurs cartes s’écrivent ainsi. Laquelle voulez-vous ?</string>
     <string name="list_near">OuiLearn n’a pas de carte écrite exactement ainsi. Vouliez-vous dire ceci ?</string>

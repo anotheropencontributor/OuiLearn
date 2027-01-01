@@ -334,6 +334,7 @@ internal fun BrowseFilterSheet(
             EndOrUnder(
                 end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                reach = 12.dp,
             ) {
                 Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }

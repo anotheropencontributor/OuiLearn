@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.Role
@@ -211,7 +212,7 @@ private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> U
             answered = true,
         )
         // The English and the source are one target, tall enough to tap without spreading the lines.
-        Column(Modifier.bleed(Spacing.s).clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.bleed(Spacing.s).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(en(sentence.en), style = MaterialTheme.typography.bodyMedium)
             Text(
                 stringResource(if (sentence.source.lesson) Res.string.word_meet_lesson else Res.string.word_meet_text, title),

@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -96,6 +97,7 @@ fun ReportDialog(
                                 Modifier
                                     .fillMaxWidth()
                                     .bleed(Spacing.s)
+                                    .clip(MaterialTheme.shapes.medium)
                                     .heightIn(min = 48.dp)
                                     .selectable(selected = p == problem, role = Role.RadioButton) { problem = p }
                                     .padding(horizontal = Spacing.s, vertical = 6.dp),

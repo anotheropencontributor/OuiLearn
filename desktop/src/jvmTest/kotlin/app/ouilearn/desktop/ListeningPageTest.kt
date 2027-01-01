@@ -594,7 +594,9 @@ class ListeningPageTest {
             // The place has a line of its own, and the speed is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
             assertTrue(bounds("0.6×").top >= bounds("Paragraph 1 of 5").bottom - 1f)
-
+            // The cross stays at the end of the line, as it is with smaller text.
+            val cross = onAllNodes(hasContentDescription("Stop listening")).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(cross.right > 290f, "$cross")
         }
     }
 

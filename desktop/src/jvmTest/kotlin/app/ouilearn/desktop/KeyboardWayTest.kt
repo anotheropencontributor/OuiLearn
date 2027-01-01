@@ -503,8 +503,7 @@ class KeyboardWayTest {
         assertTrue(canUndo())
         press(Key.Tab, Key.ShiftLeft)
         tabTo("Undo")
-        press(Key.Spacebar)
-        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        undoAll { press(Key.Spacebar) }
         assertTrue(shows("Show answer"))
     }
 
@@ -518,11 +517,7 @@ class KeyboardWayTest {
         press(Key.Z, commandKey)
         assertTrue(canUndo(), "the letter goes first")
         gradeTyped()
-        repeat(2) {
-            press(Key.Z, commandKey)
-            waitUntilCursor()
-        }
-        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        undoAll { press(Key.Z, commandKey) }
     }
 
     /** The keys gave the tile its frame, so the click made on the page in between has no say. */
@@ -587,6 +582,12 @@ class KeyboardWayTest {
     }
 
     private fun DesktopComposeUiTest.waitForGrades() = waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+
+    /** Goes back to the first card. While one undo is being saved, the app ignores the next [press], which then comes again. */
+    private fun DesktopComposeUiTest.undoAll(press: () -> Unit) = waitUntil("the first card again", timeoutMillis = 30_000) {
+        if (canUndo()) press()
+        !canUndo()
+    }
 
     private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 

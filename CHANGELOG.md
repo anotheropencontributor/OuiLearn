@@ -2,6 +2,52 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.4.0 (versionCode 35)
+
+Small faults in animations, large text, and low or wide windows are fixed, and the copies from Google Play and the Microsoft Store and for Linux and Mac work better. Your progress stays as it is.
+
+### Routines
+
+- If you rename a week, the whole routine now takes the new name. The next week used to bring the old one back.
+- A long-term goal that you remove can be put back with **Undo**.
+- The calendar for a routine's start date opens on the month of that date.
+- When you move the week in use, the page no longer offers to use it for a moment.
+- Names, buttons, and margins on the routine pages are tidier, above all with large text.
+
+### Practice, lessons, and reading
+
+- Each question now opens at its top. With large text, the next one could open further down. After a mistake, the right answer is no longer half faded.
+- In **Small words**, the keyboard no longer covers the accents and **Check**.
+- In **Which tense?**, a question with answers to choose from no longer becomes a typed one when you turn the phone.
+- When you fill a gap in a lesson or in **Expressions**, your answer stands out in the sentence.
+- Your answers to the questions on a text stay when you turn its page.
+- **Read the lesson** opens a finished lesson at its top.
+- The listening controls line up with large text.
+
+### Word lists and Browse
+
+- **Undo** after you add a list of words keeps the list as a draft, so you can correct a line and add it again.
+- With **Conjugated verb forms** on, a search in **All words** that finds no word offers to make a card of your own again.
+- Long words in **All words** stay whole with large text.
+- The numbers in the list of families no longer move its choices as you reach for one.
+
+### Animations and windows
+
+- Windows and sheets close smoothly whichever button closes them, and the page no longer flashes when one follows another.
+- Animations no longer play again when you come back to a page, and the next question no longer shows the colour of the last answer.
+- A tile or a week that you move stays over the others until it is in its place.
+- The tour moves at the speed you chose for animations and keeps its buttons in view on small phones and phones on their side.
+- On a phone on its side, the page for a finished level uses the whole screen, and a message in setup no longer covers the button.
+- **Change this** on **Today** opens the daily limits themselves.
+- The search in Settings stays when you make the window narrower.
+
+### Phones and computers
+
+- From Google Play, the widget, the reminders, and the shortcuts are now in the language you choose in the app, also when the phone is in another one.
+- The copy from the Microsoft Store has sharp icons on high-resolution screens.
+- On Linux, the `.rpm` brings in the libraries it needs, and the Flatpak shows its version.
+- On a Mac, you can choose the language of OuiLearn in System Settings.
+
 ## 2.3.1 (versionCode 34)
 
 You can now use up to five routines at once, and a routine or a list of words that comes in a message is read more reliably. Building a sentence, adding a step, and **Undo** work better, and many small faults are gone. Your progress stays as it is.

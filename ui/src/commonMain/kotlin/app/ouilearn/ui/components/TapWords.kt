@@ -108,9 +108,8 @@ private fun TappedText(text: AnnotatedString, style: TextStyle, answered: Boolea
 fun FrenchText(text: String, style: TextStyle, answered: Boolean, modifier: Modifier = Modifier, color: Color = Color.Unspecified) =
     FrenchText(remember(text) { AnnotatedString(text) }, style, answered, modifier, color)
 
-/** The word or phrase a panel is about, a little smaller where its longest word would break at a large text size. */
+/** The words or the phrase a panel is about, a little smaller where the longest word would break at a large text size. */
 @Composable
-fun FrenchHeading(text: String) = BoxWithConstraints {
-    val style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current)
+fun FrenchHeading(text: String, style: TextStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current)) = BoxWithConstraints {
     FrenchText(text, style.keepingWhole(text, maxWidth), answered = true)
 }

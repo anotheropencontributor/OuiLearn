@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.PageScaffold
@@ -396,7 +397,7 @@ private fun EndingsFlashcardScreen(
             if (current == null) {
                 EndSound(s)
                 val missed = turns.missed.map { rules[it] }.map { rule ->
-                    ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
+                    ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { inOneLine(it, rule.gender) })
                 }
                 EndRound(
                     turns.right, turns.size, allRight = missed.isEmpty(),
@@ -458,6 +459,9 @@ private fun EndingsFlashcardScreen(
     }
 }
 
+/** A noun among others or in a sentence, where no line ends between its article and it. */
+internal fun inOneLine(term: String, gender: NounGender) = GenderTrainer.withArticle(term, gender).replaceFirst(' ', '\u00A0')
+
 /** What an ending says about a noun's gender, with its examples and exceptions. */
 @Composable
 private fun RuleReason(rule: EndingRule) {
@@ -473,11 +477,11 @@ private fun RuleReason(rule: EndingRule) {
         ),
         style = MaterialTheme.typography.bodyMedium,
     )
-    FrenchText(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
+    FrenchHeading(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current))
     rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
         Text(
-            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
+            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -626,7 +630,7 @@ private fun Feedback(
         Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
         // h is left out: before an aspirated h (le héros) the article stays whole.
         if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {
-            Text(stringResource(Res.string.gender_elision_hint, GenderTrainer.withArticle(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.gender_elision_hint, inOneLine(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
         }
         if (!right && !cameBack) Text(stringResource(Res.string.gender_comes_back), style = MaterialTheme.typography.bodySmall)
     }
@@ -643,7 +647,7 @@ private fun reason(file: GenderFile, question: GenderQuestion, french: Boolean):
         val masculine = if (french) d.masculine.fr else d.masculine.en
         val feminine = if (french) d.feminine.fr else d.feminine.en
         val text = stringResource(Res.string.gender_double_hint, d.term, masculine, feminine)
-        val (lead, meaning) = if (question.gender == NounGender.Masculine) "Le ${d.term}" to masculine else "La ${d.term}" to feminine
+        val (lead, meaning) = if (question.gender == NounGender.Masculine) "Le\u00A0${d.term}" to masculine else "La\u00A0${d.term}" to feminine
         return boldPart(text, lead, meaning)
     }
     return AnnotatedString(ruleReason(file, question, french))

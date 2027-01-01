@@ -89,6 +89,7 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FlowColumns
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -110,6 +111,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WindowSize
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
@@ -465,13 +467,13 @@ private fun EndingPanel(ending: DayEnding, settings: Settings) {
             PinButton("-${rule.ending}", kept.joinToString("\n"), NotePage(NoteLinkKind.Ending, rule.ending))
         },
     ) {
-        FrenchText(examples.joinToString(", "), style, answered = true)
+        FrenchHeading(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, style)
         Text(
             exceptionsLabel,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = Spacing.s),
         )
-        FrenchText(exceptions.joinToString(", "), style.copy(color = MaterialTheme.colorScheme.primary), answered = true)
+        FrenchHeading(rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }, style.copy(color = MaterialTheme.colorScheme.primary))
     }
 }
 
@@ -578,16 +580,15 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, style = MaterialTheme.typography.bodyLarge)
+                WholeText(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, MaterialTheme.typography.bodyLarge)
                 rule.note?.let { note ->
                     // English with French words in it, so it is spaced as French is.
                     Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (rule.exceptions.isNotEmpty()) {
-                    Text(
-                        stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                    WholeText(
+                        stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }),
+                        MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.primary),
                     )
                 }
             }

@@ -932,7 +932,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, 
 | From | What changes |
 | --- | --- |
 | 600 dp | The tabs move to a rail at the side. Lessons and Reading become grids of columns at least 300 dp wide |
-| 840 dp | A list and the page opened from it stand side by side, Settings shows its folders beside the open one, and Today, Progress, setup, and a trainer's first page have two columns |
+| 840 dp | A list and the page opened from it stand side by side (the open row stays in view when the window gets lower, `OpenRowStaysInView`), Settings shows its folders beside the open one, and Today, Progress, setup, and a trainer's first page have two columns |
 | 900 dp of page | Today has the routine as a third card at the top (`THREE_CARDS`) |
 | 940 dp of page | A page that is read has its overview in a panel beside it (`OverviewPageWidth`) |
 | 1000 dp of page, and 480 dp high | Browse shows the topics themselves as tiles, in place of the tile that leads to them |
@@ -1035,7 +1035,7 @@ What rises from the bottom of a phone stands in a window over the page on a comp
 
 #### Scrolling beside a column
 
-On a wide layout, each scroll cue box (`ScrollCueBox`, `LazyScrollCueBox`, `LazyGridScrollCueBox`) tells its page's `PageScaffold` where it is (`PageList`), and the largest one in the column is the page's main list. `PageSides` lays a `scrollable` for that list under the page at each side, so a wheel or a drag there scrolls it. The sides carry no semantics.
+On a wide layout, each scroll cue box (`ScrollCueBox`, `LazyScrollCueBox`, `LazyGridScrollCueBox`) tells its page's `PageScaffold` where it is (`PageList`), and the largest one in the column is the page's main list. `PageSides` lays a `scrollable` for that list under the page at each side, so a wheel or a drag there scrolls it. An overview panel passes the wheel on to that list once it has nothing left to scroll itself, and the sidebar to the list that the page keys move (`PageKeysScroll`). The sides carry no semantics.
 
 With a mouse, the main list's `Scrollbar` is drawn at the page's far edge instead of at the list's own, as long as the list ends near the column's end and no corner panel stands there (`HoldsPageCorner`). A list in a dialog or a sheet keeps its own scrollbar. A page that centres its own column reports it through `centredPage`.
 

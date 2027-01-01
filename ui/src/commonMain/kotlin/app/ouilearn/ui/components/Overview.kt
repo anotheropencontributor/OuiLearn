@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -481,7 +482,11 @@ internal fun OverviewPanel(
         else -> Alignment.TopEnd
     }
     val pageFoot = remember { mutableFloatStateOf(0f) }
+    // It stands over the page, which scrolls wherever else the pointer is.
+    val scrolls = LocalPageScroll.current?.main?.let { Modifier.scrolls(it.state) } ?: Modifier
     Box(modifier.fillMaxSize().onGloballyPositioned { pageFoot.floatValue = it.boundsInRoot().bottom }, contentAlignment = place) {
+        // Under a panel that ends before the page does, and at its sides.
+        if (!switch.corner) Box(Modifier.width(switch.room).fillMaxHeight().clearAndSetSemantics {}.then(scrolls))
         Surface(
             color = ground,
             shape = MaterialTheme.shapes.large,
@@ -509,6 +514,7 @@ internal fun OverviewPanel(
                     translationX = if (atStart) -away else away
                     alpha = (1f - away / full).coerceIn(0f, 1f)
                 }
+                .then(scrolls)
                 .semantics {
                     isTraversalGroup = true
                     traversalIndex = if (readFirst) -1f else 1f

@@ -94,11 +94,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalTabScrollRoom
 import app.ouilearn.ui.components.OpenBook
 import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.PageKeysScroll
 import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutHint
@@ -111,6 +113,7 @@ import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPage
+import app.ouilearn.ui.components.scrolls
 import app.ouilearn.ui.components.withKeys
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_browse
@@ -328,6 +331,7 @@ internal fun Sidebar(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier
             .arrowTabs(place)
+            .then(LocalPageKeys.current?.let { keys -> Modifier.scrolls(remember(keys) { PageKeysScroll(keys) }) } ?: Modifier)
             // Read while it is laid out, so the bar isn't composed again for every step of the way.
             .layout { measurable, constraints ->
                 val bar = measurable.measure(constraints.copy(minWidth = width.value.roundToPx(), maxWidth = width.value.roundToPx()))

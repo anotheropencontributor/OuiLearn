@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -329,6 +330,7 @@ fun WordListScreen(
                         // changes with each letter, and rows still on their way from the last one couldn't be read.
                         val rowMotion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
                         app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
+                        OpenRowStaysInView(listState, selectedRow.takeIf { twoPane })
                         // A new search, filter or order starts at the top of its list, once that list is shown.
                         val scrolledFor = remember { arrayOf(filter) }
                         // Asked for before the list is laid out: it would keep to the row it was at first, and build the rows there for nothing.

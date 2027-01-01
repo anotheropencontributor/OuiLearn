@@ -60,6 +60,7 @@ import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FoldArrow
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
@@ -175,6 +176,7 @@ private fun Situations(
     val listState = rememberLazyListState()
     val motion = rememberRowMotion()
     ScrollToTopOnReselect(listState)
+    OpenRowStaysInView(listState, shown)
     TabPageList(
         state = listState,
         contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = tabPageBottom(16.dp)),

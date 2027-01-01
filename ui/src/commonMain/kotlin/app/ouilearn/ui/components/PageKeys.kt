@@ -15,7 +15,9 @@ import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateTo
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
@@ -57,6 +59,21 @@ import kotlin.math.abs
 
 /** The longest a system waits before a held key repeats, and a little more. */
 private val LONGEST_REPEAT = 1200.milliseconds
+
+/** The list that the page keys move, for what stands beside every page and scrolls it: the sidebar. */
+internal class PageKeysScroll(private val keys: PageKeys) : ScrollableState {
+    private val list: ScrollableState? get() = keys.target()?.state
+
+    override val isScrollInProgress: Boolean get() = list?.isScrollInProgress == true
+    override val canScrollForward: Boolean get() = list?.canScrollForward == true
+    override val canScrollBackward: Boolean get() = list?.canScrollBackward == true
+
+    override fun dispatchRawDelta(delta: Float): Float = list?.dispatchRawDelta(delta) ?: 0f
+
+    override suspend fun scroll(scrollPriority: MutatePriority, block: suspend ScrollScope.() -> Unit) {
+        list?.scroll(scrollPriority, block)
+    }
+}
 
 /** Where Page Up, Page Down, Home and End take a page. */
 enum class PageMove { Down, Up, Top, End }

@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -26,8 +28,10 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -81,6 +85,39 @@ fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: S
                 PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {
                     if (open != null) PageBesideList(open) { page(open) } else NothingOpen(nothing)
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Keeps the row [open] beside the [list] in view when the window gets lower, where it was before. A row that
+ * the learner has scrolled away stays away. [open] is the row's key in the list, or null while none is open.
+ */
+@Composable
+fun OpenRowStaysInView(list: LazyListState, open: Any?) {
+    if (open == null) return
+    val fade = with(LocalDensity.current) { FADE_ROOM.roundToPx() }
+    LaunchedEffect(list, open, fade) {
+        var height = 0
+        var index: Int? = null
+        var size = 0
+        snapshotFlow { list.layoutInfo }.collect { now ->
+            val row = now.visibleItemsInfo.firstOrNull { it.key == open }
+            val lower = now.viewportSize.height < height
+            height = now.viewportSize.height
+            val end = now.viewportEndOffset
+            val was = index
+            if (lower && was != null) {
+                val foot = if (list.canScrollForward) end - fade else end
+                if (row == null) {
+                    list.scrollToItem(was, -(foot - size).coerceAtLeast(0))
+                } else if (row.offset + row.size > foot) {
+                    list.scrollBy(minOf(row.offset + row.size - foot, row.offset).toFloat())
+                }
+            } else {
+                index = row?.takeIf { it.offset >= 0 && it.offset + it.size <= end }?.index
+                size = row?.size ?: 0
             }
         }
     }

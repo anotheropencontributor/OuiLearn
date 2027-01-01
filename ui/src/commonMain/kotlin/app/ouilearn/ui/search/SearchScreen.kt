@@ -116,6 +116,7 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceRow
@@ -243,6 +244,13 @@ data class SearchUi(
             words, expressions, content.points, notes, content.lessons, content.practice + listOfNotNull(verb), content.topics,
             content.situations, content.texts, content.places.filterNot { it.inSettings },
         ).count { it.isNotEmpty() }
+
+    /** The key of the row that [open] was opened from. */
+    fun rowOf(open: String): String? = when (open.substringBefore(':')) {
+        POINT -> "p:" + open.substringAfter(':')
+        SITUATION -> "s:" + open.substringAfter(':')
+        else -> (words + expressions).firstOrNull { it.inPane == open }?.let { "w:${it.id ?: it.term}" }
+    }
 
     val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
 
@@ -631,6 +639,7 @@ private fun Results(
             if (found.query == typed) NothingFound(typed.trim(), onAdd)
             return@Column
         }
+        OpenRowStaysInView(list, open?.let(found::rowOf))
         LazyScrollCueBox(
             state = list,
             fadeColor = MaterialTheme.colorScheme.background,

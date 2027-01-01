@@ -74,6 +74,7 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.MoreButton
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
@@ -272,6 +273,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
 @Composable
 private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, open: String?, onOpen: (NoteLine) -> Unit) {
     val list = rememberLazyListState()
+    OpenRowStaysInView(list, open)
     val search = remember(query) { NoteSearch(query).takeUnless { it.isEmpty } }
     val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
     val firstDay = weekStart()

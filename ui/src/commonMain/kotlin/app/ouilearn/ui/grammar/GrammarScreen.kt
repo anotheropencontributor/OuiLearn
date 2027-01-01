@@ -32,6 +32,7 @@ import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
@@ -76,6 +77,7 @@ private fun PointList(points: GrammarPoints, open: String?, onCompare: () -> Uni
     val french = frenchUi()
     val list = rememberLazyListState()
     ScrollToTopOnReselect(list)
+    OpenRowStaysInView(list, open)
     TabPageList(
         state = list,
         contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),

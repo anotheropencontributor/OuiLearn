@@ -329,7 +329,8 @@ LESSONS = [
                 why="Litotes denies the opposite: « pas désagréable » for quite pleasant. The thing you're talking about can "
                     "come at the end, after a comma."),
             translate("This wine isn't cheap. (say it with a negative)", "Ce n'est pas donné, ce vin.",
-                      accept=["Ce vin n'est pas donné.", "Il n'est pas donné, ce vin.", "Ce vin n'est pas bon marché."],
+                      accept=["Ce vin n'est pas donné.", "Il n'est pas donné, ce vin.", "Ce vin n'est pas bon marché.",
+                              "C'est pas donné, ce vin.", "Il est pas donné, ce vin.", "Ce vin est pas donné."],
                       why="« Pas donné », not given away, is the everyday understatement for something expensive."),
         ],
         more=[
@@ -381,7 +382,8 @@ LESSONS = [
             gap("Tous les hommes sont mortels ; ___, Socrate est un homme.", "All men are mortal; now, Socrates is a man.", ["or", "donc", "en effet"], "or",
                 "« Or » introduces the new fact that the reasoning turns on."),
             gap("Il a raté le train. ___, il n'avait pas mis de réveil.", "He missed the train. The fact is, he hadn't set an alarm.", ["En effet", "Or", "Dès lors"], "En effet",
-                "« En effet » confirms by explaining."),
+                "« En effet » confirms by explaining. « Or » brings in something that goes against what was expected, and « dès lors » a consequence.",
+                accept=["De fait", "En fait"]),
             gap("___ de moyens, le projet a été abandonné.", "For lack of funds, the project was abandoned.", ["Faute", "Quitte", "Défaut"], "Faute",
                 "« Faute de » + noun means for lack of. « Défaut » needs « à » in front (« à défaut de »), and « quitte à » goes with a verb.",
                 accept=["Par manque", "À défaut"]),
@@ -741,7 +743,7 @@ LESSONS = [
         [
             gap("___, cette mesure a des avantages, mais elle coûte cher.", "Admittedly, this measure has advantages, but it's expensive.", ["Certes", "Car", "Donc"], "Certes",
                 "« Certes… mais » concedes a point before answering it. « Car » gives a reason and « donc » a consequence.",
-                accept=["Bien sûr"]),
+                accept=["Bien sûr", "C'est vrai", "Évidemment", "Effectivement"]),
             gap("Force est de ___ que le projet a échoué.", "One has to acknowledge that the project failed.", ["constater", "contester", "consulter"], "constater",
                 "« Force est de constater que » is the set phrase: one can't deny that. « Contester » is to dispute, and « consulter » to consult.",
                 accept=["reconnaître", "convenir"]),

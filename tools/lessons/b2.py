@@ -1845,7 +1845,8 @@ LESSONS = [
                   why="« -tu » already makes it a question, so « est-ce que » isn't needed."),
             build("Faque on y va ?", "So, shall we go?", extra=["pis"],
                   why="« Faque » is 'so', and draws the conclusion. « Pis » would be 'and'."),
-            translate("Are you coming? (casual Québec, with -tu)", "Tu viens-tu ?", accept=["Vous venez-tu ?"],
+            translate("Are you coming? (casual Québec, with -tu)", "Tu viens-tu ?",
+                      accept=["Vous venez-tu ?", "Tu t'en viens-tu ?", "Vous vous en venez-tu ?"],
                       why="Add « -tu » after the verb for a casual Québec yes or no question."),
         ],
         more=[

@@ -325,12 +325,25 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun bothSpellingsOfEclotCount() {
+        val q = question("éclore", "to hatch", VerbTense.Present, 2)
+        assertEquals(ConjugationResult.Correct, check(q, "éclôt"))
+        assertEquals(ConjugationResult.Correct, check(q, "éclot"))
+    }
+
+    @Test
     fun britishAndAmericanPastFormsAreBothAccepted() {
         val q = question("brûler", "to burn", VerbTense.PasseCompose, 0, inEnglish = true)
         assertEquals("I burned / have burned", q.english)
         assertEquals(ConjugationResult.Correct, check(q, "I burned"))
         assertEquals(ConjugationResult.Correct, check(q, "I burnt"))
         assertEquals(ConjugationResult.Correct, check(q, "I have burnt"))
+        val swell = question("gonfler", "to swell", VerbTense.PasseCompose, 0, inEnglish = true)
+        assertEquals("I swelled / have swollen", swell.english)
+        assertEquals(ConjugationResult.Correct, check(swell, "I have swelled"))
+        val label = question("étiqueter", "to label", VerbTense.PasseCompose, 0, inEnglish = true)
+        assertEquals("I labelled / have labelled", label.english)
+        assertEquals(ConjugationResult.Correct, check(label, "I labeled"))
     }
 
     @Test

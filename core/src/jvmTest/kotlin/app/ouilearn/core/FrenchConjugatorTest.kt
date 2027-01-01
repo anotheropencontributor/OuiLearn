@@ -326,6 +326,7 @@ class FrenchConjugatorTest {
         assertEquals("qu’il siée", FrenchConjugator.conjugate("seoir")!!.tenses.getValue(VerbTense.Subjonctif)[2].spoken)
         assertNull(FrenchConjugator.conjugate("seoir")!!.tenses[VerbTense.FuturProche])
         assertEquals("il est échu", FrenchConjugator.conjugate("échoir")!!.tenses.getValue(VerbTense.PasseCompose)[2].spoken)
+        assertEquals(listOf("éclot"), FrenchConjugator.alternatives("éclore", VerbTense.Present, 2))
         assertEquals("ils sont éclos", FrenchConjugator.conjugate("éclore")!!.tenses.getValue(VerbTense.PasseCompose)[5].spoken)
         // « s'ensuivre » takes se whatever the card writes.
         val ensuivre = FrenchConjugator.conjugate("ensuivre")!!
@@ -674,6 +675,13 @@ class FrenchConjugatorTest {
         assertTrue("am incurring" in EnglishVerbGloss.alsoAccepted("to incur", VerbTense.Present, 0))
         assertEquals("I dispelled / have dispelled", said("to dispel", VerbTense.PasseCompose))
         assertEquals("I trod / have trodden", said("to tread", VerbTense.PasseCompose))
+        assertEquals("I abhorred / have abhorred", said("to abhor", VerbTense.PasseCompose))
+        assertEquals("I breastfed / have breastfed", said("to breastfeed", VerbTense.PasseCompose))
+        assertEquals("I machine-gunned / have machine-gunned", said("to machine-gun", VerbTense.PasseCompose))
+        assertEquals("I had unzipped", said("to unzip", VerbTense.PlusQueParfait))
+        assertEquals("I had arisen", said("to arise", VerbTense.PlusQueParfait))
+        assertEquals("I labelled / have labelled", said("to label", VerbTense.PasseCompose))
+        assertEquals("I labeled / have labeled", EnglishVerbGloss.translate("to label", VerbTense.PasseCompose, 0, variant = EnglishVariant.US))
         assertEquals("he / she / one boos", EnglishVerbGloss.translate("to boo", VerbTense.Present, 2))
         assertEquals("he / she / one goes", EnglishVerbGloss.translate("to go", VerbTense.Present, 2))
     }

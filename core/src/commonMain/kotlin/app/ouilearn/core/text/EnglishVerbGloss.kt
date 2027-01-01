@@ -163,6 +163,23 @@ object EnglishVerbGloss {
         "wring" to Irr("wrings", "wrung", "wrung"),
         "quit" to Irr("quits", "quit", "quit", "quitting"),
         "slit" to Irr("slits", "slit", "slit", "slitting"),
+        "arise" to Irr("arises", "arose", "arisen", "arising"),
+        "breastfeed" to Irr("breastfeeds", "breastfed", "breastfed"),
+        "broadcast" to Irr("broadcasts", "broadcast", "broadcast"),
+        "fling" to Irr("flings", "flung", "flung"),
+        "force-feed" to Irr("force-feeds", "force-fed", "force-fed"),
+        "foresee" to Irr("foresees", "foresaw", "foreseen"),
+        "offset" to Irr("offsets", "offset", "offset", "offsetting"),
+        "rid" to Irr("rids", "rid", "rid", "ridding"),
+        "saw" to Irr("saws", "sawed", "sawn"),
+        "shear" to Irr("shears", "sheared", "shorn"),
+        "shed" to Irr("sheds", "shed", "shed", "shedding"),
+        "shit" to Irr("shits", "shat", "shat", "shitting"),
+        "shoe" to Irr("shoes", "shod", "shod"),
+        "slay" to Irr("slays", "slew", "slain"),
+        "string" to Irr("strings", "strung", "strung"),
+        "strive" to Irr("strives", "strove", "striven", "striving"),
+        "swell" to Irr("swells", "swelled", "swollen"),
         "can" to Irr("can", "could", "been able to"),
     )
 
@@ -200,6 +217,17 @@ object EnglishVerbGloss {
         "zigzag" to "zigzagged", "bivouac" to "bivouacked", "frolic" to "frolicked",
         "acquit" to "acquitted", "dispel" to "dispelled", "instil" to "instilled", "overlap" to "overlapped",
         "retransmit" to "retransmitted", "unjam" to "unjammed",
+        "abhor" to "abhorred", "kidnap" to "kidnapped", "outstrip" to "outstripped", "overstep" to "overstepped",
+        "program" to "programmed", "recur" to "recurred", "refit" to "refitted", "reprogram" to "reprogrammed",
+        "unknot" to "unknotted", "unwrap" to "unwrapped", "unzip" to "unzipped", "waterlog" to "waterlogged",
+        "gun" to "gunned", "tin" to "tinned",
+        // British spelling, as the cards have it: American English writes « enroll », and « labeled » is made from « labelled ».
+        "annul" to "annulled", "appal" to "appalled", "channel" to "channelled", "disembowel" to "disembowelled",
+        "distil" to "distilled", "enrol" to "enrolled", "enthral" to "enthralled", "equal" to "equalled", "fuel" to "fuelled",
+        "gambol" to "gambolled", "label" to "labelled", "level" to "levelled", "libel" to "libelled", "marvel" to "marvelled",
+        "model" to "modelled", "pedal" to "pedalled", "quarrel" to "quarrelled", "refuel" to "refuelled", "remodel" to "remodelled",
+        "revel" to "revelled", "rival" to "rivalled", "shovel" to "shovelled", "shrivel" to "shrivelled", "signal" to "signalled",
+        "spiral" to "spiralled", "swivel" to "swivelled", "total" to "totalled", "unravel" to "unravelled", "worship" to "worshipped",
     )
 
     private val SUBJECTS = listOf("I", "you", "he / she / one", "we", "you", "they")
@@ -293,7 +321,7 @@ object EnglishVerbGloss {
 
         val base = verb + tail
         val s3 = thirdPerson(verb) + tail
-        val past = (if (untruth && verb == "lie") "lied" else pastTense(verb)) + tail
+        val past = (if (untruth && verb == "lie") "lied" else spelled(pastTense(verb), variant)) + tail
         val pp = (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
 
         if (tense == VerbTense.Imperatif) {
@@ -360,7 +388,7 @@ object EnglishVerbGloss {
         val (ing, pp) = when (verb) {
             "can" -> "being able to$tail" to "been able to$tail"
             "must" -> "having to$tail" to "had to$tail"
-            else -> ingForm(verb) + tail to (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
+            else -> spelled(ingForm(verb), variant) + tail to (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
         }
         return when (form) {
             VerbForm.InfinitifPasse -> "to have $pp"
@@ -531,8 +559,12 @@ object EnglishVerbGloss {
     private fun pastParticiple(verb: String, variant: EnglishVariant): String {
         if (verb == "get" && variant != EnglishVariant.UK) return "gotten"
         lookupIrregular(verb)?.let { return it.pp }
-        return regularPast(verb)
+        return spelled(regularPast(verb), variant)
     }
+
+    /** « labelled » is « labeled » in American English. */
+    private fun spelled(form: String, variant: EnglishVariant): String =
+        if (variant == EnglishVariant.UK) form else EnglishSpelling.convert(form, variant)
 
     private fun regularPast(verb: String): String {
         DOUBLE_PAST[verb]?.let { return it }

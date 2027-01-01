@@ -343,6 +343,9 @@ class ConjugationDrill(
             "burnt" to "burned", "dreamt" to "dreamed", "smelt" to "smelled", "leant" to "leaned",
             "leapt" to "leaped", "spelt" to "spelled", "learnt" to "learned", "spoilt" to "spoiled",
             "spilt" to "spilled", "gotten" to "got", "somebody" to "someone",
+            "swelled" to "swollen", "sawed" to "sawn", "sheared" to "shorn", "shoed" to "shod", "shitted" to "shat",
+            "broadcasted" to "broadcast", "strove" to "strived", "striven" to "strived", "kidnaped" to "kidnapped",
+            "programed" to "programmed",
         )
 
         private fun isImpersonal(table: VerbConjugation) = table.tenses[VerbTense.Present]?.size == 1

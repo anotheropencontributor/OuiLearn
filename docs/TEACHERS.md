@@ -430,7 +430,7 @@ Send the routine by email or on your school's platform. A routine for a term is 
 | --- | --- |
 | Routines and texts | 2.0.0 |
 | A list of words, or a routine with a holiday | 2.1.0 |
-| A routine with **Small words** or **Which tense?**, a text about culture, or the topics **Countries and nationalities** and **Places in France and Québec** | 2.3.0 |
+| A routine with **Small words** or **Which tense?**, a text about culture, or the topics **Countries and nationalities**, **Places in France and Québec**, and **Everyday words in Québec** | 2.3.0 |
 
 An earlier version keeps the rest of a routine and leaves out the steps, lessons, and texts it doesn't have. In a routine in weeks it names them as lines it can't use, and **Leave them out** goes on without them. The message says so itself when one of its steps needs a newer version.
 

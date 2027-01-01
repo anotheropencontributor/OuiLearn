@@ -12,7 +12,7 @@
 
 The check shows single words, one at a time, and asks whether the learner knows each.
 Real words come from the frequency deck, twenty a level, evenly spread by rank so a level's easy
-and hard ends are both there; the app picks eight a level at random. Left out: words that look
+and hard ends are both there; the app picks three or four a level at random. Left out: words that look
 like their English meaning (« important », « téléphone »), also once a French ending is swapped
 for the English one (« exactement », « panique »), or are spelled like an English word
 (« notice », « water »), which an English speaker would recognise without knowing French, and the
@@ -48,20 +48,22 @@ ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic
 # Words an English speaker reads at sight that the spelling tests above don't catch, and false
 # friends they would wrongly say they know. « sucer » is out for its crude sense.
 LOOKALIKES = {
-    "agriculteur", "alimentation", "approbation", "atelier", "avancement", "aviser", "bale",
-    "bandeau", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "commode", "communautaire",
-    "conscient", "contenir", "convenable", "corrompu", "crèche", "célibataire", "diminuer",
-    "disloquer", "délai", "délivrer", "dévouement", "embarquement", "entretenir", "fabrique",
-    "facile", "fatigant", "français", "fusionner", "février", "gogo", "générique", "honnêteté",
-    "imbécillité", "impressionnant", "infirmier", "infraction", "insigne", "intenter", "intègre",
-    "japonais", "lacs", "laquais", "légume", "mademoiselle", "magnifier", "malaise", "maltraitance",
-    "monte", "narcotrafiquant", "noire", "novateur", "obtenir", "pantalon", "paternité",
-    "perturbation", "piquet", "plomber", "posséder", "porteur", "potage", "poésie", "progéniture",
-    "promiscuité", "préciser", "purificateur", "radiophonique", "raisonner", "rapprochement",
-    "rimer", "réfléchissant", "réfrigérer", "réparation", "santal", "schtroumpf", "silencieux",
-    "somnolent", "stressant", "subvention", "sucer", "suffoquer", "surcharge", "susceptible",
-    "sympathique", "séculaire", "timbre", "transpirer", "téléphoner", "ultérieurement", "vagabonder",
-    "violoncelle", "éduquer", "éventuel",
+    "agriculteur", "alimentation", "approbation", "atelier", "audacieux", "avancement", "aviser",
+    "aération", "bale", "bandeau", "bipeur", "blocage", "boxe", "came", "cavalier", "champ",
+    "commode", "communautaire", "conscient", "contenir", "convenable", "corrompu", "crèche",
+    "célibataire", "descendre", "diminuer", "disloquer", "débarquement", "délai", "délivrer",
+    "dévouement", "embarquement", "embraser", "entretenir", "fabrique", "facile", "fatigant",
+    "français", "fusionner", "février", "gogo", "génial", "générique", "honnêteté", "imbécillité",
+    "impressionnant", "inapte", "inculquer", "infirmier", "infraction", "insigne", "intenter",
+    "intègre", "japonais", "lacs", "laquais", "légume", "mademoiselle", "magnifier", "malaise",
+    "maltraitance", "minijupe", "monarque", "monte", "narcotrafiquant", "noire", "novateur",
+    "obtenir", "pantalon", "paternité", "perturbation", "piquet", "plomber", "posséder", "porteur",
+    "potage", "poésie", "progéniture", "promiscuité", "préciser", "préféré", "purificateur",
+    "radiophonique", "raisonner", "rapprochement", "ressemblant", "rimer", "réfléchissant",
+    "réfrigérer", "réparation", "santal", "schtroumpf", "silencieux", "somnolent", "stressant",
+    "subvention", "sucer", "suffoquer", "surcharge", "susceptible", "sympathique", "séculaire",
+    "timbre", "transpirer", "téléphoner", "ultérieurement", "vagabonder", "verso", "violoncelle",
+    "éduquer", "éventuel",
 }
 
 

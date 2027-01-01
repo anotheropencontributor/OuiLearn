@@ -21,11 +21,11 @@ du-de	full_of	« {x} » already ends in « de », and no other small word follow
 du-de	full_of_vowel	« {x} » already ends in « de », which becomes « d' » before a vowel sound.	« {x} » se termine déjà par « de », qui devient « d' » devant un son de voyelle.
 du-de	most	« {x} » is an exception among quantities: it keeps the article, so « des ».	« {x} » fait exception parmi les quantités et garde l'article : « des ».
 
-me-te-se	subject	The pronoun goes with the subject: « {x} … « {a} » ».	Le pronom s'accorde avec le sujet : « {x} … {a} ».
+me-te-se	subject	The pronoun goes with the subject: « {x} … {a} ».	Le pronom s'accorde avec le sujet : « {x} … {a} ».
 me-te-se	subject_vowel	The pronoun goes with the subject, « {x} », and loses its e before a vowel sound: « {a} ».	Le pronom s'accorde avec le sujet, « {x} », et perd son e devant un son de voyelle : « {a} ».
-me-te-se	infinitive	Even before an infinitive, the pronoun goes with the subject: « {x} … « {a} » ».	Même devant un infinitif, le pronom s'accorde avec le sujet : « {x} … {a} ».
+me-te-se	infinitive	Even before an infinitive, the pronoun goes with the subject: « {x} … {a} ».	Même devant un infinitif, le pronom s'accorde avec le sujet : « {x} … {a} ».
 me-te-se	infinitive_vowel	Even before an infinitive, the pronoun goes with the subject, « {x} ». Before a vowel sound it is « {a} ».	Même devant un infinitif, le pronom s'accorde avec le sujet, « {x} ». Devant un son de voyelle : « {a} ».
-me-te-se	gerund	Even after « en », the pronoun goes with the person who does it: « {x} … « {a} » ».	Même après « en », le pronom s'accorde avec la personne qui agit : « {x} … {a} ».
+me-te-se	gerund	Even after « en », the pronoun goes with the person who does it: « {x} … {a} ».	Même après « en », le pronom s'accorde avec la personne qui agit : « {x} … {a} ».
 me-te-se	gerund_vowel	Even after « en », the pronoun goes with the person who does it, « {x} ». Before a vowel sound it is « {a} ».	Même après « en », le pronom s'accorde avec la personne qui agit, « {x} ». Devant un son de voyelle : « {a} ».
 me-te-se	command	A command leaves out the subject « {x} », but its pronoun stays, after the verb and a hyphen: « {a} ».	À l'impératif, le sujet « {x} » ne se dit pas, mais son pronom suit le verbe avec un trait d'union : « {a} ».
 me-te-se	not_command	A command leaves out the subject « {x} ». With « ne … pas », its pronoun stays before the verb: « {a} ».	À l'impératif, le sujet « {x} » ne se dit pas. Avec « ne … pas », son pronom reste devant le verbe : « {a} ».
@@ -157,6 +157,7 @@ bon-bien	bad_fp	« Mauvais » describes « {x} », which is feminine plural: « 
 bon-bien	badly	It says how: « mal » goes with a verb, here « {x} », as « bien » does.	On dit comment : « mal » accompagne un verbe, ici « {x} », comme « bien ».
 bon-bien	worse_s	« Pire » means “worse” or, after an article, “the worst”. It describes « {x} », and is the same in the masculine and the feminine.	« Pire » veut dire « plus mauvais ». Il qualifie « {x} » et ne change pas au féminin.
 bon-bien	worse_p	« Pire » means “worse” or, after an article, “the worst”. « {x} » is plural: « pires ».	« Pire » veut dire « plus mauvais ». « {x} » est pluriel : « pires ».
+bon-bien	worse_set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
 bon-bien	set	A set phrase to learn whole: « {x} ».	Une expression à retenir en entier : « {x} ».
 bon-bien	set_bad	After « sentir », the adjective doesn't change: « {x} ».	Après « sentir », l'adjectif reste invariable : « {x} ».
 

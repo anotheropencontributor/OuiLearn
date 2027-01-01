@@ -3103,3 +3103,154 @@ travel	gilet-de-sauvetage	# gilet de sauvetage
 travel	tapis-roulant	# tapis roulant
 travel	moyen-de-transport	# moyen de transport
 travel	poids-lourd	# poids lourd
+people	lx-grand-pere-noun	# grand-père
+people	lx-grand-mere-noun	# grand-mère
+people	tp-belle-soeur	# belle-sœur
+people	lx-copain-noun	# copain
+people	lx-ami-noun	# ami
+people	tp-grand-maman	# grand-maman
+town	lx-cafe-noun	# café
+town	lx-hotel-noun	# hôtel
+town	lx-supermarche-noun	# supermarché
+town	lx-parking-noun	# parking
+town	lx-piscine-noun	# piscine
+town	lx-stade-noun	# stade
+town	poste-de-police	# poste de police
+shopping	lx-boulangerie-noun	# boulangerie
+shopping	lx-boucherie-noun	# boucherie
+shopping	lx-epicerie-noun	# épicerie
+shopping	lx-supermarche-noun	# supermarché
+shopping	lx-pharmacie-noun	# pharmacie
+shopping	lx-fleuriste-noun	# fleuriste
+shopping	lx-marche-noun	# marché
+shopping	grande-surface	# grande surface
+shopping	marche-aux-puces	# marché aux puces
+shopping	lx-vide-grenier-noun	# vide-grenier
+shopping	qc-vente-de-garage	# vente de garage
+shopping	fr-bureau-de-tabac	# bureau de tabac
+shopping	qc-tabagie	# tabagie
+shopping	robe-de-chambre	# robe de chambre
+shopping	en-solde	# en solde
+weather	vague-de-chaleur	# vague de chaleur
+weather	lever-de-soleil	# lever de soleil
+leisure	lx-musee-noun	# musée
+leisure	lx-film-noun	# film
+leisure	hockey-sur-glace	# hockey sur glace
+leisure	tennis-de-table	# tennis de table
+leisure	gardien-de-but	# gardien de but
+leisure	lx-demi-finale-noun	# demi-finale
+leisure	planche-a-roulettes	# planche à roulettes
+leisure	lx-skateboard-noun	# skateboard
+leisure	lx-snowboard-noun	# snowboard
+leisure	lx-motoneige-noun	# motoneige
+leisure	course-a-pied	# course à pied
+leisure	qc-velo-de-montagne	# vélo de montagne
+leisure	canne-a-peche	# canne à pêche
+leisure	centre-de-loisirs	# centre de loisirs
+leisure	combinaison-de-ski	# combinaison de ski
+work	lx-professeur-noun	# professeur
+work	lx-dentiste-noun	# dentiste
+work	lx-facteur-noun	# facteur
+work	lx-caissier-noun	# caissier
+work	lx-boucher-noun	# boucher
+work	lx-pharmacien-noun	# pharmacien
+work	lx-soldat-noun	# soldat
+work	lx-juge-noun	# juge
+work	lx-acteur-noun	# acteur
+work	lx-ambulancier-noun	# ambulancier
+work	prendre-sa-retraite	# prendre sa retraite
+work	fr-professeur-des-ecoles	# professeur des écoles
+work	maitre-d-ecole	# maître d'école
+health	lx-cheveu-noun	# cheveu
+health	lx-microbe-noun	# microbe
+health	petit-doigt	# petit doigt
+health	fr-doigt-de-pied	# doigt de pied
+health	tomber-malade	# tomber malade
+health	etre-allergique-a	# être allergique à
+health	avoir-de-la-fievre	# avoir de la fièvre
+health	saigner-du-nez	# saigner du nez
+health	avoir-le-vertige	# avoir le vertige
+health	bon-retablissement	# bon rétablissement !
+health	prendre-froid	# prendre froid
+health	lx-ambulancier-noun	# ambulancier
+health	tomber-enceinte	# tomber enceinte
+health	etre-au-regime	# être au régime
+travel	tp-arret-de-bus	# arrêt de bus
+travel	tomber-en-panne	# tomber en panne
+travel	bonne-route	# bonne route !
+food	lx-dinde-noun	# dinde
+food	lx-canard-noun	# canard
+food	lx-veau-noun	# veau
+food	noix-de-coco	# noix de coco
+food	pain-grille	# pain grillé
+food	mais-souffle	# maïs soufflé
+food	qc-chien-chaud	# chien chaud
+food	mure-blackberry	# mûre
+food	qc-lime	# lime
+food	fr-petit-dej	# petit-déj
+food	serviette-de-table	# serviette de table
+food	qc-lait-fouette	# lait fouetté
+food	lx-milkshake-noun	# milkshake
+food	fr-glace-a-l-eau	# glace à l'eau
+food	lx-nem-noun	# nem
+food	pate-imperial	# pâté impérial
+food	restauration-rapide	# restauration rapide
+housing	lx-cuisine-noun	# cuisine
+housing	lx-douche-noun	# douche
+housing	lx-bain-noun	# bain
+housing	lx-four-noun	# four
+housing	lx-frigo-noun	# frigo
+housing	lx-refrigerateur-noun	# réfrigérateur
+housing	lx-congelateur-noun	# congélateur
+housing	cuisiniere	# cuisinière
+housing	serviette-de-bain	# serviette de bain
+housing	papier-hygienique	# papier hygiénique
+housing	faire-la-poussiere	# faire la poussière
+housing	faire-la-vaisselle	# faire la vaisselle
+money	lx-recu-noun	# reçu
+money	en-especes	# en espèces
+money	en-liquide	# en liquide
+money	mettre-de-l-argent-de-cote	# mettre de l'argent de côté
+law	lx-passeport-noun	# passeport
+law	lx-visa-noun	# visa
+law	lx-notaire-noun	# notaire
+law	poste-de-police	# poste de police
+law	agent-de-police	# agent de police
+law	lx-divorce-noun	# divorce
+tech	tp-appli	# appli
+tech	tp-smartphone	# smartphone
+tech	tp-telephone-intelligent	# téléphone intelligent
+tech	lx-spam-noun	# spam
+tech	courrier-electronique	# courrier électronique
+tech	lettre-d-information	# lettre d'information
+tech	mettre-en-ligne	# mettre en ligne
+tech	hors-ligne	# hors ligne
+environment	lx-ciel-noun	# ciel
+environment	chute-d-eau	# chute d'eau
+environment	ver-de-terre	# ver de terre
+animals	cochon-d-inde	# cochon d'Inde
+animals	ver-de-terre	# ver de terre
+politics	lx-loi-noun	# loi
+politics	homme-politique	# homme politique
+emotions	etre-en-colere	# être en colère (contre qqn)
+emotions	enerve	# énervé
+emotions	stresse	# stressé
+emotions	lx-deprime-adj	# déprimé
+emotions	de-bonne-humeur	# être de bonne humeur
+emotions	de-mauvaise-humeur	# être de mauvaise humeur
+emotions	remonter-le-moral	# remonter le moral (à qqn)
+education	lx-francais-adj	# français
+education	lx-enseignant-noun	# enseignant
+education	maternelle	# maternelle
+education	calculatrice	# calculatrice
+education	qc-aiguisoir	# aiguisoir
+education	gomme-a-effacer	# gomme à effacer
+education	lx-parenthese-noun	# parenthèse
+education	lx-guillemet-noun	# guillemet
+education	fr-professeur-des-ecoles	# professeur des écoles
+education	maitre-d-ecole	# maître d'école
+culture	lx-instrument-noun	# instrument
+culture	lx-photo-noun	# photo
+culture	lx-photographe-noun	# photographe
+culture	lx-bande-annonce-noun	# bande-annonce
+daily	faire-la-vaisselle	# faire la vaisselle

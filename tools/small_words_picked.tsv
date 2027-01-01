@@ -382,7 +382,7 @@ bon-bien	mieux		« Mieux » is “better” for a verb: « elle chante mieux ».
 bon-bien	mieux	best_m, best_f, best_fp, best_mp	« Mieux » is “better” too, but for a verb: « elle chante mieux ».	« Mieux » compare aussi, mais il accompagne un verbe : « elle chante mieux ».
 bon-bien	mauvais	bad_f, bad_fp	« Mauvais » is masculine: « un mauvais film ».	« Mauvais » est au masculin : « un mauvais film ».
 bon-bien	mauvais	badly	« Mauvais » describes a noun: « un mauvais film ».	« Mauvais » qualifie un nom : « un mauvais film ».
-bon-bien	mauvais	worse_s, worse_p	« Mauvais » is only “bad”: « un mauvais film ». For “worse”, there is another word.	« Mauvais » ne compare pas : « un mauvais film ». Pour comparer, il faut un autre mot.
+bon-bien	mauvais	worse_s, worse_p, worse_set	« Mauvais » is only “bad”: « un mauvais film ». For “worse”, there is another word.	« Mauvais » ne compare pas : « un mauvais film ». Pour comparer, il faut un autre mot.
 bon-bien	mauvaise		« Mauvaise » is feminine singular: « une mauvaise idée ».	« Mauvaise » est au féminin singulier : « une mauvaise idée ».
 bon-bien	mauvaise	set_bad	-	-
 bon-bien	mauvaises		« Mauvaises » is feminine plural: « de mauvaises idées ».	« Mauvaises » est au féminin pluriel : « de mauvaises idées ».

@@ -216,7 +216,7 @@ private fun StepPage(step: RoutineStep, vm: RoutineViewModel, onBack: () -> Unit
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
-                Quiet(stepPlace(s.routine.name, week))
+                Quiet(stepPlace(s.routine, vm))
                 StepParts(s, step, vm, inPanel = false, onOpen, onPick)
             }
         }
@@ -234,6 +234,7 @@ internal fun NewStepPage(item: RoutineItem, vm: RoutineViewModel, onChange: (Rou
     InWindow(typed = true, inner = true, size = WindowSize.Regular)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
+    val inUse = vm.own.collectAsStateWithLifecycle().value?.routinesInUse.orEmpty()
     // The page is still in sight while it leaves, when the routine has the step already.
     var saved by remember { mutableStateOf(false) }
     val routine = settings?.routine
@@ -265,7 +266,8 @@ internal fun NewStepPage(item: RoutineItem, vm: RoutineViewModel, onChange: (Rou
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
                 if (!room) Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
-                if (vm.week != null || s.routine.name != null) Quiet(stepPlace(s.routine.name, vm.week))
+                // With one routine in use there is no other that it could go to.
+                if (vm.week != null || s.routine.name != null || inUse.size > 1) Quiet(stepPlace(s.routine, vm))
                 val days = s.routine.daysOf(item)
                 val changes = StepChanges(
                     amount = { onChange(item.copy(target = stepper(item.kind).next(item.target, it))) },
@@ -285,12 +287,17 @@ internal fun NewStepPage(item: RoutineItem, vm: RoutineViewModel, onChange: (Rou
     }
 }
 
-/** The routine that a step is in, or the week of it. */
+/** The [routine] on the pages of [vm] that a step is in, or the week of it. */
 @Composable
-private fun stepPlace(name: String?, week: WeekOf?): String = when {
-    week != null -> if (name != null) fr(stringResource(Res.string.routine_step_in_week, week.week, name)) else stringResource(Res.string.routine_step_in_week_unnamed, week.week)
-    name != null -> fr(stringResource(Res.string.routine_step_in, name))
-    else -> stringResource(Res.string.routine_step_in_unnamed)
+private fun stepPlace(routine: Routine, vm: RoutineViewModel): String {
+    val inUse = vm.own.collectAsStateWithLifecycle().value?.routinesInUse.orEmpty()
+    val name = routine.name
+    val week = vm.week
+    return when {
+        week != null -> if (name != null) fr(stringResource(Res.string.routine_step_in_week, week.week, name)) else stringResource(Res.string.routine_step_in_week_unnamed, week.week)
+        name != null || inUse.count { it.name == null } > 1 -> fr(stringResource(Res.string.routine_step_in, routineName(routine, inUse)))
+        else -> stringResource(Res.string.routine_step_in_unnamed)
+    }
 }
 
 /** The step that is open beside the routine on a wide page. */
@@ -311,7 +318,7 @@ internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onO
                 val close = stringResource(Res.string.action_close)
                 Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
             }
-            vm.week?.let { Quiet(stepPlace(s.routine.name, it)) }
+            if (vm.week != null) Quiet(stepPlace(s.routine, vm))
             StepParts(s, step, vm, inPanel = true, onOpen, onPick)
         }
     }

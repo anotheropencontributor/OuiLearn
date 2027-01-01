@@ -592,7 +592,7 @@ An older version can't show a step it doesn't know, and an update doesn't bring 
 
 ### Adding a step
 
-A new step is set up first and added with **Save**. It used to be in the routine as soon as it was tapped, so a tap out of curiosity left a step behind to take out again, and Today asked for it at once. A step that is there already changes as it is touched, like a setting, since there is nothing to back out of and **Undo** brings back one that was taken out.
+A new step is set up first and added with **Save**. It used to be in the routine as soon as it was tapped, so a tap out of curiosity left a step behind to take out again, and Today asked for it at once. A step that is there already changes as it is touched, like a setting, since there is nothing to back out of and **Undo** brings back one that was taken out. With several routines in use, the page of a new step says which one it goes into, before it is added and not after.
 
 ### Routines in weeks
 
@@ -624,7 +624,7 @@ There is one streak and one daily goal, as there is one learner. A day counts on
 
 The two buttons name what happens to the routine someone has, *beside* or *instead of*, because **Use this routine** alone would leave them guessing. Beside is the plain choice, since nothing is lost by it. The page says how many steps the fullest day would then have, before the choice and as a number, not as a warning. Someone who has only flashcards has nothing to put it beside, so the page asks nothing.
 
-Together they are called **Active routines** on every page. **Your routine** is the name of a routine that was never given one, so **Your routines** over it looked like the same thing twice. With one in use, its own name is the heading. **My routines** is the page for all of them, the saved ones too.
+Together they are called **Active routines** on every page. **Your routine** is the name of a routine that was never given one, so **Your routines** over it looked like the same thing twice. With one in use, its own name is the heading. Several that were never named have a number behind it, since two lines with the same words can't be told apart. Nobody is asked for a name before they want one. **My routines** is the page for all of them, the saved ones too.
 
 When a class is over while another goes on, Today offers to put it away. With one routine in use there is nothing to go on with, so its card says only that the last week is over.
 

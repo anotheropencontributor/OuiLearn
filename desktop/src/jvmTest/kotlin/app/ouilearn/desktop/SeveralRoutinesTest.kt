@@ -400,6 +400,51 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** With flashcards alone in all of them, **Add** leads to the learner's own, also when a class comes first. */
+    @Test
+    fun aStepAddedFromTodayGoesToTheLearnersOwnRoutine() = withApp { app ->
+        val cards = listOf(RoutineItem(RoutineKind.Reviews))
+        runBlocking { app.container.settings.update { it.copy(routine = Routine(items = cards)) } }
+        app.usesWeek(Course("Evenings", listOf(CourseWeek(1, null, null, listOf(RoutineItem(RoutineKind.NewWords))))), 1)
+        runBlocking { app.container.routines.putFirst(1) }
+        assertEquals(listOf("Evenings", null), app.settings.routinesInUse.map { it.name })
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a step")
+            click("Le or la?")
+            waitFor("A step in your routine")
+            click("Save")
+            waitFor { app.settings.besideRoutines.single().items.any { it.kind == RoutineKind.LeOuLa } }
+            assertEquals(1, app.settings.routine.items.size)
+        }
+    }
+
+    /** Two without a name have numbers on every page, and the one left alone has none. */
+    @Test
+    fun routinesWithoutANameAreNumbered() = withApp { app ->
+        app.uses(club.copy(name = null))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor { texts().any { "Your routine 1" in it } && texts().any { "Your routine 2" in it } }
+            click("Settings")
+            click("Routine")
+            waitFor { texts().any { "also in Your routine 2" in it } }
+            click("Your routine\u00A02")
+            waitFor("Small words")
+            click("Add a step")
+            click("Linking words")
+            waitFor("A step in “Your routine\u00A02”")
+            click("Back")
+            click("Close")
+            click("Change")
+            click("More for Your routine\u00A02")
+            click("Pause")
+            waitFor { app.settings.besideRoutines.isEmpty() }
+            waitFor("Your routine")
+            assertTrue(texts().none { "Your routine 1" in it }, "${texts()}")
+        }
+    }
+
     private fun DesktopComposeUiTest.texts(): List<String> =
         onAllNodes(hasText("", substring = true)).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { text -> text.text.replace('\u00A0', ' ') } }
 

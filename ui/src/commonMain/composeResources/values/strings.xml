@@ -2558,6 +2558,8 @@
     <string name="routine_edit">Edit routine</string>
     <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
     <string name="routine_setup_title">Plan your practice</string>
+    <!-- One of several routines without a name: "Your routine 2" -->
+    <string name="routine_title_number">Your routine %1$d</string>
     <string name="routine_setup_action">Set up a routine</string>
     <plurals name="routine_more_steps">
         <item quantity="one">%1$d more step</item>

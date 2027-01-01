@@ -196,7 +196,7 @@ fun StatsScreen(
     onOpenEntry: (String) -> Unit,
     onOpenWords: (WordsRoute) -> Unit,
     onEditRoutine: () -> Unit,
-    onAddStep: () -> Unit,
+    onAddStep: (beside: Int?) -> Unit,
     onFirstWeeks: () -> Unit,
     onOpenStep: (RoutineStep) -> Unit,
     onOpenPart: (ProgressPart) -> Unit,

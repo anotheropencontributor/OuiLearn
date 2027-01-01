@@ -2619,6 +2619,7 @@
     <string name="routine_edit">Modifier la routine</string>
     <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
+    <string name="routine_title_number">Votre routine %1$d</string>
     <string name="routine_setup_action">Créer une routine</string>
     <plurals name="routine_more_steps">
         <item quantity="one">%1$d autre étape</item>

@@ -282,7 +282,10 @@ fun Settings.usedAs(beside: Int?): Routine? =
 internal fun Settings.placeOfCourse(plan: Routine): Int? = plan.course?.let { course -> routinesInUse.indexOfFirst { it.course == course } }?.takeIf { it >= 0 }
 
 /** The routine that the learner's own steps go into: the first one in use that isn't a week of a course, or else the first. */
-val Settings.ownRoutine: Routine get() = routinesInUse.firstOrNull { it.course == null } ?: routine
+val Settings.ownRoutine: Routine get() = routinesInUse.own
+
+/** The one of these routines in use that is [ownRoutine]. */
+val List<Routine>.own: Routine get() = firstOrNull { it.course == null } ?: first()
 
 /** The routine whose place [plan] takes: the week in use of the same course, or else the first one. */
 fun Settings.replacedBy(plan: Routine): Routine = routinesInUse[placeOfCourse(plan) ?: 0]

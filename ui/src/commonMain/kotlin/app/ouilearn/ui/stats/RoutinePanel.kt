@@ -50,6 +50,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.DaysStudied
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
+import app.ouilearn.data.own
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.HeldPlace
@@ -112,7 +113,7 @@ internal fun RoutinePanel(
     o: Overview,
     goals: List<GoalProgress>,
     onOpenStep: (RoutineStep) -> Unit,
-    onAddStep: () -> Unit,
+    onAddStep: (Int?) -> Unit,
     onFirstWeeks: (() -> Unit)?,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
@@ -170,7 +171,7 @@ internal fun RoutinePanel(
             val more = t.status.items.size - shown.size
             if (more > 0) LinkRow(pluralStringResource(Res.plurals.routine_more_steps, more, more), onEdit)
             if (t.status.items.isEmpty() || routine.onlyFlashcards) {
-                LinkRow(stringResource(Res.string.routine_add_step), onAddStep, plus = true)
+                LinkRow(stringResource(Res.string.routine_add_step), { onAddStep(t.inUse.map { it.routine }.own.beside) }, plus = true)
             }
             if (routine.onlyFlashcards && onFirstWeeks != null) LinkRow(stringResource(Res.string.routine_first_weeks_see), onFirstWeeks)
             if (goals.isNotEmpty()) {

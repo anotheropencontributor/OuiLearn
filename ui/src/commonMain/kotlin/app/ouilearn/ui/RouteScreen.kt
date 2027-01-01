@@ -748,7 +748,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },
             onEditRoutine = { nav.open(RoutineRoute()) },
-            onAddStep = { nav.open(RoutineAddRoute()) },
+            onAddStep = { nav.open(RoutineAddRoute(beside = it)) },
             onFirstWeeks = { nav.open(FirstWeeksRoute) },
             onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },

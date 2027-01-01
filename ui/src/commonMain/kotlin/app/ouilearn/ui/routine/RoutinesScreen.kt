@@ -229,7 +229,7 @@ private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: Rout
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             inUse.withIndex().chunked(most).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                    row.forEach { (at, one) -> OneInUse(one, at, titles, vm, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
+                    row.forEach { (at, one) -> OneInUse(one, routineName(one, inUse), at, titles, vm, Modifier.weight(1f).fillMaxHeight(), { onOpen(one.beside) }) { onRename(one) } }
                     if (inUse.size > most) repeat(most - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
@@ -239,7 +239,7 @@ private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: Rout
         Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
             inUse.forEachIndexed { at, one ->
                 if (at > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l), color = scheme.onPrimaryContainer.copy(alpha = LINE_ON_BLUE))
-                NameInUse(one, at, vm, Modifier.clickable(role = Role.Button) { onOpen(one.beside) }) { onRename(one) }
+                NameInUse(one, routineName(one, inUse), at, vm, Modifier.clickable(role = Role.Button) { onOpen(one.beside) }) { onRename(one) }
             }
         }
     }
@@ -248,19 +248,18 @@ private fun SeveralInUse(s: Settings, titles: Map<RoutineStep, String>, vm: Rout
 
 /** One of several routines in use with its steps, as a panel. A press opens it. */
 @Composable
-private fun OneInUse(routine: Routine, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
+private fun OneInUse(routine: Routine, name: String, at: Int, titles: Map<RoutineStep, String>, vm: RoutineViewModel, modifier: Modifier, onOpen: () -> Unit, onRename: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Card(onOpen, modifier.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer), border = panelOutline()) {
-        NameInUse(routine, at, vm, onRename = onRename)
+        NameInUse(routine, name, at, vm, onRename = onRename)
         if (routine.items.isNotEmpty()) FirstSteps(routine, titles, STEPS_IN_USE, LocalContentColor.current, LocalContentColor.current, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l))
     }
 }
 
-/** The name of a routine in use, the one [at] this place among them, with its week, its number of steps, and the menu that puts it first, pauses, or renames it. */
+/** The [name] of a routine in use, the one [at] this place among them, with its week, its number of steps, and the menu that puts it first, pauses, or renames it. */
 @Composable
-private fun NameInUse(routine: Routine, at: Int, vm: RoutineViewModel, modifier: Modifier = Modifier, onRename: () -> Unit) {
+private fun NameInUse(routine: Routine, name: String, at: Int, vm: RoutineViewModel, modifier: Modifier = Modifier, onRename: () -> Unit) {
     val notes = LocalOpenNotes.current
-    val name = routine.name?.let { fr(it) } ?: stringResource(Res.string.routine_title)
     Row(modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, style = MaterialTheme.typography.titleLarge)

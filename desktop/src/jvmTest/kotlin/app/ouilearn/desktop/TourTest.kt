@@ -17,15 +17,20 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
+import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.tutorial.TutorialDialog
 import java.io.File
 import kotlin.test.Test
@@ -168,6 +173,29 @@ class TourTest {
             mainClock.autoAdvance = true
             onNode(hasText("Next")).performClick()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("2 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** On a phone on its side the longest text left no room for the buttons under it. */
+    @Test
+    fun theButtonsShowInALowWindow() {
+        val tab = Rect(0f, 20f, 200f, 76f)
+        for (beside in listOf(false, true)) {
+            runDesktopComposeUiTest(width = 915, height = 412) {
+                setContent {
+                    OuiLearnTheme(Settings()) {
+                        CompositionLocalProvider(LocalWideLayout provides true) { TutorialDialog(onDone = {}, tabAt = { tab.takeIf { beside } }) }
+                    }
+                }
+                repeat(TOUR - 1) { page ->
+                    waitForIdle()
+                    val next = onNode(hasText("Next")).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+                    assertTrue(next.height >= 48f && next.bottom <= 412f - 16f, "page ${page + 1}, beside its tab: $beside, $next")
+                    val top = onNode(hasText("${page + 1} of $TOUR")).fetchSemanticsNode().boundsInRoot.top
+                    assertTrue(top >= 16f, "page ${page + 1}, beside its tab: $beside, $top")
+                    onNode(hasText("Next")).performClick()
+                }
+            }
         }
     }
 

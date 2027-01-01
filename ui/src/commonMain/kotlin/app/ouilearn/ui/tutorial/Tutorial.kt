@@ -323,7 +323,13 @@ fun TutorialDialog(
                         )
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
-                    ChangingContent(page, label = "tour", change = { sideStep(targetState > initialState, speed) }) { p ->
+                    // In a low window the text gives way and scrolls, so the buttons under it always show.
+                    ChangingContent(
+                        page,
+                        label = "tour",
+                        change = { sideStep(targetState > initialState, speed) },
+                        modifier = Modifier.weight(1f, fill = false),
+                    ) { p ->
                         val scroll = rememberScrollState()
                         app.ouilearn.ui.components.ScrollCueBox(
                             state = scroll,
@@ -394,7 +400,7 @@ fun TutorialDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 16.dp, end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
+                        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     // Room for the longest page, with the top of the tab it is about still in sight.
@@ -454,6 +460,7 @@ private fun BesideTab(
             Modifier
                 .offset { IntOffset(cardX.roundToInt().coerceIn(0, (width - cardWidth).coerceAtLeast(0)), cardY.roundToInt()) }
                 .width(SIDE_CARD_WIDTH)
+                .heightIn(max = with(density) { (height - 2 * margin).coerceAtLeast(0f).toDp() })
                 .onSizeChanged { cardHeight = it.height },
         )
         Canvas(Modifier.fillMaxSize()) {

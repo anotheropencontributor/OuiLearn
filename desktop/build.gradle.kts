@@ -471,6 +471,10 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
     inputs.files(linuxPackageFiles)
     freeArgs.addAll(linuxResources.map { listOf("--resource-dir", it.asFile.path) })
 }
+// Windows' list of apps links to the project from OuiLearn, and apt and dnf name its page.
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat in listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi) }.configureEach {
+    freeArgs.addAll("--about-url", "https://github.com/anotheropencontributor/OuiLearn")
+}
 
 // On Linux, Java would let its heap grow to a quarter of the computer's memory before it cleans up, and the
 // system's allocator holds on to what Java and Skia free. These hand it back while the app rests, and
@@ -508,6 +512,8 @@ compose.desktop {
 
             linux {
                 packageName = "ouilearn"
+                // Debian wants an address here. This one takes no mail: faults are reported on the project's page.
+                debMaintainer = "308574512+anotheropencontributor@users.noreply.github.com"
                 iconFile.set(project.file("packaging/ouilearn.png"))
                 appCategory = "Education"
                 menuGroup = "Education"

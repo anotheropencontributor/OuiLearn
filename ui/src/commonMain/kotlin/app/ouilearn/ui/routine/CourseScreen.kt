@@ -154,12 +154,14 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
     val courses by vm.courses.collectAsStateWithLifecycle()
     val own by vm.own.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
-    val kept = courses?.firstOrNull { it.id == id }
+    // The weeks are saved first and the one in use after them. In between, the page would offer to use that one.
+    val saving = remember { mutableStateOf(false) }
+    val kept = heldWhile(saving.value, courses?.firstOrNull { it.id == id })
     var moving by remember { mutableStateOf(false) }
     BackWhenGone(courses != null && kept == null, onBack)
     ComeInWith(ready = kept != null && own != null && today != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val s = own
+        val s = heldWhile(saving.value, own)
         val day = today?.today
         if (kept == null || s == null || day == null) {
             PageScaffold(topBar = { BackBar("", onBack) }) {}
@@ -177,7 +179,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             return@BoxWithConstraints
         }
         if (!isWide()) {
-            PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, moving) { moving = it } }
+            PageColumn(ReadableWidth) { WeeksPage(kept, standing, s, courses.orEmpty(), day, vm, onBack, open, naming, saving, moving) { moving = it } }
             return@BoxWithConstraints
         }
         val weekVm = routineViewModel(of)
@@ -188,7 +190,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
             return@BoxWithConstraints
         }
         ClosesSide(open = step != null) { at.key = null }
-        val changes = weekChanges(kept, vm, onMoved = { numbers -> at.number = numbers[week.number] }, onAdded = {
+        val changes = weekChanges(kept, vm, saving, onMoved = { numbers -> at.number = numbers[week.number] }, onAdded = {
             at.number = it
             at.key = null
         }, onRemoved = { number ->
@@ -281,10 +283,10 @@ internal fun BackWhenGone(vm: RoutineViewModel, week: WeekOf, onBack: () -> Unit
 @Composable
 private fun WeeksPage(
     kept: KeptCourse, at: CourseStanding, s: Settings, courses: List<KeptCourse>, today: Long, vm: RoutineViewModel, onBack: () -> Unit, open: CourseLinks, naming: Naming,
-    moving: Boolean, onMoving: (Boolean) -> Unit,
+    saving: MutableState<Boolean>, moving: Boolean, onMoving: (Boolean) -> Unit,
 ) {
-    val stays = weekChanges(kept, vm)
-    val changes = weekChanges(kept, vm, onAdded = open.week)
+    val stays = weekChanges(kept, vm, saving)
+    val changes = weekChanges(kept, vm, saving, onAdded = open.week)
     EndsMoving(moving) { onMoving(false) }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_screen_title), onBack) { CourseActions(kept, null, vm, naming, open.share) } }) { padding ->
         val scroll = rememberScrollState()
@@ -374,13 +376,21 @@ private fun EndsMoving(moving: Boolean, onEnd: () -> Unit) {
     BackHandler(enabled = moving && resumed, onBack = onEnd)
 }
 
-/** The changes to the weeks of [kept], each saved at once. A page that shows one of them follows with [onMoved], [onAdded], and [onRemoved]. */
+/** The changes to the weeks of [kept], each saved at once. A page that shows one of them follows with [onMoved], [onAdded], and [onRemoved], and [saving] is true until a move is saved. */
 @Composable
-private fun weekChanges(kept: KeptCourse, vm: RoutineViewModel, onMoved: (Map<Int, Int>) -> Unit = {}, onAdded: (Int) -> Unit = {}, onRemoved: (Int) -> Unit = {}): WeekChanges {
+private fun weekChanges(kept: KeptCourse, vm: RoutineViewModel, saving: MutableState<Boolean>? = null, onMoved: (Map<Int, Int>) -> Unit = {}, onAdded: (Int) -> Unit = {}, onRemoved: (Int) -> Unit = {}): WeekChanges {
     val notes = LocalOpenNotes.current
     val scope = rememberCoroutineScope()
     return WeekChanges(
-        move = { number, by -> vm.moveWeek(kept.id, number, by, notes)?.also(onMoved) != null },
+        move = { number, by ->
+            saving?.value = true
+            val numbers = try {
+                vm.moveWeek(kept.id, number, by, notes)
+            } finally {
+                saving?.value = false
+            }
+            numbers?.also(onMoved) != null
+        },
         add = { after, copy -> scope.launch { vm.addWeek(kept.id, after, copy, notes)?.let(onAdded) } },
         remove = { number -> scope.launch { if (vm.removeWeek(kept.id, number, notes)) onRemoved(number) } },
     )

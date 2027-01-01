@@ -344,7 +344,11 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
             val before = data.settings.current()
             data.courses.rearrange(id, change)?.also { notes?.say(said(before), it.undo) }?.weeks
         }.await() ?: return null
-        withTimeoutOrNull(1_000) { courses.first { all -> all?.firstOrNull { it.id == id }?.course == done.course } }
+        withTimeoutOrNull(1_000) {
+            courses.first { all -> all?.firstOrNull { it.id == id }?.course == done.course }
+            val saved = data.settings.current().routinesInUse
+            own.first { it?.routinesInUse == saved }
+        }
         return done
     }
 

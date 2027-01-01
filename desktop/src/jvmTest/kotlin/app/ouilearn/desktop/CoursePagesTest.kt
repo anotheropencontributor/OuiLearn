@@ -55,6 +55,7 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -575,6 +576,41 @@ class CoursePagesTest {
             waitFor("Describe your day")
             click("Undo")
             waitFor { app.abouts == listOf("The past", "Daily life", "A week off") }
+        }
+    }
+
+    /** The weeks are saved before the one in use, and the page doesn't offer to use that one in between. */
+    @Test
+    fun theWeekInUseStaysInUseWhileItMoves() = withApp { app ->
+        keep(app, 1)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            waitFor("Week 2: The past")
+            click("Week 1: Daily life")
+            waitFor("Week 1 is in use.")
+            click("Edit")
+            fun moveEarlier(row: String, until: () -> Boolean) {
+                click(row)
+                val button = hasText("Move week 2 earlier") and hasClickAction()
+                waitFor { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+                inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                // Every frame, as it was only there for a moment.
+                mainClock.autoAdvance = false
+                val end = System.nanoTime() + 30_000_000_000L
+                do {
+                    mainClock.advanceTimeByFrame()
+                    assertFalse(texts().any { it.startsWith("Use week") }, "${texts()}")
+                } while (!until() && System.nanoTime() < end)
+                assertTrue(until())
+                mainClock.autoAdvance = true
+            }
+            repeat(3) {
+                moveEarlier("Week 2: The past") { app.settings.routine.week == 2 && shows("Week 2: Daily life") }
+                moveEarlier("Week 2: Daily life") { app.settings.routine.week == 1 && shows("Week 1: Daily life") }
+            }
         }
     }
 

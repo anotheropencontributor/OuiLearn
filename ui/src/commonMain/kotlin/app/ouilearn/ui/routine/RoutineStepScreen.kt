@@ -281,7 +281,7 @@ internal fun NewStepPage(item: RoutineItem, vm: RoutineViewModel, onChange: (Rou
 @Composable
 private fun stepPlace(name: String?, week: WeekOf?): String = when {
     week != null -> if (name != null) fr(stringResource(Res.string.routine_step_in_week, week.week, name)) else stringResource(Res.string.routine_step_in_week_unnamed, week.week)
-    name != null -> stringResource(Res.string.routine_step_in, name)
+    name != null -> fr(stringResource(Res.string.routine_step_in, name))
     else -> stringResource(Res.string.routine_step_in_unnamed)
 }
 

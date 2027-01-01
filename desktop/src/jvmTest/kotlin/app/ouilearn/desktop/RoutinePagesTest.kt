@@ -145,6 +145,26 @@ class RoutinePagesTest {
         }
     }
 
+    /** A name typed with a straight apostrophe looks the same on every page, and is kept as it was typed. */
+    @Test
+    fun aNameHasItsApostropheOnEveryPage() = withApp { app ->
+        val name = "L'autre club"
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(Routine(name = name, items = listOf(RoutineItem(RoutineKind.Mistakes, 1))))), onLaunchHandled = {}) }
+            waitFor("L’autre club")
+            click("Use this routine")
+            waitFor { runBlocking { app.container.settings.current() }.routine.name == name }
+            waitFor("L’autre club")
+            click("Common mistakes")
+            waitFor("A step in “L’autre club”")
+            click("Back")
+            click("Change")
+            waitFor("L’autre club")
+            waitFor("My routines")
+            assertTrue(!shows(name))
+        }
+    }
+
     @Test
     fun aStepPutBackPushesNoOtherOneOutOfAFullRoutine() = withApp { app ->
         val tenses = VerbTense.entries.take(Routine.MAX_ITEMS + 1).map { RoutineItem(RoutineKind.Conjugation, 10, it.name) }

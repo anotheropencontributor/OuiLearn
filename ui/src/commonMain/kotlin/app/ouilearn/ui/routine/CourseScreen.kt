@@ -342,7 +342,7 @@ private fun WithEdit(course: Course, moving: Boolean, onMoving: (Boolean) -> Uni
         end = { TextButton(onClick = { onMoving(!moving) }, shapes = pressShapes()) { Text(stringResource(if (moving) Res.string.action_done else Res.string.action_edit)) } },
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         under = 0.dp,
-        reach = 12.dp,
+        reach = Spacing.l,
         main = main,
     )
 }

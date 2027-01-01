@@ -487,14 +487,16 @@ private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
                     Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
                 }
             },
+            modifier = Modifier.padding(end = CHANGE_SIDE),
             gap = 0.dp,
+            reach = CHANGE_SIDE,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                val name = s.routine.name ?: stringResource(Res.string.routine_title)
+                val name = fr(s.routine.name ?: stringResource(Res.string.routine_title))
                 Text(if (several) stringResource(Res.string.routines_active) else name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 // The page is about the one in use, so only one that is turned off says so.
                 val line = listOfNotNull(
-                    if (several) fr(name) else null,
+                    if (several) name else null,
                     s.routine.week?.let { stringResource(Res.string.routine_week, it) },
                     if (s.routine.enabled) null else stringResource(Res.string.routine_off),
                     if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
@@ -504,6 +506,9 @@ private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
         }
     }
 }
+
+/** The room at each side of the word **Change**, which stands level with the words of the panel when it is under them. */
+private val CHANGE_SIDE = 12.dp
 
 /** The blue panel of the routine in use. */
 @Composable
@@ -547,7 +552,7 @@ private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, 
 
 @Composable
 private fun changeToText(saved: Routine): String =
-    saved.name?.let { stringResource(Res.string.routine_change_to, it) } ?: stringResource(Res.string.routine_change_to_unnamed)
+    saved.name?.let { stringResource(Res.string.routine_change_to, fr(it)) } ?: stringResource(Res.string.routine_change_to_unnamed)
 
 @Composable
 internal fun RenameDialog(

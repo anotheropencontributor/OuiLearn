@@ -494,7 +494,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
             }
         }
         ScrollsOverFoot(Modifier.padding(padding).fillPage(), foot = foot) {
-            Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+            Text(fr(plan.name ?: stringResource(Res.string.routine_share_unnamed)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             if (newer || stored != null) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
             Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                 plan.items.forEachIndexed { i, item ->

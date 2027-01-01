@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -296,7 +297,7 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
  */
 @Composable
 internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, several: Boolean = false, started: StartedWeek? = null, inUse: CourseWeek? = null, ended: Routine? = null, aside: String? = null, waiting: StartedWeek? = null, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
-    val name = if (several) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title)
+    val name = if (several) stringResource(Res.string.routines_active) else fr(routine.name ?: stringResource(Res.string.routine_title))
     val named = rememberStepTitles(routine)
     val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {
@@ -359,7 +360,7 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     val under = crowded(width)
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
-            Modifier.roomyHeight(60.dp, 68.dp, 76.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l)
+            Modifier.roomyHeight(60.dp, 68.dp, 76.dp).padding(start = Spacing.l, end = Spacing.l)
                 .padding(top = 6.dp, bottom = if (under) 10.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -421,7 +422,7 @@ private fun CardLine(text: String, about: String?, button: String, inset: Dp, on
 /** That a routine saved for later has begun, with the buttons to use the week it is in or to leave it. The routine in use stays until then. */
 @Composable
 private fun RoutineStarts(waiting: StartedWeek, inset: Dp, actions: RoutineActions) {
-    val name = waiting.kept.course.name ?: stringResource(Res.string.routines_unnamed)
+    val name = fr(waiting.kept.course.name ?: stringResource(Res.string.routines_unnamed))
     Column(Modifier.fillMaxWidth().padding(start = inset, end = Spacing.s, top = Spacing.xs, bottom = Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             CardIcon(Icons.Outlined.CalendarMonth)
@@ -496,7 +497,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                         Chevron()
                     }
                 } else if (step == first && started == null && !over && !large) {
-                    Row(row.padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    Row(row.padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         StepText(step, titles, Modifier.weight(1f).padding(vertical = Spacing.xs).semantics(mergeDescendants = true) {}, whose)
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
                     }
@@ -603,10 +604,11 @@ private fun WhoseLine(parts: List<String>, whose: Whose, asking: List<Int>, unde
     }
     val lines = said.ifEmpty { listOf(null) }.map { (parts + listOfNotNull(it)).joinToString(" · ") }
     if (lines.first().isEmpty()) return
+    val most = if (largeText()) 2 else 1
     // A screen reader says the names, also where they have no room.
     Layout(content = {
         (lines + if (under && parts.isNotEmpty() && said.isNotEmpty()) listOf(parts.joinToString(" · ")) + said else emptyList())
-            .forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            .forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = most, overflow = TextOverflow.Ellipsis) }
     }, modifier = Modifier.noWidthOfItsOwn().clearAndSetSemantics { text = AnnotatedString(lines.first()) }) { measurables, constraints ->
         fun List<Measurable>.fitting() = firstOrNull { it.maxIntrinsicWidth(constraints.maxHeight) <= constraints.maxWidth }
         val whole = measurables.take(lines.size)
@@ -676,6 +678,6 @@ private fun CardButton(label: String, onClick: () -> Unit, icon: ImageVector? = 
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(Spacing.s))
         }
-        Text(label, modifier = Modifier.clearAndSetSemantics { contentDescription = said })
+        Text(label, textAlign = TextAlign.Center, modifier = Modifier.clearAndSetSemantics { contentDescription = said })
     }
 }

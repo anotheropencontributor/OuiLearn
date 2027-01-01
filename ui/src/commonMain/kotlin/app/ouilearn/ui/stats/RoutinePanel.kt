@@ -55,6 +55,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.HeldPlace
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.shownAtFirst
@@ -126,7 +127,7 @@ internal fun RoutinePanel(
                 Box(within.padding(vertical = Spacing.s)) {
                     Beside(
                         main = {
-                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_active) else fr(routine.name ?: stringResource(Res.string.routine_title)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                         },
                     ) {
                         if (streak > 0) StreakLine(pluralStringResource(Res.plurals.celebrate_streak, streak, streak))

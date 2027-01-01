@@ -203,7 +203,7 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
 private fun InUseNow(routine: Routine) {
     InUsePanel {
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall)
+            Text(fr(routine.name ?: stringResource(Res.string.routine_title)), style = MaterialTheme.typography.headlineSmall)
             val steps = routine.items.size
             Text(
                 listOfNotNull(
@@ -507,7 +507,7 @@ private fun FirstSteps(plan: Routine, titles: Map<RoutineStep, String>, most: In
 }
 
 @Composable
-private fun PlanName(plan: Routine) = Text(listOfNotNull(plan.name ?: stringResource(Res.string.routines_unnamed), plan.week?.let { stringResource(Res.string.routine_week, it) }).joinToString(" · "), style = MaterialTheme.typography.titleMedium)
+private fun PlanName(plan: Routine) = Text(listOfNotNull(fr(plan.name ?: stringResource(Res.string.routines_unnamed)), plan.week?.let { stringResource(Res.string.routine_week, it) }).joinToString(" · "), style = MaterialTheme.typography.titleMedium)
 
 /** An arrow is centred where the dots of a menu are, so that both lists have the same edge. */
 @Composable

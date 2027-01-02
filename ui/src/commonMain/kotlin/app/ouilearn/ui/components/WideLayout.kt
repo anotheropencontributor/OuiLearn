@@ -153,7 +153,7 @@ fun PageScaffold(
     if (LocalPageWindow.current != null) return WindowScaffold(topBar, bottomBar, snackbarHost, content)
     val second = remember { SecondTap() }
     Scaffold(
-        modifier = modifier.leavesOutSecondTap(second),
+        modifier = modifier,
         topBar = {
             Box(Modifier.column(LocalBarColumn.current)) {
                 // A page can leave its bar out, and still has to start below the status bar.
@@ -170,7 +170,8 @@ fun PageScaffold(
         val density = LocalDensity.current.density
         SideEffect { scroll.density = density }
         val wide = LocalWideLayout.current
-        Box(Modifier.fillMaxSize().onGloballyPositioned { scroll.page = it }) {
+        // The bar stays as it is, and its Undo may be meant twice.
+        Box(Modifier.fillMaxSize().leavesOutSecondTap(second).onGloballyPositioned { scroll.page = it }) {
             if (wide) PageSides(scroll)
             // A page without a column of the scaffold's may centre one itself, and says where it is.
             val place = if (column.isSpecified) Modifier.onGloballyPositioned { scroll.column = it.boundsInParent() } else Modifier

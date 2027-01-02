@@ -16,6 +16,7 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
@@ -85,6 +86,31 @@ class DoubleTapTest : RoundTests() {
             assertTrue(sorted(1) && texts() != first, "${texts()}")
             onRoot().performTouchInput { click(at) }
             waitUntil(timeoutMillis = 30_000) { sorted(2) }
+        }
+    }
+
+    /** The bar stays as it is, so two quick taps on Undo take back two words. */
+    @Test
+    fun undoTakesQuickTaps() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        play({ TriageScreen(onClose = {}, onPickWords = {}) }, width = 412, height = 915) {
+            waitUntil(timeoutMillis = 60_000) { shows("Learn it") }
+            fun sorted(count: Int) = texts().any { it.startsWith("$count ") && "sorted" in it }
+            repeat(3) { before ->
+                waitForIdle()
+                press("Learn it")
+                waitUntil(timeoutMillis = 30_000) { sorted(before + 1) }
+            }
+            waitForIdle()
+            val undo = onNode(hasContentDescription("Undo") and hasClickAction())
+            mainClock.autoAdvance = false
+            undo.performTouchInput { click() }
+            waitUntil(timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); sorted(2) }
+            // The button is let go of a few frames after the word is back.
+            mainClock.advanceTimeBy(50)
+            undo.performTouchInput { click() }
+            mainClock.autoAdvance = true
+            waitUntil(timeoutMillis = 30_000) { sorted(1) }
         }
     }
 }

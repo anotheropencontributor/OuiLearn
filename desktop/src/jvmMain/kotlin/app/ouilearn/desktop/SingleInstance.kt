@@ -74,9 +74,10 @@ object SingleInstance {
 
     /**
      * Asks the copy that holds the lock to show its window, which may be hidden in the tray, and
-     * says whether it did within [waitMillis]. It opens [backup] too, if there is one.
+     * says whether it did within [waitMillis]. It opens [backup] too, if there is one. That copy may itself
+     * still be starting, and a backup is given longer then, since it would be forgotten.
      */
-    fun askToShow(folder: File, backup: String? = null, waitMillis: Long = 3_000): Boolean {
+    fun askToShow(folder: File, backup: String? = null, waitMillis: Long = if (backup == null) 3_000 else 10_000): Boolean {
         val request = showRequest(folder)
         // Moved into place whole, since the other copy can look at any moment.
         val written = File.createTempFile(".show", null, folder)

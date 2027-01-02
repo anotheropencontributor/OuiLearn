@@ -14,7 +14,6 @@ package app.ouilearn.ui.gender
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -103,6 +102,7 @@ import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.twoLineAnswer
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -506,7 +506,7 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
                     answered = picked != null,
                     right = right,
                     wrong = wrong,
-                    contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
+                    contentPadding = twoLineAnswer(CHOICE_PADDING),
                     modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right),
                 ) {
                     // The tick or the cross takes the key's place, which does nothing once answered.

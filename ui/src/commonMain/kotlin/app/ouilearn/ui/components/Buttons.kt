@@ -162,6 +162,9 @@ fun AnswerButton(
     )
 }
 
+/** The margins of an answer in French with a smaller line under it. Its large letters have more room over them than the small ones have under them. */
+fun twoLineAnswer(sides: Dp) = PaddingValues(start = sides, top = 5.dp, end = sides, bottom = 11.dp)
+
 /** The thick outline of an answer with **Higher contrast** on. */
 private val ANSWER_OUTLINE = 3.dp
 

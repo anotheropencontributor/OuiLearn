@@ -665,7 +665,7 @@ private fun WordChoices(question: SmallWordQuestion.Gap, picked: String?, onPick
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 // The tick or the cross takes the key's place, which does nothing once answered.
-                                if (right || wrong) SmallMark(right) else if (picked == null) ChoiceKeyHint(index)
+                                if (right || wrong) SmallMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.offset(y = 3.dp))
                                 Text(if (word == SmallWordQuestion.NO_WORD) AnnotatedString(labels[index]) else saidInFrench(labels[index]), style = style.copy(lineHeight = style.fontSize * 1.1f), softWrap = false)
                             }
                         }

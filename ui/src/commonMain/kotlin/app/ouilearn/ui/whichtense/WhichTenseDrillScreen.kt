@@ -15,7 +15,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -123,6 +122,7 @@ import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.components.twoLineAnswer
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -625,7 +625,7 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
                 answered = answered,
                 right = answered && at == right,
                 wrong = at == wrong,
-                contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
+                contentPadding = twoLineAnswer(CHOICE_PADDING),
                 shape = MaterialTheme.shapes.medium,
                 modifier = modifier.heightIn(min = 60.dp).then(if (at == 0 && !answered) Modifier.arrowsStartHere() else Modifier).rightAnswer(answered && at == right),
             ) {

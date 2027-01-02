@@ -13,6 +13,7 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -58,7 +59,10 @@ fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, w
         EvenRows(modifier) { letters.forEach { AccentKey(it, onInsert) } }
     } else {
         val row = rememberLazyListState()
-        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) { items(letters) { AccentKey(it, onInsert) } }
+        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) {
+            // As wide as the room to touch, so that the first key starts where the field above it does.
+            items(letters) { AccentKey(it, onInsert, Modifier.widthIn(min = TOUCH_SIZE)) }
+        }
     }
 }
 
@@ -73,11 +77,13 @@ private fun EvenRows(modifier: Modifier, keys: @Composable () -> Unit) {
         val fit = if (room.hasBoundedWidth) ((room.maxWidth + gap) / (least + gap)).coerceIn(1, measurables.size) else measurables.size
         val rows = (measurables.size + fit - 1) / fit
         val inRow = (measurables.size + rows - 1) / rows
-        val width = if (room.hasBoundedWidth) minOf((room.maxWidth - gap * (inRow - 1)) / inRow, KEY_WIDEST.roundToPx()).coerceAtLeast(1) else least
-        val placed = measurables.map { it.measure(Constraints.fixedWidth(width)) }
+        // Each key starts at its share of the row. Keys of one rounded width would leave the row short of the field's end.
+        val row = if (room.hasBoundedWidth) minOf(room.maxWidth, (KEY_WIDEST.roundToPx() + gap) * inRow - gap).coerceAtLeast(inRow) else (least + gap) * inRow - gap
+        fun start(column: Int) = (row + gap) * column / inRow
+        val placed = measurables.mapIndexed { i, key -> key.measure(Constraints.fixedWidth((start(i % inRow + 1) - gap - start(i % inRow)).coerceAtLeast(1))) }
         val height = placed.maxOf { it.height }
-        layout(room.constrainWidth((width + gap) * inRow - gap), room.constrainHeight(height * rows)) {
-            placed.forEachIndexed { i, key -> key.placeRelative(i % inRow * (width + gap), i / inRow * height) }
+        layout(room.constrainWidth(row), room.constrainHeight(height * rows)) {
+            placed.forEachIndexed { i, key -> key.placeRelative(start(i % inRow), i / inRow * height) }
         }
     }
 }
@@ -99,4 +105,4 @@ internal fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(c
 private val END_FADE = 24.dp
 
 @Composable
-private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, modifier = Modifier.chipHeight(), label = { Text(accent, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) })
+private fun AccentKey(accent: String, onInsert: (String) -> Unit, modifier: Modifier = Modifier) = SuggestionChip(onClick = { onInsert(accent) }, modifier = modifier.chipHeight(), label = { Text(accent, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) })

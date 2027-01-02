@@ -571,7 +571,8 @@ private const val HEADWORD_LETTERS = 20
  * its [tags] and the mark of [LocalAside] over it, and under it the word or sentence, large, which [content] draws in the style it
  * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A word taken in
  * at a [glance] is larger where it has half of a folded page to itself, and what isn't is no larger than a
- * sentence. A sentence with a gap gives [filled], the same with its answer, so that both have their lines broken alike.
+ * sentence. A sentence with a gap gives [filled], the same with its answer, and [asked] stays the one with the gap once it is
+ * answered. Both then have the same size and lines, and what is under them stays where it is.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -610,9 +611,9 @@ fun Ask(
         if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val full = if (larger) usual.largerInHalf(asked, maxWidth) else usual
-            val style = full.keepingWhole(asked, maxWidth)
+            val style = full.keepingWhole(if (filled == asked) asked else "$asked $filled", maxWidth)
             if (onListen != null) WordAndSpeaker(asked, style, onListen, gap) { content(style) }
-            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled))) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled), other = filled)) { content(style) }
         }
         under?.invoke(this)
     }

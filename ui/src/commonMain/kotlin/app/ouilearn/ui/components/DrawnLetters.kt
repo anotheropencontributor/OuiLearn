@@ -32,29 +32,35 @@ import kotlin.math.roundToInt
  * large text has a lot of empty height of its own, and how much depends on its letters: « voix » has none that
  * hang below the line, and « grasse » has one. [text] and [style] are what the text draws. It may draw a longer
  * text, such as a sentence whose blank is filled in: where its last line stands is taken from what is drawn.
- * With [balanced], its lines are about as long as each other too ([balancedLines]).
+ * With [balanced], its lines are about as long as each other too ([balancedLines]). Where the text will turn into
+ * [other], both get the same width and height, so that nothing under it moves then.
  */
 @Composable
-internal fun Modifier.asTallAsLetters(text: String, style: TextStyle, balanced: Boolean = false): Modifier {
+internal fun Modifier.asTallAsLetters(text: String, style: TextStyle, balanced: Boolean = false, other: String = text): Modifier {
     val measurer = rememberTextMeasurer()
     return layout { measurable, constraints ->
-        val filled = measurer.measure(text, style, constraints = Constraints(maxWidth = constraints.maxWidth))
-        val width = if (balanced && filled.lineCount > 1 && !keepsItsLines(text)) {
-            val longestWord = maxOf(ceil(filled.multiParagraph.minIntrinsicWidth).toInt(), measurable.minIntrinsicWidth(Constraints.Infinity))
+        val texts = setOf(text, other)
+        fun within(width: Int) = texts.map { measurer.measure(it, style, constraints = Constraints(maxWidth = width)) }
+        val full = within(constraints.maxWidth)
+        val most = full.maxOf { it.lineCount }
+        val width = if (balanced && most > 1 && !keepsItsLines(text)) {
+            val longestWord = maxOf(full.maxOf { ceil(it.multiParagraph.minIntrinsicWidth).toInt() }, measurable.minIntrinsicWidth(Constraints.Infinity))
             // By the count of lines, since their letters may take more or less height where they break elsewhere.
             narrowest(constraints.maxWidth, longestWord) {
-                measurer.measure(text, style, constraints = Constraints(maxWidth = it)).lineCount <= filled.lineCount
+                within(it).all { lines -> lines.lineCount <= most }
             }
         } else {
             constraints.maxWidth
         }
         val drawn = measurable.measure(constraints.copy(minWidth = minOf(constraints.minWidth, width), maxWidth = width))
-        val lines = if (width == constraints.maxWidth) filled else measurer.measure(text, style, constraints = Constraints(maxWidth = width))
-        val top = lines.lettersTop()
+        val laid = if (width == constraints.maxWidth) full else within(width)
+        val top = laid.first().lettersTop()
+        val lowest = laid.maxBy { it.lastBaseline }
         val last = drawn[LastBaseline]
-        val further = if (last == AlignmentLine.Unspecified) 0 else last - lines.lastBaseline.roundToInt()
+        val further = if (last == AlignmentLine.Unspecified) 0 else last - lowest.lastBaseline.roundToInt()
+        val bottom = lowest.lettersBottom() + if (texts.size == 1) further else further.coerceAtLeast(0)
         val across = maxOf(drawn.width, constraints.minWidth)
-        layout(across, (lines.lettersBottom() + further - top).coerceAtLeast(0)) { drawn.place((across - drawn.width) / 2, -top) }
+        layout(across, (bottom - top).coerceAtLeast(0)) { drawn.place((across - drawn.width) / 2, -top) }
     }
 }
 

@@ -19,6 +19,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -63,6 +64,29 @@ class LessonRoundsTest : RoundTests() {
             onAnswered(place)
             press("Next")
             waitForIdle()
+        }
+    }
+
+    /** The sentence with its gap filled had another size or another line, and the count of right answers came in over it. */
+    @Test
+    fun theQuestionStaysWhereItIsOnceAnswered() {
+        // The filled sentence is short enough for a single word in the first, and a line longer than with its gap in the second.
+        for (id in listOf("a1-introduce", "a2-savoir-connaitre")) {
+            val lesson = lesson(id)
+            play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+                startLesson("Practise (${lesson.exercises.size} questions)")
+                waitForIdle()
+                lesson.exercises.takeWhile { it.type == ExerciseType.Gap }.forEachIndexed { at, exercise ->
+                    fun top() = onNodeWithText(plain(exercise.en)).fetchSemanticsNode().positionInRoot.y
+                    val before = top()
+                    answer(exercise, right = true)
+                    waitForIdle()
+                    assertEquals(before, top(), exercise.fr)
+                    assertEquals(at > 0, shows("${at + 1} in a row"), "${texts()}")
+                    press("Next")
+                    waitForIdle()
+                }
+            }
         }
     }
 

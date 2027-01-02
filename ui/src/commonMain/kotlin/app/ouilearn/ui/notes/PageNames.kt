@@ -67,6 +67,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
@@ -133,7 +134,7 @@ fun rememberPageNames(pages: List<NotePage>): List<PageName>? {
 @Composable
 fun rememberPageName(page: NotePage?): PageName? = rememberPageNames(listOfNotNull(page))?.firstOrNull { it.page == page }
 
-private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean): PageName? = when (page.kind) {
+internal suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean): PageName? = when (page.kind) {
     NoteLinkKind.Lesson -> data.content.lessons().lessons.firstOrNull { it.id == page.id }?.let {
         PageName(page, it.title(french), false, Icons.Outlined.School, Res.string.lesson_kind, LessonRoute(it.id, lookedAt = true), it.level, data.content.grammarPoints().of(it.id)?.name(french)?.replaceFirstChar(Char::lowercase))
     }
@@ -185,8 +186,7 @@ private const val TITLE_LENGTH = 60
 /** The notes that belong to [page], the last changed first, at the end of what it shows; nothing without any. */
 @Composable
 fun NotesOnPage(page: NotePage, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
-    val data = appContainer()
-    val notes by produceState(emptyList<FreeNoteEntity>(), page) { data.deck.notes.observeOn(page).collect { value = it } }
+    val notes = keptWithPage("notes:${page.kind}:${page.id}", emptyList()) { it.deck.notes.observeOn(page) }
     if (notes.isEmpty()) return
     Column(modifier) {
         GroupHeading(stringResource(Res.string.notes_on_page))

@@ -48,6 +48,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.db.Direction
@@ -295,26 +296,38 @@ class LinkedPagesTest {
 
     /** A word's page, read down to its end, stands there again after one of its links. « une place » has much at its end that other files say. */
     @Test
-    fun aWordsPageKeepsItsPlaceUnderALink() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
-        runDesktopComposeUiTest(width = 412, height = 915) {
-            setContent { Screens(app, launch = Launch.LookUp("place"), onLaunchHandled = {}) }
-            val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
-            fun place() = onAllNodes(page).onLast().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
-            click("place")
-            waitFor("Topics")
-            waitForIdle()
-            onAllNodes(page).onLast().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }
-            waitForIdle()
-            val left = place()
-            assertTrue(left > 0)
-            onAllNodes(button("siège")).onLast().performSemanticsAction(SemanticsActions.OnClick)
-            waitUntil("the other page", timeoutMillis = 30_000) { onAllNodes(hasText("un siège")).fetchSemanticsNodes().isNotEmpty() }
-            click("Back")
-            waitFor("Topics")
-            waitForIdle()
-            assertEquals(left, place())
-        }
+    fun aWordsPageKeepsItsPlaceUnderALink() = keepsItsPlace("place", at = "Topics", link = "siège", then = "un siège")
+
+    /** So does the page of a grammar word, which ends with the notes written beside it. */
+    @Test
+    fun aGrammarWordsPageKeepsItsPlaceUnderANote() = keepsItsPlace("depuis", at = NOTE, link = NOTE, then = "More options", height = 560) { app ->
+        repeat(3) { app.container.deck.notes.add(if (it == 0) NOTE else "Another note $it", "Since, or for a time that goes on.", links = listOf(NoteLinkKind.GrammarWord to "depuis")) }
     }
+
+    /** Opens the page of [word], which ends with [at], goes to its end, follows [link] to a page with [then] on it, and comes back. */
+    private fun keepsItsPlace(word: String, at: String, link: String, then: String, height: Int = 915, before: suspend (DesktopApp) -> Unit = {}) =
+        withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+            runBlocking { before(app) }
+            runDesktopComposeUiTest(width = 412, height = height) {
+                setContent { Screens(app, launch = Launch.LookUp(word), onLaunchHandled = {}) }
+                val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
+                fun place() = onAllNodes(page).onLast().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+                click(word)
+                waitFor(at)
+                waitForIdle()
+                onAllNodes(page).onLast().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }
+                waitForIdle()
+                val left = place()
+                assertTrue(left > 0)
+                onAllNodes(hasText(link) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick)
+                waitUntil("the other page", timeoutMillis = 30_000) { onAllNodes(hasText(then) or hasContentDescription(then)).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                click("Back")
+                waitFor(at)
+                waitForIdle()
+                assertEquals(left, place())
+            }
+        }
 
     /** The other words of a card open once it is answered. What was typed, its verdict, and the place on the page wait. */
     @Test
@@ -523,6 +536,8 @@ class LinkedPagesTest {
 
     private companion object {
         const val LEAVE = "Back to where you started"
+
+        const val NOTE = "How long it has been"
 
         /** One of the grades a session offers once the answer shows. */
         const val GRADE = "Again, comes back in 1 minute"

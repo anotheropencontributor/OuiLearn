@@ -32,8 +32,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -61,9 +59,11 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.chipHeight
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.timeOfDay
@@ -83,6 +83,7 @@ import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.map
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -169,16 +170,18 @@ private class About(val pages: List<PageName>, val words: List<Pair<String, Stri
 
 @Composable
 private fun rememberAboutNote(id: String, except: NotePage?): About {
-    val data = appContainer()
-    val pages by produceState(emptyList<NotePage>(), id) { data.deck.notes.observePages(id).collect { value = it } }
-    val words by produceState(emptyList<Pair<String, String>>(), id) {
-        data.deck.notes.observeWords(id).collect { ids ->
+    val french = frenchUi()
+    val pages = keptWithPage("note-pages:$id:$french", emptyList()) { data ->
+        data.deck.notes.observePages(id).map { pages -> pages.mapNotNull { nameOf(it, data, french) } }
+    }
+    val words = keptWithPage("note-words:$id", emptyList()) { data ->
+        data.deck.notes.observeWords(id).map { ids ->
             val entries = data.deck.getAll(ids)
             // A card of the learner's own can have been deleted since.
-            value = ids.mapNotNull { word -> entries[word]?.let { word to (Articles.withArticle(it) ?: it.shownTerm()) } }
+            ids.mapNotNull { word -> entries[word]?.let { word to (Articles.withArticle(it) ?: it.shownTerm()) } }
         }
     }
-    val names = rememberPageNames(pages - setOfNotNull(except)).orEmpty()
+    val names = pages.filter { it.page != except }
     return remember(names, words) { About(names, words) }
 }
 

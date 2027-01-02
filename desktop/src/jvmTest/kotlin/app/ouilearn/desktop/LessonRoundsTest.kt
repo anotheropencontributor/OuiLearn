@@ -14,10 +14,12 @@ package app.ouilearn.desktop
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -61,6 +63,45 @@ class LessonRoundsTest : RoundTests() {
             onAnswered(place)
             press("Next")
             waitForIdle()
+        }
+    }
+
+    /** Going back to read something again used to throw the answers away. */
+    @Test
+    fun aRoundThatIsLeftForTheLessonGoesOn() {
+        val lesson = lesson(tenseLesson)
+        val count = lesson.exercises.size
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            val close = hasContentDescription("Close") and hasClickAction()
+            startLesson("Practise ($count questions)")
+            waitForIdle()
+            // Nothing is answered yet, so there is nothing to go on with.
+            onNode(close).performClick()
+            waitForIdle()
+            assertFalse(texts().any { it.startsWith("Continue from") }, "${texts()}")
+            startLesson("Practise ($count questions)")
+            waitForIdle()
+            answer(lesson.exercises[0], right = true)
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            answer(lesson.exercises[1], right = true)
+            waitForIdle()
+            // The second question is answered, so it goes on with the third.
+            onNode(close).performClick()
+            waitForIdle()
+            leaveAndComeBack(closed = true)
+            scrollPastTheWords(hasText("Practise ($count questions)"))
+            press("Continue from question 3")
+            waitForIdle()
+            assertTrue(shows("3 of $count"), "${texts()}")
+            lesson.exercises.drop(2).forEach {
+                answer(it, right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(shows("$count out of $count"), "${texts()}")
         }
     }
 

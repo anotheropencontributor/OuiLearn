@@ -2129,6 +2129,7 @@
     <string name="pick_hide">Don’t show again</string>
     <string name="pick_empty">Nothing left to sort below your level.</string>
     <string name="pick_none_found">No word matches.</string>
+    <string name="lesson_resume">Continue from question %1$d</string>
     <plurals name="lesson_start">
         <item quantity="one">Practise (%1$d question)</item>
         <item quantity="other">Practise (%1$d questions)</item>

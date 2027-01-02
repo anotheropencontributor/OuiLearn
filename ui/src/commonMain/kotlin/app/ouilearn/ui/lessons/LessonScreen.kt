@@ -216,6 +216,7 @@ import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_play_conversation
 import app.ouilearn.ui.res.lesson_review
 import app.ouilearn.ui.res.lesson_show_english
+import app.ouilearn.ui.res.lesson_resume
 import app.ouilearn.ui.res.lesson_start
 import app.ouilearn.ui.res.lesson_start_next
 import app.ouilearn.ui.res.lesson_step_more
@@ -307,6 +308,12 @@ private fun LessonPage(
         leave {
             onStarted()
             vm.start(more)
+        }
+    }
+    val resume = {
+        leave {
+            onStarted()
+            vm.resume()
         }
     }
     // From the end page the lesson opens at its top, and not at the button that started the questions.
@@ -405,7 +412,7 @@ private fun LessonPage(
             when (ui.stage) {
                 LessonStage.Learn -> key(rereads) {
                     LearnPage(
-                        lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,
+                        lesson, ui, french, beside, vm::speak, onStart = start, onResume = resume, onLearnWords = vm::learnWords,
                         marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                         onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
                     )
@@ -438,6 +445,7 @@ private fun LearnPage(
     beside: Boolean,
     onSpeak: (String) -> Unit,
     onStart: (Boolean) -> Unit,
+    onResume: () -> Unit,
     onLearnWords: () -> Unit,
     marks: WordMarks?,
     onWord: (MarkWord) -> Unit,
@@ -581,20 +589,21 @@ private fun LearnPage(
                     item(key = "start") {
                         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             val count = lesson.exercises.size
+                            val anew = pluralStringResource(Res.plurals.lesson_start, count, count)
                             Button(
-                                onClick = { onStart(false) },
+                                onClick = { if (ui.waits) onResume() else onStart(false) },
                                 shapes = pressShapes(),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                             ) {
-                                Text(pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
+                                Text(if (ui.waits) stringResource(Res.string.lesson_resume, ui.round.index + 1) else anew, textAlign = TextAlign.Center)
                             }
-                            if (ui.record != null) {
+                            if (ui.record != null || ui.waits) {
                                 OutlinedButton(
-                                    onClick = { onStart(true) },
+                                    onClick = { onStart(ui.record != null) },
                                     shapes = pressShapes(),
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                                 ) {
-                                    Text(stringResource(Res.string.lesson_more))
+                                    Text(if (ui.record != null) stringResource(Res.string.lesson_more) else anew, textAlign = TextAlign.Center)
                                 }
                             }
                         }
@@ -612,7 +621,7 @@ private fun LearnPage(
                 item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Lesson, lesson.id), onOpenNote, Modifier.padding(top = 8.dp)) }
             }
         }
-        Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
+        Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onResume, onLearnWords) }
     }
 }
 
@@ -693,14 +702,15 @@ private fun LessonOverview(
     parts: List<LessonPart>,
     list: androidx.compose.foundation.lazy.LazyListState,
     onStart: (Boolean) -> Unit,
+    onResume: () -> Unit,
     onLearnWords: () -> Unit,
 ) {
     OverviewGroup {
         LessonHead(lesson, ui, french)
         if (lesson.exercises.isNotEmpty()) {
             val count = lesson.exercises.size
-            Button(onClick = { onStart(false) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
+            Button(onClick = { if (ui.waits) onResume() else onStart(false) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(if (ui.waits) stringResource(Res.string.lesson_resume, ui.round.index + 1) else pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
             }
         }
     }

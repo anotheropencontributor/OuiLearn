@@ -1,6 +1,6 @@
-The exercises on verbs, expressions, and common mistakes now read the right answer aloud once you have answered.
+The exercises on verbs, expressions, and common mistakes now read the right answer aloud, and typed answers are marked more fairly.
 
-More changes can be undone, such as a goal or a reminder you remove. With several routines, a new step says which one it goes to.
+More changes can be undone. With several routines, a new step says which one it goes to.
 
 Animations run more smoothly, and pages fit better with large text and on tablets.
 

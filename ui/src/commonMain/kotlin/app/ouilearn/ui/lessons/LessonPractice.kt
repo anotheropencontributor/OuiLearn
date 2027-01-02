@@ -174,7 +174,7 @@ internal fun ExerciseCard(
         result = r
         onAnswered(r != DrillResult.Wrong, given.ifBlank { null })
         haptics.answer(r != DrillResult.Wrong)
-        if (r != DrillResult.Wrong && settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
+        if (settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
     }
 
     /** Checks the sentence that the tiles make. */

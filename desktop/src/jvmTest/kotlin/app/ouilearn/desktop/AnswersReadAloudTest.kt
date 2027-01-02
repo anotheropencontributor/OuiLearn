@@ -28,6 +28,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.mistakes.Mistakes
@@ -36,6 +38,7 @@ import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Choosing
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.conjugation.ConjugationScreen
+import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.platform.AppServices
@@ -174,6 +177,21 @@ class AnswersReadAloudTest : RoundTests() {
     fun anExpression() {
         aPhrase(Autoplay.WhenShown)
         assertEquals(1, voice.said.size, "${voice.said}")
+    }
+
+    /** A miss is when it helps most to hear the right sentence. */
+    @Test
+    fun aQuestionOfALessonThatWasMissed() {
+        val lesson = runBlocking { container.content.lessons().lessons.first { it.level == Level.A1 && it.exercises.first().type == ExerciseType.Gap } }
+        val asked = lesson.exercises.first()
+        heard(page = { LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            startLesson("Practise (${lesson.exercises.size} questions)")
+            waitForIdle()
+            assertEquals(0, voice.said.size, "${voice.said}")
+            press(asked.choices.first { it != asked.answer })
+            waitFor("Next")
+            assertEquals(listOf(Speaker.speakable(asked.sentence)), voice.said)
+        }
     }
 
     @Test

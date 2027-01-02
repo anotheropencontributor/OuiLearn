@@ -145,6 +145,7 @@ class SmallWordsPagesTest : RoundTests() {
                 assertTrue(shows("$place of 11"), "${texts()}")
                 val question = asked()
                 assertEquals(place == 5, question.place == first.place)
+                assertEquals(place == 5, shows("Again"), "question $place")
                 press(question.answer.text)
                 waitForIdle()
                 assertTrue(shows("Right"), "${texts()}")

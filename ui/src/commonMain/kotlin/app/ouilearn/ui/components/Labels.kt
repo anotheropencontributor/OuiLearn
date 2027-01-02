@@ -36,6 +36,7 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.aside_easier
 import app.ouilearn.ui.res.aside_harder
+import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.gender_f
 import app.ouilearn.ui.res.gender_fpl
 import app.ouilearn.ui.res.gender_m
@@ -99,6 +100,10 @@ import app.ouilearn.ui.res.type_word
 import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.LocalAccents
 import org.jetbrains.compose.resources.stringResource
+
+/** Over a question that was missed in this round and is back. */
+@Composable
+fun AgainTag() = Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
 
 @Composable
 fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Modifier, icon: (@Composable () -> Unit)? = null) {

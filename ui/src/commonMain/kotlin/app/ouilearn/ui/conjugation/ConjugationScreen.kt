@@ -59,6 +59,7 @@ import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -122,7 +123,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_add_form
-import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_also_right
 import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_comes_back
@@ -461,7 +461,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, answered: Boolea
         tags = {
             Tag(tenseLabelWithHint(q.tense), MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             if (!asked.firstTry) {
-                Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+                AgainTag()
             }
         },
         under = if (q.answerInEnglish) null else {

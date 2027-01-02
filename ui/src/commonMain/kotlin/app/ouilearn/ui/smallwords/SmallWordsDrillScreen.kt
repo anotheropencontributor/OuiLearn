@@ -82,6 +82,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SmallWordsPractice
 import app.ouilearn.data.Trainer
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -554,6 +555,7 @@ private fun Question(
                 line = stringResource(Res.string.places_question),
                 asked = gap,
                 filled = fr(question.sentence),
+                tags = if (cameBack) { { AgainTag() } } else null,
                 under = { CentredLine(en(question.english), MaterialTheme.typography.bodyMedium) },
             ) { style ->
                 if (result != null) FrenchText(filledSentence(question, shown), style, answered = true)

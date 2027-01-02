@@ -89,6 +89,7 @@ class PracticeRoundsTest : RoundTests() {
                 // A noun with two genders is asked with one of its meanings, which can be spelled like the noun.
                 val question = genders.getValue(term).let { all -> all.firstOrNull { plain(it.meaning) in on - term } ?: all.first() }
                 val again = question.id in asked
+                assertEquals(again, shows("Again"), "question $place")
                 // The first, the second, and the last word of the round are missed, and one again when it is back.
                 val wrong = place in listOf(1, 2, 22) || (again && missed.first() == question.id)
                 val masculine = (question.gender == NounGender.Masculine) != wrong

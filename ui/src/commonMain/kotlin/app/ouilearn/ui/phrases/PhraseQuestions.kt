@@ -42,6 +42,7 @@ import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -65,7 +66,6 @@ import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
-import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.link_addition
@@ -211,7 +211,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
         tags = {
             if (LocalAside.current == null) Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             if (repeat) {
-                Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+                AgainTag()
             }
         },
         under = when {

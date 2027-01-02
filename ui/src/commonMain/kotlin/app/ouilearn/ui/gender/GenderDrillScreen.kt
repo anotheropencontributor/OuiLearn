@@ -60,6 +60,7 @@ import app.ouilearn.data.GenderPractice
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -585,6 +586,7 @@ private fun Question(
             Ask(
                 line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
                 asked = question.term,
+                tags = if (cameBack) { { AgainTag() } } else null,
                 under = if (question.asked.isBlank()) null else {
                     {
                         CentredLine(

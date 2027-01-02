@@ -70,6 +70,21 @@ class KeyboardWayTest {
         assertContains(focused(), "Le or la?")
     }
 
+    /** Its choices take the page's place without being a page of their own, and so does what a step of a routine is chosen from. */
+    @Test
+    fun goingBackFromTheChoicesReturnsToTheButtonThatOpenedThem() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        press(Key.Enter)
+        waitFor("Recommended for A1")
+        tabTo("Change")
+        press(Key.Enter)
+        waitUntil("the choices", timeoutMillis = 30_000) { !shows("Recommended for A1") }
+        press(Key.Tab)
+        escape()
+        waitUntilFocused("Change")
+    }
+
     @Test
     fun arrowsWalkAWordListAndEnterGoesIntoTheWord() = inApp(Launch.LookUp("faire")) {
         waitFor("Pick a word in the list to see it here.")

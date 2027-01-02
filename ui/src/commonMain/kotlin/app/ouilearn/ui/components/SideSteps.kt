@@ -17,7 +17,9 @@ import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
@@ -25,6 +27,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -39,15 +42,26 @@ internal val LocalStepLeaves = compositionLocalOf { false }
  * The [step] a page is at, such as its list and what is chosen from it. A later one comes in from the end
  * and an earlier one from the start, as between tabs. [content] draws a step from [now], and the one
  * that leaves keeps what it had: it takes no more presses, and Back is the new one's at once.
+ * With a keyboard, Back from a later step finds the button that opened it.
  */
 @Composable
 internal fun <T> SideSteps(step: Int, now: T, label: String, modifier: Modifier = Modifier, content: @Composable (step: Int, now: T) -> Unit) {
     val speed = LocalAnimationSpeed.current
+    val keys = LocalPageKeys.current
+    val manager = LocalFocusManager.current
+    val focus = remember(manager) { mutableMapOf<Int, KeptFocus>() }
     ChangingContent(step, label, change = { sideStep(targetState > initialState, speed) using windowHeight(speed) }, modifier.fillPage()) { shown ->
         val leaves = shown != step
         val lifecycle = rememberLifecycleOwner(if (leaves) Lifecycle.State.STARTED else Lifecycle.State.RESUMED)
         CompositionLocalProvider(LocalStepLeaves provides leaves, LocalLifecycleOwner provides lifecycle) {
-            Box(if (leaves) NoPresses else Modifier, propagateMinConstraints = true) { content(shown, heldWhile(leaves, now)) }
+            val kept = focus.getOrPut(shown) { KeptFocus(mutableStateOf(null)) { manager.clearFocus() } }
+            Box((if (leaves) NoPresses else Modifier).keepsFocus(kept), propagateMinConstraints = true) { content(shown, heldWhile(leaves, now)) }
+            // After the page in its place, so that the focus is kept before a field there takes it.
+            DisposableEffect(leaves) {
+                if (leaves && shown < step && keys?.byKeys == true) kept.keep()
+                onDispose {}
+            }
+            if (!leaves) FocusComesBack(kept)
         }
     }
 }

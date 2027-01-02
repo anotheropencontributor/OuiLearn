@@ -555,7 +555,7 @@ class RelatedPagesTest : RoundTests() {
     @Test
     fun aMissedWordLeadsToWhatIsOftenGotWrong() {
         // Known before, so that missing them is slipping and not meeting them.
-        val words = listOf("lx-rester-verb", "lx-savoir-verb", "lx-table-noun")
+        val words = listOf("supporter", "lx-savoir-verb", "lx-table-noun")
         runBlocking { words.forEach { container.study.setFlag(it, Flag.Shaky, container.settings.current()) } }
         play({ StudyScreen(topic = null, onClose = {}, onOpenEntry = {}, onOpenLink = { opened += it }, words = words.joinToString(",")) }) {
             repeat(40) {
@@ -570,11 +570,11 @@ class RelatedPagesTest : RoundTests() {
             waitFor("Easily mixed up")
             assertEquals(1, texts().count { it == "Easily mixed up" })
             assertEquals(1, texts().count { it == "A common mistake" })
-            for (link in listOf("connaître", "Rester = to stay")) {
+            for (link in listOf("connaître", "Supporter = to put up with")) {
                 onAllNodesWithText(link).onFirst().performScrollTo()
                 press(link)
             }
-            assertEquals(listOf(LinkKind.Word to "lx-connaitre-verb", LinkKind.Mistake to "rester"), opened.map { it.kind to it.id })
+            assertEquals(listOf(LinkKind.Word to "lx-connaitre-verb", LinkKind.Mistake to "supporter"), opened.map { it.kind to it.id })
         }
     }
 }

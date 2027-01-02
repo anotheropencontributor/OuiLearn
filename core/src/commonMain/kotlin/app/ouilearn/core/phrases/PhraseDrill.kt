@@ -373,6 +373,8 @@ class PhraseDrill(
         // « de manière à / de façon à + infinitif »: what follows is written once, at the end.
         val needs = notation(side) ?: notation(sides.last())
         val misfits = SYNONYM_MISFITS[example.fr].orEmpty()
+        // « à propos (de) » where the sentence says « au sujet de ».
+        val preposition = " (${bare(side).substringAfterLast(' ')})"
         val next = example.fr.substring(example.gapEnd).trimStart().lowercase()
         // « comment allez-vous ? / comment vas-tu ? » is two ways to say « comment ça va ? ». On a card for two
         // phrases, « je crois que oui / je crois que non », only one of the synonym's may fit.
@@ -381,7 +383,7 @@ class PhraseDrill(
             .filter { it !in item.elsewhere }
             .flatMap { other -> if (splits && other.none { it in "…+" }) other.split(" / ") else listOf(other) }
             .filter { (notation(it) == needs || key(bare(it)) in sameSides) && it !in misfits }
-            .map { bare(it) }
+            .map { bare(if (it.endsWith(preposition)) it.dropLast(preposition.length) + " " + bare(side).substringAfterLast(' ') else it) }
             .filter { it.isNotEmpty() && it.none { c -> c in "…/+" } && SLOTS.none { slot -> slot in it.split(' ') } }
             .filter { key(it).let { k -> k in sameSides || (k != key(bare(side)) && k !in otherSides) } }
             .map { if (elides(it, next, elided)) it.dropLast(1) + "'" else it }
@@ -583,7 +585,7 @@ class PhraseDrill(
             "C'était bien. Quoique… un peu long." to setOf("bien que + subjonctif"),
             // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.
             "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
-            "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
+            "Merci infiniment pour votre aide." to setOf("c'est super gentil", "t'es fin(e) !"),
             // The sentence has its « était » already.
             "Ce film était trop bien !" to setOf("c'est trop bien"),
             // Someone called « madame » isn't greeted with « salut ».
@@ -623,6 +625,36 @@ class PhraseDrill(
             "Il s'agit de ne pas se tromper." to setOf("il est question de", "ça parle de"),
             "Quitte à y aller, autant y aller ensemble." to setOf("au risque de + infinitif"),
             "Dès lors, il n'a plus jamais menti." to setOf("par conséquent"),
+            "On part en vacances à la fin du mois." to setOf("finalement"),
+            "Elle est entrée, une lettre à la main." to setOf("manuellement"),
+            "Le parc est juste en arrière de l'école." to setOf("derrière"),
+            "Vous pouvez me mettre la sauce à part ?" to setOf("sauf", "mis à part"),
+            "Il est temps de mettre en route ce projet." to setOf("allumer"),
+            "Tu as froid, toi aussi ?" to setOf("pareillement"),
+            "— Le train part à midi. — Pardon ? — À midi !" to setOf("je suis désolé(e)"),
+            "En août, la rivière est presque à sec." to setOf("fauché"),
+            "Le restaurant achète son riz en gros." to setOf("en résumé", "grosso modo"),
+            "Mettez la date entre parenthèses." to setOf("soit dit en passant"),
+            "Il a freiné à mort pour éviter le chien." to setOf("mortellement"),
+            "Goûte cette soupe, c'est bon !" to setOf("c'est beau", "c'est correct"),
+            "Quoi qu'il en soit, la décision est prise." to setOf("toujours est-il que"),
+            "Certes, c'est cher, mais la qualité est excellente." to setOf("il est vrai que"),
+            "J'ai des tonnes de choses à faire cette semaine." to setOf("en masse"),
+            "Salut Marc, ça va ?" to setOf("ciao"),
+            "Voyons, où sont mes lunettes ?" to setOf("voyons donc !"),
+            "Voyons donc, c'est pas si compliqué !" to setOf("c'est pas vrai !"),
+            "C'est pas vrai ! J'ai encore perdu mes clés." to setOf("sans blague ?"),
+            // The card gives the adjective in the masculine singular, and the sentence needs another form.
+            "On a passé des vacances de rêve en Corse." to setOf("idéal", "rêvé"),
+            "Quand elle a vu la rayure sur sa voiture, elle était folle de rage." to setOf("furieux"),
+            "Heureusement, tous les passagers sont en vie." to setOf("vivant"),
+            "Elle a monté l'armoire toute seule." to setOf("seul"),
+            "Cette association aide les familles dans le besoin." to setOf("démuni"),
+            "Elle est arrivée hors d'haleine, juste avant le départ du train." to setOf("essoufflé"),
+            "Elle est arrivée à bout de souffle au cinquième étage." to setOf("essoufflé"),
+            "Plusieurs factures sont encore en souffrance." to setOf("impayé"),
+            "Avec son petit bonnet rouge, elle est à croquer." to setOf("craquant"),
+            "Il porte une chemise à carreaux." to setOf("carreauté"),
             // They need « te » or « t' » after « arrête de ».
             "Arrête de niaiser avec la puck et décide-toi !" to setOf("se tâter"),
             "Arrête de couper les cheveux en quatre, ton texte est très bon." to setOf("s'enfarger dans les fleurs du tapis"),

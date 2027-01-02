@@ -536,6 +536,8 @@ class PhraseDrillTest {
         // « Je suis arrivé il existe deux jours » is not French.
         assertFalse("il existe" in alsoRight(PhraseKind.Constructions, Region.France, "il-y-a", "Je suis arrivé il y a deux jours."))
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
+        // The card writes it « à propos (de) ».
+        assertEquals(setOf("à propos de"), alsoRight(PhraseKind.Constructions, Region.France, items(PhraseKind.Constructions, Region.France).first { it.term == "au sujet de" }.id, "Je vous appelle au sujet de l'appartement."))
         // A synonym with a tu and a vous form is two answers, where the sentence allows both.
         assertTrue(alsoRight(PhraseKind.Expressions, Region.France, "comment-ca-va", "Salut ! Comment ça va ?").containsAll(listOf("comment allez-vous ?", "comment vas-tu ?")))
         assertTrue("ne vous inquiétez pas" in alsoRight(PhraseKind.Expressions, Region.France, "ne-t-en-fais-pas", "Ne t'en fais pas, on va trouver une solution."))

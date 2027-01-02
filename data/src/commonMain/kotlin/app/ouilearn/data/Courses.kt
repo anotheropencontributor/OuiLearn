@@ -27,6 +27,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineNames
 import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.core.routine.startingOn
+import app.ouilearn.core.text.cut
 import app.ouilearn.data.db.FreeNoteEntity
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.Flow
@@ -128,7 +129,7 @@ class Courses internal constructor(
         val titles = LinkedHashMap<String, String>()
         val texts = sent.weeks.flatMap { it.items }.filter(::isMine).mapNotNull { it.of }.distinct().mapNotNull { id ->
             val text = own[id] ?: return@mapNotNull null
-            val title = generateSequence(1) { it + 1 }.map { if (it == 1) text.title else "${text.title.take(OwnText.TITLE - 5)} ($it)" }.first { it !in titles }
+            val title = generateSequence(1) { it + 1 }.map { if (it == 1) text.title else "${text.title.cut(OwnText.TITLE - 5)} ($it)" }.first { it !in titles }
             titles[title] = id
             text.copy(title = title)
         }

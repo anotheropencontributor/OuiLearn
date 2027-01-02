@@ -12,6 +12,7 @@
 package app.ouilearn.core.wordlist
 
 import app.ouilearn.core.text.PastedError
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.unquoted
 import app.ouilearn.core.text.withLineEnds
@@ -92,8 +93,8 @@ class WordList private constructor(
                 if (others.isEmpty() && mark == null && headed && isHeading(line) && (lines.isEmpty() || raw[i - 1].isBlank())) continue
                 val long = listOfNotNull(first, others.firstOrNull())
                 when {
-                    first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.NoFrench)
-                    long.any { it.length > SIDE } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.TooLong(long.maxOf { it.length }, SIDE))
+                    first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).cut(SHOWN), ListProblem.NoFrench)
+                    long.any { it.length > SIDE } -> errors += PastedError(i + 1, plainLine(line).cut(SHOWN), ListProblem.TooLong(long.maxOf { it.length }, SIDE))
                     else -> {
                         lines += ListLine(i + 1, first, others.firstOrNull(), mark)
                         leftOut = maxOf(leftOut, others.size - 1)

@@ -13,6 +13,7 @@ package app.ouilearn.ui
 
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.data.SharedKind
 import app.ouilearn.data.WaitingText
@@ -113,7 +114,7 @@ sealed interface Launch {
             if ("://" in line) return ""
             val trimmed = line.replace(Regex("\\s+"), " ")
                 .trim { it.isWhitespace() || it in "\"'«»“”‘’„.,;:!?()[]{}…*_–—-" }
-            return trimmed.take(MAX_LOOKUP).trim()
+            return trimmed.cut(MAX_LOOKUP).trim()
         }
     }
 }

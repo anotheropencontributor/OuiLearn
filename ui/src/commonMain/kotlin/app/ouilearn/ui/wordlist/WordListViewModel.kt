@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.core.wordlist.ListItem
@@ -162,7 +163,7 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             columns = pasted?.leftOut ?: 0
             turned = false
         }
-        typed = (pasted?.text ?: text).take(LONGEST)
+        typed = (pasted?.text ?: text).cut(LONGEST)
         fileProblem = null
     }
 
@@ -190,8 +191,8 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
                     write(read.text)
                     columns = read.leftOut
                     // The name of the file opened before goes with it, and one the learner wrote stays.
-                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
-                    fileName = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').cut(NoteLimits.TITLE)
+                    fileName = called.substringBeforeLast('.').cut(NoteLimits.TITLE)
                     if (before[0].isNotBlank() && before[0] != typed) {
                         val opened = Triple(typed, name, turned)
                         onReplaced(snapshotFlow { Triple(typed, name, turned) == opened }) {

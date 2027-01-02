@@ -30,6 +30,7 @@ class WithinTest {
     @Test
     fun aPasteIsCutAndTheTextAroundItStays() {
         assertEquals("a".repeat(1_000), "a".repeat(400_000).within(""))
+        assertEquals("a".repeat(999), ("a".repeat(999) + "😀").within("a".repeat(999)), "no half of an emoji")
         val cut = ("Le " + "très ".repeat(5_000) + "chien").within("Le chien")
         assertEquals(1_000, cut.length)
         assertEquals("Le très" to "chien", cut.take(7) to cut.takeLast(5))

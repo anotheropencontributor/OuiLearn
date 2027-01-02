@@ -87,6 +87,7 @@ import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.SharedText
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.FormKind
@@ -285,7 +286,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     }
 
     fun write(text: String) {
-        field = text.take(LONGEST)
+        field = text.cut(LONGEST)
         leftOut = false
         fill()
     }
@@ -618,7 +619,7 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     val found = vm.titleFound
     OutlinedTextField(
         value = vm.title,
-        onValueChange = { vm.title = it.onOneLine().take(OwnText.TITLE) },
+        onValueChange = { vm.title = it.onOneLine().cut(OwnText.TITLE) },
         label = { Text(stringResource(Res.string.own_title)) },
         // The title it gets if the learner writes none.
         placeholder = if (found.isEmpty()) null else ({ Text(fr(found), maxLines = 1) }),
@@ -628,8 +629,8 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     )
     // A new text stays short to fill in. These can be added to it later.
     if (vm.before != null) {
-        OutlinedTextField(vm.titleEn, { vm.titleEn = it.onOneLine().take(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
-        OutlinedTextField(vm.from, { vm.from = it.onOneLine().take(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
+        OutlinedTextField(vm.titleEn, { vm.titleEn = it.onOneLine().cut(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
+        OutlinedTextField(vm.from, { vm.from = it.onOneLine().cut(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(stringResource(Res.string.own_level), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)

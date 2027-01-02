@@ -96,6 +96,10 @@ fun plainCharacters(text: String): String {
     return out.toString()
 }
 
+/** The first [length] characters, without half of one at the end, such as an emoji's. */
+fun String.cut(length: Int): String =
+    if (this.length <= length) this else take(if (length > 0 && this[length - 1].isHighSurrogate()) length - 1 else length)
+
 /** [composeAccents], for the few texts that have an accent apart from its letter. */
 internal fun joinedAccents(text: String): String =
     if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text

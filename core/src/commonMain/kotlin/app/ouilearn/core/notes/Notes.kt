@@ -14,6 +14,7 @@ package app.ouilearn.core.notes
 import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupNote
 import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.text.cut
 
 /** What a free note holds. Stored by name, so never rename one. */
 enum class NoteKind {
@@ -164,10 +165,6 @@ private fun time(at: Long) = at.coerceIn(0, LAST_TIME)
 
 /** Whether [name] can be a kind's, one from a later version included: it is kept, though nothing here shows it. */
 private fun isKind(name: String) = name.length in 1..40 && name.all { it in 'a'..'z' || it in 'A'..'Z' }
-
-/** The first [length] characters, without half of a character at the end. */
-private fun String.cut(length: Int): String =
-    if (this.length <= length) this else take(if (this[length - 1].isHighSurrogate()) length - 1 else length)
 
 private const val ID_LENGTH = 200
 

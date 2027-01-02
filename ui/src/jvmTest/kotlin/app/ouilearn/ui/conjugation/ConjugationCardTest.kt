@@ -63,6 +63,7 @@ class ConjugationCardTest {
     private lateinit var deck: DeckRepository
     private lateinit var vm: ConjugationViewModel
     private lateinit var open: suspend () -> ConjugationViewModel
+    private lateinit var whileTheDeckLoads: suspend () -> ConjugationViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val deckReady = MutableStateFlow(true)
     private var finished = 0
@@ -94,6 +95,10 @@ class ConjugationCardTest {
             }
         }
         vm = open()
+        whileTheDeckLoads = {
+            deckReady.value = false
+            main.model(ConjugationViewModel(activity, setup, deck, deckReady, scope, StudyRepository(db), {}, { true }) { _, _ -> }).also { it.loadVerbs(settings.current()) }
+        }
     }
 
     @After
@@ -101,6 +106,14 @@ class ConjugationCardTest {
         main.stopModels()
         scope.coroutineContext.job.cancelAndJoin()
         db.close()
+    }
+
+    /** The card was named after all the tenses of A1, and after the present alone once the verbs were there. */
+    @Test
+    fun aBeginnersTensesAreKnownBeforeTheVerbsAre() = runBlocking(Dispatchers.Main) {
+        val opened = whileTheDeckLoads()
+        withTimeout(30_000) { opened.beginning.first { it } }
+        assertEquals(null, opened.verbs.value)
     }
 
     @Test

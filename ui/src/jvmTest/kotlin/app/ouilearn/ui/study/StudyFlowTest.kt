@@ -24,6 +24,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
@@ -824,6 +825,24 @@ class StudyFlowTest {
         session.onTyped("mot")
         session.check()
         assertNotNull(session.settled { it.revealed }.answer)
+    }
+
+    @Test
+    fun theAnswerIsNotReadOverTheNextCard() = runBlocking(Dispatchers.Main) {
+        val voice = object : Speaker by NoSpeech {
+            override val speaking = MutableStateFlow<String?>(null)
+
+            override fun say(text: String, settings: Settings) { speaking.value = text }
+
+            override fun stop() { speaking.value = null }
+        }
+        settings.update { it.copy(autoplay = Autoplay.Never) }
+        val vm = viewModel(speaker = voice)
+        vm.settled { !it.loading }
+        vm.reveal()
+        vm.speak("mot")
+        vm.answer()
+        assertNull(voice.speaking.value)
     }
 
     /** A letter typed after **Check** would stand under the verdict on the answer without it. */

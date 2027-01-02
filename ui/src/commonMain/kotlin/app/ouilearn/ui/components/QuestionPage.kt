@@ -53,6 +53,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -157,6 +158,9 @@ fun QuestionPage(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     NewUnderFinger(key, answered, typed)
+    // A long answer would go on over the next question.
+    val speaker = appContainer().speaker
+    DisposableEffect(speaker, key) { onDispose { speaker.stop() } }
     val scroll = questionScroll(key)
     // They move from one layout to the other as they are, with what was typed, picked, or opened in them.
     val nowAsked by rememberUpdatedState(ask)

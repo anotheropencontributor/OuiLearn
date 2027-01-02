@@ -62,11 +62,14 @@ class AnswersReadAloudTest : RoundTests() {
 
         override fun say(text: String, settings: Settings) {
             said += text
+            speaking.value = text
         }
 
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
-        override fun stop() = Unit
+        override fun stop() {
+            speaking.value = null
+        }
     }
 
     private val voice = Voice()
@@ -111,8 +114,10 @@ class AnswersReadAloudTest : RoundTests() {
                 assertEquals(at + 1, voice.said.size, "a rotation reads nothing again")
                 onNode(listen).performClick()
                 assertEquals(spoken, voice.said.removeLast())
+                assertEquals(spoken, voice.speaking.value)
                 press("Next")
                 waitForIdle()
+                assertEquals(null, voice.speaking.value, "it goes on over the next question")
             }
         }
     }

@@ -670,6 +670,8 @@ class StudyViewModel(
             )
         }
         cameUnseen = !onScreen
+        // The last card's answer would go on over this one.
+        speaker.stop()
         if (onScreen) speakQuestion()
         watch(card)
     }

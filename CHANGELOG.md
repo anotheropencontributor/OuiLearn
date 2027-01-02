@@ -4,49 +4,68 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.4.0 (versionCode 35)
 
-Small faults in animations, large text, and low or wide windows are fixed, and the copies from Google Play and the Microsoft Store and for Linux and Mac work better. Your progress stays as it is.
+The exercises read the right answer aloud, more changes can be taken back with **Undo**, and a backup opens with a double-click on a computer. Small faults in animations, large text, and low or wide windows are fixed. Your progress stays as it is.
 
 ### Routines
 
 - If you rename a week, the whole routine now takes the new name. The next week used to bring the old one back.
-- A long-term goal that you remove can be put back with **Undo**.
+- With several routines in use, the page of a new step says which one it goes to, and routines without a name are numbered. **Add** on **Today** and **Progress** leads to your own routine, also when a class's routine comes first.
+- A long-term goal or a reminder that you remove can be put back with **Undo**, and so can what **Carry on with the rest** takes out.
+- If you add a reminder at a time that has one already, the app says so. Changing a reminder to such a time used to lose it.
 - The calendar for a routine's start date opens on the month of that date.
 - When you move the week in use, the page no longer offers to use it for a moment.
 - Names, buttons, and margins on the routine pages are tidier, above all with large text.
 
 ### Practice, lessons, and reading
 
+- **Conjugation**, **Common mistakes**, and the practice of expressions, constructions, and linking words read the right answer aloud once you have answered, unless **Play automatically** is set to **Never**.
+- **Common mistakes** fills the gap in its question once you have answered, and has a speaker beside the answer.
+- In **Le or la?**, an article and its noun stay on one line.
 - Each question now opens at its top. With large text, the next one could open further down. After a mistake, the right answer is no longer half faded.
 - In **Small words**, the keyboard no longer covers the accents and **Check**.
 - In **Which tense?**, a question with answers to choose from no longer becomes a typed one when you turn the phone.
 - When you fill a gap in a lesson or in **Expressions**, your answer stands out in the sentence.
 - Your answers to the questions on a text stay when you turn its page.
 - **Read the lesson** opens a finished lesson at its top.
-- The listening controls line up with large text.
+- The listening controls line up with large text, and the message about a call while you listen is shorter.
 
-### Word lists and Browse
+### Words, notes, and Browse
 
+- The page of a grammar word, such as « dont », has **Note**, like the page of any other word.
 - **Undo** after you add a list of words keeps the list as a draft, so you can correct a line and add it again.
 - With **Conjugated verb forms** on, a search in **All words** that finds no word offers to make a card of your own again.
+- If you open **Make cards from a list** while you write a card, the card stays as a draft, and no message covers the list.
+- In a wide window, the **m.** and **m./f.** tags show on the word that is open beside the list. The filters all look the same when they are chosen.
 - Long words in **All words** stay whole with large text.
 - The numbers in the list of families no longer move its choices as you reach for one.
 
 ### Animations and windows
 
+- Trainers, routines, and pasted routines move from one step to the next, as the tabs do.
 - Windows and sheets close smoothly whichever button closes them, and the page no longer flashes when one follows another.
 - Animations no longer play again when you come back to a page, and the next question no longer shows the colour of the last answer.
 - A tile or a week that you move stays over the others until it is in its place.
+- On tablets and computers, several pages use their empty space better. The open row of a list stays in view when the window gets lower, and the mouse wheel also scrolls the page from the sidebar.
 - The tour moves at the speed you chose for animations and keeps its buttons in view on small phones and phones on their side.
 - On a phone on its side, the page for a finished level uses the whole screen, and a message in setup no longer covers the button.
 - **Change this** on **Today** opens the daily limits themselves.
+- The calendar on **Progress** says whether you reached your goal on the day you choose. **Settings** says why the last level or kind of card stays on.
 - The search in Settings stays when you make the window narrower.
 
 ### Phones and computers
 
+- On a computer, a backup opens with a double-click. OuiLearn still asks before it replaces your progress.
+- OuiLearn can start with the computer, so that your reminders come. Turn on **Start with the computer** in **Settings**, **General**. It is off until you do, and the portable versions don't have it.
+- A backup that you open during the tour is no longer lost. OuiLearn asks about it once the tour is over.
+- The tall widget has one line for reviews and one for new cards.
 - From Google Play, the widget, the reminders, and the shortcuts are now in the language you choose in the app, also when the phone is in another one.
 - The copy from the Microsoft Store has sharp icons on high-resolution screens.
 - On Linux, the `.rpm` brings in the libraries it needs, and the Flatpak shows its version.
 - On a Mac, you can choose the language of OuiLearn in System Settings.
+
+### Content
+
+- Explained many more words that are easily mixed up, and fixed some inaccuracies in the word cards, lessons, and reading texts.
 
 ## 2.3.1 (versionCode 34)
 

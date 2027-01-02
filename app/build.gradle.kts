@@ -100,8 +100,10 @@ android {
     }
 
     dependenciesInfo {
+        // Only Google can read the list in an APK, and F-Droid takes no APK with one. In the bundle it lets
+        // Google Play warn about a library version with a known fault.
         includeInApk = false
-        includeInBundle = false
+        includeInBundle = true
     }
 
     packaging {

@@ -151,6 +151,18 @@ class GoalStreakTest {
         }
     }
 
+    /** A learner back after half a year has an empty calendar, and isn't offered the plan for the first two weeks. */
+    @Test
+    fun someoneBackAfterHalfAYearIsNotNew() = runBlocking {
+        (200..228).forEach { reviews(it, 1) }
+        assertTrue(stats.overview().first().isNew)
+        reviews(229, 1)
+        val back = stats.overview().first()
+        assertFalse(back.isNew)
+        assertEquals(today.minus(229, DateTimeUnit.DAY), back.firstDay)
+        assertTrue(back.calendar.none { it.second > 0 })
+    }
+
     /** A page opened from Progress has its numbers at once, and nothing is kept once no page shows them. */
     @Test
     fun theNumbersAreThereWhileAPageShowsThem() = runBlocking {

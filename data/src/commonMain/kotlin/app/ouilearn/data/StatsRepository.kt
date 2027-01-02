@@ -157,12 +157,15 @@ data class Overview(
     val levels: List<LevelProgress> = emptyList(),
     /** Of [wordsKnown], those learned in the last [RECENT_DAYS][StatsRepository.RECENT_DAYS] study days, today included. */
     val learnedLately: Int = 0,
+    /** How many study days have a review, those before [calendar] included, and the first of them. */
+    val studyDays: Int = 0,
+    val firstDay: LocalDate? = null,
 ) {
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
 
-    /** Whether the learner is still finding their way, by the study days in [calendar]. */
-    val isNew: Boolean get() = calendar.count { it.second > 0 } < NEW_DAYS
+    /** Whether the learner is still finding their way. Someone back after half a year isn't, though their calendar is empty. */
+    val isNew: Boolean get() = studyDays < NEW_DAYS
 
     private companion object {
         const val NEW_DAYS = 30
@@ -362,6 +365,8 @@ class StatsRepository(
                 calendar = calendar,
                 goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
                 dailyGoal = s.dailyGoal.coerceAtLeast(1),
+                studyDays = byDay.size,
+                firstDay = byDay.keys.minOrNull()?.let { LocalDate.fromEpochDays(it) },
             )
         }.combine(db.reviews().observeHardWords(monthAgo, scope.regions, HARD_WORDS)) { overview, hard ->
             overview.copy(hardWords = hard)

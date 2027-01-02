@@ -408,7 +408,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
 internal fun WeekPanel(o: Overview, modifier: Modifier = Modifier) {
     val today = o.daily.lastOrNull()?.first ?: return
     val reviews = remember(o.daily) { o.daily.toMap() }
-    val first = remember(o.calendar) { o.firstStudied() }
+    val first = o.firstDay
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Beside(
@@ -441,9 +441,6 @@ internal enum class DayMark { Done, Started, Open, Missed, Rest }
 
 /** A day in a [WeekRow], and what a screen reader says for it. A day of rest can be [begun] too. */
 internal class WeekDay(val mark: DayMark, val spoken: String, val begun: Boolean = mark == DayMark.Started)
-
-/** The first day with reviews in the calendar. The days before it were never the learner's to miss. */
-internal fun Overview.firstStudied(): LocalDate? = calendar.firstOrNull { (_, reviews) -> reviews > 0 }?.first
 
 /**
  * The seven days of the week of [today], from the first day of the learner's week, each under its name

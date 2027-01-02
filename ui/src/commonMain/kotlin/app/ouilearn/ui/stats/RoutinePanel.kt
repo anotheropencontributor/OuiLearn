@@ -187,7 +187,7 @@ internal fun RoutinePanel(
 internal fun RoutineWeek(t: RoutineToday, days: DaysStudied, modifier: Modifier = Modifier, key: Boolean = true) =
     WeekRow(LocalDate.fromEpochDays(t.today), modifier, key) { day, name -> dayOf(day, name, t, days) }
 
-private fun Overview.daysStudied() = DaysStudied(streak.current, calendar.mapNotNullTo(HashSet()) { (date, reviews) -> date.takeIf { reviews > 0 } }, goalDays, firstStudied())
+private fun Overview.daysStudied() = DaysStudied(streak.current, calendar.mapNotNullTo(HashSet()) { (date, reviews) -> date.takeIf { reviews > 0 } }, goalDays, firstDay)
 
 /** How [day] of this week stands, and what a screen reader says for it. */
 @Composable

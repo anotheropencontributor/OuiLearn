@@ -343,7 +343,7 @@ class DeckRepositoryTest {
             "lx-hibou-noun" to listOf("chouette"), "lx-chouette-noun" to listOf("hibou"),
             "lx-scooter-noun" to listOf("trottinette"), "lx-trottinette-noun" to listOf("scooter"), "lx-discuter-verb" to listOf("disputer"),
             "lx-disputer-verb" to listOf("discuter"), "lx-doux-adj" to listOf("sucré"), "lx-sucre-adj" to listOf("doux"),
-            "lx-fourchette-noun" to listOf("fourche"),
+            "lx-fourchette-noun" to listOf("fourche"), "seculier" to listOf("séculaire"),
         )
         // The English on these cards is as right for the other word, if less usual.
         val right = mapOf(

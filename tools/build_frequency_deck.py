@@ -4169,7 +4169,7 @@ CARD_NOTES = {
                               "« admissible ».",
     ("ouvrable", "adjectif"): "In France, « un jour ouvrable » is any day but Sunday and public holidays, so "
                               "Saturday counts. A day when people do work is « un jour ouvré ». In Québec, Saturday "
-                              "doesn't count.",
+                              "doesn't usually count.",
     ("inculpé", "nom"): "In France, the law has said « mis en examen » since 1993.",
     ("digital", "adjectif"): "For computers and technology, the recommended word is « numérique ». « Digital » in "
                              "this sense comes from English.",

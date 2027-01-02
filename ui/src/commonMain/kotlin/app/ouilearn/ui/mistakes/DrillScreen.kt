@@ -285,8 +285,8 @@ internal fun DrillCard(
             val gap = Lessons.GAP in drill.prompt
             Ask(
                 line = when {
-                    !drill.isChoice -> stringResource(Res.string.lesson_translate_prompt)
                     gap -> stringResource(Res.string.lesson_gap_prompt)
+                    !drill.isChoice || drill.saysInFrench -> stringResource(Res.string.lesson_translate_prompt)
                     else -> null
                 },
                 asked = prompt,

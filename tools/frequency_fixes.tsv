@@ -452,7 +452,7 @@ quai	nom	platform (of a station); quay, wharf
 embouteillage	nom	traffic jam, gridlock; bottling
 arrêt	nom	stop (bus or tram stop); (Québec) stop sign; stopping, halt; (in law) judgement, ruling, arrest (mandat d'arrêt)
 plat	nom	dish (of food); course (of a meal); flat part
-entrée	nom	entrance, way in; starter, first course (of a meal); entry, admission; (Québec) driveway
+entrée	nom	entrance, way in; starter (UK), appetiser (US), first course; entry, admission; (Québec) driveway
 sel	nom	salt
 farine	nom	flour
 épicerie	nom	grocer's (UK), grocery store (US); convenience store; groceries
@@ -462,7 +462,7 @@ fuite	nom	leak; escape, getaway; flight (running away)
 caution	nom	deposit, security deposit; guarantee; bail
 ranger	verbe	to tidy (up); to put away; to park (a car); (se ranger) to settle down
 retrait	nom	withdrawal; collection (of a parcel, an order)
-billet	nom	ticket; banknote, note, bill
+billet	nom	ticket; banknote, note (UK), bill (US)
 pièce	nom	room; coin; piece, part; play
 promotion	nom	promotion; special offer; year, class (of students)
 cher	adjectif	expensive, costly; dear, beloved
@@ -1023,7 +1023,7 @@ information	nom	information, piece of information; (les informations) news
 bonheur	nom	happiness; good fortune, luck
 humeur	nom	mood; temper
 champ	nom	field; scope, range
-costume	nom	suit (worn by a man); costume, fancy dress; traditional dress
+costume	nom	suit (worn by a man); costume, fancy dress (UK); traditional dress
 véhicule	nom	vehicle
 réalité	nom	reality
 passage	nom	passage, way through; crossing; visit, stop (by); passage, excerpt (of a text)
@@ -1494,7 +1494,7 @@ pamplemousse	nom	grapefruit
 laitue	nom	lettuce
 tisane	nom	herbal tea
 brochette	nom	skewer, kebab
-cake	nom	(France) fruit cake, loaf cake
+cake	nom	(France) fruit cake, loaf cake (sweet or savoury)
 compote	nom	stewed fruit, compote
 nounours	nom	teddy bear
 poussette	nom	pushchair (UK), stroller (US), buggy (UK)
@@ -9567,7 +9567,7 @@ tordre	verbe	to twist, to bend; to wring; (se tordre) to writhe
 déconnecter	verbe	to disconnect, to unplug; (se déconnecter) to log out
 emballer	verbe	to pack up, to wrap up, to parcel; (informal) to thrill, to appeal to; (s'emballer) to race (of an engine, a heart)
 subir	verbe	to suffer; to undergo, to be subjected to; to take (an exam)
-louer	verbe	to rent, to hire, to lease; to praise, to commend
+louer	verbe	to rent, to hire, to lease; to rent out, to let (UK); to praise, to commend
 sembler	verbe	to seem, to appear, to look
 cage	nom	cage; goal (in football, hockey)
 éclater	verbe	to burst, to shatter, to explode; to ring out (of a shot, of applause); to break out (of a war, a storm); (informal, s'éclater) to have a great time
@@ -12053,3 +12053,6 @@ organique	adjectif	organic (in chemistry, of the organs)
 charpentier	nom	carpenter (for frames and roofs)
 maintenance	nom	maintenance (of machines)
 figurant	nom	extra (in a film); bit player
+château	nom	castle; palace, large country house
+cidre	nom	cider (with alcohol)
+groupe	nom	group; band (of musicians)

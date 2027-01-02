@@ -1101,7 +1101,7 @@
     <string name="backup_export">Export backup</string>
     <string name="backup_export_help">Progress, review history, notes, your own texts and cards, routines, and settings</string>
     <string name="backup_import">Restore backup</string>
-    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes</string>
+    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes and texts</string>
     <string name="backup_encrypt">Protect with a password</string>
     <string name="backup_encrypt_help">AES-256 encryption. There is no way to recover a lost password.</string>
     <string name="backup_password">Password</string>
@@ -1137,7 +1137,7 @@
     <string name="restore_copy_failed_title">Restore without a copy?</string>
     <string name="restore_copy_failed_body">OuiLearn couldn’t save a copy of your current progress first, so nothing was changed. Your device may be out of space. If you restore without a copy, you can’t go back to what you have now.</string>
     <string name="restore_copy_failed_confirm">Restore without a copy</string>
-    <string name="backup_failed">Couldn’t write the file</string>
+    <string name="backup_failed">The file couldn’t be saved. Try another folder.</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
     <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
     <string name="restore_not_saved">Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</string>

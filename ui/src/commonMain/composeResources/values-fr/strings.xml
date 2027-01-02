@@ -1111,7 +1111,7 @@
     <string name="backup_export">Exporter une sauvegarde</string>
     <string name="backup_export_help">Progression, historique des révisions, notes, vos propres textes et cartes, routines et réglages</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
-    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes</string>
+    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes et vos textes</string>
     <string name="backup_encrypt">Protéger par un mot de passe</string>
     <string name="backup_encrypt_help">Chiffrement AES-256. Un mot de passe perdu ne peut pas être récupéré.</string>
     <string name="backup_password">Mot de passe</string>
@@ -1150,7 +1150,7 @@
     <string name="restore_copy_failed_title">Restaurer sans copie ?</string>
     <string name="restore_copy_failed_body">OuiLearn n’a pas pu enregistrer de copie de votre progression actuelle. Rien n’a donc été modifié. Votre appareil manque peut-être d’espace. Si vous restaurez sans copie, vous ne pourrez pas revenir à ce que vous avez maintenant.</string>
     <string name="restore_copy_failed_confirm">Restaurer sans copie</string>
-    <string name="backup_failed">Impossible d’écrire le fichier</string>
+    <string name="backup_failed">Impossible d’enregistrer le fichier. Essayez un autre dossier.</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
     <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
     <string name="restore_not_saved">Impossible de restaurer la sauvegarde. Rien n’a été modifié. Votre appareil manque peut-être d’espace.</string>

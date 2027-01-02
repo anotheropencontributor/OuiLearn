@@ -866,6 +866,13 @@ class Pages internal constructor(private val services: IosContainer) {
                 touring = tour
                 if (!tour) tourPage.intValue = 0
             }
+            // A backup opened before the tour or during it waits until it is over. Its question would be hidden under the tour's card.
+            val tourDue = !toured && settings.onboarded && settings.movedSeen && !settings.tutorialSeen
+            LaunchedEffect(tourDue) {
+                val waited = openedBackup.waits
+                openedBackup.waits = tourDue
+                if (waited && !tourDue && openedBackup.file != null) deliver()
+            }
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {

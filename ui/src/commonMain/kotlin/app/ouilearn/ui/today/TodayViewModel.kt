@@ -338,7 +338,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             .map { learned ->
                 val last = learned.takeLast(WORDS).map { it.id }
                 val entries = data.deck.getAll(last)
-                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.inList(it) ?: it.term, it.en.firstOrNull().orEmpty()) } }
+                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.inList(it) ?: it.shownTerm(), it.en.firstOrNull().orEmpty()) } }
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

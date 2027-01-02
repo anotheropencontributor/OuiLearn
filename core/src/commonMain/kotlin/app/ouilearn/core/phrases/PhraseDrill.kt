@@ -113,9 +113,15 @@ data class PhraseItem(
     /** Those of [others] that belong to the other region, which a typed gap doesn't take as right. */
     val elsewhere: Set<String> = emptySet(),
     val families: Set<PhraseFamily> = emptySet(),
+    /** [meaning] as a question shows it, without the phrase itself: "(acheter, vendre …) in bulk" for « en gros ». */
+    val asked: String = meanings.take(SHOWN).joinToString("; "),
 ) {
-    /** The meaning shown in a question: the first two, which is what the card leads with. */
-    val meaning: String get() = meanings.take(2).joinToString("; ")
+    /** The meaning shown with the answer: the first two, which is what the card leads with. */
+    val meaning: String get() = meanings.take(SHOWN).joinToString("; ")
+
+    companion object {
+        internal const val SHOWN = 2
+    }
 }
 
 /**
@@ -339,7 +345,7 @@ class PhraseDrill(
             }
             PhraseExercise.Meaning -> {
                 val wrong = distractors(item, random)
-                PhraseQuestion(item, exercise, null, (wrong.map { it.meaning } + item.meaning).shuffled(random), setOf(item.meaning), glosses = (wrong + item).associate { it.meaning to it.term })
+                PhraseQuestion(item, exercise, null, (wrong.map { it.asked } + item.asked).shuffled(random), setOf(item.asked), glosses = (wrong + item).associate { it.asked to it.term })
             }
             PhraseExercise.InFrench -> {
                 val wrong = distractors(item, random, byShape = true)

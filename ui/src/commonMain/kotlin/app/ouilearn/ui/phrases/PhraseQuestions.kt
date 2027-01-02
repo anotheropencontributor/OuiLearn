@@ -191,7 +191,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
     if (gap && example == null) return
     val shown = when {
         gap -> withBlank(example!!, stringResource(Res.string.phrase_blank))
-        q.exercise == PhraseExercise.InFrench -> en(q.item.meaning)
+        q.exercise == PhraseExercise.InFrench -> en(q.item.asked)
         else -> fr(q.item.term)
     }
     // A word with one job is shown at work; with several, the example might show another job than the

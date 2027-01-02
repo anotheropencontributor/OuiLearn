@@ -78,6 +78,10 @@ class EnglishSpellingTest {
         assertEquals("It's spelled with an s.", ca("It's spelt with an s."))
         assertEquals("It's spelt with an s.", uk("It's spelt with an s."))
         assertEquals("It's spelled with an s.", uk("It's spelled with an s."))
+        assertEquals("She learned it whole and spilled the chili.", us("She learnt it whole and spilt the chilli."))
+        assertEquals("She learnt it whole and spilt the chilli.", uk("She learnt it whole and spilt the chilli."))
+        assertEquals("to inquire at the annex", ca("to enquire at the annexe"))
+        assertEquals("to inquire at the annex", uk("to inquire at the annex"))
         // "analyses" is also a plural noun.
         assertEquals("analyses", us("analyses"))
     }

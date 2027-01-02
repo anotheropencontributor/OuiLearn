@@ -36,6 +36,7 @@
     <string name="settings_folder_appearance">Theme, colors, text size, fonts, and tabs</string>
     <string name="settings_folder_about">What’s new, feedback, the tour, what has moved, licenses, and credits</string>
     <string name="settings_colours">Colors</string>
+    <string name="words_y_en_rule">Y for a place|j’y vais\nY for à and a thing|j’y pense\nEn for de and a place or a thing|j’en viens, j’en parle\nEn for an amount|j’en ai deux\nSome phrases are learned whole|ça y est, je m’en vais</string>
     <string name="words_practise">Practice these words</string>
     <string name="which_tense_forms">Practice the forms</string>
     <string name="which_tense_practise">Practice this group</string>

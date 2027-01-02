@@ -484,6 +484,7 @@ object EnglishSpelling {
         same("plowshare", "plowshare", "ploughshare"); same("plowshares", "plowshares", "ploughshares")
         same("skeptic", "skeptic", "sceptic"); same("skeptical", "skeptical", "sceptical"); same("skepticism", "skepticism", "scepticism")
         same("mustache", "moustache", "moustache"); same("mustaches", "moustaches", "moustaches")
+        same("mustachioed", "moustachioed", "moustachioed")
         same("maneuver", "manoeuvre", "manoeuvre"); same("maneuvers", "manoeuvres", "manoeuvres")
         same("maneuvered", "manoeuvred", "manoeuvred"); same("maneuvering", "manoeuvring", "manoeuvring")
         same("maneuverable", "manoeuvrable", "manoeuvrable")
@@ -538,7 +539,7 @@ object EnglishSpelling {
         same("gynecology", "gynecology", "gynaecology"); same("gynecologist", "gynecologist", "gynaecologist")
         same("gynecological", "gynecological", "gynaecological")
         same("hematoma", "hematoma", "haematoma")
-        same("encyclopedia", "encyclopedia", "encyclopaedia")
+        same("encyclopedia", "encyclopedia", "encyclopaedia"); same("encyclopedias", "encyclopedias", "encyclopaedias")
         same("paleontology", "paleontology", "palaeontology"); same("paleontologist", "paleontologist", "palaeontologist")
         same("paleontologists", "paleontologists", "palaeontologists")
         same("cesium", "cesium", "caesium"); same("ruble", "ruble", "rouble"); same("rubles", "rubles", "roubles")
@@ -548,6 +549,10 @@ object EnglishSpelling {
         same("artifact", "artifact", "artefact"); same("artifacts", "artifacts", "artefacts")
         same("sulfur", "sulphur", "sulphur")
         same("yogurt", "yogurt", "yoghurt")
+        same("favoritism", "favouritism", "favouritism")
+        same("licorice", "licorice", "liquorice")
+        same("phony", "phony", "phoney")
+        same("peddler", "peddler", "pedlar"); same("peddlers", "peddlers", "pedlars")
 
         // Spellings only some variants change.
         oneWay("cheque", "check"); oneWay("cheques", "checks")
@@ -559,7 +564,13 @@ object EnglishSpelling {
         oneWay("draught", "draft", "draft"); oneWay("draughts", "drafts", "drafts")
         oneWay("draughtsman", "draftsman", "draftsman"); oneWay("updraught", "updraft", "updraft")
         oneWay("licence", "license"); oneWay("licences", "licenses")
-        oneWay("spelt", "spelled", "spelled") // "Spelled" is right in Britain too.
+        // These are right in Britain too.
+        oneWay("spelt", "spelled", "spelled"); oneWay("learnt", "learned", "learned")
+        oneWay("leant", "leaned", "leaned"); oneWay("spilt", "spilled", "spilled")
+        oneWay("enquire", "inquire", "inquire"); oneWay("enquired", "inquired", "inquired"); oneWay("enquiry", "inquiry", "inquiry")
+        oneWay("annexe", "annex", "annex")
+        oneWay("chilli", "chili", "chili"); oneWay("chillies", "chilies", "chilies")
+        oneWay("sizeable", "sizable")
         oneWay("practise", "practice"); oneWay("practised", "practiced"); oneWay("practising", "practicing"); oneWay("practises", "practices")
         return t
     }

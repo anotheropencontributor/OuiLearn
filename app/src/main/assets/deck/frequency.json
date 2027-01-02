@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 95,
+ "version": 96,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -122912,8 +122912,7 @@
     "fréquence"
    ],
    "accept": [
-    "bogus",
-    "phony"
+    "bogus"
    ],
    "frontExample": true
   },
@@ -166994,9 +166993,7 @@
     "fréquence"
    ],
    "accept": [
-    "chili",
     "chile",
-    "chili pepper",
     "hot pepper"
    ],
    "examples": [
@@ -269371,9 +269368,6 @@
      "fr": "Vous trouverez le plan en annexe.",
      "en": "You'll find the map in the appendix."
     }
-   ],
-   "accept": [
-    "annex"
    ]
   },
   {
@@ -281873,9 +281867,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "licorice"
    ],
    "examples": [
     {
@@ -313006,7 +312997,7 @@
    "place": 5082,
    "term": "appris",
    "en": [
-    "learnt, learned"
+    "learned"
    ],
    "pos": "adjectif",
    "rank": 11917,
@@ -335273,7 +335264,6 @@
     }
    ],
    "accept": [
-    "mustachioed",
     "with a moustache"
    ]
   },
@@ -392243,9 +392233,6 @@
      "fr": "Le colporteur vendait des almanachs de village en village.",
      "en": "The hawker sold almanacs from village to village."
     }
-   ],
-   "accept": [
-    "peddler"
    ]
   },
   {

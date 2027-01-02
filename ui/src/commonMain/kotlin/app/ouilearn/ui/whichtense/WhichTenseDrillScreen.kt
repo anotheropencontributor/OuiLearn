@@ -485,14 +485,14 @@ private fun Explained(tenses: WhichTense, question: TenseQuestion.InStory, worth
     if (usual) {
         Text(quotesInFrench(why), style = body)
     } else {
-        tenses.note(shown)?.let { Text(said(it), style = body) }
-        Text(stringResource(Res.string.which_tense_usual, fr(question.answer.form.replaceFirstChar(Char::lowercase)), why), style = body)
+        tenses.note(shown)?.let { Text(quotesInFrench(said(it)), style = body) }
+        Text(quotesInFrench(stringResource(Res.string.which_tense_usual, fr(question.answer.form.replaceFirstChar(Char::lowercase)), why)), style = body)
     }
     // A reason that is about the word itself has said it all.
-    tenses.hint(question.gap)?.takeUnless { fr(question.gap.hint.orEmpty()).let { hint -> why.contains(hint, ignoreCase = true) } }?.let { Text(said(it), style = body) }
+    tenses.hint(question.gap)?.takeUnless { fr(question.gap.hint.orEmpty()).let { hint -> why.contains(hint, ignoreCase = true) } }?.let { Text(quotesInFrench(said(it)), style = body) }
     val other = (worth as? TypedTense.OtherTense)?.choice
-    if (other != null) tenses.note(other)?.let { Text(said(it), style = body) }
-    question.also.filter { it != shown }.forEach { also -> tenses.note(also)?.let { Text(said(it), style = body) } }
+    if (other != null) tenses.note(other)?.let { Text(quotesInFrench(said(it)), style = body) }
+    question.also.filter { it != shown }.forEach { also -> tenses.note(also)?.let { Text(quotesInFrench(said(it)), style = body) } }
 }
 
 /** The story as it stands: the verbs before this one are in, the one to answer is in a frame of colour, and those that follow wait in brackets. */

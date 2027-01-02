@@ -534,7 +534,7 @@ private fun Question(
                     Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
                     // Beside why the right word fits, why the other one doesn't.
                     val other = picked?.takeIf { !good }?.let(about)
-                    if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
+                    if (other != null) Text(quotesInFrench(said(other)), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
                     if (others.isNotEmpty()) {
                         Text(stringResource(Res.string.places_also, others.map { wordLabel(it) }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)

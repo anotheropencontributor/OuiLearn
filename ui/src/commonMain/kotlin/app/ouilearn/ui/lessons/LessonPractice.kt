@@ -405,7 +405,7 @@ private fun Feedback(
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
         exercise.why?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyMedium) }
-        if (!good && aboutExtra != null) Text(aboutExtra, style = MaterialTheme.typography.bodyMedium)
+        if (!good && aboutExtra != null) Text(quotesInFrench(aboutExtra), style = MaterialTheme.typography.bodyMedium)
         if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)

@@ -21,6 +21,7 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.cinterop.CValue
 import kotlinx.cinterop.ObjCSignatureOverride
+import kotlinx.cinterop.objcPtr
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -92,7 +93,7 @@ class IosSpeaker : Speaker {
 
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString: CValue<NSRange>, utterance: AVSpeechUtterance) {
             val at = willSpeakRangeOfSpeechString.useContents { location.toInt() }
-            onMain { if (current === utterance) _lastSaid.value = Said(utterance.speechString, at) }
+            onMain { if (utterance.isSame(current)) _lastSaid.value = Said(utterance.speechString, at) }
         }
     }
 
@@ -169,7 +170,7 @@ class IosSpeaker : Speaker {
     }
 
     private fun finished(utterance: AVSpeechUtterance, how: SpeechEnd) {
-        if (current !== utterance) return
+        if (!utterance.isSame(current)) return
         val end = ending
         current = null
         ending = null
@@ -236,4 +237,15 @@ class IosSpeaker : Speaker {
     }
 
     private fun onMain(block: () -> Unit) = dispatch_async(dispatch_get_main_queue(), block)
+}
+
+/**
+ * Whether this is the very utterance [other] is. Kotlin wraps an Objective-C object anew each time iOS hands it
+ * over, so `===` is false even for the same one.
+ */
+private fun AVSpeechUtterance.isSame(other: AVSpeechUtterance?): Boolean = other != null && objcPtr() == other.objcPtr()
+
+/** How the speaker tells one utterance from another, for the app's tests: nothing is read. */
+object SpeechCheck {
+    fun same(one: AVSpeechUtterance, other: AVSpeechUtterance): Boolean = one.isSame(other)
 }

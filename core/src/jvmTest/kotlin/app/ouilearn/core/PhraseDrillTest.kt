@@ -565,6 +565,19 @@ class PhraseDrillTest {
         assertEquals(PhraseResult.Correct, PhraseDrill.check(q, wholesale.asked))
     }
 
+    /** Linking words of one family mostly do the same job, which once left « en effet » with a single wrong choice. */
+    @Test
+    fun aRoundOnAFamilyHasFourChoicesInEveryQuestion() {
+        for (region in listOf(Region.France, Region.Quebec)) for (kind in PhraseKind.entries) {
+            val all = items(kind, region)
+            for (family in PhraseFamily.entries.filter { f -> all.any { f in it.families } }) for (level in Level.entries) {
+                val drill = PhrasePool(all, setOf(level), family).drill(setOf(PhraseExercise.InFrench), typeGaps = false)
+                val short = drill.round(20, Random(1)).filter { it.choices.distinct().size != PhraseDrill.CHOICES }
+                assertEquals(emptyList(), short.map { it.item.term to it.choices }, "$family at $level")
+            }
+        }
+    }
+
     @Test
     fun aTypedGapIsRightWithoutAnAdverbTheSentenceAdds() {
         val item = PhraseItem("valoir-le-coup", "valoir le coup", listOf("to be worth it"), Level.B1)

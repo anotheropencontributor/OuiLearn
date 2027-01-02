@@ -439,7 +439,12 @@ class PhraseDrill(
         for (candidate in pool.shuffled(random).sortedWith(order)) {
             if (clashes(item, candidate) || chosen.any { clashes(it, candidate) }) continue
             chosen += candidate
+            if (chosen.size == CHOICES - 1) return chosen
+        }
+        // Linking words of one family often do the same job. Two wrong choices alike are better than a missing one.
+        for (candidate in pool.shuffled(random).sortedWith(order)) {
             if (chosen.size == CHOICES - 1) break
+            if (!clashes(item, candidate) && chosen.none { it.id == candidate.id || it.asked == candidate.asked }) chosen += candidate
         }
         return chosen
     }

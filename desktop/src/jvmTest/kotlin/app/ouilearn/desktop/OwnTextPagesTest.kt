@@ -197,6 +197,23 @@ class OwnTextPagesTest {
         }
     }
 
+    /** Another text pasted over a message isn't called what the message was. */
+    @Test
+    fun aTextPastedOverAMessageHasItsOwnTitle() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openReading()
+            click("Add a text")
+            write("The text", OwnTextForm.write(weekend))
+            waitFor(weekend.title)
+            write("The text", "Le marché\n\nIl y a des pommes.\n\nIl y a du pain.")
+            click("Add to Reading")
+            waitFor { app.texts.isNotEmpty() }
+            assertEquals("Le marché", app.texts.single().title)
+            assertEquals(null, app.texts.single().own?.level)
+        }
+    }
+
     @Test
     fun whatIsWrongIsSaidLineByLine() = withApp { app ->
         val wrong = OwnTextForm.write(weekend).replace("level | A2", "level | B3").replace("fr | ", "").replace("\n:end", "\npicture | the old town")

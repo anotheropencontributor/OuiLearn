@@ -293,10 +293,18 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
 
     /** The title and level of a message go to their fields, where they can be changed. A change there stays until the message has others. */
     private fun fill() {
-        val sent = (message as? SharedText.Read)?.text ?: return
+        val sent = (message as? SharedText.Read)?.text ?: return if (message == null) unfill() else Unit
         if (sent.title != filled?.title) title = sent.title
         if (filled == null || sent.level != filled?.level) level = sent.level
         filled = sent
+    }
+
+    /** What the last message put in the other fields goes along with it, as the next text isn't called that. */
+    private fun unfill() {
+        val sent = filled ?: return
+        if (title == sent.title) title = ""
+        if (level == sent.level) level = null
+        filled = null
     }
 
     /** Back to an empty page, to paste a message again. */

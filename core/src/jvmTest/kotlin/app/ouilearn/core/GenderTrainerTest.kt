@@ -345,6 +345,21 @@ class GenderTrainerTest {
     }
 
     @Test
+    fun theMeaningAskedWithDoesNotSayTheGender() {
+        fun asked(term: String, meaning: String, kind: GenderQuestion.Kind = GenderQuestion.Kind.Word) = GenderQuestion("x", term, m, meaning, kind).asked
+        assertEquals("good", asked("bien", "(le bien) good"))
+        assertEquals("ingot, bar", asked("lingot", "ingot, bar (un lingot d'or: a gold bar)"))
+        assertEquals("after-effects, lasting damage", asked("séquelle", "(les séquelles) after-effects, lasting damage"))
+        assertEquals("belt (of a machine)", asked("courroie", "belt (of a machine: courroie de transmission)"))
+        assertEquals("the self, the ego", asked("moi", "the self, the ego (le moi)"))
+        assertEquals("waste, rubbish (UK), garbage (US), refuse", asked("déchet", "(les déchets) waste, rubbish (UK), garbage (US), refuse"))
+        assertEquals("(Québec) day care", asked("garderie", "(Québec) day care"))
+        // An exception's meaning can be in French, and a double's has to tell the two apart.
+        assertEquals("rivage (de la mer)", asked("plage", "rivage (de la mer)", GenderQuestion.Kind.Exception))
+        assertEquals("sail (la voile)", asked("voile", "sail (la voile)", GenderQuestion.Kind.Double))
+    }
+
+    @Test
     fun aLevelWidensTheRoundBeyondTheMostFrequentWords() {
         val pool = (1..3000).map { GenderQuestion("w$it", "mot$it", m, "word $it", level = if (it <= 2000) Level.B1 else Level.C2) }
         fun index(q: GenderQuestion) = q.id.removePrefix("w").toIntOrNull()

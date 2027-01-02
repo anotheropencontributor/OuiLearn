@@ -100,6 +100,31 @@ data class GenderQuestion(
     val level: Level = Level.A1,
 ) {
     enum class Kind { Word, Exception, Double }
+
+    /**
+     * The meaning as it is shown before the answer. Many give an example in French in brackets, "(le bien) good" or
+     * "ingot, bar (un lingot d'or: a gold bar)", and its article would answer the question, so it is left out.
+     * The meaning of a [Kind.Double] has to say which of the two it is, so it stays whole.
+     */
+    val asked: String
+        get() = if (kind == Kind.Double || '(' !in meaning) meaning else IN_BRACKETS.replace(meaning) { withoutFrench(it.groupValues[1]) }
+            .replace(SPACES, " ").trim().ifEmpty { meaning }
+
+    private fun withoutFrench(inside: String): String {
+        val word = Regex("(?<!\\p{L})${Regex.escape(term)}(?!\\p{L}{2})", RegexOption.IGNORE_CASE)
+        // The articles are looked for in the decks' meanings only, which are in English: an exception's can be in French.
+        fun isFrench(text: String) = word.containsMatchIn(text) || kind == Kind.Word && ARTICLES.containsMatchIn(text)
+        if (!isFrench(inside)) return " ($inside)"
+        // "belt (of a machine: courroie de transmission)" keeps "of a machine".
+        val before = inside.substringBefore(':', "").trim()
+        return if (before.isEmpty() || isFrench(before)) "" else " ($before)"
+    }
+
+    private companion object {
+        val IN_BRACKETS = Regex(""" ?\(([^()]*)\)""")
+        val SPACES = Regex(" {2,}")
+        val ARTICLES = Regex("(?<!\\p{L})(le|la|un|une|du|au)(?!\\p{L})")
+    }
 }
 
 /** What an ending says about a word: the rule, and whether this word follows it or breaks it. */

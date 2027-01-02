@@ -585,10 +585,10 @@ private fun Question(
             Ask(
                 line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
                 asked = question.term,
-                under = if (question.meaning.isBlank()) null else {
+                under = if (question.asked.isBlank()) null else {
                     {
                         CentredLine(
-                            en(question.meaning),
+                            en(question.asked),
                             if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
                             if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )

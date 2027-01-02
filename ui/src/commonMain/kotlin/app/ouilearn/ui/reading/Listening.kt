@@ -142,8 +142,11 @@ class Listening(
             val speed = chosen.textSpeed
             readingAt = speed
             val texts = text.paragraphs.drop(from.paragraph).take(if (single) 1 else Int.MAX_VALUE).mapIndexed { n, it -> if (n == 0) it.drop(from.char) else it }
-            val end = speaker.read(texts, chosen.copy(speechRate = speed)) { n ->
-                if (n > 0) {
+            // A paragraph without words is passed over.
+            val said = texts.indices.filter { texts[it].isNotBlank() }
+            val end = speaker.read(said.map(texts::get), chosen.copy(speechRate = speed)) { i ->
+                val n = said[i]
+                if (i > 0) {
                     heard = true
                     learnPace()
                 }

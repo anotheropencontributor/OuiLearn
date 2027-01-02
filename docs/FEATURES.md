@@ -380,7 +380,7 @@ Texts with a `culture` are short pieces about life in France and Québec, or abo
 - The L key starts it, pauses it, and goes on, since Tab reaches the button only after every word of the page. A pause goes on from the start of the sentence. The screen stays on while the voice plays.
 - The paragraph being read is the place kept. A text heard to its end counts like one read to its end, and the panel closes on the questions. Until then, having the end in view marks nothing, unless the voice is paused and the learner scrolls on: from there the text is read by eye, with the panel open or not. After the voice is stopped with the end in view, the text is marked once the learner scrolls.
 - It pauses when the page closes, the app goes to the background, or another sound starts, and plays on when an Android phone turns (`rememberIsRecreated`). When the device keeps its sound for something else, such as a call, the panel says so (`SpeechEnd.Busy`), and so does **Test the voice** in Settings.
-- « […] », where a passage is left out, isn't read (`Speaker.paragraph`). Without a French voice, the panel says how to add one on the system it runs on (`SystemSettings.voiceSteps`). A computer's voice is looked for again each time until there is a French one, so one installed while OuiLearn is open works at once.
+- « […] », where a passage is left out, isn't read (`Speaker.paragraph`), and neither are the numbers of notes, as in « ville[1] », or a line of stars between two parts. Without a French voice, the panel says how to add one on the system it runs on (`SystemSettings.voiceSteps`). A computer's voice is looked for again each time until there is a French one, so one installed while OuiLearn is open works at once.
 
 #### The learner's own texts
 

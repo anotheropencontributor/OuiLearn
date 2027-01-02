@@ -91,7 +91,9 @@ internal object EnglishAnswers {
             val accepted = english(option)
             val expected = normalize(EnglishSpelling.canonical(accepted), accents = false)
             // 100 for « mille », eighty for « huit », or million for « milliard » is another number, not a typo.
-            !anotherNumber(typed, accepted, number) && isNear(spelled, expected) &&
+            !anotherNumber(typed, accepted, number) &&
+                // A British word with a slip in it, "modernisaiton", isn't turned into the American one.
+                (isNear(spelled, expected) || isNear(typed, accepted)) &&
                 (!known || sameStem(bare, EnglishSpelling.stripLead(expected)))
         }?.let { return AnswerResult(Verdict.Close, onCard(it)) }
         return several ?: AnswerResult(Verdict.Wrong, null)

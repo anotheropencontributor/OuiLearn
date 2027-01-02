@@ -131,6 +131,7 @@ class AnswerCheckerTest {
         val breast = oasis.copy(id = "sein", term = "sein", en = listOf("breast"), gender = Gender.Masculine)
         assertEquals(Verdict.Close, checker.checkFrench("oaiss", oasis, Region.France).verdict)
         assertEquals(Verdict.Close, checker.checkEnglish("raeson", oasis.copy(en = listOf("reason"))).verdict)
+        for (typed in listOf("modernisaiton", "modernizaiton")) assertEquals(Verdict.Close, checker.checkEnglish(typed, oasis.copy(en = listOf("modernisation"))).verdict, typed)
         assertEquals(Verdict.Wrong, checker.checkFrench("osaiss", oasis, Region.France).verdict)
         assertEquals(Verdict.Wrong, AnswerChecker(formsOf = { if (it == "sien") listOf("sien") else emptyList() }).checkFrench("sien", breast, Region.France).verdict)
         // The words are right and only the hyphens are missing, however many there are.

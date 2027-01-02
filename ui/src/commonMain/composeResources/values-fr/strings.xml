@@ -2834,7 +2834,7 @@
     <string name="routine_share_copy">Copier le message</string>
     <string name="routine_share_copied">Message copié</string>
     <string name="routine_share_privacy">Il ne contient que ce que vous voyez ici, jamais vos progrès, vos objectifs ni vos notes.</string>
-    <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
+    <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, choisissez Ajouter à côté de Votre routine dans Aujourd’hui, puis Coller une routine. Si vous avez déjà une routine, ouvrez-la et choisissez Changer, puis Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
     <string name="routine_share_get">OuiLearn est une application gratuite pour apprendre le français. Pour l’installer\u00a0: %1$s</string>
     <string name="routine_share_since">Certaines de ces étapes nécessitent OuiLearn %1$s ou une version plus récente. Si la vôtre est plus ancienne, mettez-la à jour avant de coller ce message.</string>
     <string name="routine_share_unnamed">Une routine pour OuiLearn</string>
@@ -3049,7 +3049,7 @@
     <string name="routine_week_again_text">Le relire s’il est déjà lu</string>
     <string name="routine_week_first_none">L’étape est sur la liste dès le début de la semaine. Choisissez un jour si elle doit attendre jusque-là.</string>
     <string name="routine_week_cards">Chaque personne qui utilise cette semaine garde son propre objectif quotidien et son nombre de nouvelles cartes.</string>
-    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
+    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, choisissez Ajouter à côté de Votre routine dans Aujourd’hui, puis Coller une routine. Si vous avez déjà une routine, ouvrez-la et choisissez Changer, puis Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
     <string name="routine_check_again">Vérifier de nouveau</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d ligne laissée de côté</item>

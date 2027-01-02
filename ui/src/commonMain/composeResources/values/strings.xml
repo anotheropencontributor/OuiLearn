@@ -2761,7 +2761,7 @@
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
-    <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. Changing the text above doesn’t change the routine.</string>
+    <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, choose Add beside Your routine on Today, then Paste a routine. If you already have a routine, open it instead and choose Change, then Paste a routine. Changing the text above doesn’t change the routine.</string>
     <string name="routine_share_get">OuiLearn is a free app for learning French. How to install it: %1$s</string>
     <string name="routine_share_since">Some of these steps need OuiLearn %1$s or later. If yours is older, update it before you paste this.</string>
     <string name="routine_share_unnamed">A routine for OuiLearn</string>
@@ -2969,7 +2969,7 @@
     <string name="routine_week_again_text">Read it again if it’s already read</string>
     <string name="routine_week_first_none">It’s on the list from the start of the week. Choose a day if it should wait until then.</string>
     <string name="routine_week_cards">Everyone who uses this week keeps their own daily goal and number of new cards.</string>
-    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. You can change the lines below before you paste them.</string>
+    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, choose Add beside Your routine on Today, then Paste a routine. If you already have a routine, open it instead and choose Change, then Paste a routine. You can change the lines below before you paste them.</string>
     <string name="routine_check_again">Check again</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d line left out</item>

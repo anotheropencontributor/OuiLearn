@@ -231,7 +231,7 @@ Take the students' names, marks, and email addresses out of the outline first, a
 
 ### 2. Paste it
 
-Copy the assistant's whole answer. In OuiLearn, open your routine and choose **Change**, then **Paste a routine**. You see the weeks before anything changes.
+Copy the assistant's whole answer. In OuiLearn, choose **Add** beside **Your routine** on Today, then **Paste a routine**. If you already have a routine, open it instead and choose **Change**, then **Paste a routine**. You see the weeks before anything changes.
 
 A computer is easiest for this, since it shows the message and the errors side by side.
 

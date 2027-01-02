@@ -366,7 +366,7 @@ class ConjugationDrill(
         private fun checkFrench(question: ConjugationQuestion, input: String, strictAccents: Boolean): ConjugationResult {
             val accepted = frenchAnswers(question)
             // « j' aime », « j‘aime »: the apostrophe as any keyboard types it.
-            val typed = AnswerChecker.tidy(input)
+            val typed = read(input)
             val strict = AnswerChecker.normalize(typed, accents = true)
             if (accepted.any { ReformSpelling.same(strict, AnswerChecker.normalize(it, accents = true), question.infinitive) }) return ConjugationResult.Correct
             val loose = AnswerChecker.normalize(typed, accents = false)
@@ -379,6 +379,12 @@ class ConjugationDrill(
                 else -> ConjugationResult.Wrong
             }
         }
+
+        /**
+         * A typed form with each character written one way, and its subject as one word: the page asks
+         * for « il / elle / on » and some type them all, so « il/elle mange » is « il mange ».
+         */
+        private fun read(input: String): String = AnswerChecker.tidy(input).replace(SEVERAL_SUBJECTS, "$1")
 
         /**
          * Every French answer that counts: with or without the subject, with elle, on or iel for il
@@ -473,7 +479,7 @@ class ConjugationDrill(
             if (question.answerInEnglish || typed.isBlank()) return null
             val table = FrenchConjugator.conjugate(question.infinitive) ?: return null
             val lines = table.tenses[question.tense] ?: return null
-            val loose = AnswerChecker.normalize(typed, accents = false)
+            val loose = AnswerChecker.normalize(read(typed), accents = false)
 
             fun fits(tense: VerbTense, person: Int): Boolean {
                 val line = table.tenses[tense]?.getOrNull(person) ?: return false
@@ -580,7 +586,7 @@ class ConjugationDrill(
                 val shown = englishAnswers(question, otherForms = false).flatMap { englishReadings(it, question) }.toSet()
                 return englishReadings(typed, question).none { it in shown }
             }
-            val loose = AnswerChecker.normalize(typed, accents = false)
+            val loose = AnswerChecker.normalize(read(typed), accents = false)
             return frenchAnswers(question, otherForms = false).none { AnswerChecker.normalize(it, accents = false) == loose }
         }
 
@@ -590,7 +596,7 @@ class ConjugationDrill(
          * herself", and "yourself" or "yourselves" for « vous ».
          */
         private fun englishReadings(text: String, question: ConjugationQuestion): Set<String> {
-            val words = AnswerChecker.normalize(text, accents = false).replace(LEFT_OUT, "").replace(SPACES, " ").trim()
+            val words = AnswerChecker.normalize(text, accents = false).replace(SEVERAL_ENGLISH_SUBJECTS, "$1").replace(LEFT_OUT, "").replace(SPACES, " ").trim()
             val vous = if (question.tense == VerbTense.Imperatif) 2 else 4
             val same = if (question.person == vous) YOURSELVES else if (question.person == 2) THEMSELVES else emptyMap()
             return EnglishSpelling.spelledOut(words).mapTo(mutableSetOf()) { reading ->
@@ -598,6 +604,8 @@ class ConjugationDrill(
             }
         }
 
+        private val SEVERAL_SUBJECTS = Regex("\\b(ils?|elles?|on)(?:(?: ?/ ?| ou )(?:ils?|elles?|iels?|on)\\b)+", RegexOption.IGNORE_CASE)
+        private val SEVERAL_ENGLISH_SUBJECTS = Regex("\\b(he|she|one|it)(?:(?: ?/ ?| or )(?:he|she|one|it)\\b)+")
         private val YOURSELVES = mapOf("yourself" to "yourselves")
         private val THEMSELVES = listOf("himself", "herself", "itself", "oneself", "themself").associateWith { "themselves" } +
             listOf("his", "her", "its", "one's").associateWith { "their" }

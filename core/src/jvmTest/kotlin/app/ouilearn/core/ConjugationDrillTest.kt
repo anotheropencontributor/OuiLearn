@@ -495,6 +495,10 @@ class ConjugationDrillTest {
         for (typed in listOf("he raises", "she lifts", "he is lifting", "one notices", "it comes under")) {
             assertEquals(ConjugationResult.Correct, check(q, typed), typed)
         }
+        for (typed in listOf("he/she raises", "he or she raises", "he / she / one raises")) {
+            assertEquals(ConjugationResult.Correct, check(q, typed), typed)
+            assertFalse(ConjugationDrill.isOtherForm(q, typed), typed)
+        }
         assertFalse(ConjugationDrill.isOtherForm(q, "he raises"))
         assertTrue(ConjugationDrill.isOtherForm(q, "he lifts"))
         assertEquals(ConjugationResult.Wrong, check(q, "he lift"))
@@ -521,6 +525,8 @@ class ConjugationDrillTest {
             assertEquals(ConjugationResult.Correct, check(stop, typed), typed)
         }
         assertTrue(ConjugationDrill.isOtherForm(stop, "j'ai cessé"))
+        assertFalse(ConjugationDrill.isOtherForm(stop, "j’ ai arrêté"))
+        assertEquals(ConjugationSlip.OtherTense(VerbTense.Present), ConjugationDrill.diagnose(stop, "j’ arrête"))
         assertEquals(ConjugationResult.Wrong, check(stop, "je cesse"))
         assertEquals(null, ConjugationDrill.diagnose(stop, "j'ai cessé"))
         assertEquals(ConjugationSlip.OtherTense(VerbTense.Present), ConjugationDrill.diagnose(stop, "j'arrête"))
@@ -606,6 +612,7 @@ class ConjugationDrillTest {
         for (typed in listOf("il est apparu", "elle est apparue", "il a apparu", "elle a apparu")) {
             assertEquals(ConjugationResult.Correct, check(apparaitre, typed), typed)
         }
+        assertEquals(ConjugationResult.Correct, check(apparaitre, "il/elle est apparu"))
         assertEquals(ConjugationResult.Wrong, check(apparaitre, "elle a apparue"))
         assertEquals(null, ConjugationDrill.diagnose(apparaitre, "il a apparu"))
         assertTrue(ConjugationDrill.isOtherForm(apparaitre, "il a apparu"))

@@ -181,10 +181,12 @@ import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.platform.rememberIsRecreated
+import app.ouilearn.ui.platform.rememberSystemSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
@@ -240,6 +242,7 @@ import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.report_title_lesson
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.sayUnread
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
@@ -323,6 +326,9 @@ private fun LessonPage(
     androidx.lifecycle.compose.LifecycleStartEffect(vm) {
         onStopOrDispose { if (!turning()) vm.stopConversation() }
     }
+    val open = LocalOpenNotes.current
+    val system = rememberSystemSettings()
+    LaunchedEffect(vm, open) { for (end in vm.conversationEnds) open?.sayUnread(end, system) }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
     // Swiping right leaves the lesson while reading it or once it is finished, and swiping left on
     // the last page opens the next lesson. During the exercises only "next question" is a swipe,

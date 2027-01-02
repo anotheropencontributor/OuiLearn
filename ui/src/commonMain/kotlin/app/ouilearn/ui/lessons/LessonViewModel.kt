@@ -40,12 +40,14 @@ import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import app.ouilearn.ui.study.Finished
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,7 +55,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
 enum class LessonStage { Learn, Practise, Finished }
 
@@ -352,22 +353,18 @@ class LessonViewModel(
 
     private var conversation: Job? = null
 
+    /** How the conversation ended, each time it did. */
+    val conversationEnds = Channel<SpeechEnd>(Channel.CONFLATED)
+
     /** Reads the dialogue aloud line by line, or stops it if it is already playing. */
     fun playConversation() {
         val lines = _state.value.lesson?.dialogue.orEmpty()
         if (stopConversation()) return
-        // Asking for a line that is already being read would stop it instead.
-        speaker.stop()
         conversation = viewModelScope.launch {
             try {
-                for ((i, line) in lines.withIndex()) {
-                    _state.update { it.copy(playingLine = i) }
-                    speaker.speak(line.fr, _state.value.settings)
-                    // Without a voice nothing starts: stop rather than run through the lines silently.
-                    withTimeoutOrNull(SPEECH_START_MS) { speaker.speaking.first { it != null } } ?: break
-                    speaker.speaking.first { it == null }
-                    delay(LINE_PAUSE_MS)
-                }
+                // As one text, which a call or headphones pulled out bring to an end.
+                val end = speaker.read(lines.map { Speaker.speakable(it.fr) }, _state.value.settings) { i -> _state.update { it.copy(playingLine = i) } }
+                conversationEnds.send(end)
             } finally {
                 _state.update { it.copy(playingLine = null) }
             }
@@ -420,8 +417,6 @@ class LessonViewModel(
 
 /** How many texts [LessonViewModel.saved] writes. */
 private const val SAVED_PARTS = 8
-private const val SPEECH_START_MS = 3_000L
-private const val LINE_PAUSE_MS = 400L
 
 /** How long a lesson's page waits for its words before it shows the rest without them. */
 private const val WAIT_FOR_WORDS_MS = 2_000L

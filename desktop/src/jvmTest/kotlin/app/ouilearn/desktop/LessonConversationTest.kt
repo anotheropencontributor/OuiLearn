@@ -30,6 +30,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 
@@ -47,12 +48,26 @@ class LessonConversationTest : RoundTests() {
             speaking.value = text
         }
 
-        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.Finished
+        private var ending: CompletableDeferred<SpeechEnd>? = null
 
-        override fun stop() = end()
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
+            stop()
+            texts.forEachIndexed { i, text ->
+                onStart(i)
+                val end = CompletableDeferred<SpeechEnd>()
+                ending = end
+                say(text, settings)
+                end.await().let { if (it != SpeechEnd.Finished) return it }
+            }
+            return SpeechEnd.Finished
+        }
 
-        fun end() {
+        /** Also what a call does, or headphones pulled out. */
+        override fun stop() = end(SpeechEnd.Stopped)
+
+        fun end(how: SpeechEnd = SpeechEnd.Finished) {
             speaking.value = null
+            ending.also { ending = null }?.complete(how)
         }
     }
 
@@ -77,7 +92,7 @@ class LessonConversationTest : RoundTests() {
         }
     }
 
-    /** Longer than the pause between two lines. */
+    /** As long as another line would take to come. */
     private fun DesktopComposeUiTest.waitForAnotherLine() = repeat(10) {
         waitForIdle()
         Thread.sleep(100)
@@ -87,6 +102,14 @@ class LessonConversationTest : RoundTests() {
     fun itStopsWhenItsPageIsLeft() = conversation {
         leaveAndComeBack()
         assertEquals(null, voice.speaking.value)
+        waitForAnotherLine()
+        assertEquals(2, voice.read.size, "${voice.read}")
+        assertTrue(shows("Play the conversation"))
+    }
+
+    @Test
+    fun aCallEndsIt() = conversation {
+        runOnUiThread { voice.stop() }
         waitForAnotherLine()
         assertEquals(2, voice.read.size, "${voice.read}")
         assertTrue(shows("Play the conversation"))

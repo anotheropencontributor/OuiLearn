@@ -426,10 +426,16 @@ class StudyViewModel(
                 Direction.Recognition -> checker.checkEnglish(s.typed, entry, deck.answers.opposites(entry))
             }
             val another = when (result.verdict) {
-                Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
+                Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
-            val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
+            val typedWord = if (another) {
+                deck.answers.typedWord(s.typed, entry)
+                    // « Sale » for « salé » misses only an accent, and is a word with a meaning of its own. « Blesse » for « blessé » is no news.
+                    ?.takeIf { result.verdict != Verdict.CorrectWithAccentSlip || AnswerChecker.normalize(it.term, accents = true) == AnswerChecker.bareWord(s.typed) }
+            } else {
+                null
+            }
             // The card can change, or its answer be shown, while the first check reads its files.
             if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
             // What was typed meanwhile wasn't checked, and would stand under the verdict on another answer.

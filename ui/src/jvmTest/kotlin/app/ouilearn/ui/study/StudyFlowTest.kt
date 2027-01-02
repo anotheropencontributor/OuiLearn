@@ -253,6 +253,33 @@ class StudyFlowTest {
         }
     }
 
+    /** « Sale » for « salé » is right but for its accent, and the learner sees that it means "dirty". */
+    @Test
+    fun aMissingAccentThatMakesAnotherWordSaysWhatItMeans() = runBlocking(Dispatchers.Main) {
+        fun word(id: String, term: String, en: String) = Entry(id = id, type = EntryType.Word, level = Level.A1, term = term, en = listOf(en), pos = "adjectif")
+        val words = listOf(word("salty", "salé", "salty"), word("dirty", "sale", "dirty"), word("hurt", "blessé", "injured"), word("hurting", "blesser", "to injure"))
+        DeckInstaller(db).install(Deck(id = "core", version = 2, name = "Core", license = "CC BY-SA 4.0", entries = words))
+        val assets = object : AssetLoader {
+            override fun read(path: String) =
+                if (path in listOf(ContentRepository.DIFFERENCES_ASSET, ContentRepository.GRAMMAR_ASSET)) NoAssets.read(path) else """{"format":1,"forms":{"blesse":["hurting"]}}"""
+        }
+        deck = DeckRepository(db, settings, ContentRepository(assets))
+        settings.update { it.copy(answerMode = AnswerMode.Type, newPerDay = 0) }
+        for ((id, typed, means) in listOf(Triple("salty", "sale", listOf("dirty")), Triple("hurt", "blesse", null))) {
+            val asked = db.cards().forEntry(id).first { it.direction == Direction.Production }
+            db.cards().upsert(asked.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+            val vm = open()
+            assertEquals(id, vm.state.value.card?.entryId)
+            vm.onTyped(typed)
+            vm.check()
+            val shown = vm.settled { it.revealed }
+            assertEquals(Verdict.CorrectWithAccentSlip, shown.answer?.verdict)
+            assertEquals(means, shown.typedWord?.meanings)
+            vm.grade(Rating.Good)
+            vm.settled { it.card == null }
+        }
+    }
+
     @Test
     fun studyingTheWaitingCardsNowGoesThroughAllOfThem() = runBlocking(Dispatchers.Main) {
         val vm = open()

@@ -15,7 +15,6 @@ import app.ouilearn.ui.theme.PageZoom
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.foundation.DefaultContextMenuRepresentation
 import androidx.compose.foundation.LocalContextMenuRepresentation
 import androidx.compose.foundation.LocalScrollbarStyle
 import androidx.compose.foundation.ScrollbarStyle
@@ -237,13 +236,6 @@ fun AppLook(settings: Settings, zooms: Boolean = false, bar: Dp = 0.dp, content:
     val zoom = if (zooms) with(LocalDensity.current) { PageZoom.of(DpSize(window.width.toDp(), window.height.toDp()), settings.uiTextScale, bar) } else null
     OuiLearnTheme(settings, deviceInDarkTheme(), zoom) {
         val colors = MaterialTheme.colorScheme
-        val menus = remember(colors) {
-            DefaultContextMenuRepresentation(
-                backgroundColor = colors.surfaceContainerHigh,
-                textColor = colors.onSurface,
-                itemHoverColor = colors.onSurface.copy(alpha = 0.08f),
-            )
-        }
         val fade = if (LocalAnimations.current) 200 else 0
         val scrollbars = remember(colors, fade) {
             ScrollbarStyle(
@@ -256,7 +248,7 @@ fun AppLook(settings: Settings, zooms: Boolean = false, bar: Dp = 0.dp, content:
                 hoverColor = colors.onSurfaceVariant.copy(alpha = 0.8f),
             )
         }
-        CompositionLocalProvider(LocalContextMenuRepresentation provides menus, LocalScrollbarStyle provides scrollbars, content = content)
+        CompositionLocalProvider(LocalContextMenuRepresentation provides AppContextMenu, LocalScrollbarStyle provides scrollbars, content = content)
     }
 }
 

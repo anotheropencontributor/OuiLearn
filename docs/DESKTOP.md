@@ -225,6 +225,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `AppMenus.kt`, `AppMenuBar.kt` | What is in the menus, and the bar that Linux and Windows show them in |
+| `AppContextMenu.kt` | The menu of a right-click, drawn like those of the bar |
 | `DesktopWindow.kt` | The window with its tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |

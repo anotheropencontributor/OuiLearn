@@ -11,27 +11,37 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.ContextMenuArea
+import androidx.compose.foundation.ContextMenuItem
+import androidx.compose.foundation.LocalContextMenuRepresentation
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.LinkAnnotation
@@ -81,6 +91,31 @@ class PointerInputTest {
         onNodeWithText("chat").performMouseInput { rightClick() }
         onNodeWithText("Copy the French").performClick()
         runOnIdle { assertEquals(true, copied) }
+    }
+
+    @Test
+    fun theArrowsGoThroughARightClickMenuPastWhatIsOff() = runComposeUiTest {
+        var picked = ""
+        val items = { listOf(ContextMenuItem("Cut", enabled = false) { picked = "Cut" }, ContextMenuItem("Paste") { picked = "Paste" }, ContextMenuItem("Select all") { picked = "All" }) }
+        setContent {
+            CompositionLocalProvider(LocalContextMenuRepresentation provides AppContextMenu) {
+                ContextMenuArea(items) { Box(Modifier.size(200.dp, 48.dp)) { BasicText("chat") } }
+            }
+        }
+        fun open() = onNodeWithText("chat").performMouseInput { rightClick() }
+        open()
+        onNodeWithText("Cut").assertIsNotEnabled()
+        onAllNodes(isRoot()).onLast().performKeyInput { pressKey(Key.Escape) }
+        onNodeWithText("Paste").assertDoesNotExist()
+        open()
+        onAllNodes(isRoot()).onLast().performKeyInput {
+            pressKey(Key.DirectionDown)
+            pressKey(Key.DirectionDown)
+            pressKey(Key.DirectionUp)
+            pressKey(Key.Enter)
+        }
+        runOnIdle { assertEquals("Paste", picked) }
+        onNodeWithText("Paste").assertDoesNotExist()
     }
 
     /** The words of a page come a moment after it opens, and a hint underlined in it stays underlined, in the middle of an expression too. */

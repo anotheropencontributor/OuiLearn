@@ -32,9 +32,9 @@
         <item quantity="other">%1$d cartes en apprentissage reviennent dans quelques minutes.</item>
     </plurals>
     <plurals name="triage_progress">
-        <item quantity="one">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
-        <item quantity="many">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
-        <item quantity="other">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="one">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="many">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="other">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
     </plurals>
     <plurals name="celebrate_streak">
         <item quantity="one">%1$d jour d’affilée</item>
@@ -1582,7 +1582,7 @@
     <string name="settings_folder_pronunciation">Lecture à voix haute, accent, vitesse et effets sonores</string>
     <string name="settings_folder_appearance">Thème, couleurs, taille du texte, polices et onglets</string>
     <string name="settings_folder_data">Sauvegarde, restauration, notes, export vers Anki et réinitialisation</string>
-    <string name="settings_folder_about">Nouveautés, avis, visite guidée, ce qui a changé de place, licences et crédits</string>
+    <string name="settings_folder_about">Nouveautés, avis, visite guidée, ce qui a changé de place, licences et remerciements</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d carte est encore à revoir aujourd’hui. Elle revient dans %2$s.</item>
         <item quantity="many">%1$d cartes sont encore à revoir aujourd’hui. La prochaine revient dans %2$s.</item>
@@ -1723,7 +1723,7 @@
     <string name="gender_verb_compound_exception">Une exception : les noms qui commencent par un verbe, comme le porte-monnaie, sont masculins, mais celui-ci est féminin.</string>
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
     <string name="gender_question">Masculin ou féminin ?</string>
-    <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
+    <string name="gender_double_hint">« %1$s » change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
     <string name="gender_elision_hint">Un ou une montre son genre (%1$s). Le ou la deviendrait l’ et le cacherait.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
     <string name="review_show_more">En voir %1$d de plus</string>
@@ -1854,7 +1854,7 @@
     <string name="compare_tenses_timeline">Ligne du temps de l’histoire</string>
     <string name="compare_tenses_practise">S’entraîner : Quel temps choisir ?</string>
     <string name="info_which_tense_title">Quel temps choisir ?</string>
-    <string name="info_which_tense_body">De petites histoires dont il manque les verbes. Pour chacun, vous trouvez le temps qui convient : imparfait ou passé composé, futur proche ou futur simple, ce qui suit si, subjonctif ou indicatif, et d’autres encore. Les groupes les plus importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Le conditionnel passé et le subjonctif passé attendent que vous les cochiez.\n\nQuand deux temps conviennent, les deux comptent, et la réponse dit ce qui change dans le sens. Elle montre aussi les mots de l’histoire qui annoncent un temps, comme « depuis ». Jusqu’au A2, vous choisissez la forme dans une liste. Au B1 et au B2, vous la tapez quand vous réussissez bien dans un groupe ; à partir du C1, vous la tapez dès le début. Pour les questions sur le sens, vous choisissez toujours. « Modifier » permet de tout régler.\n\nCe que vous manquez souvent revient plus souvent, et rien ici ne change vos révisions. Vingt bonnes réponses au premier essai donnent une étoile.</string>
+    <string name="info_which_tense_body">De petites histoires dont il manque les verbes. Pour chacun, vous trouvez le temps qui convient : imparfait ou passé composé, futur proche ou futur simple, ce qui suit si, subjonctif ou indicatif, et d’autres encore. Les groupes les plus importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Le conditionnel passé et le subjonctif passé attendent que vous les cochiez.\n\nQuand deux temps conviennent, les deux comptent, et la réponse dit ce qui change dans le sens. Elle montre aussi les mots de l’histoire qui annoncent un temps, comme « depuis ». Jusqu’au A2, vous choisissez la forme dans une liste. Au B1 et au B2, vous la tapez quand vous réussissez bien dans un groupe ; à partir du C1, vous la tapez dès le début. Pour les questions sur le sens, vous choisissez toujours. « Modifier » permet de tout régler.\n\nCe que vous manquez souvent revient plus souvent, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_compare_tenses_body">Une petite histoire avec un temps pour chaque moment, placés sur une ligne du temps, puis les temps après si et les modes. Ouvrez un temps pour voir ce qu’il dit, les mots qui l’accompagnent souvent et vos notes.</string>
     <string name="places_how_many">Combien de questions ?</string>
     <string name="places_round">Une série de 10</string>
@@ -1939,9 +1939,9 @@
     <string name="practice_from_lesson">De la leçon « %1$s »</string>
     <string name="practice_from_routine">De votre routine</string>
     <plurals name="practice_count_answers">
-        <item quantity="one">%1$d juste jusqu’ici</item>
-        <item quantity="many">%1$d justes jusqu’ici</item>
-        <item quantity="other">%1$d justes jusqu’ici</item>
+        <item quantity="one">%1$d bonne réponse jusqu’ici</item>
+        <item quantity="many">%1$d bonnes réponses jusqu’ici</item>
+        <item quantity="other">%1$d bonnes réponses jusqu’ici</item>
     </plurals>
     <plurals name="practice_count_rounds">
         <item quantity="one">%1$d série jusqu’ici</item>
@@ -2247,7 +2247,7 @@
         <item quantity="other">%1$d sur %2$d dans vos cartes</item>
     </plurals>
     <string name="word_added">C’est fait. Il passe en tête de vos nouvelles cartes.</string>
-    <string name="word_form_in_text">Dans le texte : « %1$s » · forme de</string>
+    <string name="word_form_in_text">Dans le texte : « %1$s » · forme du mot</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
     <string name="explicit_meaning">Explicite\u00a0: %1$s</string>
@@ -2966,9 +2966,9 @@
         <item quantity="other">%1$d semaines à partir du %2$s</item>
     </plurals>
     <plurals name="routine_weeks_count">
-        <item quantity="one">%1$d semaine</item>
-        <item quantity="many">%1$d semaines</item>
-        <item quantity="other">%1$d semaines</item>
+        <item quantity="one">%1$d semaine</item>
+        <item quantity="many">%1$d semaines</item>
+        <item quantity="other">%1$d semaines</item>
     </plurals>
     <string name="routine_starts">Commence le %1$s</string>
     <string name="routine_starts_today">Commence aujourd’hui</string>
@@ -3125,7 +3125,7 @@
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_help_mixed">Choisissez-en au moins un. Tant que vous n’y touchez pas, vous travaillez votre niveau, avec parfois une expression plus facile ou plus difficile.</string>
-    <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
+    <string name="phrase_levels_for">Reprendre les niveaux recommandés pour le %1$s</string>
     <string name="phrase_loading">Chargement…</string>
     <string name="phrase_not_enough">Ces choix ne donnent pas assez de questions pour une série. Ajoutez un niveau ou un autre type de question.</string>
     <string name="phrase_round_title">Série</string>

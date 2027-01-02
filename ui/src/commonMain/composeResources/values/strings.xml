@@ -1697,7 +1697,7 @@
     <string name="gender_verb_compound_exception">An exception: nouns that start with a verb, like le porte-monnaie, are masculine, but this one is feminine.</string>
     <string name="gender_double_question">Which gender gives this meaning?</string>
     <string name="gender_question">Masculine or feminine?</string>
-    <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
+    <string name="gender_double_hint">“%1$s” changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
     <string name="gender_elision_hint">Un or une shows its gender (%1$s). Le or la would become l’ and hide it.</string>
     <string name="gender_comes_back">This one comes back later.</string>
     <string name="review_show_more">Show %1$d more</string>

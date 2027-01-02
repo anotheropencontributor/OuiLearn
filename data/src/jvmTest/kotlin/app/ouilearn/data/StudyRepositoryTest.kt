@@ -1045,6 +1045,22 @@ class StudyRepositoryTest {
         assertEquals(Flag.Mastered, kept.flag)
     }
 
+    /** A level marked as known in one evening would fill every day of three weeks, half a year later. */
+    @Test
+    fun wordsMarkedKnownTogetherComeBackApart() = runBlocking {
+        installFrequency((1..600).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A1, term = "connu$it", en = listOf("known $it")) })
+        makeReview("k1", Direction.Recognition, noon - day)
+        repo.setFlagAll((1..600).map { "k$it" }, Flag.Mastered, settings, now = noon)
+
+        val waits = (2..600).flatMap { db.cards().forEntry("k$it") }.map { (it.due - noon) / day }
+        assertTrue("${waits.min()} to ${waits.max()} days", waits.min() >= 150 && waits.max() in 420..620)
+        val busiest = waits.groupingBy { it / 30 }.eachCount().values.max()
+        assertTrue("$busiest of ${waits.size} in thirty days", busiest < waits.size / 6)
+
+        val answered = (card("k1", Direction.Recognition).due - noon) / day
+        assertTrue("an answered card keeps its interval: $answered", answered in 150..220)
+    }
+
     @Test
     fun hardWordsAreThoseForgottenTwiceRecently() = runBlocking {
         val now = System.currentTimeMillis()

@@ -156,7 +156,7 @@ Flags are applied in `StudyRepository.setFlag`:
 
 | Flag | What it does | When it goes |
 | --- | --- | --- |
-| Mastered | Raises stability to at least 180 days | When the card is forgotten (rated Again) |
+| Mastered | Raises stability to at least 180 days. A card never answered comes back after six to eighteen months (`MASTERED_SPREAD`) | When the card is forgotten (rated Again) |
 | Shaky | Sets stability to 3 days and makes the card due in one to three days | Once its stability passes 21 days |
 | Ignored | Takes the card out of every queue | When the learner asks for the word on purpose: `StudyRepository.prioritise`, behind every **Add to my cards** and **Add** button, takes it off |
 

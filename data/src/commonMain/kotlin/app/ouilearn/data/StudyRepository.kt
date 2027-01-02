@@ -25,6 +25,7 @@ import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
+import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -576,8 +577,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                         state = CardState.Review,
                         stability = maxOf(card.stability, MASTERED_STABILITY),
                         difficulty = if (card.state == CardState.New) 2.0 else card.difficulty,
-                        // Fuzzed like any interval, so words sorted together don't all come back on one day.
-                        due = fsrs.dueIn(fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card)), now),
+                        due = fsrs.dueIn(daysUntilKnownReturns(card, fsrs), now),
                         lastReview = now,
                         reps = card.reps,
                         lapses = card.lapses,
@@ -606,6 +606,16 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             }
         }
         db.cards().upsertAll(updated)
+    }
+
+    /**
+     * The days until a card marked as known comes back. Fuzz alone brings a level marked in one evening back
+     * within three weeks of half a year later, thousands of cards at once. So one that was never answered,
+     * whose interval is a guess anyway, can wait up to [MASTERED_SPREAD] times as long.
+     */
+    private fun daysUntilKnownReturns(card: CardEntity, fsrs: Fsrs): Int {
+        val days = fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card))
+        return if (card.reps > 0) days else (days * Random(seed(card)).nextDouble(1.0, MASTERED_SPREAD)).roundToInt()
     }
 
     /**
@@ -774,6 +784,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val SHAKY_STABILITY = 3.0
         const val SHAKY_SPREAD_DAYS = 3
         const val MASTERED_STABILITY = 180.0
+        const val MASTERED_SPREAD = 3.0
         const val PRACTICE_WORDS = 20
 
         /** For this long after an answer, its word would still be fresh in the other direction. */

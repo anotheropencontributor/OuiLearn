@@ -614,7 +614,7 @@
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
-    <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) fait revenir la carte à quelques mois d’intervalle. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce que vous la reteniez. « Ignorée » la retire des révisions.</string>
+    <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) ne fait revenir la carte qu’après plusieurs mois. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce que vous la reteniez. « Ignorée » la retire des révisions.</string>
     <string name="entry_reset">Réinitialiser la progression</string>
     <string name="entry_reset_title">Réinitialiser cette carte ?</string>
     <string name="entry_reset_body">Toutes les cartes de ce mot redeviennent nouvelles. L’historique de vos révisions reste dans Progrès.</string>
@@ -723,7 +723,7 @@
     <string name="word_back_tomorrow">revient demain</string>
     <string name="word_back_on">revient le %1$s</string>
     <string name="word_marks">Marquer ce mot</string>
-    <string name="word_mark_known_help">Revient à quelques mois d’intervalle</string>
+    <string name="word_mark_known_help">Revient après plusieurs mois</string>
     <string name="word_mark_unsure_help">Revient d’ici trois jours, puis souvent jusqu’à ce que vous le reteniez</string>
     <string name="word_mark_none">Aucune marque</string>
     <string name="word_mark_none_help">Vos réponses décident du moment où il revient</string>
@@ -1041,7 +1041,7 @@
     <string name="deck_core">Expressions et tournures</string>
     <string name="deck_frequency">Les 20\u00a0000 mots les plus fréquents</string>
     <string name="settings_review_mastered">Revoir les cartes marquées « Je connais »</string>
-    <string name="settings_review_mastered_help">Elles reviennent à quelques mois d’intervalle</string>
+    <string name="settings_review_mastered_help">Elles reviennent après plusieurs mois</string>
     <string name="settings_day_start">La journée commence à</string>
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>
@@ -1319,7 +1319,7 @@
     <string name="triage_learn">À apprendre</string>
     <string name="triage_unsure">À vérifier</string>
     <string name="triage_done_title">Tout est trié</string>
-    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez reviennent à quelques mois d’intervalle. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
+    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez reviennent après plusieurs mois. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
     <string name="triage_none_title">Rien à trier au niveau A1</string>
     <string name="triage_none_body">Les mots plus faciles sont ceux qui se trouvent sous votre niveau, et A1 est le premier. Si vous passez au niveau suivant, vous pourrez trier ici les mots que vous n’avez pas encore vus.</string>
     <string name="settings_start_level">Votre niveau</string>
@@ -1524,7 +1524,7 @@
     <string name="triage_learn_help">En tête des nouvelles cartes</string>
     <string name="triage_unsure_help">Le revoir dans 1 à 3 jours</string>
     <string name="triage_familiar">Je connais</string>
-    <string name="triage_familiar_help">Le revoir dans quelques mois</string>
+    <string name="triage_familiar_help">Le revoir dans plusieurs mois</string>
     <string name="triage_ignore">Ne plus afficher</string>
     <string name="triage_ignore_help">Le retirer des révisions</string>
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
@@ -2282,7 +2282,7 @@
     <string name="info_reading_title">Lecture</string>
     <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien. Surtout à partir du B2, vous lisez les originaux, ainsi que des textes en français d’aujourd’hui écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez le mieux les mots.\n\nTouchez un mot pour voir son sens ou l’ajouter à vos nouvelles cartes. « Écouter » lit le texte à voix haute, et le bouton de traduction affiche l’anglais sous chaque paragraphe. Lecture retient où vous en êtes.</string>
     <string name="info_easier_title">Mots plus faciles</string>
-    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’à quelques mois d’intervalle, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
+    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’après plusieurs mois, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre l’exercice qui convient, comme la conjugaison aux temps concernés ou un groupe des petits mots.</string>
     <string name="info_gender_title">Le ou la ?</string>

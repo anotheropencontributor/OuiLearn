@@ -631,7 +631,7 @@
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
-    <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back every few months. “Not sure” (called Shaky before) brings it back within three days, then often until you remember it. “Ignored” keeps it out of study.</string>
+    <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back only after several months. “Not sure” (called Shaky before) brings it back within three days, then often until you remember it. “Ignored” keeps it out of study.</string>
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
     <string name="entry_reset_body">All of this word’s cards go back to new. Your review history stays in Progress.</string>
@@ -734,7 +734,7 @@
     <string name="word_back_tomorrow">comes back tomorrow</string>
     <string name="word_back_on">comes back on %1$s</string>
     <string name="word_marks">Mark this word</string>
-    <string name="word_mark_known_help">Comes back every few months</string>
+    <string name="word_mark_known_help">Comes back after several months</string>
     <string name="word_mark_unsure_help">Comes back within three days, then often until you remember it</string>
     <string name="word_mark_none">No mark</string>
     <string name="word_mark_none_help">Your answers decide when it comes back</string>
@@ -1027,7 +1027,7 @@
     <string name="deck_core">Expressions and idioms</string>
     <string name="deck_frequency">20,000 most frequent words</string>
     <string name="settings_review_mastered">Review cards marked “I know it”</string>
-    <string name="settings_review_mastered_help">They come back every few months</string>
+    <string name="settings_review_mastered_help">They come back after several months</string>
     <string name="settings_day_start">New day starts at</string>
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>
@@ -1315,7 +1315,7 @@
     <string name="triage_learn">Learn it</string>
     <string name="triage_unsure">Not sure</string>
     <string name="triage_done_title">All sorted</string>
-    <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, and the ones you know come back every few months. The ones you asked not to see again don’t come back. Undo works even after you close this screen.</string>
+    <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, and the ones you know come back after several months. The ones you asked not to see again don’t come back. Undo works even after you close this screen.</string>
     <string name="triage_none_title">Nothing to sort at A1</string>
     <string name="triage_none_body">Easier words are the ones below your level, and A1 is the first level. If you move up, the words you haven’t met yet will be here to sort.</string>
     <string name="settings_start_level">Your level</string>
@@ -1508,7 +1508,7 @@
     <string name="triage_learn_help">First in your new cards</string>
     <string name="triage_unsure_help">Quick check in 1 to 3 days</string>
     <string name="triage_familiar">I know it</string>
-    <string name="triage_familiar_help">Back in a few months</string>
+    <string name="triage_familiar_help">Back in several months</string>
     <string name="triage_ignore">Don’t show again</string>
     <string name="triage_ignore_help">Keep it out of study</string>
     <string name="settings_mix_easier">Mix easier words into new cards</string>
@@ -2230,7 +2230,7 @@
     <string name="info_reading_title">Reading</string>
     <string name="info_reading_body">Stories, poems, speeches, essays, and laws, from A1 to C2. The easier levels have retellings in simple French and everyday texts. Mostly from B2, you read the originals, along with texts in today’s French written for OuiLearn. At A1 and A2, the page starts with the text whose words you know best.\n\nTap a word for its meaning, or to add it to your new cards. “Listen” reads the text aloud, and the translation button shows the English under each paragraph. Reading remembers where you stopped.</string>
     <string name="info_easier_title">Easier words</string>
-    <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only every few months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
+    <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only after several months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
     <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practise it” opens the right exercise, such as Conjugation in the tenses it is about or a group of Small words.</string>
     <string name="info_gender_title">Le or la?</string>

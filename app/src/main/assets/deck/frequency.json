@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 96,
+ "version": 97,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -27202,7 +27202,7 @@
    "level": "A1",
    "term": "a",
    "en": [
-    "the letter A (note: 'a' is also the he/she/it form of avoir)"
+    "the letter A (also the he/she/it form of avoir)"
    ],
    "pos": "nom",
    "rank": 878,

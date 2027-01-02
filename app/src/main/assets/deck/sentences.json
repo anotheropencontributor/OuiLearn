@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 30,
+ "version": 31,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1518,6 +1518,23 @@
    "term": "Le film commence à vingt heures.",
    "en": [
     "The film starts at 8 p.m."
+   ],
+   "synonyms": [
+    {
+     "term": "Le film commence à 20 h."
+    },
+    {
+     "term": "Le film commence à 20 heures."
+    },
+    {
+     "term": "Le film commence à huit heures du soir."
+    },
+    {
+     "term": "Le film commence à 8 h du soir."
+    },
+    {
+     "term": "Le film commence à 8 heures du soir."
+    }
    ],
    "tags": [
     "a1-time"
@@ -5335,6 +5352,11 @@
    "en": [
     "Happy birthday!"
    ],
+   "synonyms": [
+    {
+     "term": "Bon anniversaire !"
+    }
+   ],
    "tags": [
     "a2-celebrations"
    ],
@@ -5406,6 +5428,23 @@
    "term": "Santé !",
    "en": [
     "Cheers!"
+   ],
+   "synonyms": [
+    {
+     "term": "À votre santé !"
+    },
+    {
+     "term": "À ta santé !"
+    },
+    {
+     "term": "À la vôtre !"
+    },
+    {
+     "term": "À la tienne !"
+    },
+    {
+     "term": "Tchin-tchin !"
+    }
    ],
    "tags": [
     "a2-celebrations"
@@ -19934,6 +19973,9 @@
     },
     {
      "term": "Le film commence à 20 heures."
+    },
+    {
+     "term": "Le film commence à huit heures du soir."
     }
    ],
    "notes": "French has no a.m. or p.m. Not « Le film commence à 8 p.m. »",

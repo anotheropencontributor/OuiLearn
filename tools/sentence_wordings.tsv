@@ -7,6 +7,12 @@
 # lesson asks for: build_sentences.py adds it to the card's other right answers. An exercise's own
 # accepted answers stay in the exercise, and other orders of the same words in the phrase's `accept`.
 # card id<TAB>other wording
+ls-a2-celebrations-joyeux-anniversaire	Bon anniversaire !
+ls-a2-celebrations-sante	À votre santé !
+ls-a2-celebrations-sante	À ta santé !
+ls-a2-celebrations-sante	À la vôtre !
+ls-a2-celebrations-sante	À la tienne !
+ls-a2-celebrations-sante	Tchin-tchin !
 ls-a2-invite-avec-plaisir	Avec grand plaisir !
 ls-a2-invite-avec-plaisir	Volontiers !
 ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que vous êtes arrivés ?

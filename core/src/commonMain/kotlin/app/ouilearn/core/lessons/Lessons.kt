@@ -317,7 +317,8 @@ object Lessons {
             // Rebuilt from tiles, not typed: an example lists only other orders of its own words, so a
             // typed translation would mark correct French wrong.
             .map { line -> Exercise(ExerciseType.Build, en = line.en, answer = line.fr, accept = line.accept) }
-        return (lesson.exercises.shuffled(random).take(4) + made).shuffled(random)
+        // A lesson can ask about one sentence in two ways, which is once too often in a round this short.
+        return (lesson.exercises.shuffled(random).distinctBy { it.sentence }.take(4) + made).shuffled(random)
     }
 
     /**

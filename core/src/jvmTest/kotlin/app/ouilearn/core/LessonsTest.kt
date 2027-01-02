@@ -303,6 +303,15 @@ class LessonsTest {
         assertEquals(DrillResult.Correct, Lessons.checkTyped(gap.copy(choices = listOf("dit-il", "il dit")), "dit il"))
     }
 
+    /** The lesson on modal verbs asks for « Tu veux manger avec nous ? » in two ways. */
+    @Test
+    fun aRoundOfMorePracticeHasEachSentenceOnce() {
+        for (lesson in data.lessons) for (seed in 1..20) {
+            val asked = Lessons.round(lesson, more = true, random = Random(seed)).map { it.sentence }
+            assertEquals(asked.distinct(), asked, lesson.id)
+        }
+    }
+
     /** « il fut » and « il fût » are two forms, so one typed for the other isn't a slip of the accent. */
     @Test
     fun aWrongChoiceTypedInAGapIsWrong() {

@@ -16,6 +16,7 @@ import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,10 +46,13 @@ class LoginStart internal constructor(private val entry: LoginEntry, private val
 
     override suspend fun look() = one.withLock { ask() }
 
-    override suspend fun choose(on: Boolean): Boolean = one.withLock {
-        withContext(io) { tried { entry.write(on) } }
-        ask()
-        state.value == on
+    /** Windows can still be looking when the learner chooses, so the choice outlives the page it was made on. */
+    override suspend fun choose(on: Boolean): Boolean = withContext(NonCancellable) {
+        one.withLock {
+            withContext(io) { tried { entry.write(on) } }
+            ask()
+            state.value == on
+        }
     }
 
     suspend fun follow() = one.withLock {

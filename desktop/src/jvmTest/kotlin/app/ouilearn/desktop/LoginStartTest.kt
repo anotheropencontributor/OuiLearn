@@ -12,6 +12,9 @@
 package app.ouilearn.desktop
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -22,6 +25,7 @@ import app.ouilearn.ui.settings.StartWithComputerRow
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.util.concurrent.Semaphore
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -244,5 +248,35 @@ class LoginStartTest {
         waitForIdle()
         onNode(isToggleable()).assertIsOn()
         assertEquals(1, refused)
+    }
+
+    /** The Microsoft Store's copy takes seconds to look, and by then the learner can have gone to another page. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun aChoiceOutlivesThePage() = runComposeUiTest {
+        val looking = Semaphore(1)
+        var stands = false
+        val entry = object : LoginEntry {
+            override fun read(): Boolean {
+                looking.acquire()
+                looking.release()
+                return stands
+            }
+
+            override fun write(on: Boolean) {
+                stands = on
+            }
+        }
+        val start = LoginStart(entry)
+        runBlocking { start.look() }
+        looking.acquire()
+        var open by mutableStateOf(true)
+        setContent { if (open) MaterialTheme { StartWithComputerRow(start) {} } }
+        onNode(isToggleable()).performClick()
+        waitForIdle()
+        open = false
+        waitForIdle()
+        looking.release()
+        waitUntil { stands && start.on.value == true }
     }
 }

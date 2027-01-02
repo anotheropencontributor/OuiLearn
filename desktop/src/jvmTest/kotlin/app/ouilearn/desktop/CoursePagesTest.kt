@@ -438,6 +438,22 @@ class CoursePagesTest {
         }
     }
 
+    /** A student in week 2 gets a correction to week 1, which has gone by. It is kept, and nothing sends them back. */
+    @Test
+    fun aCorrectionToAnotherWeekIsOnlySaved() = withApp { app ->
+        keep(app, 2)
+        val before = app.settings.routine
+        val first = message.replace("Daily life", "Daily routine").replace("week 2 | | The past\nevery day | flashcards\nTue Thu | topic | food | 10\nweek 3 | | A week off\n", "")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(first), onLaunchHandled = {}) }
+            waitFor("Save for later")
+            assertTrue(!shows("Use week 1"))
+            click("Save for later")
+            waitFor { app.abouts == listOf("Daily routine", "The past", "A week off") }
+            assertEquals(before, app.settings.routine)
+        }
+    }
+
     /** The message above as it is kept, with the learner in its week [number]. */
     private fun keep(app: DesktopApp, number: Int) = runBlocking {
         val id = app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!).id }

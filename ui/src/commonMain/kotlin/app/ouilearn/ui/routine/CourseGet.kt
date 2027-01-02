@@ -255,7 +255,7 @@ private fun CoursePreview(
         val sent = if (onto == null) course else whole ?: course
         val used = s.weekInUse(onto?.id)?.takeIf { s.routine.enabled }
         val inUse = used?.week?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
-        val next = course.nextFor(day, inUse, onto?.course)?.takeIf { it.items.isNotEmpty() }
+        val next = (if (onto == null) course.nextFor(day, inUse) else onto.course.nextOf(course, sent, day, inUse))?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
                 pressed = true

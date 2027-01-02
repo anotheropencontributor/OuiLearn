@@ -99,8 +99,21 @@ data class Course(
      */
     fun nextFor(today: Long, inUse: Int?, before: Course? = null): CourseWeek? {
         val next = next(today, inUse) ?: return null
-        if (before?.end.let { it != null && start.let { new -> new != null && new > it } }) return next
+        if (isTaughtAgain(before)) return next
         return inUse?.takeIf { next.start != null && it > next.number }?.let(::week)?.takeIf { it.items.isNotEmpty() } ?: next
+    }
+
+    /** Whether this only starts once [before], an older copy of it, has ended. */
+    fun isTaughtAgain(before: Course?): Boolean = before?.end.let { it != null && start.let { new -> new != null && new > it } }
+
+    /**
+     * The week to use of [message], a later one of this, which makes it [sent]. One that corrects a week the learner
+     * had, and isn't in now, has none for them unless it is that week's turn.
+     */
+    fun nextOf(message: Course, sent: Course, today: Long, inUse: Int?): CourseWeek? {
+        val next = message.nextFor(today, inUse, this) ?: return null
+        if (inUse == null || next.number == inUse || week(next.number) == null) return next
+        return sent.nextFor(today, inUse, this)?.takeIf { message.week(it.number) != null }
     }
 
     /** This without [step] in any week. */

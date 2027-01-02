@@ -188,6 +188,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -248,7 +249,7 @@ class EntryViewModel(
         // Looking for the other card can take a moment, and the page doesn't wait for it.
         .combine(deck.observeSame(id).onStart { emit(null) }) { ui, same -> ui.copy(same = same) }
         .combine(
-            deck.observe(id).map { entry ->
+            deck.observe(id).transform { entry ->
                 // Both go on after the wait, so that the page has them soon.
                 val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it), deck.answers.differences(it)) } }
                 // From a large file, read once: the line of forms would push the rest of the page down.
@@ -258,7 +259,9 @@ class EntryViewModel(
                     forms?.await()
                 }
                 // The words beside it are there at once, also where the forms take longer.
-                beside?.takeIf { it.isCompleted }?.await() to forms?.takeIf { it.isCompleted }?.await()
+                emit(beside?.takeIf { it.isCompleted }?.await() to forms?.takeIf { it.isCompleted }?.await())
+                // The page reads what took longer itself, and has it at once when the learner comes back to it.
+                emit(beside?.await() to forms?.await())
             },
         ) { ui, (beside, forms) -> ui.copy(beside = beside, forms = forms) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

@@ -78,7 +78,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -145,6 +144,7 @@ import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
+import app.ouilearn.ui.components.afterDoubleTap
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.asTallAsLetters
@@ -793,10 +793,7 @@ internal fun rememberSettled(): () -> Boolean {
     var settled by remember { mutableStateOf(false) }
     val doubleTap = LocalViewConfiguration.current.doubleTapTimeoutMillis
     LaunchedEffect(Unit) {
-        // Counted in frames, so a test that waits for the page to come to rest waits for this too.
-        val start = withFrameMillis { it }
-        var now = start
-        while (now - start < doubleTap) now = withFrameMillis { it }
+        afterDoubleTap(doubleTap)
         settled = true
     }
     return { settled }

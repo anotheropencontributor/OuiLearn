@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.LocalCentredColumn
 import app.ouilearn.ui.components.LocalFold
+import app.ouilearn.ui.components.NewUnderFinger
 import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RoundBar
@@ -224,6 +225,7 @@ fun PractiseScreen(situation: String? = null, onOpenSituation: (String) -> Unit,
         val d = drill ?: return@PageScaffold StillReading(padding)
         // Space or Enter shows the answers, and again brings another situation.
         KeyHandler { event -> event.isNextKey().also { if (it) { if (d.revealed) vm.next() else vm.reveal() } } }
+        NewUnderFinger(d.situation.id, d.revealed)
         // Each situation starts at its top, also when Next is pressed halfway down a long list.
         val cueScroll = rememberSaveable(d.situation.id, saver = ScrollState.Saver) { ScrollState(0) }
         val fold = LocalFold.current

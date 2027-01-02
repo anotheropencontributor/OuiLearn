@@ -13,11 +13,13 @@ package app.ouilearn.desktop
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.ui.Launch
@@ -54,6 +56,34 @@ class SecondTapTest {
         }
     }
 
+    /** The next card has **Show answer** where the last one had its ratings. */
+    @Test
+    fun theNextCardIsReadBeforeItsAnswerShows() = withDesktopApp { app ->
+        runBlocking { CARDS.forEach { app.container.study.prioritise(it) } }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            val show = hasText("Show answer") and hasClickAction()
+            val good = hasContentDescription("Good", substring = true) and hasClickAction()
+            fun there(what: SemanticsMatcher) = onAllNodes(what).fetchSemanticsNodes().isNotEmpty()
+            waitUntil(timeoutMillis = 30_000) { there(show) }
+            waitForIdle()
+            onNode(show).performClick()
+            waitForIdle()
+            val at = onNode(good).fetchSemanticsNode().boundsInRoot.center
+            mainClock.autoAdvance = false
+            onRoot().performTouchInput { click(at) }
+            // The grade is saved off this thread, which the clock of the page doesn't wait for.
+            waitUntil(timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); there(show) }
+            onRoot().performTouchInput { click(at) }
+            mainClock.advanceTimeBy(300)
+            mainClock.autoAdvance = true
+            waitForIdle()
+            assertTrue(there(show))
+            onRoot().performTouchInput { click(at) }
+            waitUntil(timeoutMillis = 30_000) { there(good) }
+        }
+    }
+
     /** Every page of setup has its button in the same place. Twice on one is once on the next, and the last page is seen. */
     @Test
     fun aDoubleTapInSetupSkipsNoPage() = withDesktopApp({ it.copy(animations = false) }) { app ->
@@ -87,5 +117,6 @@ class SecondTapTest {
 
     private companion object {
         const val CARD = "lx-chien-noun"
+        val CARDS = listOf(CARD, "lx-chat-noun", "lx-maison-noun")
     }
 }

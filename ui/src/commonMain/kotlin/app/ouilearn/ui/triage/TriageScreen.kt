@@ -90,6 +90,7 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ExplicitPart
+import app.ouilearn.ui.components.NewUnderFinger
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.centredPage
@@ -355,6 +356,8 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 return@Column
             }
             val entry = ui.entry
+            // The choices stay where they are from word to word.
+            NewUnderFinger(entry?.id)
             val fold = LocalFold.current
             // 1 to 4 sort the word, in the order the buttons read.
             val order = listOf(Sort.Learn, Sort.Unsure, Sort.Familiar, Sort.Ignore)

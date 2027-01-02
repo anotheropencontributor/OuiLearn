@@ -113,6 +113,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    NewUnderFinger()
     val scroll = rememberScrollState()
     // It moves from one layout to the other with the rows it has opened.
     val nowSaid by rememberUpdatedState(content)

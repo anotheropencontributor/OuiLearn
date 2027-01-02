@@ -109,6 +109,7 @@ import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NativeBarButton
+import app.ouilearn.ui.components.NewUnderFinger
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewPlace
@@ -484,6 +485,7 @@ private fun StudyPage(
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
                 }
                 val goalDay = today.takeUnless { state.practice }
+                NewUnderFinger(state.cardToken, state.revealed)
                 when {
                     state.loading -> ComingBar()
                     state.finished -> {

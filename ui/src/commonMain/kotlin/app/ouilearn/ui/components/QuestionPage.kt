@@ -156,6 +156,7 @@ fun QuestionPage(
     ask: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    NewUnderFinger(key, answered, typed)
     val scroll = questionScroll(key)
     // They move from one layout to the other as they are, with what was typed, picked, or opened in them.
     val nowAsked by rememberUpdatedState(ask)

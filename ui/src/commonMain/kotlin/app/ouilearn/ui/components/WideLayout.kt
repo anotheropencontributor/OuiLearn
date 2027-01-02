@@ -151,8 +151,9 @@ fun PageScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     if (LocalPageWindow.current != null) return WindowScaffold(topBar, bottomBar, snackbarHost, content)
+    val second = remember { SecondTap() }
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.leavesOutSecondTap(second),
         topBar = {
             Box(Modifier.column(LocalBarColumn.current)) {
                 // A page can leave its bar out, and still has to start below the status bar.
@@ -174,7 +175,7 @@ fun PageScaffold(
             // A page without a column of the scaffold's may centre one itself, and says where it is.
             val place = if (column.isSpecified) Modifier.onGloballyPositioned { scroll.column = it.boundsInParent() } else Modifier
             Box(Modifier.fillMaxSize().wrapContentWidth().widthIn(max = column).fillMaxWidth().then(place)) {
-                CompositionLocalProvider(LocalPageScroll provides scroll.takeIf { wide }) { content(padding) }
+                CompositionLocalProvider(LocalPageScroll provides scroll.takeIf { wide }, LocalSecondTap provides second) { content(padding) }
             }
         }
     }

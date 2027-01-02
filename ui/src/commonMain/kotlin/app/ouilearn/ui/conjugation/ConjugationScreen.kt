@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.LocalAside
+import app.ouilearn.ui.components.NewUnderFinger
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.QuietAfterwards
@@ -370,6 +371,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
         }
     }
 
+    NewUnderFinger(revealed)
     CompositionLocalProvider(LocalAside provides current.aside) { QuestionPage(
         key = key,
         answered = answer != null,

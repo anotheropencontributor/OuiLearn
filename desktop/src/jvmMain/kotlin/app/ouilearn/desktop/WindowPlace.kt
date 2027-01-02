@@ -28,7 +28,8 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
     /**
      * This place made to fit the usable part of the [screens] there are now: at least [smallest], no
      * bigger than the largest screen, and centred again when its title bar wouldn't be on any of them (a monitor
-     * unplugged since, say), so the window can always be grabbed. A window that opens centred leaves
+     * unplugged since, say), so the window can always be grabbed. It is moved wholly onto its screen when its
+     * size had to change or less than half of it would show, as after a change of scale. A window that opens centred leaves
      * some of the screen around it, so that a maximised one is seen to get smaller when it is restored.
      */
     fun fitted(screens: List<Rectangle>, scale: Float = 1f): WindowPlace {
@@ -38,9 +39,22 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         val h = height.coerceAtMost(largest?.height ?: height).coerceAtLeast(least.height)
         if (x == null || y == null) return centred(w, h, largest, least)
         val titleBar = Rectangle(x + GRAB, y, (w - 2 * GRAB).coerceAtLeast(1), TITLE_BAR)
-        val reachable = screens.any { it.intersects(titleBar) }
-        return if (reachable) copy(width = w, height = h) else centred(w, h, largest, least)
+        if (screens.none { it.intersects(titleBar) }) return centred(w, h, largest, least)
+        val window = Rectangle(x, y, w, h)
+        val shown = screens.sumOf { it.areaOf(window) }
+        val resized = maxOf(abs(w - width), abs(h - height)) > GRAB
+        if (!resized && shown * 2 >= w.toLong() * h) return copy(width = w, height = h)
+        val screen = screens.maxBy { it.areaOf(window) }
+        return copy(
+            x = x.coerceAtMost(screen.x + screen.width - w).coerceAtLeast(screen.x),
+            y = y.coerceAtMost(screen.y + screen.height - h).coerceAtLeast(screen.y),
+            width = w,
+            height = h,
+        )
     }
+
+    private fun Rectangle.areaOf(window: Rectangle): Long =
+        intersection(window).run { if (isEmpty) 0 else width.toLong() * height }
 
     /**
      * This place for a window that is maximised over [window] now: the same one on the screen it was on, or

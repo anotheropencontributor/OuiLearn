@@ -189,9 +189,9 @@ internal class SessionBuilder(
         return minOf(places, sentences + asked.unmet + back)
     }
 
-    /** The easier words that come. One gives way to a word [asked] for that says the same. */
+    /** The easier words that come. One gives way to a word [asked] for that says the same or the opposite. */
     private suspend fun easierNow(words: EasierWords, met: MetWords, asked: Set<String>): List<CardEntity> =
-        if (words.places == 0) emptyList() else pairs.apart(words.cards, met + pairs.met(asked)).take(words.places)
+        if (words.places == 0) emptyList() else pairs.apartWithOpposites(words.cards, met + pairs.met(asked)).take(words.places)
 
     /** The sentences among the new cards: those that come [now], and those that wait for [later]. */
     private class Sentences(val now: List<CardEntity> = emptyList(), val later: List<CardEntity> = emptyList(), val ids: Set<String> = emptySet())

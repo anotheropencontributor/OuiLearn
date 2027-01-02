@@ -98,6 +98,19 @@ class EasierWordsTest {
         assertEquals(all, study.untriaged(settings, limit = 400))
     }
 
+    /** The rarest words below B1 begin with « ci-dessus » and « ci-dessous », which a learner would mix up. */
+    @Test
+    fun aWordAndItsOppositeDoNotStartOnOneDay() = runBlocking {
+        for (level in Level.entries.drop(1)) for (region in listOf(Region.France, Region.Quebec)) {
+            val settings = learner(level, region).copy(newPerDay = 30, easierPerDay = 10, easierFollowsPace = false)
+            val easier = study.buildSession(settings).easier
+            assertEquals("$level, $region", 10, easier.size)
+            val words = deck.getAll(easier.toList()).values
+            val terms = words.map { it.term }
+            for (word in words) assertEquals("$level, $region: ${word.term}", emptyList<String>(), word.antonyms.map { it.term }.filter { it in terms })
+        }
+    }
+
     companion object {
         private val db: OuiDatabase = memoryDatabase()
         private val deck = DeckRepository(db, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))

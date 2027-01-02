@@ -79,7 +79,10 @@ sealed interface Launch {
             SharedKind.LookUp -> LookUp(shared.text)
         }
 
-        /** What to open for [text] selected or shared in another app: a search for it, or an empty one. */
+        /** What to open for [text] selected in another app: it is looked up, unless it is too long to search for. */
+        fun selected(text: CharSequence?): Launch = if ((text?.length ?: 0) > MAX_LOOKUP) shared(text) else lookUp(text)
+
+        /** What to open for [text] from another app: a search for it, or an empty one. */
         fun lookUp(text: CharSequence?): Launch {
             received(text)?.let { return it }
             val cleaned = clean(text?.toString().orEmpty())

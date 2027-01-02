@@ -1124,6 +1124,8 @@
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
     <string name="backup_confirm_body">Votre progression, l’historique de vos révisions, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
+    <string name="restore_in_backup">Dans la sauvegarde</string>
+    <string name="restore_on_device">Sur cet appareil</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>

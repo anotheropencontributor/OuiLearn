@@ -42,6 +42,9 @@ import kotlinx.coroutines.withContext
 /** A restore that the device had no room for, or couldn't save for a reason like it. Nothing was changed. */
 class RestoreNotSavedException(cause: Throwable) : Exception(cause)
 
+/** When a backup was made, if its date is possible, and the words started in it and on this device. */
+data class BackupLook(val madeAt: Long?, val words: Int, val wordsHere: Int)
+
 /**
  * Backups, restore, reset and the Anki export. Files come and go through [files], so this class
  * needs nothing from Android; [F] is how the platform names a file the learner picked (a content
@@ -78,7 +81,7 @@ class BackupManager<F>(
         var copy: RestoreCopy? = null
         val complete = try {
             if (!settings.current().onboarded && !hasProgress()) return null
-            write(password = null, compress = true) { backup, bytes -> copy = copies.save(backup.cards.filter { it.isStarted }.distinctBy { it.entryId }.size, bytes) }
+            write(password = null, compress = true) { backup, bytes -> copy = copies.save(backup.wordsStarted, bytes) }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             throw CopyNotSavedException(e)
@@ -183,6 +186,12 @@ class BackupManager<F>(
 
     suspend fun isEncrypted(source: F): Boolean = withContext(Dispatchers.IO) {
         codec.isEncrypted(files.readStart(source, BackupFile.MAGIC.size + 1))
+    }
+
+    /** Reads a backup without changing anything, to say what is in it before it replaces what is here. */
+    suspend fun look(source: F, password: CharArray?): BackupLook = withContext(Dispatchers.IO) {
+        val backup = decode(source, password)
+        BackupLook(backup.createdAt.takeIf { it in POSSIBLE }, backup.wordsStarted, db.cards().started())
     }
 
     /** Reads only the notes of a backup, for [Notes.preview] and [Notes.take]. */
@@ -388,5 +397,8 @@ class BackupManager<F>(
 
     companion object {
         private const val INSERT_CHUNK = 500
+
+        /** From 2020, before the first backup, to 2100. A device with its clock reset, or a damaged file, gives other dates. */
+        private val POSSIBLE = 1_577_836_800_000L..4_102_444_800_000L
     }
 }

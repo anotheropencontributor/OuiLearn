@@ -659,6 +659,7 @@ fun SettingsScreen(
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
         is BackupPrompt.ConfirmImport -> ConfirmRestore(
+            p.look,
             onConfirm = { vm.import(p.uri, p.password) },
             onCancel = vm::dismissPrompt,
             onBackUpFirst = {

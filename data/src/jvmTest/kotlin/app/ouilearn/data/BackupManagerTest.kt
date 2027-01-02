@@ -40,6 +40,7 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import androidx.room.Room
@@ -355,6 +356,17 @@ class BackupManagerTest {
         manager.import(backupFile(activity = BackupActivity(routineDays = days, goalDays = days, goalDaysThrough = 20_000L, restDays = days, restDaysThrough = 20_000L)), null)
         val state = ActivityProgress.read(db)
         assertEquals(listOf(setOf(20_000L), setOf(20_000L), setOf(20_000L)), listOf(state.goalDays, state.restDays, state.routineDays))
+    }
+
+    @Test
+    fun aBackupIsLookedIntoWithoutChangingAnything() = runBlocking {
+        deckReady.value = true
+        install("here", "marked")
+        db.cards().upsert(db.cards().all().first { it.entryId == "marked" }.copy(flag = Flag.Mastered))
+        val before = db.cards().all()
+        val look = manager.look(backupFile(card("lx-one"), card("lx-one").copy(direction = "EnToFr"), card("lx-two"), card("lx-new").copy(state = "New")), null)
+        assertEquals(BackupLook(null, 2, 1), look)
+        assertEquals(before, db.cards().all())
     }
 
     @Test

@@ -359,6 +359,10 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE state != 'New' OR flag != 'None' OR priority != 0")
     suspend fun touched(): List<CardEntity>
 
+    /** How many words were started, counted as for a backup (`BackupCard.isStarted`). */
+    @Query("SELECT COUNT(DISTINCT entryId) FROM cards WHERE state != 'New' OR flag = 'Mastered'")
+    suspend fun started(): Int
+
     @Query("SELECT * FROM cards WHERE entryId = :entryId")
     fun observeForEntry(entryId: String): Flow<List<CardEntity>>
 

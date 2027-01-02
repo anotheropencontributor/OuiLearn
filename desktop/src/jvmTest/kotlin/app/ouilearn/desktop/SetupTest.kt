@@ -284,7 +284,6 @@ class SetupTest {
                 waitFor("What you shared will open once setup is done.")
                 waitFor("Your cards and progress are still here. Only your settings need choosing again.")
                 click("I have a backup")
-                click("Replace")
                 waitFor("That isn’t an OuiLearn backup")
                 staysInPlace("$width")
             }

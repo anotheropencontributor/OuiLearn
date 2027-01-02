@@ -1114,6 +1114,8 @@
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
     <string name="backup_confirm_body">Your current progress, review history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
+    <string name="restore_in_backup">In the backup</string>
+    <string name="restore_on_device">On this device</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>

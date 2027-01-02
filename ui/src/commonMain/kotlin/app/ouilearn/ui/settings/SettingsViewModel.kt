@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Level
+import app.ouilearn.data.BackupLook
 import app.ouilearn.data.BackupManager
 import app.ouilearn.data.CopyNotSavedException
 import app.ouilearn.data.HandedOver
@@ -45,7 +46,7 @@ import kotlinx.coroutines.withContext
 
 sealed interface BackupPrompt {
     data class ImportPassword(val uri: String, val wrong: Boolean = false) : BackupPrompt
-    data class ConfirmImport(val uri: String, val password: CharArray?) : BackupPrompt
+    data class ConfirmImport(val uri: String, val password: CharArray?, val look: BackupLook) : BackupPrompt
 
     /** The progress here couldn't be saved first, so nothing was changed yet. */
     data class NoCopy(val source: RestoreSource) : BackupPrompt
@@ -317,23 +318,51 @@ class SettingsViewModel(
         }
     }
 
-    fun pickedImport(uri: String) {
+    fun pickedImport(uri: String) = ask(uri, null)
+
+    fun confirmPassword(uri: String, password: CharArray) {
+        _prompt.value = null
+        ask(uri, password)
+    }
+
+    /** Reads the backup, and asks about it once what is in it is known. One picked while a backup is still being written waits for that. */
+    private fun ask(uri: String, password: CharArray?) {
+        val read: suspend () -> Unit = {
+            var question: BackupPrompt? = null
+            try {
+                question = question(uri, password)
+                forgetPassword()
+                _prompt.value = question
+            } finally {
+                if (question !is BackupPrompt.ConfirmImport) password?.fill(' ')
+            }
+        }
         viewModelScope.launch {
-            // A file picked while a backup is still being written is asked about once that ends.
-            _busy.first { !it }
-            _prompt.value = try {
-                if (backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _message.value = SettingsMessage.BackupUnreadable
-                null
+            var started = false
+            try {
+                while (!started) {
+                    _busy.first { !it }
+                    started = runBusy(read)
+                }
+            } finally {
+                if (!started) password?.fill(' ')
             }
         }
     }
 
-    fun confirmPassword(uri: String, password: CharArray) {
-        _prompt.value = BackupPrompt.ConfirmImport(uri, password)
+    private suspend fun question(uri: String, password: CharArray?): BackupPrompt? = try {
+        // Reading it wipes the password it is given, and the restore needs it again.
+        if (password == null && backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, password, backups.look(uri, password?.copyOf()))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: BackupException.WrongPassword) {
+        BackupPrompt.ImportPassword(uri, wrong = true)
+    } catch (e: BackupException) {
+        _message.value = e.toMessage()
+        null
+    } catch (e: Exception) {
+        _message.value = SettingsMessage.BackupUnreadable
+        null
     }
 
     fun import(uri: String, password: CharArray?) = restoreFrom(RestoreSource.File(uri, password))

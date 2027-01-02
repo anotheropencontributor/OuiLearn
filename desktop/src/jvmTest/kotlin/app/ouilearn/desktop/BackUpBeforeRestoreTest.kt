@@ -55,6 +55,8 @@ class BackUpBeforeRestoreTest {
             setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, Launch.Page(4), onLaunchHandled = {}) } }
             fun waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
             waitFor("Replace progress on this device?")
+            onNode(hasText("In the backup") and hasText("0 words started", substring = true)).assertExists()
+            onNode(hasText("On this device") and hasText("0 words started")).assertExists()
             onNode(hasText("Export a backup first") and hasClickAction()).performClick()
             waitFor("Protect with a password")
             onNodeWithText("Choose file").assertExists()

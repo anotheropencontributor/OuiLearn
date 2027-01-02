@@ -48,7 +48,8 @@ fun main(args: Array<String>) {
         val theme = runBlocking { SettingsRepository(start.settingsStore).currentOrDefaults() }.theme
         System.setProperty(MAC_APPEARANCE, macAppearance(theme))
     }
-    val quietly = BACKGROUND in args
+    // Not any more once a start problem has shown its window: what the learner opens from there must not leave for the tray.
+    var quietly = BACKGROUND in args
     val asked = MutableStateFlow(backupAmong(args))
     if (mac) Desktop.getDesktop().setOpenFileHandler { event -> event.files.firstOrNull()?.let { asked.value = it.path } }
     var app by mutableStateOf(start.open())
@@ -59,7 +60,10 @@ fun main(args: Array<String>) {
         when {
             opened != null -> OuiLearnWindow(opened, asked, quietly)
             start.problem == StartProblem.AlreadyOpen -> AlreadyOpenWindow()
-            else -> StartProblemWindow(start, asked) { app = it }
+            else -> StartProblemWindow(start, asked) {
+                quietly = false
+                app = it
+            }
         }
     }
     app?.apply {

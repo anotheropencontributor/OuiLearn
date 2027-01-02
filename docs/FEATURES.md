@@ -1200,7 +1200,7 @@ One periodic WorkManager job for each reminder time, up to five, and one alarm f
 - Android forgets alarms when the phone restarts, so `ClockChangeReceiver` sets it again then.
 - Nothing is shown while the app is on screen.
 - The notification goes at the end of the study day.
-- With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
+- With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. It leaves out the daily goal when no card is left to reach it, as Today then says that the day is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
 - Opening the app takes away the notification that is showing. A word looked up over another app leaves it.
 - A time taken out comes back with **Undo**. Adding or choosing one that is there already changes nothing, and a message says so. Settings and the routine page share this (`rememberReminderChanges`).
 - Notifications can be turned off in the system's settings while the reminder stays on in OuiLearn. Settings and the routine page then say so under the reminder, with a way to those settings (`RemindersOff`).

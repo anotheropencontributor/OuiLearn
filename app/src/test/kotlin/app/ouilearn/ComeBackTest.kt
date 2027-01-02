@@ -25,7 +25,9 @@ import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.Launch
 import java.util.Locale
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -129,6 +131,7 @@ class ComeBackTest {
         val shown = shadowOf(app.getSystemService(NotificationManager::class.java))
         val activity = open().pause().stop()
         runBlocking {
+            withTimeout(120_000) { app.container.deckReady.first { it } }
             app.container.settings.update { it.copy(remindersEnabled = true) }
             Reminders.remind(app, app.container, app.container.settings.current())
         }

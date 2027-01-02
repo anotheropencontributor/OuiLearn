@@ -120,6 +120,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -530,7 +531,7 @@ private fun Question(
                     asked = !good && picked == null,
                 ) {
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                    Text(why, style = MaterialTheme.typography.bodyMedium)
+                    Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
                     // Beside why the right word fits, why the other one doesn't.
                     val other = picked?.takeIf { !good }?.let(about)
                     if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
@@ -593,7 +594,7 @@ private fun NotCounted(typed: String, why: String?, words: List<String>) {
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.words_not_counted, fr(typed.trim())), style = MaterialTheme.typography.titleSmall)
-            if (why != null) Text(why, style = MaterialTheme.typography.bodyMedium)
+            if (why != null) Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
             // « Ce dont » stays on one line.
             Text(stringResource(Res.string.words_among, words.map { wordLabel(it).replace(' ', '\u00A0') }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
         }

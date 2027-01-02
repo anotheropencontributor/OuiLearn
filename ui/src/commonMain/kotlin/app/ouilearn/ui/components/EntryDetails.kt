@@ -469,7 +469,7 @@ private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: St
         // A card can have four of them, which would read as one paragraph if the gap didn't grow with the text.
         Column(verticalArrangement = Arrangement.spacedBy(with(LocalDensity.current) { 8.sp.toDp() })) {
             differences.forEach { (text, others) ->
-                Text(fr(text), style = MaterialTheme.typography.bodyMedium)
+                Text(quotesInFrench(fr(text)), style = MaterialTheme.typography.bodyMedium)
                 if (onOpenEntry != null) LinkChips(others.map { AppLink(LinkKind.Word, it.id, it.term) }) { onOpenEntry(it.id, it.label) }
             }
         }
@@ -567,7 +567,7 @@ private fun AlternativeLine(
                 Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             alt.note?.let {
-                Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)

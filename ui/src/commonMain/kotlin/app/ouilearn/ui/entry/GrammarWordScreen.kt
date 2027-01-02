@@ -80,6 +80,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -282,7 +283,7 @@ fun GrammarWordScreen(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CentredLine(en(word.gloss), MaterialTheme.typography.titleLarge, colors.onSurface) }
                 }
                 // A note is English with French in it, so it is spaced as French is.
-                word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
+                word.note?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
                 val card = state.cardId
                 if (card == null) {
                     Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)

@@ -125,6 +125,7 @@ import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
@@ -596,7 +597,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
                 WholeText(saidInFrench(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }), MaterialTheme.typography.bodyLarge)
                 rule.note?.let { note ->
                     // English with French words in it, so it is spaced as French is.
-                    Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(quotesInFrench(fr(if (frenchUi()) note.fr else note.en)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (rule.exceptions.isNotEmpty()) {
                     val exceptions = rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }

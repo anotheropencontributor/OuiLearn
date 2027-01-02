@@ -104,6 +104,7 @@ import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rowKey
@@ -333,7 +334,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                 ) {
                     Text(m.shownTitle(), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                     val show: @Composable (String) -> String = { if (m.verbatim) it else fr(it) }
-                    Text(show(m.explanation), style = MaterialTheme.typography.bodyLarge)
+                    Text(quotesInFrench(show(m.explanation)), style = MaterialTheme.typography.bodyLarge)
                     if (m.examples.isNotEmpty()) {
                         HorizontalDivider(Modifier.padding(vertical = 4.dp))
                         m.examples.forEach { ex ->

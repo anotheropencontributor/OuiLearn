@@ -93,6 +93,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sheetEnd
@@ -229,7 +230,7 @@ private fun Tiles(rows: List<TenseRow>, onOpen: (TenseRow) -> Unit) = BoxWithCon
                         Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                             Text(tenseNameWithHint(row.tense).replaceFirstChar(Char::uppercase), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                             WholeText(saidInFrench(fr(row.fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
-                            Text(meaning(row), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(quotesInFrench(meaning(row)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -290,7 +291,7 @@ private fun TimeDown(rows: List<TenseRow>, onOpen: (TenseRow) -> Unit) = Column(
             Column(Modifier.weight(1f).padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tenseNameWithHint(row.tense).replaceFirstChar(Char::uppercase), style = MaterialTheme.typography.labelLarge, color = colors.primary)
                 Text(saidInFrench(fr(row.fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
-                Text(meaning(row), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                Text(quotesInFrench(meaning(row)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             }
         }
     }
@@ -455,8 +456,11 @@ private fun TenseSheet(row: TenseRow, onDismiss: () -> Unit, onOpenLink: (AppLin
                     FrenchText(fr(row.fr), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                     Text(en(row.english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text(meaning(row), style = MaterialTheme.typography.bodyLarge)
-                if (row.words.isNotEmpty()) Text(stringResource(Res.string.compare_tenses_words, row.words.map { fr(it) }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
+                Text(quotesInFrench(meaning(row)), style = MaterialTheme.typography.bodyLarge)
+                if (row.words.isNotEmpty()) {
+                    val words = row.words.map { fr(it) }.joinToString(", ")
+                    Text(saidInFrench(stringResource(Res.string.compare_tenses_words, words), words), style = MaterialTheme.typography.bodyMedium)
+                }
                 val group = row.group
                 val links = listOfNotNull(
                     group?.let { AppLink(LinkKind.WhichTense, it.id, stringResource(Res.string.which_tense_link, stringResource(it.title)), asWritten = true) },

@@ -56,6 +56,7 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Region
@@ -69,6 +70,7 @@ import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SelectableText
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.unfolds
@@ -233,6 +235,22 @@ class SpokenTest {
             .let { said -> said.spanStyles.filter { it.item.localeList != null }.map { said.text.substring(it.start, it.end) } }
         assertEquals(listOf("un avion, le camion"), french("Exceptions: un avion, le camion"))
         assertEquals(listOf("Nous … arrivés en retard."), french("We arrived late. → Nous … arrivés en retard."))
+    }
+
+    /** An English note is read in English but for what it quotes, also where its words can be tapped. */
+    @Test
+    fun whatANoteQuotesIsMarkedAsFrench() = runComposeUiTest {
+        val note = "« Salut » is for friends, « bonsoir » for the evening."
+        setContent {
+            Column {
+                Text(quotesInFrench(note), Modifier.testTag("plain"))
+                MarkedText(AnnotatedString(note), words = null, style = TextStyle.Default, onWord = {}, modifier = Modifier.testTag("tapped"), french = false)
+            }
+        }
+        for (tag in listOf("plain", "tapped")) {
+            val said = onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].single()
+            assertEquals(listOf("Salut", "bonsoir"), said.spanStyles.filter { it.item.localeList != null }.map { said.text.substring(it.start, it.end).trim() })
+        }
     }
 
     @Test

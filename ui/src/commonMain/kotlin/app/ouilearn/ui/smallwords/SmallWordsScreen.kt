@@ -102,6 +102,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
@@ -332,7 +333,7 @@ private fun SentencePanel(words: SmallWords, question: SmallWordQuestion, settin
         pin = if (page == null) null else { { PinButton(question.sentence, en(question.english) + "\n" + whyOf(words, question), page) } },
     ) {
         Text(en(question.english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(whyOf(words, question), style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(whyOf(words, question)), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

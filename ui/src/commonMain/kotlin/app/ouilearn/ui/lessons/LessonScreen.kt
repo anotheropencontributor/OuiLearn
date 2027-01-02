@@ -168,6 +168,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
@@ -484,7 +485,7 @@ private fun LearnPage(
                     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
-                            SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge, modifier = readable) }
+                            SelectableText { Text(quotesInFrench(fr(lesson.tip)), style = MaterialTheme.typography.bodyLarge, modifier = readable) }
                         }
                     }
                 }
@@ -503,7 +504,7 @@ private fun LearnPage(
                     item(key = "section $i") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             SectionTitle(fr(section.title(french)))
-                            SelectableText { Text(fr(section.text), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
+                            SelectableText { Text(quotesInFrench(fr(section.text)), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
                         }
                     }
                     examples("example $i", section.examples)
@@ -777,7 +778,7 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
                 ) { Text(stringResource(Res.string.lesson_show_english)) }
             }
             line.note?.let {
-                Text(fr(it), style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Tip(stringResource(Res.string.action_listen)) {

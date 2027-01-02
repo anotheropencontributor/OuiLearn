@@ -96,6 +96,7 @@ import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.missedHeading
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -477,7 +478,7 @@ private fun RuleReason(rule: EndingRule) {
         style = MaterialTheme.typography.bodyMedium,
     )
     FrenchHeading(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current))
-    rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
+    rule.note?.let { Text(quotesInFrench(fr(if (frenchUi()) it.fr else it.en)), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
         val exceptions = rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }
         Text(

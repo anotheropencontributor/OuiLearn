@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -362,7 +363,7 @@ private fun Feedback(
         val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
         if (drill.answerInEnglish) Text(en(drill.answer), style = style) else FrenchText(wholeAnswer(drill, show), style, answered = true)
         // Every bundled drill explains itself; the mistake's summary covers any that doesn't.
-        Text(show(drill.why ?: mistake.summary), style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(show(drill.why ?: mistake.summary)), style = MaterialTheme.typography.bodyMedium)
         if (!drill.isChoice) AlsoRight(drill.accept.map { show(it) })
         if (result == DrillResult.Wrong && !drill.isChoice && !picked.isNullOrBlank()) {
             Text(stringResource(Res.string.mistakes_you_answered, show(picked)), style = MaterialTheme.typography.bodySmall)

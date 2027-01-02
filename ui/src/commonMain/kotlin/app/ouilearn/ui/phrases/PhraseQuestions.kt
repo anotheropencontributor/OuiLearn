@@ -58,6 +58,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.Sound
@@ -314,7 +315,7 @@ private fun Feedback(
             }
         }
         picked.forEach { YourChoice(q, it) }
-        q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
+        q.item.note?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodySmall) }
         // A gap's sentence is whole again in the question above.
         q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

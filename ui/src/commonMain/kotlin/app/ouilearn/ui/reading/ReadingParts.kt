@@ -96,6 +96,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.verdictContainer
@@ -179,7 +180,7 @@ internal fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int
     }
     text.note?.let { note ->
         OverviewSection(stringResource(Res.string.reading_about)) {
-            SelectableText { Text(fr(note), style = MaterialTheme.typography.bodyMedium) }
+            SelectableText { Text(quotesInFrench(fr(note)), style = MaterialTheme.typography.bodyMedium) }
         }
     }
     if (text.glossary.isNotEmpty()) {
@@ -375,7 +376,7 @@ internal fun TwoPages(right: (@Composable () -> Unit)?, gap: Dp, left: @Composab
 internal fun AboutText(note: String, modifier: Modifier = Modifier) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         SelectableText {
-            Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+            Text(quotesInFrench(fr(note)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
         }
     }
 }
@@ -519,7 +520,7 @@ internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, engl
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     VerdictTitle(good, stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect))
-                    Text(fr(q.why), style = MaterialTheme.typography.bodyMedium)
+                    Text(quotesInFrench(fr(q.why)), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

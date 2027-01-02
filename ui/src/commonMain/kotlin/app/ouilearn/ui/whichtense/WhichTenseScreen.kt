@@ -95,6 +95,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.studyToday
@@ -340,7 +341,7 @@ private fun SentencePanel(tenses: WhichTense, question: TenseQuestion.InStory, s
         pin = { PinButton(sentence, why, NotePage(NoteLinkKind.Tense, question.group.id)) },
     ) {
         Text(tenseNameWithHint(question.answer.tense).replaceFirstChar(Char::uppercase), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(why, style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -365,7 +366,7 @@ private fun HowOneWorks(group: TenseGroup, tenses: WhichTense, links: List<AppLi
     answers.forEach { question ->
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FrenchText(inItsSentence(question), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-            Text(whyOf(tenses, question), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(quotesInFrench(whyOf(tenses, question)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     LinkChips(listOf(AppLink(LinkKind.CompareTenses, "", stringResource(Res.string.compare_tenses_title), asWritten = true)) + links, onOpenLink)

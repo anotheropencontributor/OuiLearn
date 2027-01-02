@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
@@ -403,7 +404,7 @@ private fun Feedback(
             FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
-        exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        exercise.why?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyMedium) }
         if (!good && aboutExtra != null) Text(aboutExtra, style = MaterialTheme.typography.bodyMedium)
         if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {

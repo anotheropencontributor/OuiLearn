@@ -645,7 +645,7 @@ fun MarkedText(
     onWord: (MarkWord) -> Unit,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
-    /** Off for an English note that quotes some French, which a screen reader reads in English. */
+    /** Off for an English note, where only what it quotes is French. */
     french: Boolean = true,
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
@@ -670,7 +670,8 @@ fun MarkedText(
         onDispose { pressedWord.remove(words) }
     }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-    val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, pressed) {
+    val said = if (french) saidInFrench(text) else quotesInFrench(text)
+    val annotated: AnnotatedString = if (found.isEmpty()) said else remember(text, found, pressed) {
         // Styles of our own, so Material doesn't paint every word as a blue, underlined link. There is none for a
         // word at rest: it would go over the text's own, and take away the line under a part that has one.
         val styles = TextLinkStyles(
@@ -688,7 +689,7 @@ fun MarkedText(
     val underlined = remember(found) { found.filter { it.underline } }
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
     val meaningOf = stringResource(Res.string.word_action_meaning)
-    val spoken = if (french) saidInFrench(text.text) else text
+    val spoken = if (french) saidInFrench(text.text) else said
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }
@@ -863,8 +864,8 @@ private fun WordMeaning(
                 }
             }
             // A note is English with French in it, so it is spaced as French is.
-            ui.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            ui.note?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            entry?.definition?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(saidInFrench(fr(ex.fr)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))

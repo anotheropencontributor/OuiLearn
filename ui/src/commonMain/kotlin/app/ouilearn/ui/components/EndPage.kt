@@ -333,7 +333,7 @@ private val MISSED_WIDTH = 360.dp
 @Composable
 private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier: Modifier) {
     NotePanel(french = { Text(missed.french) }, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
-        missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        missed.reason?.let { Text(quotesInFrench(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         val answer = @Composable {
             // Two lines are as tall as the button, and would lose the room it gives up.
             Column(Modifier.padding(vertical = if (missed.onRule == null) 0.dp else BUTTON_ROOM), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {

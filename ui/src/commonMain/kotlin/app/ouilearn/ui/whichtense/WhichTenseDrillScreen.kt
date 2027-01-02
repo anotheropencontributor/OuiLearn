@@ -115,6 +115,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -482,7 +483,7 @@ private fun Explained(tenses: WhichTense, question: TenseQuestion.InStory, worth
     val why = whyOf(tenses, question)
     val usual = shown == question.answer
     if (usual) {
-        Text(why, style = body)
+        Text(quotesInFrench(why), style = body)
     } else {
         tenses.note(shown)?.let { Text(said(it), style = body) }
         Text(stringResource(Res.string.which_tense_usual, fr(question.answer.form.replaceFirstChar(Char::lowercase)), why), style = body)

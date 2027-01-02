@@ -788,7 +788,7 @@ The words known come first. What isn't about the next step is on pages of its ow
 - **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
 - `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points. A wide layout has the calendar, the last 30 days, and the lessons of each level on the page as well.
 - **Next 14 days** goes by the rules of a session (`Forecast`), so today's bar is the number of reviews on Today. A word comes once a day however many of its cards are due, and the reviews past the daily maximum, or past a day's part while they are spread after a break, stand on the days after.
-- The calendar shows this month and the four before it (`StatsRepository.CALENDAR_MONTHS`), with weeks that start on the locale's first day. Under it, the day that was pressed has its date, its reviews, and whether its goal was reached. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
+- The calendar goes back to the month of the first review, and to the four before this one (`StatsRepository.CALENDAR_MONTHS`) for a newer learner. It has weeks that start on the locale's first day. Under it, the day that was pressed has its date, its reviews, and whether its goal was reached. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
 
 ### Sharing progress
 

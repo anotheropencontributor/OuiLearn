@@ -31,6 +31,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.minus
 import org.junit.After
@@ -151,6 +152,20 @@ class GoalStreakTest {
         }
     }
 
+    /** The calendar shows the first month of study, however long ago, and five months at least. */
+    @Test
+    fun theCalendarGoesBackToTheFirstMonth() = runBlocking {
+        fun monthsAgo(months: Int) = LocalDate(today.year, today.month, 1).minus(months, DateTimeUnit.MONTH)
+        reviews(1, 1)
+        assertEquals(monthsAgo(StatsRepository.CALENDAR_MONTHS), stats.overview().first().calendar.first().first)
+        reviews(400, 2)
+        val first = today.minus(400, DateTimeUnit.DAY)
+        val calendar = stats.overview().first().calendar
+        assertEquals(LocalDate(first.year, first.month, 1), calendar.first().first)
+        assertEquals(2, calendar.toMap()[first])
+        assertEquals(today, calendar.last().first)
+    }
+
     /** A learner back after half a year has an empty calendar, and isn't offered the plan for the first two weeks. */
     @Test
     fun someoneBackAfterHalfAYearIsNotNew() = runBlocking {
@@ -160,7 +175,7 @@ class GoalStreakTest {
         val back = stats.overview().first()
         assertFalse(back.isNew)
         assertEquals(today.minus(229, DateTimeUnit.DAY), back.firstDay)
-        assertTrue(back.calendar.none { it.second > 0 })
+        assertTrue(back.calendar.takeLast(100).none { it.second > 0 })
     }
 
     /** A page opened from Progress has its numbers at once, and nothing is kept once no page shows them. */

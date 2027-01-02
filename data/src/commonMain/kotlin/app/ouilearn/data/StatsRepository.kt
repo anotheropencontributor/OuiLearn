@@ -149,7 +149,7 @@ data class Overview(
     val retention: Double?,
     val counts: Map<Maturity, Int>,
     val streak: Streak,
-    /** Reviews per day for the study calendar, for whole months: from the first day of the one [CALENDAR_MONTHS] months ago to today. */
+    /** Reviews per day for the study calendar, for whole months, back to the one of the first review or at least [CALENDAR_MONTHS] before this one. */
     val calendar: List<Pair<LocalDate, Int>> = emptyList(),
     /** The days in [calendar] on which the daily goal was met, as it stood then. */
     val goalDays: Set<LocalDate> = emptySet(),
@@ -172,7 +172,7 @@ data class Overview(
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
 
-    /** Whether the learner is still finding their way. Someone back after half a year isn't, though their calendar is empty. */
+    /** Whether the learner is still finding their way. Someone back after half a year isn't, though their last months are empty. */
     val isNew: Boolean get() = studyDays < NEW_DAYS
 
     private companion object {
@@ -430,9 +430,14 @@ class StatsRepository(
         return db.reviews().keptWords(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
     }
 
-    /** The calendar is read by the month, so it starts with a whole one: days left out of it would look missed. */
+    /**
+     * From the month of the first review, or from [CALENDAR_MONTHS] months ago for someone newer. A review from
+     * while the clock had lost its date doesn't take it back to before the app. The calendar is read by the
+     * month, so it starts with a whole one: days left out of it would look missed.
+     */
     private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {
-        val start = LocalDate(today.year, today.month, 1).minus(CALENDAR_MONTHS, DateTimeUnit.MONTH)
+        val first = byDay.keys.filter { it >= LookUps.CLOCK_LOST / 86_400_000L }.minOrNull()?.let { LocalDate.fromEpochDays(it) } ?: today
+        val start = minOf(LocalDate(first.year, first.month, 1), LocalDate(today.year, today.month, 1).minus(CALENDAR_MONTHS, DateTimeUnit.MONTH))
         return generateSequence(start) { it.plus(1, DateTimeUnit.DAY) }
             .takeWhile { it <= today }
             .map { it to (byDay[it.toEpochDays()] ?: 0) }

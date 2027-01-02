@@ -446,9 +446,9 @@ class CoursePagesTest {
         val first = message.replace("Daily life", "Daily routine").replace("week 2 | | The past\nevery day | flashcards\nTue Thu | topic | food | 10\nweek 3 | | A week off\n", "")
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.Received(first), onLaunchHandled = {}) }
-            waitFor("Save for later")
+            waitFor("Save")
             assertTrue(!shows("Use week 1"))
-            click("Save for later")
+            click("Save")
             waitFor { app.abouts == listOf("Daily routine", "The past", "A week off") }
             assertEquals(before, app.settings.routine)
         }

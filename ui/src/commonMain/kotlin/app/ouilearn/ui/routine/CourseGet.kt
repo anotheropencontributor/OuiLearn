@@ -94,6 +94,7 @@ import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.reading.ScrollsOverFoot
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.errors_count
 import app.ouilearn.ui.res.errors_paste_again
 import app.ouilearn.ui.res.routine_check_again
@@ -266,7 +267,8 @@ private fun CoursePreview(
         val foot: (@Composable ColumnScope.() -> Unit)? = if (!uses && same) null else {
             {
                 val later: @Composable () -> Unit = {
-                    PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
+                    // The weeks go into the routine in use at once, so nothing waits for later.
+                    PaleButton(stringResource(if (!uses && inUse != null) Res.string.action_save else Res.string.routine_save_later), Modifier.fillMaxWidth()) {
                         if (!pressed) {
                             pressed = true
                             scope.launch {

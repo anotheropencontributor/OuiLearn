@@ -264,9 +264,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     }
 
     private suspend fun start(id: String, name: String?, week: CourseWeek, beside: Boolean): Back? {
-        val plan = week.toUse(name, id)
-        val again = plan.items.filter { it.again }.mapTo(HashSet()) { it.step }
-        val before = (if (beside) data.routines.useBeside(plan, again) else data.routines.use(plan, again)) ?: return null
+        val before = data.routines.useWeek(week.toUse(name, id), beside) ?: return null
         val back = data.routines.wayBack(before)
         val asked = data.courses.answerStart(id)
         return Back(back.fits) {

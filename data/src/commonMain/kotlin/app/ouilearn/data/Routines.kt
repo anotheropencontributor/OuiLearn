@@ -59,6 +59,17 @@ class Routines(
         return before
     }
 
+    /**
+     * Uses [plan], a week of a course, [beside] what is in use or in its place. What it has to be done once more is
+     * asked for, unless it is the week in use already and the learner has done that.
+     */
+    suspend fun useWeek(plan: Routine, beside: Boolean): Settings? {
+        val had = settings.current().weekInUse(plan.course)?.takeIf { it.week == plan.week }?.items.orEmpty().filterNot { it.again }.mapTo(HashSet()) { it.step }
+        val asked = plan.copy(items = plan.items.map { if (it.step in had) it.copy(again = false) else it })
+        val again = asked.items.filter { it.again }.mapTo(HashSet()) { it.step }
+        return if (beside) useBeside(asked, again) else use(asked, again)
+    }
+
     /** Stops using the routine at [at] among [Settings.routinesInUse], and saves it for later. The last one stays. Returns the settings before, for [undo]. */
     suspend fun pause(at: Int): Settings? {
         val before = settings.current()

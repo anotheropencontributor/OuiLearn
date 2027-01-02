@@ -983,4 +983,5 @@ internal fun missedSentence(exercise: Exercise, given: String?, putRight: Boolea
     putRight = putRight,
     page = page,
     onRule = onRule,
+    replyTo = exercise.line?.let { fr(it) },
 )

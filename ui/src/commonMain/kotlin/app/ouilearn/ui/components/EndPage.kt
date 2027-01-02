@@ -316,6 +316,8 @@ class MissedSentence(
     val page: NotePage? = null,
     /** Opens the page that explains it; null on a round about that page alone. */
     val onRule: (() -> Unit)? = null,
+    /** The French it answers, where it says little without it. */
+    val replyTo: String? = null,
 )
 
 /** [sentences] on a yellow panel each, those put right after the others. A page with room for it has them two by two. */
@@ -342,7 +344,11 @@ private val MISSED_WIDTH = 360.dp
 
 @Composable
 private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier: Modifier) {
-    NotePanel(french = { Text(missed.french) }, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
+    val french = @Composable {
+        missed.replyTo?.let { Text(saidInFrench(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = Spacing.xs)) }
+        Text(missed.french)
+    }
+    NotePanel(french = french, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
         missed.reason?.let { Text(quotesInFrench(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         val answer = @Composable {
             // Two lines are as tall as the button, and would lose the room it gives up.

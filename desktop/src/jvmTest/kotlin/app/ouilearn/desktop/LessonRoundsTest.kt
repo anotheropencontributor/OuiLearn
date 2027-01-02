@@ -177,6 +177,17 @@ class LessonRoundsTest : RoundTests() {
         }
     }
 
+    /** « Saignant, s'il vous plaît. » says little without what it answers. */
+    @Test
+    fun aMissedReplyHasItsQuestionOnTheEndPage() {
+        val lesson = lesson(plainLesson)
+        val reply = lesson.exercises.indexOfFirst { it.type == ExerciseType.Reply }
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = setOf(reply))
+            assertTrue(texts().any { plain(it) == plain(lesson.exercises[reply].line.orEmpty()) }, "${texts()}")
+        }
+    }
+
     @Test
     fun aWeakResultEndsOnWhatWasMissedAndTheSameLessonAgain() {
         val lesson = lesson(plainLesson)

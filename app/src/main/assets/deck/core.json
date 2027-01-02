@@ -13230,7 +13230,7 @@
      "en": "She's taking a course of vitamins."
     }
    ],
-   "notes": "No accent: « un curé » is a parish priest, and « la cure » is also the priest's house."
+   "notes": "No accent: « un curé » is a parish priest, and « la cure » is also the priest's house. False friend: 'a cure' is « un remède »."
   },
   {
    "id": "pecher-sin",
@@ -89024,7 +89024,8 @@
     "free provision",
     "no charge",
     "being free"
-   ]
+   ],
+   "notes": "False friend: 'a gratuity' is « un pourboire »."
   },
   {
    "id": "accessibilite",

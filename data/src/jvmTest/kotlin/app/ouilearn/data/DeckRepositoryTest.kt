@@ -406,6 +406,36 @@ class DeckRepositoryTest {
         }
     }
 
+    /** With the real decks: a word whose English only looks the same is a near miss, and one that fits the English shown is right. */
+    @Test
+    fun wordsToldApartCountOnlyWhereTheirEnglishFits() = runBlocking {
+        val close = mapOf(
+            "lx-apparence-noun" to listOf("apparition"), "lx-immatriculation-noun" to listOf("inscription"),
+            "lx-inscription-noun" to listOf("immatriculation"), "lx-malle-noun" to listOf("coffre"), "lx-morsure-noun" to listOf("piqûre", "bouchée"),
+            "lx-piqure-noun" to listOf("morsure"), "lx-bouchee-noun" to listOf("morsure"), "lx-equilibre-noun" to listOf("balance"),
+            "lx-cap-noun" to listOf("cape"), "lx-cape-noun" to listOf("cap"),
+        )
+        val right = mapOf(
+            "lx-assassinat-noun" to listOf("meurtre"), "lx-cargaison-noun" to listOf("chargement"), "lx-verrou-noun" to listOf("serrure"),
+            "lx-blouse-noun" to listOf("chemisier"), "lx-elargir-verb" to listOf("agrandir"), "lx-ordonnance-noun" to listOf("prescription"),
+            "lx-mondial-adj" to listOf("global"), "tp-echeance" to listOf("délai"),
+        )
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            suspend fun verdict(id: String, typed: String): Verdict {
+                val card = repo.get(id)!!
+                val answers = repo.answers
+                return AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            }
+            for ((id, words) in close) for (typed in words) assertEquals("$id: $typed", Verdict.Close, verdict(id, typed))
+            for ((id, words) in right) for (typed in words) assertTrue("$id: $typed", verdict(id, typed) in setOf(Verdict.Alternative, Verdict.SameEnglish))
+        } finally {
+            fresh.close()
+        }
+    }
+
     @Test
     fun aWordSpelledLikeAnotherListedCardIsFound() = runBlocking {
         val words = listOf(

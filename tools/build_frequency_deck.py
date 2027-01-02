@@ -4172,6 +4172,31 @@ CARD_NOTES = {
                               "Saturday counts. A day when people do work is « un jour ouvré ». In Québec, Saturday "
                               "doesn't count.",
     ("inculpé", "nom"): "In France, the law has said « mis en examen » since 1993.",
+    ("digital", "adjectif"): "For computers and technology, the recommended word is « numérique ». « Digital » in "
+                             "this sense comes from English.",
+    ("décennie", "nom"): "In careful French, « une décade » is ten days, not ten years.",
+    ("fabrique", "nom"): "False friend: 'fabric' is « du tissu ».",
+    ("facilité", "nom"): "False friend: sports 'facilities' are « des installations ».",
+    ("grade", "nom"): "False friend: the 'grade' you get at school is « une note ».",
+    ("inculper", "verbe"): "In France, the legal term today is « mettre en examen ».",
+    ("lard", "nom"): "False friend: 'lard' is « du saindoux ».",
+    ("office", "nom"): "False friend: the 'office' where you work is « un bureau ».",
+    ("physicien", "nom"): "False friend: 'a physician' is « un médecin ».",
+    ("préservatif", "nom"): "False friend: 'a preservative' in food is « un conservateur ».",
+    ("revue", "nom"): "False friend: 'a review' of a film or a book is « une critique ».",
+    ("rude", "adjectif"): "False friend: 'rude' is « impoli » or « grossier ».",
+    ("réalisation", "nom"): "False friend: when you understand something, the 'realisation' is « une prise de "
+                            "conscience ».",
+    ("ressort", "nom"): "False friend: a holiday 'resort' is « une station ».",
+    ("vicieux", "adjectif"): "False friend: 'vicious' is « méchant » or « violent ».",
+    ("contempler", "verbe"): "False friend: 'to contemplate doing' something is « envisager ».",
+    ("fosse", "nom"): "Not « un fossé », a ditch.",
+    ("compréhensif", "adjectif"): "False friend: 'comprehensive' is « complet ».",
+    ("valable", "adjectif"): "False friend: 'valuable' is « précieux ».",
+    ("mongol", "adjectif"): "Used as an insult, « mongol » is offensive.",
+    ("nain", "nom"): "Said of a person, this word can offend. « Une personne de petite taille » is preferred today.",
+    ("avortement", "nom"): "In France, the official term is « une IVG », short for « interruption volontaire de "
+                           "grossesse ».",
 }
 
 

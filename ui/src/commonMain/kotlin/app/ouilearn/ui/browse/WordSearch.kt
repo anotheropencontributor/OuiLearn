@@ -21,6 +21,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.Figures
 import app.ouilearn.core.text.LookupMatches
 import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.NearSpelling
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.CardPhrases
@@ -186,7 +187,32 @@ private class WordSearch(private val input: SearchInputs) {
         currentCoroutineContext().ensureActive()
         val items = inOrder(hits, grammarItems, if (f.part == ListPart.Expressions) emptyList() else verbForms)
         val counts = PartCounts(found.words + grammarWords.size + verbForms.size, found.expressions)
-        return BrowseResults(items, counts, f, strict, found.families, figures?.written.takeIf { ownNumber.isEmpty() })
+        return BrowseResults(items, counts, f, strict, found.families, figures?.written.takeIf { ownNumber.isEmpty() }, if (items.isEmpty() && counts.of(ListPart.All) == 0) near() else emptyList())
+    }
+
+    /**
+     * The words a slip or two away from what was typed, by their French or their first meaning, the nearest first. None where
+     * a filter may be what left the word out, and no word that is kept out of the lists.
+     */
+    private suspend fun near(): List<BrowseItem> {
+        val spelling = NearSpelling(f.query)
+        if (!spelling.isLongEnough || figures != null || f.leavesOut) return emptyList()
+        val context = currentCoroutineContext()
+        val found = ArrayList<Pair<BrowseItem, Int>>()
+        fun take(item: BrowseItem, names: List<String>, gloss: String) {
+            val meanings = gloss.split(',', ';').map { it.substringBefore('(').trim().removePrefix("to ") }
+            val closest = (names + meanings).mapNotNull { word -> spelling.slips(word)?.let { it * 2 + if (spelling.startsAlike(word)) 0 else 1 } }.minOrNull() ?: return
+            found += item to closest
+        }
+        rows.forEachIndexed { i, row ->
+            if (i % 1024 == 0) context.ensureActive()
+            if (row.unlisted || row.type == EntryType.Sentence.name || !matchesFilters(row)) return@forEachIndexed
+            val shown = terms[row.id] ?: row.term
+            take(BrowseItem.Entry(BrowseRow(row.copy(term = shown)), idx.sortKeys[row.id].orEmpty()), shown.split(SHOWN_PARTS) + row.term, row.gloss)
+        }
+        marker.allGrammarWords().filter { it.card == null && idx.sameWord(it.term) !in idx.deckTerms }.forEach { take(BrowseItem.Grammar(it), listOf(it.term), firstSense(it)) }
+        val nearest = found.minOfOrNull { it.second / 2 }
+        return found.filter { it.second / 2 == nearest }.sortedWith(compareBy({ it.second }, { it.first.levelOrdinal })).map { it.first }.distinctBy { it.displayTerm }.take(MOST_NEAR)
     }
 
     private suspend fun find(phrases: CardPhrases?): Found {
@@ -540,6 +566,9 @@ private fun asMeant(typed: String, marker: WordMarker, rows: List<EntryRow>): St
 
 private const val FREQUENCY_PREFIX = "lx-"
 private const val TOPIC_PREFIX = "tp-"
+
+/** More than these would be a list to search in its turn. */
+private const val MOST_NEAR = 3
 
 /** The places in Best match, first to last. */
 private const val PLACE_NUMBER = -2

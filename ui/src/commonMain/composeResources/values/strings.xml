@@ -1985,6 +1985,7 @@
     <string name="looked_up_keep_help">The words you open are listed under History in Browse and in the search. The history stays on this device and is never in a backup. If you choose not to keep it, it is deleted. If you choose one week, older words are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
+    <string name="search_near">Did you mean…</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>
     <string name="search_add_own">Add it as my own card</string>
     <string name="grammar_title">Grammar</string>

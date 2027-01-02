@@ -2016,6 +2016,7 @@
     <string name="looked_up_keep_help">Les mots que vous ouvrez figurent sous Historique dans Parcourir et dans la recherche. L’historique reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas le garder, il est supprimé. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
+    <string name="search_near">Vouliez-vous dire…</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>
     <string name="search_add_own">Créer ma carte</string>
     <string name="grammar_title">Grammaire</string>

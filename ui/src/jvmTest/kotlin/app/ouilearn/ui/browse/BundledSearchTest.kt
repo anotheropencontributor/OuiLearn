@@ -15,6 +15,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -409,6 +410,25 @@ class BundledSearchTest {
         assertEquals("se souvenir", found("se souvenir de").first())
         assertEquals("se rendre compte de / que", found("se rendre compte").first())
         assertEquals("se servir de", found("se servir de").first())
+    }
+
+    @Test
+    fun aSearchThatFindsNothingHasTheNearestWords() = search {
+        val slips = listOf(
+            "bonjur" to "bonjour", "beacoup" to "beaucoup", "ajourd'hui" to "aujourd'hui", "oridnateur" to "ordinateur", "apartement" to "appartement",
+            "fenêtere" to "fenêtre", "parlre" to "parler", "tommorow" to "demain", "becuase" to "parce que",
+        )
+        for ((typed, term) in slips) {
+            val results = results(typed)
+            assertTrue(typed, results.items.isEmpty())
+            assertEquals(typed, term, results.near.first().displayTerm)
+            assertTrue(typed, results.near.size <= 3 && results.near.distinctBy { it.displayTerm } == results.near)
+        }
+        // None beside words that are found, for a few letters, or for what is no word at all.
+        for (typed in listOf("bonjour", "zzz", "qwrtpsdfgh")) assertEquals(typed, emptyList<BrowseItem>(), results(typed).near)
+        // A level may be what left the word out.
+        onlyLevel(Level.C2)
+        assertEquals(emptyList<BrowseItem>(), results("bonjur").near)
     }
 
     /** The card of a small word has its first meaning only, and the word's own page has every use. */

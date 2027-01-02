@@ -234,6 +234,8 @@ data class BrowseResults(
     val families: Map<FamilyChoice, Int> = emptyMap(),
     /** A number typed in figures that has no card, in words. */
     val number: String? = null,
+    /** The words spelled nearly like what was typed, when nothing was found. */
+    val near: List<BrowseItem> = emptyList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)

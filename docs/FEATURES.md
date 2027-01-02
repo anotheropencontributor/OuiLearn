@@ -620,7 +620,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 - `SituationSearch` looks for a situation by its name first and then by its line, in English or French. Every telling word typed has to be in the name and line of one language, in any order. English words match in their other forms and spellings, and a French infinitive matches the « vous » form the lines use. Words that say little alone, such as *want* or « chose », are passed over, together with everyday ones such as *friend*, so looking up a word doesn't bring situations that only happen to have it.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page. The folders of Settings are among them, found by what is in them (*backup*, *dark mode*), and open in Settings. They come after the other pages, and don't shorten the list of words as another group does (`SearchPlace.inSettings`).
 - The learner's own texts are found by their titles, and their notes by any word in the title or text, with or without accents (`NoteSearch`).
-- A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
+- A group with no result isn't shown. When nothing is found at all, the page lists up to three words that are a slip away from what was typed, or two from eight letters on, and offers to make the text the learner's own card. The nearest come first, by their French or their first meaning (`NearSpelling`): "bonjur" gives *bonjour*, and "tommorow" *demain*. The word list does the same, unless a filter may be what left the word out. An unlisted word is never among them.
 
 ### History
 

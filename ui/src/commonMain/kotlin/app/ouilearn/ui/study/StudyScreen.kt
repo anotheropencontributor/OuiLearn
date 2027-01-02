@@ -382,7 +382,7 @@ private fun StudyPage(
                                     Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(Res.string.action_more))
                                 }
                             }
-                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, shape = MaterialTheme.shapes.large) {
                                 if (sessions.isNotEmpty()) {
                                     Column(Modifier.selectableGroup()) {
                                         sessions.forEach { choice ->

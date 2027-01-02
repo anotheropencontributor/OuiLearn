@@ -162,7 +162,7 @@ private fun Goals(routine: Routine, vm: RoutineViewModel, snackbar: SnackbarHost
             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(20.dp))
             Text(stringResource(Res.string.routine_add_goal), Modifier.padding(start = Spacing.s))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
             free.forEach { kind ->
                 DropdownMenuItem(text = { Text(goalLabel(kind)) }, onClick = {
                     open = false

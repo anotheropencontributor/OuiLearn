@@ -541,7 +541,7 @@ private fun MoreLinks(links: List<AnswerLink>) {
     val more = stringResource(Res.string.action_more)
     Box {
         Tip(more) { IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = more) } }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
             links.forEach { link ->
                 DropdownMenuItem(
                     text = { Text(link.label) },

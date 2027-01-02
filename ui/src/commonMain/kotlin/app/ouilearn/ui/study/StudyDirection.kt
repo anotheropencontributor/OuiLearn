@@ -124,7 +124,7 @@ internal fun DirectionButton(
                 Icon(Icons.Outlined.SwapHoriz, contentDescription = name, tint = if (changed && enabled) MaterialTheme.colorScheme.primary else LocalContentColor.current)
             }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.widthIn(max = 300.dp)) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.widthIn(max = 300.dp), shape = MaterialTheme.shapes.large) {
             Column(Modifier.selectableGroup()) {
                 choices.forEach { c ->
                     DropdownMenuItem(

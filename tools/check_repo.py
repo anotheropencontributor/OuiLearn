@@ -649,6 +649,8 @@ def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
                 window = "\n".join(lines[lineno - 1 : min(len(lines), lineno + 5)])
                 if "contentDescription = null" in window:
                     errors.append(("Accessibility", f"{rel}:{lineno}: IconButton icon must have a localised contentDescription"))
+            if re.search(r"\bDropdownMenu\(", stripped) and "shape =" not in "\n".join(lines[lineno - 1 : lineno + 5]):
+                errors.append(("Compose UI", f"{rel}:{lineno}: give DropdownMenu shape = MaterialTheme.shapes.large, as every other menu has"))
             if "LinearProgressIndicator(" in stripped:
                 # Look ahead up to 12 lines for the matching call block to see if it's determinate and sets drawStopIndicator.
                 window = "\n".join(lines[lineno - 1 : min(len(lines), lineno + 12)])

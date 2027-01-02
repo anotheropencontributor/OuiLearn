@@ -163,7 +163,7 @@ internal fun FirstDayMenu(day: Int?, onPick: (Int?) -> Unit) {
             Text(day?.let { fromDay(it) } ?: stringResource(Res.string.routine_on_list))
             Icon(Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.padding(start = Spacing.xs))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
             (listOf<Int?>(null) + weekDays()).forEach { choice ->
                 DropdownMenuItem(
                     text = { Text(choice?.let { fromDay(it) } ?: now) },

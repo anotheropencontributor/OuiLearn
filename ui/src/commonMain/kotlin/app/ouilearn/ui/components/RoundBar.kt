@@ -127,7 +127,7 @@ fun MoreButton(items: List<MenuItem>) {
     BarButton(more, "ellipsis.circle", onClick = {}, menu = items.map { NativeBarButton(it.label, it.symbol, enabled = true, on = false, it.onClick) }) {
         Box {
             Tip(more) { IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = more) } }
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
                 items.forEach { item ->
                     DropdownMenuItem(
                         text = { Text(item.label) },

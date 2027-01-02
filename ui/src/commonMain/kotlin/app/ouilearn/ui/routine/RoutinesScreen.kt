@@ -437,7 +437,7 @@ private fun PlanMenu(name: String, items: List<Pair<String, () -> Unit>>) {
     Box {
         val more = stringResource(Res.string.routines_more, name)
         IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = more) }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
             items.forEach { (label, act) ->
                 DropdownMenuItem(text = { Text(label) }, onClick = {
                     if (menu) {

@@ -280,12 +280,12 @@ class DeckRepositoryTest {
                 .checkFrench(typed, card, Region.France, deck.answers.sameMeaning(card, typed), deck.answers.mixedUp(card, typed)).verdict
         }
         val nearMisses = listOf(
-            "donneur" to "lx-donateur-noun", "gouttière" to "lx-caniveau-noun", "paume" to "lx-palme-noun",
+            "donneur" to "lx-donateur-noun", "donateur" to "lx-donneur-noun", "gouttière" to "lx-caniveau-noun", "paume" to "lx-palme-noun",
             "arène" to "qc-arena", "temporal" to "lx-temporel-adj",
         )
         nearMisses.forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.Close, check(typed, id)) }
-        // Right for the English the card shows, if less usual: whoever gives money is a donor too.
-        listOf("donateur" to "lx-donneur-noun", "aréna" to "lx-arene-noun", "compas" to "lx-boussole-noun", "boussole" to "lx-compas-noun")
+        // Right for the English the card shows, if less usual.
+        listOf("aréna" to "lx-arene-noun", "compas" to "lx-boussole-noun", "boussole" to "lx-compas-noun")
             .forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.SameEnglish, check(typed, id)) }
         // "Donor" is still right for both.
         listOf("lx-donneur-noun", "lx-donateur-noun").forEach { assertEquals(Verdict.Correct, AnswerChecker().checkEnglish("donor", cards.getValue(it)).verdict) }
@@ -341,6 +341,9 @@ class DeckRepositoryTest {
             "lx-ruiner-verb" to listOf("gâcher"), "lx-porte-noun" to listOf("portière"), "lx-tarder-verb" to listOf("retarder"),
             "lx-retarder-verb" to listOf("tarder"), "lx-benevole-adj" to listOf("volontaire"), "lx-volontaire-adj" to listOf("bénévole"),
             "lx-hibou-noun" to listOf("chouette"), "lx-chouette-noun" to listOf("hibou"),
+            "lx-scooter-noun" to listOf("trottinette"), "lx-trottinette-noun" to listOf("scooter"), "lx-discuter-verb" to listOf("disputer"),
+            "lx-disputer-verb" to listOf("discuter"), "lx-doux-adj" to listOf("sucré"), "lx-sucre-adj" to listOf("doux"),
+            "lx-fourchette-noun" to listOf("fourche"),
         )
         // The English on these cards is as right for the other word, if less usual.
         val right = mapOf(

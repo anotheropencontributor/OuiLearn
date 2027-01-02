@@ -382,7 +382,7 @@ LESSONS = [
             gap("Tous les hommes sont mortels ; ___, Socrate est un homme.", "All men are mortal; now, Socrates is a man.", ["or", "donc", "en effet"], "or",
                 "« Or » introduces the new fact that the reasoning turns on."),
             gap("Il a raté le train. ___, il n'avait pas mis de réveil.", "He missed the train. The fact is, he hadn't set an alarm.", ["En effet", "Or", "Dès lors"], "En effet",
-                "« En effet » confirms by explaining. « Or » brings in something that goes against what was expected, and « dès lors » a consequence.",
+                "« En effet » confirms by explaining. « Or » brings in the new fact that the reasoning turns on, and « dès lors » a consequence.",
                 accept=["De fait", "En fait"]),
             gap("___ de moyens, le projet a été abandonné.", "For lack of funds, the project was abandoned.", ["Faute", "Quitte", "Défaut"], "Faute",
                 "« Faute de » + noun means for lack of. « Défaut » needs « à » in front (« à défaut de »), and « quitte à » goes with a verb.",

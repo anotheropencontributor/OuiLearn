@@ -183,7 +183,7 @@ CULTURE_TEXTS = [
              "\"Did you see the yellow jersey?\" asked my grandfather. No one had. So we went inside to watch the race on television."),
         ],
         "The race began in 1903, to sell a newspaper. The overall leader wears « le maillot jaune », and the race is also called « la Grande Boucle », the big loop. The caravan of sponsors passes about two hours before the riders, and for many families it's the best part. There's a Tour for women too, le Tour de France Femmes.",
-        [("pliantes", "folding (pliant)"), ("glacière", "cool box, cooler"), ("parasol", "sunshade"), ("caravane", "procession of sponsors' vehicles"), ("porte-clés", "key ring"), ("maillot", "jersey"), ("coureur", "rider, racing cyclist")],
+        [("pliantes", "folding (pliant)"), ("glacière", "cool box (UK), cooler (US)"), ("parasol", "sunshade"), ("caravane", "procession of sponsors' vehicles"), ("porte-clés", "key ring"), ("maillot", "jersey"), ("coureur", "rider, racing cyclist")],
         ["b1-story", "b1-plus-que-parfait"], ["leisure", "travel"],
     ),
     _text(

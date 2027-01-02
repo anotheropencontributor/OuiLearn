@@ -1349,8 +1349,8 @@ LESSONS = [
                     "grain de sel » is to give an opinion nobody asked for, and it's a complaint, unless you say it about yourself as a joke. In "
                     "speech, « ne » often drops out: « c'est pas tes oignons ».",
                     [
-                        ("Tout le monde a mis la main à la pâte, et en une heure c'était fini.", "Everyone mucked in, and it was done in an hour."),
-                        ("Je peux mettre mon grain de sel ?", "Can I stick my oar in?"),
+                        ("Tout le monde a mis la main à la pâte, et en une heure c'était fini.", "Everyone pitched in, and it was done in an hour."),
+                        ("Je peux mettre mon grain de sel ?", "Can I butt in with my opinion?"),
                         ("C'est pas tes oignons !", "It's none of your business!"),
                     ]),
             section("Tempers and compromise", "La colère et le compromis",

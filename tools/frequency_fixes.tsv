@@ -594,7 +594,7 @@ légume	nom	vegetable
 mouton	nom	sheep; mutton
 crayon	nom	pencil
 cahier	nom	notebook, exercise book
-fourchette	nom	fork; range (of prices or figures)
+fourchette	nom	fork (for eating); range (of prices or figures)
 brosse	nom	brush
 bol	nom	bowl; (France, informal) luck
 pluie	nom	rain
@@ -6597,7 +6597,7 @@ mors	nom	bit (of a bridle)
 piailler	verbe	to cheep, to chirp; (informal) to squeal, to squawk
 retors	adjectif	crafty, wily, devious
 rondeur	nom	roundness; plumpness, curve; good-natured frankness
-soigneur	nom	trainer, physio (UK, in sport); keeper (in a zoo)
+soigneur	nom	trainer (in sport), physio (UK, Canada); keeper (in a zoo)
 alinéa	nom	paragraph; indent, new line
 blush	nom	blusher (UK), blush (US)
 cadastre	nom	land register, cadastre
@@ -10389,7 +10389,7 @@ résider	verbe	to reside, to live; to lie, to be found
 total	adjectif	total, complete, utter
 pile	nom	heap, stack; battery; pier (of a bridge); tails (pile ou face: heads or tails)
 camper	verbe	to camp; to plant, to set firmly in place; (se camper) to plant oneself, to stand firmly
-donneur	nom	donor; dealer (in card games)
+donneur	nom	donor (of blood, of an organ); dealer (in card games)
 embarras	nom	embarrassment; obstacle, hindrance; trouble, difficulty (embarras d'argent: money troubles)
 méchant	nom	baddie, bad guy, villain; nasty person
 poil	nom	hair (on the body); bristle (on a brush)
@@ -12075,3 +12075,5 @@ hola	nom	Mexican wave (UK), wave (US, in a stadium)
 anticipation	nom	anticipation (roman d'anticipation: science-fiction novel)
 paranoïde	adjectif	paranoid (of a form of schizophrenia)
 mendicité	nom	begging, panhandling (US)
+boule	nom	ball (round object, such as a snowball), globe; bowl (in the game of bowls); scoop
+changement	nom	change (from one thing to another)

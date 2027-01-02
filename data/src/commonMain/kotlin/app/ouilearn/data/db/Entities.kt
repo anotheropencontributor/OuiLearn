@@ -145,7 +145,7 @@ data class EasyWord(val id: String, val term: String, val gloss: String, val lev
  * A word of an easier level, for the order they are sorted in. [elsewhere] is true for a word of the region the
  * learner doesn't study first, and [phrase] for a card of the core deck.
  */
-data class EasierWord(val id: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
+data class EasierWord(val id: String, val type: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
 
 /** An entry's id and its full json, for work that reads one field of every entry. */
 data class EntryJson(val id: String, val json: String)

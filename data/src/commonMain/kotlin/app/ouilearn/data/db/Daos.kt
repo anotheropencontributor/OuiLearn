@@ -532,7 +532,7 @@ interface CardDao {
      */
     @Query(
         """
-        SELECT e.id AS id, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
+        SELECT e.id AS id, e.type AS type, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
             (SELECT MIN(t.topic) FROM entry_topics t WHERE t.entryId = e.id) AS topic,
             NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0)) AS untouched
         FROM entries e

@@ -810,6 +810,16 @@ class StudyRepositoryTest {
         assertEquals("moving down changes nothing", 0, card("w2", Direction.Production).priority)
     }
 
+    @Test
+    fun easierWordsAreOfTheCardTypesStudied() = runBlocking {
+        installFrequency(listOf(EntryType.Word, EntryType.Expression).flatMap { type -> (1..10).map { Entry(id = "$type$it", type = type, level = Level.B1, term = "$type$it", en = listOf("$it")) } } + words("c", Level.B2, 20))
+        val words = settings.copy(startLevel = Level.B2, newPerDay = 20, mixEasierWords = true, types = setOf(EntryType.Word))
+        val easier = repo.buildSession(words, now = noon).easier
+        assertTrue("$easier", easier.isNotEmpty() && easier.none { it.startsWith("Expression") })
+        assertEquals(emptySet<String>(), repo.buildSession(words.copy(types = setOf(EntryType.Construction)), now = noon).easier)
+        assertTrue("sorting goes through every type", repo.untriaged(words, limit = 20).any { it.startsWith("Expression") })
+    }
+
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
 
     /** Met on the day before `noon + day`, and not due again for a while. */

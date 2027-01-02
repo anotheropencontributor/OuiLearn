@@ -167,7 +167,7 @@ internal class SessionBuilder(
         val before = db.cards().introducedBelowSince(dayStart, dayEnd, scope.startLevel)
         val share = minOf(places - neededByAsked(places, ofDay = introduced - before + places), settings.mostEasier(introduced + places, today) - before).coerceAtLeast(0)
         if (share == 0) return EasierWords(before = before)
-        val ids = db.cards().untriaged(scope, share * 2)
+        val ids = db.cards().untriaged(scope, share * 2, asNewCards = true)
         val byEntry = if (ids.isEmpty()) emptyMap() else db.cards().forEntries(ids).groupBy { it.entryId }
         val cards = ids.mapNotNull { id ->
             // A word is never met first by ear.

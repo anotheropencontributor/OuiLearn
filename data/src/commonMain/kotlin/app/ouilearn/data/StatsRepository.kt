@@ -161,6 +161,13 @@ data class Overview(
     val studyDays: Int = 0,
     val firstDay: LocalDate? = null,
 ) {
+    /**
+     * How many days of [calendar]'s month [month] were studied. One whose goal was met counts without a review too:
+     * after a trip its reviews can fall on the day beside it, in the time zone the device is in now.
+     */
+    fun studiedIn(month: LocalDate): Int =
+        calendar.count { (day, reviews) -> day.year == month.year && day.month == month.month && (reviews > 0 || day in goalDays) }
+
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
 

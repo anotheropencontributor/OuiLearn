@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.data.Overview
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.WholeWords
@@ -111,7 +112,9 @@ internal fun rememberCalendarPlace(): CalendarPlace =
 /** Monthly study calendar with circular day pills, month navigation, and tap-to-inspect counts. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalDate>, place: CalendarPlace, modifier: Modifier = Modifier) {
+internal fun CalendarCard(o: Overview, place: CalendarPlace, modifier: Modifier = Modifier) {
+    val days = o.calendar
+    val goalDays = o.goalDays
     if (days.isEmpty()) return
     val countsByDate = remember(days) { days.toMap() }
     val today = days.last().first
@@ -135,9 +138,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
     val firstDow = currentMonth.dayOfWeek
     val leadingBlanks = (firstDow.isoDayNumber - firstDay + 7) % 7
     val totalCells = ((leadingBlanks + daysInMonth + 6) / 7) * 7
-    val monthStudied = remember(currentMonth, countsByDate) {
-        (1..daysInMonth).count { day -> (countsByDate[currentMonth.atDay(day)] ?: 0) > 0 }
-    }
+    val monthStudied = remember(currentMonth, o) { o.studiedIn(currentMonth) }
     val canPrev = currentMonth > firstMonth
     val canNext = currentMonth < lastMonth
     val summary = pluralStringResource(Res.plurals.stats_days_studied, monthStudied, monthStudied)
@@ -219,8 +220,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                     studied && !goalMet -> MaterialTheme.colorScheme.outline
                                     else -> Color.Transparent
                                 }
-                                val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
-                                    if (goalMet) ", " + stringResource(Res.string.stats_calendar_goal_met) else ""
+                                val dayDesc = dayFacts(detailFormatter(date), count, goalMet).joinToString()
                                 val comingDay = detailFormatter(date)
                                 Box(
                                     modifier = Modifier
@@ -268,12 +268,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                 }
             }
             val detail = place.day?.let { date ->
-                val count = countsByDate[date] ?: 0
-                listOfNotNull(
-                    detailFormatter(date),
-                    pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count)),
-                    if (date in goalDays) stringResource(Res.string.stats_calendar_goal_met) else null,
-                ).joinToString(" · ")
+                dayFacts(detailFormatter(date), countsByDate[date] ?: 0, date in goalDays).joinToString(" · ")
             } ?: stringResource(pointerWording(Res.string.stats_tap_day_hint))
             // The key goes under the line when the two don't fit side by side, as in French at large text sizes.
             FlowRow(
@@ -303,6 +298,14 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
         }
     }
 }
+
+/** What the calendar says of a day. No reviews beside a goal that was met would look wrong ([Overview.studiedIn]), so they go unsaid. */
+@Composable
+private fun dayFacts(name: String, reviews: Int, goalMet: Boolean): List<String> = listOfNotNull(
+    name,
+    if (reviews > 0 || !goalMet) pluralStringResource(Res.plurals.stats_chart_summary, reviews, grouped(reviews)) else null,
+    if (goalMet) stringResource(Res.string.stats_calendar_goal_met) else null,
+)
 
 /** The ring of a day with some study. Its pale fill hardly shows on the panel by itself. */
 internal val STUDIED_RING = 1.dp

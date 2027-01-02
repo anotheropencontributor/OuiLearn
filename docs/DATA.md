@@ -490,6 +490,7 @@ The tag is four letters and digits that a device picks when it first saves into 
 - On Android and the desktop, the JSON is written straight into the file and read as it is unpacked, never held as one string, so a phone with little memory can back up and restore years of reviews. A restore writes the cards and reviews 500 at a time, still in one transaction.
 - A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped.
 - A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. A gzipped file passes that test whatever it holds, so it is checked again once its first bytes are unpacked (`BackupFile.looksLikeJson`), before the rest of it is.
+- Days of study outside 1970–2243, which only a damaged file has, are left out.
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
 - On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was. The bytes are on the disk before the file is moved, so a power cut can't leave an empty file under the name of a backup.
 

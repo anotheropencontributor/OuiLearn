@@ -341,6 +341,16 @@ class BackupManagerTest {
         assertTrue(failure is BackupException.Unsupported)
     }
 
+    /** The pages that show dates would stop on them. */
+    @Test
+    fun daysOutsideTheCalendarAreLeftOut() = runBlocking {
+        deckReady.value = true
+        val days = listOf(Long.MIN_VALUE, -1L, 20_000L, Long.MAX_VALUE)
+        manager.import(backupFile(activity = BackupActivity(routineDays = days, goalDays = days, goalDaysThrough = 20_000L, restDays = days, restDaysThrough = 20_000L)), null)
+        val state = ActivityProgress.read(db)
+        assertEquals(listOf(setOf(20_000L), setOf(20_000L), setOf(20_000L)), listOf(state.goalDays, state.restDays, state.routineDays))
+    }
+
     @Test
     fun aBackupSavedAgainWithAByteOrderMarkRestores() = runBlocking {
         deckReady.value = true

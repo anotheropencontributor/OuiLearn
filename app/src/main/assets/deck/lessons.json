@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -403,7 +403,7 @@
       "au"
      ],
      "answer": "à",
-     "why": "Cities take « à »: à Paris, à Québec. « En » and « au » are for countries."
+     "why": "Cities take « à »: « à Paris », « à Lyon ». « En » and « au » are for countries. « À Québec » is in the city, and « au Québec » in the province."
     },
     {
      "type": "reply",
@@ -778,7 +778,8 @@
     },
     {
      "fr": "Il y a trente-deux élèves dans la classe.",
-     "en": "There are thirty-two pupils in the class."
+     "en": "There are thirty-two pupils in the class.",
+     "note": "« Il y a » is both 'there is' and 'there are'."
     },
     {
      "fr": "Le bus arrive dans dix minutes.",
@@ -820,7 +821,7 @@
     {
      "title": "Final consonants that change",
      "title_fr": "Des consonnes finales qui changent",
-     "text": "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h. « Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel or a silent h, and from 21 to 29.",
+     "text": "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h (the h of most words, such as « heure » and « hôtel »). « Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel or a silent h, and from 21 to 29.",
      "examples": [
       {
        "fr": "six cafés",
@@ -1077,7 +1078,7 @@
     {
      "title": "The letter h",
      "title_fr": "La lettre h",
-     "text": "The h is never said. « Hôtel » starts with an o sound, and « th » is just a t: « thé », « Thomas ». « Le » (the) and « je » lose their e before most words in h, as they do before a vowel: « l'hôtel », « j'habite ». But « ch » usually sounds like English sh, as in « chez », and « ph » like f, as in « photo ».",
+     "text": "The h is never said. « Hôtel » starts with an o sound, and « th » is just a t: « thé », « Thomas ». « Le » (the) and « je » lose their e before most words in h, as they do before a vowel: « l'hôtel », « j'habite ». This h is called a silent h (h muet). Before a few words, such as « le héros » (hero) and « le hockey », « le » stays whole. You don't say their h either, but it is called an aspirated h (h aspiré). « Ch » usually sounds like English sh, as in « chez », and « ph » like f, as in « photo ».",
      "examples": [
       {
        "fr": "Thomas habite à Lille.",
@@ -1087,6 +1088,11 @@
       {
        "fr": "L'hôtel est ici.",
        "en": "The hotel is here."
+      },
+      {
+       "fr": "J'aime le hockey.",
+       "en": "I like hockey.",
+       "note": "Aspirated h: « le », not « l' »."
       },
       {
        "fr": "Un thé, s'il vous plaît.",
@@ -1463,9 +1469,12 @@
     },
     {
      "type": "translate",
-     "en": "There's no milk.",
-     "answer": "Il n'y a pas de lait.",
-     "why": "After « ne… pas », « du » becomes « de »."
+     "en": "There aren't any eggs.",
+     "answer": "Il n'y a pas d'œufs.",
+     "accept": [
+      "Il y a pas d'œufs."
+     ],
+     "why": "After « ne… pas », « des » becomes « de », shortened to « d' » before a vowel."
     },
     {
      "type": "translate",
@@ -2049,7 +2058,7 @@
     {
      "title": "Liking to do things",
      "title_fr": "Aimer faire quelque chose",
-     "text": "After « aimer », « adorer », « préférer », and « détester », a second verb stays in the infinitive, with nothing in between: « j'aime nager », « je déteste attendre ».",
+     "text": "After « aimer », « adorer », « préférer », and « détester », a second verb stays in the infinitive (the form in the dictionary, like « nager », to swim), with nothing in between: « j'aime nager », « je déteste attendre ».",
      "examples": [
       {
        "fr": "J'adore voyager.",
@@ -2662,7 +2671,9 @@
      "en": "My son is six.",
      "answer": "Mon fils a six ans.",
      "accept": [
-      "Mon fils a 6 ans."
+      "Mon fils a 6 ans.",
+      "Mon garçon a six ans.",
+      "Mon garçon a 6 ans."
      ],
      "why": "Age takes « avoir », and « ans » can't be left out."
     },
@@ -2723,6 +2734,7 @@
    "tip": "In speech, the simplest question is a statement said with a rising voice: « Tu es prêt ? ». Putting « est-ce que » in front works everywhere: « Est-ce que tu es prêt ? ». Turning the verb and subject round (« Es-tu prêt ? ») is more formal and common in writing, though in Québec it's everyday speech with tu and vous. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
    "words": [
     "est-ce-que",
+    "mot-qui",
     "lx-quand-adv",
     "lx-comment-adv",
     "lx-combien-adv",
@@ -2760,6 +2772,27 @@
     }
    ],
    "sections": [
+    {
+     "title": "Who",
+     "title_fr": "Qui",
+     "text": "« Qui » asks who. It can be the subject, with the verb right after it: « qui parle ? ». In casual speech it also goes at the end: « c'est qui ? ».",
+     "examples": [
+      {
+       "fr": "Qui habite ici ?",
+       "en": "Who lives here?"
+      },
+      {
+       "fr": "C'est qui ?",
+       "en": "Who is it?",
+       "note": "Casual. More formally: « Qui est-ce ? »"
+      },
+      {
+       "fr": "Tu cherches qui ?",
+       "en": "Who are you looking for?",
+       "note": "Casual. Also: « Qui est-ce que tu cherches ? »"
+      }
+     ]
+    },
     {
      "title": "What and which",
      "title_fr": "Qu'est-ce que et quel",
@@ -2881,6 +2914,18 @@
      "why": "« Pourquoi » asks why, and the answer starts with « parce que »."
     },
     {
+     "type": "gap",
+     "fr": "___ parle français ici ?",
+     "en": "Who speaks French here?",
+     "choices": [
+      "Qui",
+      "Quel",
+      "Qu'est-ce que"
+     ],
+     "answer": "Qui",
+     "why": "« Qui » asks who. « Quel » needs a noun or « être », and « qu'est-ce que » asks what."
+    },
+    {
      "type": "build",
      "en": "Where do you work?",
      "answer": "Où est-ce que tu travailles ?",
@@ -2909,6 +2954,8 @@
       "À quelle heure le magasin ouvre-t-il ?",
       "À quelle heure ouvre le magasin ?",
       "À quelle heure est-ce que le magasin ouvre ?",
+      "Quand est-ce qu'ouvre le magasin ?",
+      "À quelle heure est-ce qu'ouvre le magasin ?",
       "Le magasin ouvre à quelle heure ?",
       "La boutique ouvre quand ?",
       "Quand est-ce que la boutique ouvre ?",
@@ -2979,7 +3026,8 @@
     "soixante-dix",
     "quatre-vingts",
     "quatre-vingt-dix",
-    "cent-hundred"
+    "cent-hundred",
+    "mille-thousand"
    ],
    "phrases": [
     {
@@ -3028,6 +3076,34 @@
       {
        "fr": "quatre-vingt-dix-neuf",
        "en": "ninety-nine"
+      }
+     ]
+    },
+    {
+     "title": "Hundreds and thousands",
+     "title_fr": "Les centaines et les milliers",
+     "text": "100 is « cent » and 1,000 is « mille », with no « un » in front. « Cent » takes an -s from 200 up when no other number follows: « deux cents », but « deux cent dix ». « Mille » never changes: « deux mille ».",
+     "examples": [
+      {
+       "fr": "L'hôtel coûte cent vingt euros.",
+       "en": "The hotel costs a hundred and twenty euros."
+      },
+      {
+       "fr": "Il y a trois cents places.",
+       "en": "There are three hundred seats."
+      },
+      {
+       "fr": "Ça fait deux cent cinquante euros.",
+       "en": "That comes to two hundred and fifty euros."
+      },
+      {
+       "fr": "Cet ordinateur coûte mille euros.",
+       "en": "This computer costs a thousand euros."
+      },
+      {
+       "fr": "deux mille vingt-six",
+       "en": "two thousand and twenty-six",
+       "note": "Years are said the same way."
       }
      ]
     },
@@ -3178,6 +3254,18 @@
      ],
      "answer": "quatre-vingts",
      "why": "80 takes an -s when no other number follows. « Huitante » is only used in parts of Switzerland."
+    },
+    {
+     "type": "gap",
+     "fr": "Le billet coûte ___ euros.",
+     "en": "The ticket costs two hundred euros.",
+     "choices": [
+      "deux cents",
+      "deux cent",
+      "deux mille"
+     ],
+     "answer": "deux cents",
+     "why": "« Cent » takes an -s here because no other number follows. It has none in « deux cent dix ». « Deux mille » is 2,000."
     },
     {
      "type": "translate",
@@ -3807,6 +3895,8 @@
       "Il est 15 h 50.",
       "Il est 4 heures moins 10.",
       "Il est 4 h moins 10.",
+      "Il est 4 heures moins dix.",
+      "Il est 4 h moins dix.",
       "Il est 3 heures 50.",
       "Il est 15 heures 50."
      ],
@@ -4127,7 +4217,9 @@
       "Ils vont venir demain.",
       "Elles vont venir demain.",
       "Ils arrivent demain.",
-      "Elles arrivent demain."
+      "Elles arrivent demain.",
+      "Ils viendront demain.",
+      "Elles viendront demain."
      ],
      "why": "The présent is enough for a plan, as in English. « Venir » with « ils » is « ils viennent »."
     }
@@ -5183,6 +5275,9 @@
       "J'aimerais six œufs, s'il vous plaît.",
       "J'aimerais six œufs, s'il te plaît.",
       "Je voudrais 6 œufs, s'il vous plaît.",
+      "Je voudrais 6 œufs, s'il te plaît.",
+      "J'aimerais 6 œufs, s'il vous plaît.",
+      "J'aimerais 6 œufs, s'il te plaît.",
       "Six œufs, s'il vous plaît."
      ],
      "why": "« Œuf » takes a plain -s. You hear a z sound after « six », and no f."
@@ -5657,7 +5752,10 @@
       "Il est en face de la poste.",
       "Elle est en face de la poste.",
       "Il est en face du bureau de poste.",
-      "Elle est en face du bureau de poste."
+      "Elle est en face du bureau de poste.",
+      "Ça se trouve en face de la poste.",
+      "Il se trouve en face de la poste.",
+      "Elle se trouve en face de la poste."
      ],
      "why": "« En face de » is 'opposite'. « De » stays as it is before « la »: « de la poste », but « du café »."
     }
@@ -6979,7 +7077,8 @@
      "en": "It's Paul's car.",
      "answer": "C'est la voiture de Paul.",
      "accept": [
-      "C'est l'auto de Paul."
+      "C'est l'auto de Paul.",
+      "C'est le char de Paul."
      ],
      "why": "French has no 's. The thing comes first, then « de » and the owner."
     }
@@ -7363,7 +7462,7 @@
       "sommes"
      ],
      "answer": "allons",
-     "why": "The futur proche is « aller » + infinitive: nous allons voyager. « Avons » and « sommes » go before a participle, for the past."
+     "why": "The futur proche is « aller » + infinitive: nous allons voyager. « Avons » (have) and « sommes » (are) can't go before an infinitive."
     },
     {
      "type": "gap",
@@ -7418,7 +7517,7 @@
      "extra": [
       "acheté"
      ],
-     "why": "« Aller » + infinitive: « on va acheter ». « Acheté », the participle, sounds the same but goes with « avoir »."
+     "why": "« Aller » + infinitive: « on va acheter ». « Acheté » sounds the same, but it is for the past: « on a acheté »."
     },
     {
      "type": "translate",
@@ -7428,7 +7527,8 @@
       "Je vais commencer un nouvel emploi.",
       "Je vais commencer un nouveau boulot.",
       "Je vais commencer un nouveau job.",
-      "Je vais commencer une nouvelle job."
+      "Je vais commencer une nouvelle job.",
+      "Je vais commencer un nouveau poste."
      ],
      "why": "« Je vais » + infinitive. « Nouveau » goes before the noun and becomes « nouvel » before a masculine noun that starts with a vowel or a silent h: « un nouvel emploi »."
     }
@@ -7903,7 +8003,9 @@
      "en": "I finish at noon.",
      "answer": "Je finis à midi.",
      "accept": [
-      "Je termine à midi."
+      "Je termine à midi.",
+      "Je finis à 12 h.",
+      "Je termine à 12 h."
      ],
      "why": "Noon is « midi », with no « heures » after it, and 'at' is « à »."
     }
@@ -8830,9 +8932,15 @@
       "Est-ce que vous avez choisi ?",
       "Est-ce que vous avez décidé ?",
       "Avez-vous fait votre choix ?",
-      "Est-ce que vous avez fait votre choix ?"
+      "Est-ce que vous avez fait votre choix ?",
+      "Tu as choisi ?",
+      "As-tu choisi ?",
+      "Est-ce que tu as choisi ?",
+      "Tu as décidé ?",
+      "As-tu décidé ?",
+      "Est-ce que tu as décidé ?"
      ],
-     "why": "Word for word, 'have you chosen?'. It's what a waiter says when it's time to order."
+     "why": "Word for word, 'have you chosen?'. It's what a waiter says when it's time to order. To a friend, it's « tu as choisi ? »."
     }
    ],
    "situations": [
@@ -9232,7 +9340,7 @@
     {
      "title": "Le or lui?",
      "title_fr": "Le ou lui ?",
-     "text": "Verbs with « à » before a person, such as parler à, téléphoner à, and répondre à, take « lui » or « leur ». Verbs with a direct object, such as voir, aider, appeler, and écouter, take « le, la, les ». Go by the French verb, not the English one.",
+     "text": "Verbs with « à » before a person, such as parler à, téléphoner à, and répondre à, take « lui » or « leur ». Other verbs, such as voir, aider, appeler, and écouter, have no « à »: the person or thing comes straight after them. It is their direct object, and it becomes « le », « la », or « les ». Go by the French verb, not the English one.",
      "examples": [
       {
        "fr": "J'aide ma mère. Je l'aide.",
@@ -9371,7 +9479,9 @@
       "Je te téléphonerai demain.",
       "Je vous téléphonerai demain.",
       "Je vais te téléphoner demain.",
-      "Je vais vous téléphoner demain."
+      "Je vais vous téléphoner demain.",
+      "Demain, je t'appelle.",
+      "Demain, je vous appelle."
      ],
      "why": "« Te » goes before the verb and becomes « t' » before a vowel or a silent h. The présent (present tense) is fine for a plan, since « demain » says when."
     }
@@ -10080,9 +10190,11 @@
      "answer": "Je le rappelle demain.",
      "accept": [
       "Je le rappellerai demain.",
-      "Je vais le rappeler demain."
+      "Je vais le rappeler demain.",
+      "Demain, je le rappelle.",
+      "Demain, je le rappellerai."
      ],
-     "why": "« Rappeler quelqu'un » takes a direct object, so 'him' is « le »."
+     "why": "« Rappeler quelqu'un » takes a direct object, with no « à », so 'him' is « le »."
     }
    ],
    "situations": [
@@ -10168,6 +10280,26 @@
       {
        "fr": "Je n'ai rencontré personne.",
        "en": "I didn't meet anyone."
+      }
+     ]
+    },
+    {
+     "title": "Still, not yet, no longer",
+     "title_fr": "Encore, pas encore, plus",
+     "text": "« Encore » can mean still: « il dort encore ». « Ne… pas encore » is 'not yet', and « ne… plus » is 'no longer'. « Encore » goes right after « pas ».",
+     "examples": [
+      {
+       "fr": "Il dort encore.",
+       "en": "He's still asleep."
+      },
+      {
+       "fr": "Le magasin n'est pas encore ouvert.",
+       "en": "The shop isn't open yet."
+      },
+      {
+       "fr": "Je n'ai pas encore mangé.",
+       "en": "I haven't eaten yet.",
+       "note": "Before the participle, like « jamais »."
       }
      ]
     },
@@ -10590,7 +10722,13 @@
       "Mon anniversaire, c'est le 1er mai.",
       "Mon anniversaire est le 1er mai.",
       "C'est mon anniversaire le premier mai.",
-      "C'est mon anniversaire le 1er mai."
+      "C'est mon anniversaire le 1er mai.",
+      "Le premier mai, c'est mon anniversaire.",
+      "Le 1er mai, c'est mon anniversaire.",
+      "Ma fête est le premier mai.",
+      "Ma fête est le 1er mai.",
+      "Ma fête, c'est le premier mai.",
+      "Ma fête, c'est le 1er mai."
      ],
      "why": "Only the first of the month takes « premier »; the other days are plain numbers."
     }
@@ -11126,7 +11264,8 @@
      "accept": [
       "Un aller pour Lille, s'il vous plaît.",
       "Un billet aller simple pour Lille, s'il vous plaît.",
-      "Un billet simple pour Lille, s'il vous plaît."
+      "Un billet simple pour Lille, s'il vous plaît.",
+      "Un billet aller pour Lille, s'il vous plaît."
      ],
      "why": "« Un aller simple » goes one way, and « un aller-retour » there and back. With a ticket, the place takes « pour »."
     }
@@ -12766,7 +12905,10 @@
       "Avez-vous une chambre pour deux nuits ?",
       "Est-ce que vous avez une chambre pour deux nuits ?",
       "Auriez-vous une chambre pour deux nuits ?",
-      "Vous auriez une chambre pour deux nuits ?"
+      "Vous auriez une chambre pour deux nuits ?",
+      "Vous avez une chambre pour 2 nuits ?",
+      "Avez-vous une chambre pour 2 nuits ?",
+      "Est-ce que vous avez une chambre pour 2 nuits ?"
      ],
      "why": "A planned stay takes « pour ». In speech, a rising voice is enough to make it a question."
     }
@@ -13981,7 +14123,10 @@
      "accept": [
       "C'est gentil de ta part, mais je ne peux pas.",
       "C'est gentil de votre part, mais je ne peux pas.",
-      "C'est gentil, mais je ne pourrai pas."
+      "C'est gentil, mais je ne pourrai pas.",
+      "C'est gentil à toi, mais je ne peux pas.",
+      "C'est gentil à vous, mais je ne peux pas.",
+      "C'est gentil, mais je peux pas."
      ],
      "why": "Thank first, then say no: « c'est gentil, mais… »."
     }
@@ -14078,7 +14223,7 @@
     {
      "title": "Y and en in the past",
      "title_fr": "Y et en au passé",
-     "text": "In compound tenses, both go before the auxiliary: « j'y suis allé », « j'en ai mangé ».",
+     "text": "In the passé composé, both go before « avoir » or « être »: « j'y suis allé », « j'en ai mangé ».",
      "examples": [
       {
        "fr": "J'y suis allée deux fois.",
@@ -15754,7 +15899,7 @@
       "personne"
      ],
      "answer": "jamais",
-     "why": "« Ne… jamais » is never, and it goes around the auxiliary: « je n'avais jamais vu ». « Rien » is nothing, and « personne » is nobody.",
+     "why": "« Ne… jamais » is never, and it goes around « avais »: « je n'avais jamais vu ». « Rien » is nothing, and « personne » is nobody.",
      "accept": [
       "encore jamais"
      ]
@@ -15796,9 +15941,11 @@
      "answer": "Nous n'avions jamais vu la mer.",
      "accept": [
       "On n'avait jamais vu la mer.",
-      "On avait jamais vu la mer."
+      "On avait jamais vu la mer.",
+      "Nous n'avions encore jamais vu la mer.",
+      "On n'avait encore jamais vu la mer."
      ],
-     "why": "« Avoir » in the imparfait plus the participle, with « ne… jamais » around the auxiliary."
+     "why": "« Avoir » in the imparfait plus the participle, with « ne… jamais » around « avions »."
     }
    ],
    "situations": [
@@ -16328,7 +16475,7 @@
    "title_fr": "Donner son avis",
    "goal": "Say what you think and ask others for their view.",
    "goal_fr": "Dire ce qu'on pense et demander l'avis des autres.",
-   "tip": "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: « je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they usually take the subjonctif (subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
+   "tip": "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: « je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film est long ». All three take the indicatif (the usual form). In the negative, or in a question with the verb first (« penses-tu que… ? »), they usually take the subjonctif (subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
    "words": [
     "lx-penser-verb",
     "lx-trouver-verb",
@@ -16744,7 +16891,8 @@
       "Je ne suis pas de cet avis.",
       "Je ne suis pas du même avis.",
       "Je ne partage pas ton avis.",
-      "Je ne partage pas votre avis."
+      "Je ne partage pas votre avis.",
+      "Je suis en désaccord."
      ],
      "why": "« Ne… pas » goes around « suis ». In speech the « ne » is often dropped: « je suis pas d'accord »."
     },
@@ -16967,7 +17115,9 @@
      "accept": [
       "Vous devriez vous reposer.",
       "Il faudrait que tu te reposes.",
-      "Il faudrait que vous vous reposiez."
+      "Il faudrait que vous vous reposiez.",
+      "Tu devrais prendre du repos.",
+      "Vous devriez prendre du repos."
      ],
      "why": "« Tu devrais » + the infinitive. To rest is « se reposer », and the pronoun matches the person: « te reposer », « vous reposer »."
     }
@@ -22305,9 +22455,10 @@
      "en": "She told me she was ill.",
      "answer": "Elle m'a dit qu'elle était malade.",
      "accept": [
-      "Elle m'a dit être malade."
+      "Elle m'a dit être malade.",
+      "Elle m'a dit qu'elle est malade."
      ],
-     "why": "« Que » is required, and 'was ill' is a state in the past, so the imparfait: « qu'elle était malade »."
+     "why": "« Que » is required, and 'was ill' is a state in the past, so the imparfait: « qu'elle était malade ». If she is still ill, « qu'elle est malade » is right too."
     }
    ],
    "after": [
@@ -23740,7 +23891,15 @@
       "Désolé que vous ayez attendu.",
       "Désolée que vous ayez attendu.",
       "Je regrette que tu aies attendu.",
-      "Je regrette que vous ayez attendu."
+      "Je regrette que vous ayez attendu.",
+      "Je suis navré que tu aies attendu.",
+      "Je suis navré que vous ayez attendu.",
+      "Je suis navrée que tu aies attendu.",
+      "Je suis navrée que vous ayez attendu.",
+      "Navré que tu aies attendu.",
+      "Navré que vous ayez attendu.",
+      "Navrée que tu aies attendu.",
+      "Navrée que vous ayez attendu."
      ],
      "why": "« Être désolé que » takes the subjonctif; the waiting is over, so « que tu aies attendu »."
     }
@@ -24289,7 +24448,7 @@
     },
     {
      "fr": "J'en ai par-dessus la tête de ces travaux.",
-     "en": "I'm fed up to the back teeth with this building work."
+     "en": "I've had it up to here with this building work."
     },
     {
      "fr": "Il a pété les plombs en pleine réunion.",
@@ -24399,7 +24558,7 @@
     {
      "type": "gap",
      "fr": "J'en ai ___ la tête de ces retards !",
-     "en": "I'm fed up to the back teeth with these delays!",
+     "en": "I've had it up to here with these delays!",
      "choices": [
       "par-dessus",
       "au-dessus",
@@ -24455,7 +24614,7 @@
       "Je dors sur mes deux oreilles !"
      ],
      "answer": "J'en ai par-dessus la tête !",
-     "en": "I'm fed up to the back teeth!",
+     "en": "I've had it up to here!",
      "why": "« Encore » shows that it isn't the first time. « Être aux anges » is to be delighted, and « dormir sur ses deux oreilles » is to sleep soundly."
     },
     {
@@ -25619,7 +25778,10 @@
      "answer": "mise",
      "why": "« L' » stands for « ma valise », feminine singular, and comes before the verb, so « mise ».",
      "accept": [
-      "posée"
+      "posée",
+      "placée",
+      "rangée",
+      "déposée"
      ]
     },
     {
@@ -26160,7 +26322,35 @@
       "Quand vous serez arrivé, appelez-moi.",
       "Quand vous serez arrivée, appelez-moi.",
       "Quand vous serez arrivés, appelez-moi.",
-      "Quand vous serez arrivées, appelez-moi."
+      "Quand vous serez arrivées, appelez-moi.",
+      "Appelle-moi une fois arrivé.",
+      "Appelle-moi une fois arrivée.",
+      "Une fois arrivé, appelle-moi.",
+      "Une fois arrivée, appelle-moi.",
+      "Appelez-moi une fois arrivé.",
+      "Une fois arrivé, appelez-moi.",
+      "Appelez-moi lorsque vous serez arrivé.",
+      "Appelez-moi une fois que vous serez arrivé.",
+      "Téléphonez-moi quand vous serez arrivé.",
+      "Appelez-moi une fois arrivée.",
+      "Une fois arrivée, appelez-moi.",
+      "Appelez-moi lorsque vous serez arrivée.",
+      "Appelez-moi une fois que vous serez arrivée.",
+      "Téléphonez-moi quand vous serez arrivée.",
+      "Appelez-moi une fois arrivés.",
+      "Une fois arrivés, appelez-moi.",
+      "Appelez-moi lorsque vous serez arrivés.",
+      "Appelez-moi une fois que vous serez arrivés.",
+      "Téléphonez-moi quand vous serez arrivés.",
+      "Appelez-moi une fois arrivées.",
+      "Une fois arrivées, appelez-moi.",
+      "Appelez-moi lorsque vous serez arrivées.",
+      "Appelez-moi une fois que vous serez arrivées.",
+      "Téléphonez-moi quand vous serez arrivées.",
+      "Dès que tu seras arrivé, appelle-moi.",
+      "Une fois que tu seras arrivé, appelle-moi.",
+      "Dès que tu seras arrivée, appelle-moi.",
+      "Une fois que tu seras arrivée, appelle-moi."
      ],
      "why": "The arrival is still to come, so after « quand » French uses the futur antérieur: « tu seras arrivé »."
     }
@@ -26895,7 +27085,10 @@
       "Il s'est fait voler son cellulaire.",
       "On lui a volé son téléphone.",
       "On lui a volé son portable.",
-      "On lui a volé son cellulaire."
+      "On lui a volé son cellulaire.",
+      "Il s'est fait piquer son téléphone.",
+      "Il s'est fait piquer son portable.",
+      "Il s'est fait piquer son cellulaire."
      ],
      "why": "« Se faire » and an infinitive is also for what happens to you against your will."
     }
@@ -27906,7 +28099,7 @@
     },
     {
      "fr": "Il faut toujours qu'elle mette son grain de sel.",
-     "en": "She always has to stick her oar in."
+     "en": "She always has to butt in with her opinion."
     },
     {
      "fr": "J'ai eu ce vélo pour une bouchée de pain.",
@@ -27921,11 +28114,11 @@
      "examples": [
       {
        "fr": "Tout le monde a mis la main à la pâte, et en une heure c'était fini.",
-       "en": "Everyone mucked in, and it was done in an hour."
+       "en": "Everyone pitched in, and it was done in an hour."
       },
       {
        "fr": "Je peux mettre mon grain de sel ?",
-       "en": "Can I stick my oar in?"
+       "en": "Can I butt in with my opinion?"
       },
       {
        "fr": "C'est pas tes oignons !",
@@ -27972,7 +28165,7 @@
     {
      "speaker": "Éric",
      "fr": "Il met surtout son grain de sel ! Et la cerise sur le gâteau : demain, il part en vacances.",
-     "en": "Mostly he sticks his oar in! And to top it all, he's off on holiday tomorrow."
+     "en": "Mostly he butts in with his opinion! And to top it all, he's off on holiday tomorrow."
     },
     {
      "speaker": "Nora",
@@ -28008,7 +28201,7 @@
     {
      "type": "gap",
      "fr": "Il faut toujours qu'elle mette son ___ de sel.",
-     "en": "She always has to put her oar in.",
+     "en": "She always has to butt in with her opinion.",
      "choices": [
       "grain",
       "paquet",
@@ -28343,7 +28536,9 @@
      "en": "Are you coming? (casual Québec, with -tu)",
      "answer": "Tu viens-tu ?",
      "accept": [
-      "Vous venez-tu ?"
+      "Vous venez-tu ?",
+      "Tu t'en viens-tu ?",
+      "Vous vous en venez-tu ?"
      ],
      "why": "Add « -tu » after the verb for a casual Québec yes or no question."
     }
@@ -29243,7 +29438,11 @@
       "Dès lors"
      ],
      "answer": "En effet",
-     "why": "« En effet » confirms by explaining."
+     "why": "« En effet » confirms by explaining. « Or » brings in the new fact that the reasoning turns on, and « dès lors » a consequence.",
+     "accept": [
+      "De fait",
+      "En fait"
+     ]
     },
     {
      "type": "gap",
@@ -29623,7 +29822,7 @@
     },
     {
      "fr": "Leur fils a la langue bien pendue.",
-     "en": "Their son has the gift of the gab."
+     "en": "Their son is quite a talker."
     },
     {
      "fr": "Notre voisin, c'est une bonne pâte.",
@@ -30481,7 +30680,10 @@
      "answer": "Certes",
      "why": "« Certes… mais » concedes a point before answering it. « Car » gives a reason and « donc » a consequence.",
      "accept": [
-      "Bien sûr"
+      "Bien sûr",
+      "C'est vrai",
+      "Évidemment",
+      "Effectivement"
      ]
     },
     {
@@ -31100,17 +31302,17 @@
     },
     {
      "fr": "J'ai le seum.",
-     "en": "I'm gutted.",
+     "en": "I'm so bitter about it.",
      "note": "From Arabic. Young, casual."
     },
     {
      "fr": "On se capte plus tard ?",
-     "en": "Catch you later?",
+     "en": "Shall we meet up later?",
      "note": "« Se capter »: to meet up or call. Young."
     },
     {
      "fr": "Ça me saoule.",
-     "en": "It's doing my head in.",
+     "en": "It's really getting on my nerves.",
      "note": "Casual, all ages."
     }
    ],
@@ -31176,7 +31378,7 @@
     {
      "speaker": "Yanis",
      "fr": "Ouais, j'ai le seum pour le penalty.",
-     "en": "Yeah, I'm gutted about the penalty."
+     "en": "Yeah, I'm so bitter about the penalty."
     },
     {
      "speaker": "Inès",
@@ -31221,14 +31423,14 @@
     {
      "type": "gap",
      "fr": "On a perdu la finale, j'ai le ___.",
-     "en": "We lost the final, I'm gutted.",
+     "en": "We lost the final, I'm so bitter about it.",
      "choices": [
       "seum",
       "relou",
       "moral"
      ],
      "answer": "seum",
-     "why": "« Avoir le seum » means to be gutted or bitter. « Avoir le moral » is the opposite, to be in good spirits, and « relou » is an adjective."
+     "why": "« Avoir le seum » means to be bitter and disappointed. « Avoir le moral » is the opposite, to be in good spirits, and « relou » is an adjective."
     },
     {
      "type": "reply",
@@ -31241,7 +31443,7 @@
      ],
      "answer": "C'était ouf !",
      "en": "It was insane!",
-     "why": "« Ouf » is enthusiastic. The others contradict themselves: « relou » is a complaint, and « avoir le seum » is to be gutted."
+     "why": "« Ouf » is enthusiastic. The others contradict themselves: « relou » is a complaint, and « avoir le seum » is to be bitter and disappointed."
     },
     {
      "type": "reply",
@@ -31267,7 +31469,7 @@
     },
     {
      "type": "build",
-     "en": "Catch you later?",
+     "en": "Shall we meet up later?",
      "answer": "On se capte plus tard ?",
      "extra": [
       "capté"
@@ -31276,7 +31478,7 @@
     },
     {
      "type": "translate",
-     "en": "It's doing my head in.",
+     "en": "It's really getting on my nerves.",
      "answer": "Ça me saoule.",
      "accept": [
       "Ça me soûle.",
@@ -31770,7 +31972,13 @@
       "Vu les circonstances, la réunion est reportée.",
       "Étant donné les circonstances, la réunion est remise.",
       "Étant données les circonstances, la réunion est reportée.",
-      "Étant donné les circonstances, la réunion est repoussée."
+      "Étant donné les circonstances, la réunion est repoussée.",
+      "Étant données les circonstances, la réunion est remise.",
+      "Étant données les circonstances, la réunion est repoussée.",
+      "Compte tenu des circonstances, la réunion est remise.",
+      "Compte tenu des circonstances, la réunion est repoussée.",
+      "Vu les circonstances, la réunion est remise.",
+      "Vu les circonstances, la réunion est repoussée."
      ],
      "why": "« Étant donné » (given) usually doesn't agree with the noun after it. « Compte tenu de » and « vu » work too."
     }
@@ -34585,7 +34793,10 @@
      "accept": [
       "Ce vin n'est pas donné.",
       "Il n'est pas donné, ce vin.",
-      "Ce vin n'est pas bon marché."
+      "Ce vin n'est pas bon marché.",
+      "C'est pas donné, ce vin.",
+      "Il est pas donné, ce vin.",
+      "Ce vin est pas donné."
      ],
      "why": "« Pas donné », not given away, is the everyday understatement for something expensive."
     }

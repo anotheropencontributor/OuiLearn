@@ -21,6 +21,7 @@ import androidx.compose.ui.text.intl.LocaleList
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.ui.frenchUi
 
 /** The learner's main variety of French, which decides how punctuation is spaced on screen. */
 val LocalRegion = staticCompositionLocalOf { Region.France }
@@ -52,6 +53,44 @@ fun saidInFrench(text: AnnotatedString): AnnotatedString {
 
 @Composable
 fun saidInFrench(text: String): AnnotatedString = saidInFrench(remember(text) { AnnotatedString(text) })
+
+/** [text] with its French [part] marked the same way, for a line with English around it: « Exceptions: un avion ». */
+@Composable
+fun saidInFrench(text: String, part: String): AnnotatedString = saidInFrench(remember(text) { AnnotatedString(text) }, part)
+
+@Composable
+fun saidInFrench(text: AnnotatedString, part: String): AnnotatedString {
+    val tag = LocalRegion.current.frenchTag
+    return remember(text, part, tag) {
+        // The French comes last in most of these lines, and the words before it can hold the same letters.
+        val at = text.text.lastIndexOf(part)
+        buildAnnotatedString {
+            append(text)
+            if (at >= 0) addStyle(SpanStyle(localeList = LocaleList(tag)), at, at + part.length)
+        }
+    }
+}
+
+/**
+ * [text], a note in the interface's language, with the French it quotes « like this » marked as French. In a French
+ * app the whole note is, and what it quotes may be English.
+ */
+@Composable
+fun quotesInFrench(text: AnnotatedString): AnnotatedString {
+    if (frenchUi()) return text
+    val tag = LocalRegion.current.frenchTag
+    return remember(text, tag) {
+        buildAnnotatedString {
+            append(text)
+            QUOTED.findAll(text.text).forEach { addStyle(SpanStyle(localeList = LocaleList(tag)), it.range.first + 1, it.range.last) }
+        }
+    }
+}
+
+@Composable
+fun quotesInFrench(text: String): AnnotatedString = quotesInFrench(remember(text) { AnnotatedString(text) })
+
+private val QUOTED = Regex("«[^«»]+»")
 
 /**
  * English deck text as a screen shows it, with the apostrophes and quotation marks the interface's

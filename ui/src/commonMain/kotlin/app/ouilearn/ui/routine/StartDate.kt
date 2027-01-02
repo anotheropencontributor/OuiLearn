@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +51,7 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.startingOn
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LocalCloseSheet
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PlainRow
 import app.ouilearn.ui.components.RowDivider
@@ -144,15 +146,18 @@ internal fun StartRow(course: Course, today: Long, modifier: Modifier = Modifier
     if (onChange == null) PlainRow(Icons.Outlined.CalendarMonth, title, modifier, note) else PageRow(Icons.Outlined.CalendarMonth, title, onChange, modifier, note)
 }
 
-/** The Mondays that [course] can start on, a month at a time, and no dates at all, and whether they are those of a class. [onSave] gets the epoch day, or null. */
+/** The Mondays that the course, as it is [now], can start on, a month at a time, and no dates at all, and whether they are those of a class. [onSave] gets the epoch day, or null. */
 @Composable
-internal fun StartSheet(course: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?, ofClass: Boolean) -> Unit) {
+internal fun StartSheet(now: Course, today: Long, onDismiss: () -> Unit, onSave: (Long?, ofClass: Boolean) -> Unit) {
+    // As it was when the sheet opened, which still shows while it closes.
+    val course = remember { now }
     // A plan that began on another day of the week has no Monday of its own to show as chosen.
     val before = course.start
     var chosen by rememberSaveable { mutableStateOf(before) }
     var ofClass by rememberSaveable { mutableStateOf(course.ofClass) }
     val changed = chosen != before || ofClass != course.ofClass
-    val opened = LocalDate.fromEpochDays(before?.takeIf { it >= today } ?: today).let { it.year * 12 + it.month.ordinal }
+    // One that is under way shows the day it has. Once it is over, only a new start makes sense.
+    val opened = LocalDate.fromEpochDays(before?.takeIf { (course.end ?: it) >= today } ?: today).let { it.year * 12 + it.month.ordinal }
     var month by rememberSaveable { mutableIntStateOf(opened) }
     val first = LocalDate(month / 12, month % 12 + 1, 1)
     val write = rememberDay(today)
@@ -192,8 +197,9 @@ internal fun StartSheet(course: Course, today: Long, onDismiss: () -> Unit, onSa
         }
         // They stay in reach under what scrolls.
         SideBySideOrStacked(Modifier.fillMaxWidth().padding(start = SHEET_MARGIN, end = SHEET_MARGIN, top = Spacing.s, bottom = sheetEnd())) {
-            PaleButton(stringResource(Res.string.action_cancel), onClick = onDismiss)
-            Button(onClick = { onSave(chosen, ofClass && chosen != null) }, enabled = changed, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_save)) }
+            val close = LocalCloseSheet.current
+            PaleButton(stringResource(Res.string.action_cancel), onClick = { close {} })
+            Button(onClick = { close { onSave(chosen, ofClass && chosen != null) } }, enabled = changed, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_save)) }
         }
     }
 }

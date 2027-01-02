@@ -14,6 +14,8 @@ package app.ouilearn.desktop
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermissions
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -55,7 +57,7 @@ class SingleInstanceTest {
         try {
             val open = thread {
                 val until = System.currentTimeMillis() + 3_000
-                while (System.currentTimeMillis() < until && !SingleInstance.showRequested(folder)) Thread.sleep(50)
+                while (System.currentTimeMillis() < until && SingleInstance.showRequested(folder) == null) Thread.sleep(50)
             }
             assertTrue(SingleInstance.askToShow(folder))
             open.join()
@@ -65,15 +67,34 @@ class SingleInstanceTest {
     }
 
     @Test
+    fun theOpenCopyGetsTheBackupThatTheSecondWasOpenedWith() {
+        val backup = "/home/zoé/Mes documents/été 2026.ouilearn"
+        val asked = CompletableFuture.supplyAsync {
+            generateSequence { SingleInstance.showRequested(folder).also { if (it == null) Thread.sleep(20) } ?: Unit }
+                .filterIsInstance<ShowRequest>().first()
+        }
+        assertTrue(SingleInstance.askToShow(folder, backup))
+        assertEquals(backup, asked.get(5, TimeUnit.SECONDS).backup)
+        assertEquals(emptyList(), folder.list()!!.filter { it.startsWith(".show") })
+    }
+
+    @Test
+    fun theFileIsFoundAmongTheArguments() {
+        assertNull(backupAmong(emptyArray()))
+        assertNull(backupAmong(arrayOf("-psn_0_12345", "")))
+        assertEquals(File("mine.ouilearn").absolutePath, backupAmong(arrayOf("--background", "mine.ouilearn", "other.ouilearn")))
+    }
+
+    @Test
     fun anUnansweredRequestIsTakenBack() {
         assertFalse(SingleInstance.askToShow(folder, waitMillis = 300))
-        assertFalse(SingleInstance.showRequested(folder), "the request file is left behind")
+        assertNull(SingleInstance.showRequested(folder), "the request file is left behind")
     }
 
     @Test
     fun aRequestLeftByACrashIsClearedOnStart() {
         folder.resolve(".show").writeText("")
         SingleInstance.acquire(folder)!!.release()
-        assertFalse(SingleInstance.showRequested(folder))
+        assertNull(SingleInstance.showRequested(folder))
     }
 }

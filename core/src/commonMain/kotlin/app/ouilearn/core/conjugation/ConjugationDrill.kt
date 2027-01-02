@@ -142,6 +142,8 @@ class ConjugationDrill(
     private val meanings: VerbMeanings = VerbMeanings.NONE,
     /** The tenses of the levels beside the learner's, which come up now and then. Null for a drill without them. */
     val beside: TensesBeside? = null,
+    /** With [commonVerbsFirst], the highest level of the verbs that aren't among the most frequent, see [commonUpTo]. */
+    private val upTo: Level = COMMON_UP_TO,
 ) {
     private val tenses = (tenses.ifEmpty { DEFAULT_TENSES }).let { chosen -> VerbTense.entries.filter { it in chosen } }
     private val pool = verbs.distinctBy { it.id }.toMutableList()
@@ -156,7 +158,7 @@ class ConjugationDrill(
      * most frequent first, and the lower of two random positions is used.
      *
      * With [commonVerbsFirst], one question in [COMMON_EVERY] uses one of the [COMMON_TOP] most frequent
-     * verbs, and the others come from verbs up to [COMMON_UP_TO]. A handful of irregular verbs make up
+     * verbs, and the others come from verbs up to [upTo]. A handful of irregular verbs make up
      * most of what people say, so they are worth far more practice than the thousands of rare ones.
      *
      * A question whose [ConjugationQuestion.key] is in [asked] is only asked again when others are hard to find.
@@ -170,7 +172,7 @@ class ConjugationDrill(
             val candidates = when {
                 !commonVerbsFirst -> pool
                 topTurn -> pool.take(COMMON_TOP)
-                else -> pool.filter { it.level <= COMMON_UP_TO }.ifEmpty { pool }
+                else -> pool.filter { it.level <= upTo }.ifEmpty { pool }
             }
             val index = minOf(random.nextInt(candidates.size), random.nextInt(candidates.size))
             val verb = candidates[index]
@@ -321,8 +323,11 @@ class ConjugationDrill(
         /** With common verbs first: how many of the most frequent verbs count as the top ones. */
         const val COMMON_TOP = 50
 
-        /** With common verbs first: the highest level the other questions draw from. */
+        /** With common verbs first: the highest level the other questions draw from, whatever the learner's. */
         val COMMON_UP_TO = Level.B1
+
+        /** The same for a learner at [level]: one level above it, as in Le or la, so that a beginner isn't asked for « exciter » or « vomir ». */
+        fun commonUpTo(level: Level): Level = if (level < COMMON_UP_TO) LevelMix.harder(level) else COMMON_UP_TO
 
         /** Common verbs first is on by default for learners whose level is at most this one. */
         val COMMON_BY_DEFAULT_UP_TO = Level.B1
@@ -343,6 +348,9 @@ class ConjugationDrill(
             "burnt" to "burned", "dreamt" to "dreamed", "smelt" to "smelled", "leant" to "leaned",
             "leapt" to "leaped", "spelt" to "spelled", "learnt" to "learned", "spoilt" to "spoiled",
             "spilt" to "spilled", "gotten" to "got", "somebody" to "someone",
+            "swelled" to "swollen", "sawed" to "sawn", "sheared" to "shorn", "shoed" to "shod", "shitted" to "shat",
+            "broadcasted" to "broadcast", "strove" to "strived", "striven" to "strived", "kidnaped" to "kidnapped",
+            "programed" to "programmed",
         )
 
         private fun isImpersonal(table: VerbConjugation) = table.tenses[VerbTense.Present]?.size == 1
@@ -363,7 +371,7 @@ class ConjugationDrill(
         private fun checkFrench(question: ConjugationQuestion, input: String, strictAccents: Boolean): ConjugationResult {
             val accepted = frenchAnswers(question)
             // « j' aime », « j‘aime »: the apostrophe as any keyboard types it.
-            val typed = AnswerChecker.tidy(input)
+            val typed = read(input)
             val strict = AnswerChecker.normalize(typed, accents = true)
             if (accepted.any { ReformSpelling.same(strict, AnswerChecker.normalize(it, accents = true), question.infinitive) }) return ConjugationResult.Correct
             val loose = AnswerChecker.normalize(typed, accents = false)
@@ -376,6 +384,12 @@ class ConjugationDrill(
                 else -> ConjugationResult.Wrong
             }
         }
+
+        /**
+         * A typed form with each character written one way, and its subject as one word: the page asks
+         * for « il / elle / on » and some type them all, so « il/elle mange » is « il mange ».
+         */
+        private fun read(input: String): String = AnswerChecker.tidy(input).replace(SEVERAL_SUBJECTS, "$1")
 
         /**
          * Every French answer that counts: with or without the subject, with elle, on or iel for il
@@ -470,7 +484,7 @@ class ConjugationDrill(
             if (question.answerInEnglish || typed.isBlank()) return null
             val table = FrenchConjugator.conjugate(question.infinitive) ?: return null
             val lines = table.tenses[question.tense] ?: return null
-            val loose = AnswerChecker.normalize(typed, accents = false)
+            val loose = AnswerChecker.normalize(read(typed), accents = false)
 
             fun fits(tense: VerbTense, person: Int): Boolean {
                 val line = table.tenses[tense]?.getOrNull(person) ?: return false
@@ -577,7 +591,7 @@ class ConjugationDrill(
                 val shown = englishAnswers(question, otherForms = false).flatMap { englishReadings(it, question) }.toSet()
                 return englishReadings(typed, question).none { it in shown }
             }
-            val loose = AnswerChecker.normalize(typed, accents = false)
+            val loose = AnswerChecker.normalize(read(typed), accents = false)
             return frenchAnswers(question, otherForms = false).none { AnswerChecker.normalize(it, accents = false) == loose }
         }
 
@@ -587,7 +601,7 @@ class ConjugationDrill(
          * herself", and "yourself" or "yourselves" for « vous ».
          */
         private fun englishReadings(text: String, question: ConjugationQuestion): Set<String> {
-            val words = AnswerChecker.normalize(text, accents = false).replace(LEFT_OUT, "").replace(SPACES, " ").trim()
+            val words = AnswerChecker.normalize(text, accents = false).replace(SEVERAL_ENGLISH_SUBJECTS, "$1").replace(LEFT_OUT, "").replace(SPACES, " ").trim()
             val vous = if (question.tense == VerbTense.Imperatif) 2 else 4
             val same = if (question.person == vous) YOURSELVES else if (question.person == 2) THEMSELVES else emptyMap()
             return EnglishSpelling.spelledOut(words).mapTo(mutableSetOf()) { reading ->
@@ -595,6 +609,8 @@ class ConjugationDrill(
             }
         }
 
+        private val SEVERAL_SUBJECTS = Regex("\\b(ils?|elles?|on)(?:(?: ?/ ?| ou )(?:ils?|elles?|iels?|on)\\b)+", RegexOption.IGNORE_CASE)
+        private val SEVERAL_ENGLISH_SUBJECTS = Regex("\\b(he|she|one|it)(?:(?: ?/ ?| or )(?:he|she|one|it)\\b)+")
         private val YOURSELVES = mapOf("yourself" to "yourselves")
         private val THEMSELVES = listOf("himself", "herself", "itself", "oneself", "themself").associateWith { "themselves" } +
             listOf("his", "her", "its", "one's").associateWith { "their" }

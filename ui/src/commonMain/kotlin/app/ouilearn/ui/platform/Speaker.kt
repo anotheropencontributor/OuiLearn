@@ -48,8 +48,8 @@ interface Speaker {
     val lastSaid: StateFlow<Said?> get() = NOTHING_SAID
 
     /**
-     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice] or
-     * [SpeechEnd.Failed]. [read] returns that instead.
+     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice],
+     * [SpeechEnd.Failed], or [SpeechEnd.Busy]. [read] returns that instead.
      */
     val unread: Flow<SpeechEnd> get() = emptyFlow()
 
@@ -77,10 +77,16 @@ interface Speaker {
         /** [text] as it is read aloud, which is also what a dictation is checked against. */
         fun speakable(text: String): String = Punctuation.said(text)
 
-        /** A paragraph of a text as it is read aloud: as it is written, brackets included. */
-        fun paragraph(text: String): String = text.replace(CUT, "").trim()
+        /**
+         * A paragraph of a text as it is read aloud: as it is written, brackets included. It is empty for a
+         * line of stars or dashes between two parts, which a voice would name one by one.
+         */
+        fun paragraph(text: String): String = text.replace(CUT, "").trim().takeIf { it.any(Char::isLetterOrDigit) }.orEmpty()
 
-        /** Where a passage is left out, which a voice would spell out or say as « points de suspension ». */
-        private val CUT = Regex("\\s*+\\[…]")
+        /**
+         * Where a passage is left out, which a voice would spell out or say as « points de suspension », and the
+         * number of a note, as in an article copied from Wikipedia.
+         */
+        private val CUT = Regex("\\s*+\\[(?:…|\\d{1,3})]")
     }
 }

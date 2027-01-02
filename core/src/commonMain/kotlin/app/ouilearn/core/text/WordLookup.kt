@@ -151,8 +151,8 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         if (exactGrammar != null) addCandidate(exactGrammar, query.trim())
         val isEnglish = isEnglish(tokens.map { it.text })
         for (tw in found) {
-            // The "a" of "a cup of tea" is no form of « avoir ».
-            if (isEnglish && tw.text.lowercase() in SMALL_ENGLISH) continue
+            // The "a" of "a cup of tea" is no form of « avoir », nor the "m" of "I'm" « me ».
+            if (isEnglish && (tw.text.length == 1 || tw.text.lowercase() in SMALL_ENGLISH)) continue
             val w = tw.word
             if (w != null) {
                 // An expression as it was typed, with its apostrophes: « s'est cassé la tête ».
@@ -218,13 +218,13 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
 
         /** Everyday English words that no French text has: with one of them, what was typed is English. */
         private val ONLY_ENGLISH = setOf(
-            "the", "of", "and", "is", "are", "was", "were", "it", "it's", "at", "my", "your", "his", "her", "our", "their", "this", "that",
+            "i", "the", "of", "and", "is", "are", "was", "were", "it", "it's", "at", "my", "your", "his", "her", "our", "their", "this", "that",
             "he", "she", "we", "you", "they", "with", "for", "from", "upon", "to", "by", "in", "not", "well", "soon", "how", "what", "where", "when",
         )
         /** Small French words that no English phrase has. « Il me for » is on its way to « il me force ». */
         private val ONLY_FRENCH = setOf("je", "tu", "il", "elle", "ils", "elles", "nous", "vous", "ça", "une", "le", "les", "du", "des")
         /** Small English words that are French ones too, « a », « on », and « as », or are without their accent, « hé » and « hâve ». */
-        private val SMALL_ENGLISH = setOf("a", "an", "as", "on", "or", "he", "have", "if", "but")
+        private val SMALL_ENGLISH = setOf("a", "an", "as", "on", "or", "he", "have", "if", "but", "are", "do", "don")
 
         private val BY_FOLDED_THEN_LENGTH = Comparator<Pair<String, String>> { a, b ->
             val byFolded = a.first.compareTo(b.first)

@@ -210,7 +210,7 @@ private fun Modifier.watchesPresses(clear: ClearOfFades) = pointerInput(clear) {
     false
 }
 
-private val FADE_ROOM = 40.dp
+internal val FADE_ROOM = 40.dp
 
 /**
  * Wraps a [LazyColumn] with a soft bottom fade and tappable downward chevron whenever meaningful

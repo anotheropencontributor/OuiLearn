@@ -58,6 +58,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -166,6 +168,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
@@ -179,10 +182,12 @@ import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.platform.rememberIsRecreated
+import app.ouilearn.ui.platform.rememberSystemSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
@@ -212,6 +217,7 @@ import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_play_conversation
 import app.ouilearn.ui.res.lesson_review
 import app.ouilearn.ui.res.lesson_show_english
+import app.ouilearn.ui.res.lesson_resume
 import app.ouilearn.ui.res.lesson_start
 import app.ouilearn.ui.res.lesson_start_next
 import app.ouilearn.ui.res.lesson_step_more
@@ -238,6 +244,7 @@ import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.report_title_lesson
 import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.sayUnread
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
@@ -304,16 +311,33 @@ private fun LessonPage(
             vm.start(more)
         }
     }
+    val resume = {
+        leave {
+            onStarted()
+            vm.resume()
+        }
+    }
+    // From the end page the lesson opens at its top, and not at the button that started the questions.
+    var rereads by rememberSaveable { mutableIntStateOf(0) }
+    val reread = {
+        rereads++
+        kept.forget()
+        vm.review()
+    }
 
     androidx.lifecycle.compose.LifecycleResumeEffect(vm) {
         vm.refreshWords()
         onPauseOrDispose {}
     }
+    app.ouilearn.ui.platform.KeepScreenOn(ui.playingLine != null)
     // The conversation isn't read over another page, but a turned phone goes on with it.
     val turning = rememberIsRecreated()
     androidx.lifecycle.compose.LifecycleStartEffect(vm) {
         onStopOrDispose { if (!turning()) vm.stopConversation() }
     }
+    val open = LocalOpenNotes.current
+    val system = rememberSystemSettings()
+    LaunchedEffect(vm, open) { for (end in vm.conversationEnds) open?.sayUnread(end, system) }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
     // Swiping right leaves the lesson while reading it or once it is finished, and swiping left on
     // the last page opens the next lesson. During the exercises only "next question" is a swipe,
@@ -372,7 +396,7 @@ private fun LessonPage(
                 val finished = ui.stage == LessonStage.Finished
                 val offered = finished && offersLesson(ui)
                 val again = if (finished && !offered && !offersThirdStar(ui)) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
-                val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
+                val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book", onClick = reread) else null
                 RoundBar(
                     title,
                     onClose = handleBack,
@@ -388,11 +412,13 @@ private fun LessonPage(
         if (reading) FocusComesBack(kept)
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding).then(if (reading) Modifier.keepsFocus(kept) else Modifier)) {
             when (ui.stage) {
-                LessonStage.Learn -> LearnPage(
-                    lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,
-                    marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
-                    onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
-                )
+                LessonStage.Learn -> key(rereads) {
+                    LearnPage(
+                        lesson, ui, french, beside, vm::speak, onStart = start, onResume = resume, onLearnWords = vm::learnWords,
+                        marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
+                        onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
+                    )
+                }
                 LessonStage.Practise -> TapWords(vm.words) {
                     PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
                 }
@@ -402,7 +428,7 @@ private fun LessonPage(
                     onNext = { ui.next?.let { onOpenLesson(it.id) } },
                     onAgain = { start(true) },
                     onMissed = { leave { vm.practiseMissed() } },
-                    onReview = vm::review,
+                    onReview = reread,
                     onLearnWords = vm::learnWords,
                     onOpenLink = onOpenLink,
                     onSpeak = vm::speak,
@@ -421,6 +447,7 @@ private fun LearnPage(
     beside: Boolean,
     onSpeak: (String) -> Unit,
     onStart: (Boolean) -> Unit,
+    onResume: () -> Unit,
     onLearnWords: () -> Unit,
     marks: WordMarks?,
     onWord: (MarkWord) -> Unit,
@@ -458,7 +485,7 @@ private fun LearnPage(
                     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
-                            SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge, modifier = readable) }
+                            SelectableText { Text(quotesInFrench(fr(lesson.tip)), style = MaterialTheme.typography.bodyLarge, modifier = readable) }
                         }
                     }
                 }
@@ -477,7 +504,7 @@ private fun LearnPage(
                     item(key = "section $i") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             SectionTitle(fr(section.title(french)))
-                            SelectableText { Text(fr(section.text), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
+                            SelectableText { Text(quotesInFrench(fr(section.text)), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
                         }
                     }
                     examples("example $i", section.examples)
@@ -564,20 +591,21 @@ private fun LearnPage(
                     item(key = "start") {
                         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             val count = lesson.exercises.size
+                            val anew = pluralStringResource(Res.plurals.lesson_start, count, count)
                             Button(
-                                onClick = { onStart(false) },
+                                onClick = { if (ui.waits) onResume() else onStart(false) },
                                 shapes = pressShapes(),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                             ) {
-                                Text(pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
+                                Text(if (ui.waits) stringResource(Res.string.lesson_resume, ui.round.index + 1) else anew, textAlign = TextAlign.Center)
                             }
-                            if (ui.record != null) {
+                            if (ui.record != null || ui.waits) {
                                 OutlinedButton(
-                                    onClick = { onStart(true) },
+                                    onClick = { onStart(ui.record != null) },
                                     shapes = pressShapes(),
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                                 ) {
-                                    Text(stringResource(Res.string.lesson_more))
+                                    Text(if (ui.record != null) stringResource(Res.string.lesson_more) else anew, textAlign = TextAlign.Center)
                                 }
                             }
                         }
@@ -595,7 +623,7 @@ private fun LearnPage(
                 item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Lesson, lesson.id), onOpenNote, Modifier.padding(top = 8.dp)) }
             }
         }
-        Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
+        Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onResume, onLearnWords) }
     }
 }
 
@@ -676,14 +704,15 @@ private fun LessonOverview(
     parts: List<LessonPart>,
     list: androidx.compose.foundation.lazy.LazyListState,
     onStart: (Boolean) -> Unit,
+    onResume: () -> Unit,
     onLearnWords: () -> Unit,
 ) {
     OverviewGroup {
         LessonHead(lesson, ui, french)
         if (lesson.exercises.isNotEmpty()) {
             val count = lesson.exercises.size
-            Button(onClick = { onStart(false) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
+            Button(onClick = { if (ui.waits) onResume() else onStart(false) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(if (ui.waits) stringResource(Res.string.lesson_resume, ui.round.index + 1) else pluralStringResource(Res.plurals.lesson_start, count, count), textAlign = TextAlign.Center)
             }
         }
     }
@@ -749,7 +778,7 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
                 ) { Text(stringResource(Res.string.lesson_show_english)) }
             }
             line.note?.let {
-                Text(fr(it), style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Tip(stringResource(Res.string.action_listen)) {
@@ -838,9 +867,13 @@ private fun FinishedPage(
             EndScore(score.correct, score.total, said.joinToString("\n")) {
                 if (rewards) {
                     val animate = LocalAnimations.current
-                    val pop = remember { Animatable(if (animate) 0.4f else 1f) }
+                    var popped by rememberSaveable(ui.roundId) { mutableStateOf(false) }
+                    val pop = remember(ui.roundId) { Animatable(if (animate && !popped) 0.4f else 1f) }
                     val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
-                    LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
+                    LaunchedEffect(ui.roundId) {
+                        popped = true
+                        if (pop.value != 1f) pop.animateTo(1f, bounce)
+                    }
                     Stars(
                         score.stars,
                         size = 32.dp,
@@ -950,4 +983,5 @@ internal fun missedSentence(exercise: Exercise, given: String?, putRight: Boolea
     putRight = putRight,
     page = page,
     onRule = onRule,
+    replyTo = exercise.line?.let { fr(it) },
 )

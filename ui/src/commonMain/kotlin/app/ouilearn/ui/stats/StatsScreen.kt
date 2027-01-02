@@ -81,6 +81,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberEntrance
@@ -196,7 +197,7 @@ fun StatsScreen(
     onOpenEntry: (String) -> Unit,
     onOpenWords: (WordsRoute) -> Unit,
     onEditRoutine: () -> Unit,
-    onAddStep: () -> Unit,
+    onAddStep: (beside: Int?) -> Unit,
     onFirstWeeks: () -> Unit,
     onOpenStep: (RoutineStep) -> Unit,
     onOpenPart: (ProgressPart) -> Unit,
@@ -230,8 +231,7 @@ fun StatsScreen(
     }
     val pages: @Composable (Overview) -> Unit = { o ->
         Column(Modifier.entrance(rememberEntrance(if (LocalWideLayout.current) 5 else 3))) {
-            val month = o.daily.lastOrNull()?.first
-            val studied = o.calendar.count { (day, reviews) -> reviews > 0 && day.year == month?.year && day.month == month.month }
+            val studied = o.daily.lastOrNull()?.let { (today, _) -> o.studiedIn(today) } ?: 0
             PageRow(
                 Icons.Outlined.CalendarMonth,
                 stringResource(Res.string.progress_history),
@@ -240,7 +240,7 @@ fun StatsScreen(
                     pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
                     // The routine's card shows its own streak then, and the goal's still counts.
                     o.streak.current.takeIf { it > 0 && routine?.let { r -> r.routine.enabled && !r.followsGoal(it) } == true }
-                        ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, it) },
+                        ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, grouped(it)) },
                 ).joinToString(" · "),
             )
             RowDivider()
@@ -269,7 +269,7 @@ fun StatsScreen(
         SharesPanel(stringResource(Res.string.stats_lessons), lessons.orEmpty(), onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
     }
     val place = rememberCalendarPlace()
-    val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o.calendar, o.goalDays, place, Modifier.entrance(rememberEntrance(3))) }
+    val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o, place, Modifier.entrance(rememberEntrance(3))) }
     val lastDays: @Composable (Overview) -> Unit = { o -> LastDaysCard(o, Modifier.entrance(rememberEntrance(4))) }
 
     ProgressFrame(

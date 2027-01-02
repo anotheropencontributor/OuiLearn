@@ -71,6 +71,7 @@ import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalPageWindow
+import app.ouilearn.ui.components.LocalStepLeaves
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MessageHost
@@ -84,6 +85,7 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fillPage
+import app.ouilearn.ui.components.heldWhile
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
@@ -92,6 +94,7 @@ import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.reading.ScrollsOverFoot
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.errors_count
 import app.ouilearn.ui.res.errors_paste_again
 import app.ouilearn.ui.res.routine_check_again
@@ -122,9 +125,9 @@ internal fun ArrivingCourse.hasErrors(message: RoutineMessage): Boolean = read.e
  * it. [onOpen] opens a week of it once it is kept, with its ID.
  */
 @Composable
-internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
+internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, wrong: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit, onOpen: (String, Int) -> Unit) {
     val read = got.read
-    if (!got.hasErrors(message)) {
+    if (!wrong) {
         read.course?.let { course -> PageColumn(ReadableWidth) { CoursePreview(course, read.whole, got.texts, read.leftOut, vm, onClose, onDone, onSaved, onOpen) } }
         return
     }
@@ -222,16 +225,16 @@ private fun CoursePreview(
     onSaved: () -> Unit,
     onOpen: (String, Int) -> Unit,
 ) {
-    val own by vm.own.collectAsStateWithLifecycle()
-    val courses by vm.courses.collectAsStateWithLifecycle()
+    // One press keeps it, however quickly another follows.
+    var pressed by remember { mutableStateOf(false) }
+    val own = heldWhile(pressed, vm.own.collectAsStateWithLifecycle().value)
+    val courses = heldWhile(pressed, vm.courses.collectAsStateWithLifecycle().value)
     val today by vm.today.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     val scope = rememberCoroutineScope()
     var both by rememberSaveable { mutableStateOf(false) }
     var dates by rememberSaveable { mutableStateOf(Dates.Its) }
-    // One press keeps it, however quickly another follows.
-    var pressed by remember { mutableStateOf(false) }
     PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding ->
         val s = own ?: return@PageScaffold
         val all = courses ?: return@PageScaffold
@@ -253,7 +256,7 @@ private fun CoursePreview(
         val sent = if (onto == null) course else whole ?: course
         val used = s.weekInUse(onto?.id)?.takeIf { s.routine.enabled }
         val inUse = used?.week?.let { number -> onto?.course?.numbersIn(sent)?.get(number) ?: number }
-        val next = course.nextFor(day, inUse, onto?.course)?.takeIf { it.items.isNotEmpty() }
+        val next = (if (onto == null) course.nextFor(day, inUse) else onto.course.nextOf(course, sent, day, inUse))?.takeIf { it.items.isNotEmpty() }
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
                 pressed = true
@@ -264,7 +267,8 @@ private fun CoursePreview(
         val foot: (@Composable ColumnScope.() -> Unit)? = if (!uses && same) null else {
             {
                 val later: @Composable () -> Unit = {
-                    PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
+                    // The weeks go into the routine in use at once, so nothing waits for later.
+                    PaleButton(stringResource(if (!uses && inUse != null) Res.string.action_save else Res.string.routine_save_later), Modifier.fillMaxWidth()) {
                         if (!pressed) {
                             pressed = true
                             scope.launch {
@@ -316,8 +320,9 @@ private fun CoursePreview(
 @Composable
 private fun MessageLines(message: RoutineMessage, wrong: Set<Int>) {
     val scheme = MaterialTheme.colorScheme
-    val text = message.text
-    val asked = message.asked.orEmpty()
+    val leaves = LocalStepLeaves.current
+    val text = heldWhile(leaves, message.text)
+    val asked = heldWhile(leaves, message.asked.orEmpty())
     val before = remember(asked, wrong) { linesOf(asked).filter { it.number in wrong }.mapTo(HashSet()) { asked.substring(it.start, it.end) } }
     val lines = remember(text, before) { linesOf(text).map { it to if (text == asked) it.number in wrong else text.substring(it.start, it.end) in before } }
     val style = MaterialTheme.typography.bodyMedium.copy(color = scheme.onSurface)

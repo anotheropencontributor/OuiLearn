@@ -72,6 +72,22 @@ class WindowPlaceTest {
         assertEquals(1f, LinuxScale.rest("Windows 11", "1.5", null, drawn = 1f))
     }
 
+    /** A change of scale, or a smaller screen, leaves the old place near the edge or past it. */
+    @Test
+    fun aWindowThatWouldHangOffItsScreenIsMovedOntoIt() {
+        val doubled = listOf(Rectangle(0, 0, 960, 500))
+        assertEquals(WindowPlace(0, 0, 960, 500, false), WindowPlace(300, 100, 1280, 820, false).fitted(doubled))
+        assertEquals(WindowPlace(440, 20, 520, 480, false), WindowPlace(700, 300, 520, 480, false).fitted(doubled))
+        assertEquals(WindowPlace(390, 80, 640, 720, false), WindowPlace(390, 160, 500, 480, false).fitted(listOf(Rectangle(0, 0, 1280, 800)), 1.5f))
+        // On the screen most of it is on.
+        val beside = Rectangle(1440, -200, 1920, 1080)
+        assertEquals(WindowPlace(1440, 80, 1000, 800, false), WindowPlace(1300, 500, 1000, 800, false).fitted(listOf(laptop, beside)))
+        // One left partly outside, or across two screens, stays as it was.
+        for (place in listOf(WindowPlace(-200, 300, 900, 700, false), WindowPlace(-7, 0, 734, 907, false), WindowPlace(900, 0, 1200, 800, false))) {
+            assertEquals(place, place.fitted(listOf(laptop, beside)))
+        }
+    }
+
     @Test
     fun aWindowLeftOnAMissingMonitorComesBackCentred() {
         val place = WindowPlace(2000, 100, 1200, 800, true).fitted(listOf(laptop))

@@ -452,7 +452,7 @@ internal object QuestionForms {
     /** The marks end where a word or a « follows. An iPhone passes over the « in `[^\p{L}\p{N}«]`, and a repeated group would go one call deeper there for each mark. */
     private val CLAUSE = Regex("([^,.;:!?—]+)([\\s\\S]*?)(?=[\\p{L}\\p{N}«]|\\z)")
     private val GAP = Regex("…|\\.{3}")
-    private val MARKS = Regex("[,.;:!?…—«»\"]")
+    private val MARKS = Regex("[,.;:!?…—«»\"“”„]")
     private val POLITE = setOf("s'il vous plaît", "s'il vous plait", "s'il te plaît", "s'il te plait", "merci")
     private val TAGS = setOf("n'est-ce pas", "hein", "non", "pas vrai", "d'accord", "ok", "c'est ça")
     private val PIECE = Regex("[^'-]+")

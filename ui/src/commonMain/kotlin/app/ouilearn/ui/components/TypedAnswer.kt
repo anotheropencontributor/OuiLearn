@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Region
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -98,7 +99,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sent
         }
     }
     val show = @Composable { modifier: Modifier ->
-        TextButton(onClick = onShow, modifier = modifier) { Text(stringResource(Res.string.conj_show_answer)) }
+        TextButton(onClick = onShow, modifier = modifier) { Text(stringResource(Res.string.conj_show_answer), textAlign = TextAlign.Center) }
     }
     val underFold = LocalKeysUnderFold.current
     if (underFold != null) {

@@ -35,15 +35,18 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ShortcutHint
@@ -68,6 +71,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -186,6 +190,12 @@ private fun TabName(index: Int, label: String) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
         ShortcutHint(commandKey("${index + 1}"), color = MaterialTheme.colorScheme.onPrimaryContainer)
     }
+}
+
+/** The height of what stands here, which isn't drawn and which a screen reader doesn't hear. */
+private fun Modifier.onlyItsHeight(): Modifier = layout { measurable, _ ->
+    val height = measurable.measure(Constraints()).height
+    layout(0, height) {}
 }
 
 /** The tour card's widest size: about a phone's width, so lines stay short on a tablet or desktop. */
@@ -309,21 +319,28 @@ fun TutorialDialog(
                         }
                         .padding(20.dp),
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                    EndOrUnder(
+                        end = {
+                            Text(
+                                stringResource(Res.string.tour_counter, page + 1, pages.size),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        val label = pages[page].tabLabel
-                        if (label != null) TabName(pages[page].tabIndex, stringResource(label)) else Spacer(Modifier.width(1.dp))
-                        Text(
-                            stringResource(Res.string.tour_counter, page + 1, pages.size),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        // The last page has no name. Its line is as high as the others, so that the text under it stays in place.
+                        val named = pages[page].takeIf { it.tabLabel != null } ?: pages.last { it.tabLabel != null }
+                        Row(if (named == pages[page]) Modifier else Modifier.onlyItsHeight()) { TabName(named.tabIndex, stringResource(named.tabLabel!!)) }
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
-                    ChangingContent(page, label = "tour", change = { sideStep(targetState > initialState, speed) }) { p ->
+                    // In a low window the text gives way and scrolls, so the buttons under it always show.
+                    ChangingContent(
+                        page,
+                        label = "tour",
+                        change = { sideStep(targetState > initialState, speed) },
+                        modifier = Modifier.weight(1f, fill = false),
+                    ) { p ->
                         val scroll = rememberScrollState()
                         app.ouilearn.ui.components.ScrollCueBox(
                             state = scroll,
@@ -379,12 +396,14 @@ fun TutorialDialog(
         }
 
         var origin by remember { mutableStateOf(Offset.Zero) }
-        val tab = pages[page].tabIndex.takeIf { it >= 0 }?.let(tabAt)?.translate(-origin)
+        // The last page is about no tab, and stays where the page before it was.
+        val about = pages[page].tabIndex
+        val tab = tabAt(if (about >= 0) about else pages.last { it.tabIndex >= 0 }.tabIndex)?.translate(-origin)
         BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() }) {
             if (tab != null && maxWidth >= SIDE_CARD_WIDTH + 320.dp) {
                 // Beside the sidebar there's height to spare, so longer pages show whole instead of scrolling.
                 val textMax = (maxHeight - 240.dp).coerceIn(TOUR_TEXT_MAX, 400.dp)
-                BesideTab(tab, sidebarRight, constraints.maxWidth, constraints.maxHeight, animate) { card(it, textMax) }
+                BesideTab(tab, about >= 0, sidebarRight, constraints.maxWidth, constraints.maxHeight, animate) { card(it, textMax) }
             } else {
                 // On a wide layout the tabs are on the side, so the card can sit lower, and it keeps to a
                 // readable width instead of stretching across a tablet. The taskbar of a large screen is
@@ -394,7 +413,7 @@ fun TutorialDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 16.dp, end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
+                        .padding(start = 16.dp, top = maxOf(16.dp, WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp), end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     // Room for the longest page, with the top of the tab it is about still in sight.
@@ -414,11 +433,13 @@ private val SIDE_CARD_WIDTH = 440.dp
 
 /**
  * The tour [card] beside a sidebar [tab]: a ring marks the tab, and the card stands next to it with
- * a pointer at the tab's height, gliding up or down when the page moves to another tab.
+ * a pointer at the tab's height, gliding up or down when the page moves to another tab. Without [points]
+ * the ring and the pointer fade.
  */
 @Composable
 private fun BesideTab(
     tab: Rect,
+    points: Boolean,
     sidebarRight: Boolean,
     width: Int,
     height: Int,
@@ -433,6 +454,7 @@ private fun BesideTab(
     val glide = animSpring<Float>(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)
     val motion = if (animate) glide else snap()
     val tabY by animateFloatAsState(tab.center.y, motion, label = "tour pointer")
+    val pointing by animateFloatAsState(if (points) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "tour ring")
     var cardHeight by remember { mutableIntStateOf(0) }
     // The pointer meets the card a little below its top, where the tab's name is.
     val cardY = (tabY - with(density) { 36.dp.toPx() }).coerceIn(margin, (height - cardHeight - margin).coerceAtLeast(margin))
@@ -448,12 +470,14 @@ private fun BesideTab(
                 size = r.size,
                 cornerRadius = CornerRadius(r.height / 2),
                 style = Stroke(2.dp.toPx()),
+                alpha = pointing,
             )
         }
         card(
             Modifier
                 .offset { IntOffset(cardX.roundToInt().coerceIn(0, (width - cardWidth).coerceAtLeast(0)), cardY.roundToInt()) }
                 .width(SIDE_CARD_WIDTH)
+                .heightIn(max = with(density) { (height - 2 * margin).coerceAtLeast(0f).toDp() })
                 .onSizeChanged { cardHeight = it.height },
         )
         Canvas(Modifier.fillMaxSize()) {
@@ -465,7 +489,7 @@ private fun BesideTab(
                 lineTo(edge, tabY + pointerSize)
                 close()
             }
-            drawPath(path, fill)
+            drawPath(path, fill, alpha = pointing)
         }
     }
 }

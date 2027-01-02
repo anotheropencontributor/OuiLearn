@@ -27,6 +27,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineNames
 import app.ouilearn.core.routine.numbersIn
 import app.ouilearn.core.routine.startingOn
+import app.ouilearn.core.text.cut
 import app.ouilearn.data.db.FreeNoteEntity
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.Flow
@@ -128,7 +129,7 @@ class Courses internal constructor(
         val titles = LinkedHashMap<String, String>()
         val texts = sent.weeks.flatMap { it.items }.filter(::isMine).mapNotNull { it.of }.distinct().mapNotNull { id ->
             val text = own[id] ?: return@mapNotNull null
-            val title = generateSequence(1) { it + 1 }.map { if (it == 1) text.title else "${text.title.take(OwnText.TITLE - 5)} ($it)" }.first { it !in titles }
+            val title = generateSequence(1) { it + 1 }.map { if (it == 1) text.title else "${text.title.cut(OwnText.TITLE - 5)} ($it)" }.first { it !in titles }
             titles[title] = id
             text.copy(title = title)
         }
@@ -144,13 +145,21 @@ class Courses internal constructor(
         val added = sent.filterKeys { it in used }.mapValues { texts.add(it.value) }
         val named = course.copy(weeks = course.weeks.map { week -> week.copy(items = week.items.map { item -> added[item.of]?.let { item.copy(of = it) } ?: item }) })
         val before = onto?.let { id -> get(id)?.let { id to it } }
+        val was = settings.current()
         val id = if (before == null) notes.add(named.name.orEmpty(), CourseForm.saved(named, names()), NoteKind.Course) else before.first.also { replace(it, named) }
+        val now = settings.current().routinesInUse
         // Whoever keeps one that has started was asked just now whether to use it, except in a week off, which can't be used.
         val today = StudyDay(settings.current().dayStartHour).dayNumber(clock())
         val asked = if (named.start.let { it != null && it <= today } && named.next(today, inUse = null)?.items.orEmpty().isNotEmpty()) answerStart(id) else null
         return Kept(id, named) {
             asked?.invoke()
-            if (before == null) notes.delete(setOf(id)) else if (get(id) == named) replace(id, before.second)
+            if (before == null) notes.delete(setOf(id)) else writing.withLock {
+                if (get(id) != named) return@withLock
+                // The week alone doesn't say what the learner had taken out of it or done once more.
+                val asLeft = settings.current().routinesInUse == now
+                put(id, named, before.second)
+                if (asLeft) settings.update { it.copy(routine = was.routine, besideRoutines = was.besideRoutines) }
+            }
             added.values.forEach { texts.delete(it) }
         }
     }
@@ -272,11 +281,12 @@ class Courses internal constructor(
         return changingInUse { it.moved() }.copy(savedRoutines = savedRoutines.map { it.moved() })
     }
 
+    /** Gives the routine [id] another [name], and with it the week of it in use, also one that was given a name of its own. */
     suspend fun rename(id: String, name: String): Unit = writing.withLock {
         val before = get(id) ?: return
         val named = before.copy(name = Routine.plainName(name) ?: return)
         save(id, named)
-        settings.update { s -> s.changingInUse { if (it.course == id && it.name == before.name) it.copy(name = named.name) else it } }
+        settings.update { s -> s.changingInUse { if (it.course == id) it.copy(name = named.name) else it } }
     }
 
     private suspend fun put(id: String, before: Course, after: Course) {
@@ -301,11 +311,11 @@ class Courses internal constructor(
         val moved = copy(week = numbers[used] ?: used)
         val old = before.week(used)?.takeIf { it.has(this) } ?: return moved
         val new = moved.week?.let(after::week)?.takeIf { it.items.isNotEmpty() } ?: return moved
-        return moved.following(old, new, new.toUse(after.name, id), today)
+        return moved.following(old, new, new.toUse(after.name, id), today, after.isTaughtAgain(before))
     }
 
-    /** The routine in use, once [old] has become [new], with what the learner did of it left as it was. */
-    private fun Routine.following(old: CourseWeek, new: CourseWeek, plan: Routine, today: Long): Routine {
+    /** The routine in use, once [old] has become [new], with what the learner did of it left as it was, unless it is [taughtAgain]. */
+    private fun Routine.following(old: CourseWeek, new: CourseWeek, plan: Routine, today: Long, taughtAgain: Boolean): Routine {
         val was = old.items.associateBy { it.step }
         val mine = items.associateBy { it.step }
         val same = new.items.mapNotNullTo(HashSet()) { item -> item.step.takeIf { was[it] == item && new.start == old.start } }
@@ -313,7 +323,7 @@ class Courses internal constructor(
             // What the learner took out doesn't come back, whether a lesson was done or a step was too much.
             if (item.step in was && item.step !in mine) null
             else if (item.step in same && item.kind.named) mine[item.step]
-            else item.acceptedOn(today, ofCourse = true)
+            else item.acceptedOn(today, ofCourse = true).let { if (!taughtAgain && was[item.step]?.again == true && mine[item.step]?.again == false) it.copy(again = false) else it }
         }
         return if (items.isEmpty()) this else copy(items = items, days = plan.days, name = plan.name)
     }

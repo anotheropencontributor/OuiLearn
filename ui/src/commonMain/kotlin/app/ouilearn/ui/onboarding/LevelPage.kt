@@ -40,6 +40,7 @@ import app.ouilearn.ui.components.levelSummary
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.onboarding_level_cefr
 import app.ouilearn.ui.res.onboarding_level_help
@@ -62,9 +63,12 @@ import org.jetbrains.compose.resources.stringResource
 /** The levels to choose from. C2 is reached through C1 here, or through the check. */
 private val OFFERED = listOf(Level.A1, Level.A2, Level.B1, Level.B2, Level.C1)
 
-/** The second page: how much French the learner knows. [suggested] is what the check came to, if it was taken. */
+/**
+ * The second page: how much French the learner knows. [suggested] is what the check came to, if it was taken.
+ * Someone [returning] to their progress goes on without a first card.
+ */
 @Composable
-internal fun LevelPage(level: Level, suggested: Level?, enabled: Boolean, onLevel: (Level) -> Unit, onCheck: () -> Unit, onContinue: () -> Unit) {
+internal fun LevelPage(level: Level, suggested: Level?, enabled: Boolean, returning: Boolean, onLevel: (Level) -> Unit, onCheck: () -> Unit, onContinue: () -> Unit) {
     val check: @Composable (twoColumns: Boolean) -> Unit = { twoColumns ->
         Row(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             // On a phone the second button is at the edge, and beside the words where the edge is far off.
@@ -80,9 +84,11 @@ internal fun LevelPage(level: Level, suggested: Level?, enabled: Boolean, onLeve
             if (suggested != null) SetupNews(stringResource(Res.string.setup_level_suggested, suggested.name))
             if (twoColumns) check(true)
         },
-        foot = { MainButton(stringResource(Res.string.setup_learn_word), enabled, onContinue) },
+        foot = { MainButton(stringResource(if (returning) Res.string.action_continue else Res.string.setup_learn_word), enabled, onContinue) },
     ) { twoColumns ->
-        SetupOptions(OFFERED, if (level == Level.C2) Level.C1 else level, enabled, onLevel) {
+        val chosen = if (level == Level.C2) Level.C1 else level
+        // The choice for C1 stands for C2 as well, so a press on what is chosen must not turn one into the other.
+        SetupOptions(OFFERED, chosen, enabled, onSelect = { if (it != chosen) onLevel(it) }) {
             when (it) {
                 Level.A1 -> stringResource(Res.string.setup_level_none) to stringResource(Res.string.setup_level_none_summary)
                 Level.A2 -> stringResource(Res.string.setup_level_basics) to levelSummary(it)

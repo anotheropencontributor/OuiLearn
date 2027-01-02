@@ -87,6 +87,7 @@ import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.SharedText
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.FormKind
@@ -177,7 +178,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the page for a text of the learner's own holds: a new one, the text [id] to change, or a
- * [received] message. It outlives a window that is turned or resized, which a saved state as long as
+ * [received] message or text. It outlives a window that is turned or resized, which a saved state as long as
  * a text can be wouldn't.
  */
 class OwnTextViewModel(private val data: DataServices, private val id: String?, received: String?, draft: String? = null) : ViewModel() {
@@ -190,7 +191,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     var level by mutableStateOf<Level?>(null)
 
     /** Whether the message in the field is shown as what it says, on a page too narrow to have both. */
-    var shown by mutableStateOf(received != null)
+    var shown by mutableStateOf(received != null && OwnTextForm.isIn(received))
 
     /** Whether the lines that can't be used are to be left out. */
     var leftOut by mutableStateOf(false)
@@ -285,17 +286,25 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     }
 
     fun write(text: String) {
-        field = text.take(LONGEST)
+        field = text.cut(LONGEST)
         leftOut = false
         fill()
     }
 
     /** The title and level of a message go to their fields, where they can be changed. A change there stays until the message has others. */
     private fun fill() {
-        val sent = (message as? SharedText.Read)?.text ?: return
+        val sent = (message as? SharedText.Read)?.text ?: return if (message == null) unfill() else Unit
         if (sent.title != filled?.title) title = sent.title
         if (filled == null || sent.level != filled?.level) level = sent.level
         filled = sent
+    }
+
+    /** What the last message put in the other fields goes along with it, as the next text isn't called that. */
+    private fun unfill() {
+        val sent = filled ?: return
+        if (title == sent.title) title = ""
+        if (level == sent.level) level = null
+        filled = null
     }
 
     /** Back to an empty page, to paste a message again. */
@@ -618,7 +627,7 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     val found = vm.titleFound
     OutlinedTextField(
         value = vm.title,
-        onValueChange = { vm.title = it.onOneLine().take(OwnText.TITLE) },
+        onValueChange = { vm.title = it.onOneLine().cut(OwnText.TITLE) },
         label = { Text(stringResource(Res.string.own_title)) },
         // The title it gets if the learner writes none.
         placeholder = if (found.isEmpty()) null else ({ Text(fr(found), maxLines = 1) }),
@@ -628,8 +637,8 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
     )
     // A new text stays short to fill in. These can be added to it later.
     if (vm.before != null) {
-        OutlinedTextField(vm.titleEn, { vm.titleEn = it.onOneLine().take(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
-        OutlinedTextField(vm.from, { vm.from = it.onOneLine().take(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
+        OutlinedTextField(vm.titleEn, { vm.titleEn = it.onOneLine().cut(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
+        OutlinedTextField(vm.from, { vm.from = it.onOneLine().cut(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(stringResource(Res.string.own_level), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)

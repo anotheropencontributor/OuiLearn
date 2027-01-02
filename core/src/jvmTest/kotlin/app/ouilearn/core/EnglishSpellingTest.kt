@@ -78,6 +78,10 @@ class EnglishSpellingTest {
         assertEquals("It's spelled with an s.", ca("It's spelt with an s."))
         assertEquals("It's spelt with an s.", uk("It's spelt with an s."))
         assertEquals("It's spelled with an s.", uk("It's spelled with an s."))
+        assertEquals("She learned it whole and spilled the chili.", us("She learnt it whole and spilt the chilli."))
+        assertEquals("She learnt it whole and spilt the chilli.", uk("She learnt it whole and spilt the chilli."))
+        assertEquals("to inquire at the annex", ca("to enquire at the annexe"))
+        assertEquals("to inquire at the annex", uk("to inquire at the annex"))
         // "analyses" is also a plural noun.
         assertEquals("analyses", us("analyses"))
     }
@@ -213,6 +217,7 @@ class EnglishSpellingTest {
         val entry = Entry("t1", EntryType.Word, Level.A1, "la couleur", listOf("colour"))
         val checker = AnswerChecker()
         assertEquals(Verdict.Correct, checker.checkEnglish("color", entry).verdict)
+        for (typed in listOf("colourblind", "colorblind", "color-blind")) assertEquals(Verdict.Correct, checker.checkEnglish(typed, entry.copy(en = listOf("colour-blind"))).verdict, typed)
         assertEquals(Verdict.Correct, checker.checkEnglish("the colour", entry).verdict)
         assertEquals(Verdict.Close, checker.checkEnglish("colr", entry).verdict)
         val truck = Entry("t2", EntryType.Word, Level.A1, "le camion", listOf("lorry"))

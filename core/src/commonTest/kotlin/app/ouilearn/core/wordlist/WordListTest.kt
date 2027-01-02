@@ -133,6 +133,22 @@ class WordListTest {
         for (bytes in listOf(text.encodeToByteArray(), marked, windows, wide, narrow)) assertEquals(ListFile.Read(text), ListFile.read(bytes, "words.txt"))
     }
 
+    /** Excel for Mac saves a plain CSV file in the letters of Macs from before Unicode. */
+    @Test
+    fun aListInTheLettersOfOldMacsIsRead() {
+        val text = "été;summer\nl’école;school\ngarçon;boy\nœuf;egg\nÀ bientôt;see you"
+        val letters = mapOf('é' to 0x8E, '’' to 0xD5, 'ç' to 0x8D, 'œ' to 0xCF, 'À' to 0xCB, 'ô' to 0x99)
+        val bytes = ByteArray(text.length) { (letters[text[it]] ?: text[it].code).toByte() }
+        assertEquals(ListFile.Read(text.replace(';', '\t')), ListFile.read(bytes, "words.csv"))
+    }
+
+    @Test
+    fun oneBrokenByteLeavesTheOtherLetters() {
+        val bytes = "l’été = summer\n".repeat(40).encodeToByteArray() + 0xE9.toByte() + "cole = school".encodeToByteArray()
+        val text = assertIs<ListFile.Read>(ListFile.read(bytes, "words.txt")).text
+        assertEquals(40, text.lines().count { it == "l’été = summer" })
+    }
+
     @Test
     fun aSpreadsheetsFileIsReadInColumns() {
         fun read(text: String, name: String = "words.csv") = assertIs<ListFile.Read>(ListFile.read(text.encodeToByteArray(), name))
@@ -141,6 +157,7 @@ class WordListTest {
         assertEquals("dire\tto say \"yes\"; to tell", read("dire,\"to say \"\"yes\"\"\nto tell\"").text)
         assertEquals("« oui \" non »\tx", read("« oui \" non »;x").text)
         assertEquals("chat\tcat", read("sep=;\nchat;cat").text)
+        assertEquals("chat\tcat\nchien\tdog", read("chat|cat\nchien|dog").text)
         val named = read("Lesson,English,French\n1,cat,chat")
         assertEquals("French\tEnglish\nchat\tcat", named.text)
         assertEquals(1, named.leftOut)
@@ -164,6 +181,7 @@ class WordListTest {
     fun whatIsNoTextIsSaid() {
         assertEquals(ListFile.OtherKind, ListFile.read(byteArrayOf(0x50, 0x4B, 3, 4, 0, 0), "words.xlsx"))
         assertEquals(ListFile.OtherKind, ListFile.read(byteArrayOf(65, 0, 66), "words.txt"))
+        for (code in listOf("{\\rtf1\\ansi chat = cat}", "<!DOCTYPE html><p>chat</p>", "<html><p>chat</p></html>")) assertEquals(ListFile.OtherKind, ListFile.read(code.encodeToByteArray(), "words.txt"), code)
         assertEquals(ListFile.Empty, ListFile.read(" \n".encodeToByteArray(), "words.txt"))
         assertEquals(ListFile.Empty, ListFile.read(ByteArray(0), "words.csv"))
         assertEquals(ListFile.TooLarge(ListFile.BYTES), ListFile.read(ByteArray(ListFile.BYTES + 1) { 65 }, "words.txt"))
@@ -182,9 +200,16 @@ class WordListTest {
     @Test
     fun listsFromWordHaveTheirNumbersTakenOff() {
         val pair = listOf(listOf("une valise", "suitcase"))
-        for (start in listOf("1.\t", "•\t", "● ", "○ ", "➢ ", "\uF0B7\t", "o\t", "  - ", "\t2) ")) assertEquals(pair, sides(start + "une valise = suitcase"), start)
+        for (start in listOf("1.\t", "•\t", "● ", "○ ", "➢ ", "\uF0B7\t", "o\t", "  - ", "\t2) ", "1- ", "(1) ", "✔ ", "☑ ", "▪ ", "► ", "★ ", "\uF0FC\t", "[ ] ", "[x] ")) assertEquals(pair, sides(start + "une valise = suitcase"), start)
         assertEquals(pair, sides("3.\tune valise\tsuitcase"))
         assertEquals(listOf(listOf("o là là", "oh dear")), sides("o là là = oh dear"))
+    }
+
+    @Test
+    fun theMarksThatProgramsMakeStandBetweenTheSides() {
+        val pair = listOf(listOf("une valise", "suitcase"))
+        for (mark in listOf(" --> ", " ==> ", " ➔ ", " ➜ ", " ⟶ ", " \uF0E0 ", "—", " − ", " ‒ ", " ― ", "|", "      ")) assertEquals(pair, sides("une valise${mark}suitcase"), mark)
+        for (one in listOf("le rez-de-chaussée", "un deux–pièces", "tout  à fait")) assertEquals(1, sides(one).single().size, one)
     }
 
     @Test

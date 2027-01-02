@@ -104,6 +104,18 @@ class ListeningTest {
     }
 
     @Test
+    fun aLineOfStarsIsPassedOver() = runBlocking {
+        listening.start(listOf("un", "* * *", "trois"), from = 0)
+        voice.says("un")
+        voice.ends()
+        voice.says("trois")
+        assertEquals(2, listening.state.value?.at)
+        // Asked for by itself, there is nothing to hear.
+        listening.start(listOf("un", "* * *", "trois"), from = 1, single = true)
+        val _ = shows { it?.at == 1 && !it.playing && !it.quiet }
+    }
+
+    @Test
     fun aPauseGoesOnFromTheSameParagraph() = runBlocking {
         listening.start(text, from = 0)
         voice.says("un")
@@ -311,6 +323,8 @@ class ListeningTest {
 
     @Test
     fun aParagraphIsReadAsItIsWritten() {
+        assertEquals("Québec est une ville. Elle a 400 ans.", Speaker.paragraph("Québec est une ville[1]. Elle a 400 ans[2][13]."))
+        assertEquals("", Speaker.paragraph("—  * * *"))
         assertEquals("Un café (ou un thé) au +33 6, puis on verra…", Speaker.paragraph("[…] Un café (ou un thé) au +33 6, puis on verra…"))
     }
 }

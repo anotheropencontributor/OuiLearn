@@ -124,6 +124,7 @@ import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.WindowNavigator
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.focusSpot
 import app.ouilearn.ui.components.holdsPages
@@ -142,6 +143,7 @@ import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.phrasebook.keepLearnTab
 import app.ouilearn.ui.phrasebook.learnTab
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.clearWindowDialog
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -355,7 +357,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             tourPage.intValue = 0
         }
     }
-    val touring = onboarded && !leavingSetup && !toured && tabIndex(destination) >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
+    val tourDue = onboarded && !toured && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen
+    // The tour leaves the tab that asks about a backup, and the question would go with it.
+    val backup = LocalOpenedBackup.current
+    SideEffect { backup.waits = tourDue || layoutSettings == null }
+    val touring = tourDue && !leavingSetup && tabIndex(destination) >= 0 &&
         openNotes.shared == null && openNotes.notRead == null && !opensWaiting
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
@@ -434,9 +440,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             PagesReading.open()
             onDispose {}
         }
-        if (inWindow) return@page PageInWindow(windowSize(route), onClose = { nav.pop(back) }) {
+        if (inWindow) return@page PageInWindow(windowSize(route), onClose = { nav.pop(back) }) { window ->
+            val inThis = remember(navigator, window) { WindowNavigator(navigator, window) }
             // A dialog has a clipboard of its own.
-            CompositionLocalProvider(LocalClipboard provides clipboard) { RouteScreen(same, navigator, tabState, swipe) }
+            CompositionLocalProvider(LocalClipboard provides clipboard) { RouteScreen(same, inThis, tabState, swipe) }
         }
         BackOnceSlidIn(nav, back, enabled = !touring, pageScope)
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
@@ -589,7 +596,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
-            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
+            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }, onRead = { nav.navigate(OwnTextRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
             NotReadDialog(openNotes)
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
@@ -617,7 +624,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // Once setup is done, a copy whose progress goes when it is uninstalled offers
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             val nothingAsked = onboarded && !leavingSetup && tabShown(destination) >= 0 && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true &&
-                openNotes.shared == null && openNotes.notRead == null && !opensWaiting
+                openNotes.shared == null && openNotes.notRead == null && !opensWaiting && backup.file == null && !backup.taken
             StartNotices(liveSettings, nothingAsked, openNotes)
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
@@ -626,6 +633,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
         }
+    }
+
+    // A backup opened on setup's last pages, or during the tour, waits until both are done. Settings then asks about it.
+    LaunchedEffect(destination, launch, backup.file, backup.waits, leavingSetup) {
+        if (backup.file == null || backup.waits || !onboarded || launch != null || leavingSetup) return@LaunchedEffect
+        onceSlidIn { if (tabIndex(nav.currentDestination) in 0 until tabs.lastIndex) askForTab(tabs.lastIndex) }
     }
 
     // Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves.

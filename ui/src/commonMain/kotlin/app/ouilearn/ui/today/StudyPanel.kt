@@ -12,6 +12,9 @@
 package app.ouilearn.ui.today
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -49,7 +52,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -68,6 +70,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Settings
@@ -75,6 +78,7 @@ import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ProgressSaver
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.arrowsStartHere
@@ -258,7 +262,7 @@ internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (stat
 @Composable
 internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true, tight: Boolean = false) {
     if (state == StudyState.Done) {
-        DonePanel(ui, slipping, actions, modifier, inset)
+        DonePanel(ui, slipping, actions, modifier, spread, inset)
         return
     }
     val today = ui.today
@@ -349,9 +353,16 @@ private fun PanelLink(label: String, onClick: () -> Unit) = TextButton(
     shapes = pressShapes(),
     contentPadding = PaddingValues(horizontal = Spacing.s),
     // The words stand level with the rest of the panel, and the press shows around them.
-    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).heightIn(min = 48.dp),
+    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).endsWithItsWords(MaterialTheme.typography.labelLarge.lineHeight).heightIn(min = 48.dp),
     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
 ) { Text(label) }
+
+/** Lets the height a button has under its words, in lines of [line], reach into the margin there. Otherwise the panel would look deeper at its foot. */
+private fun Modifier.endsWithItsWords(line: TextUnit): Modifier = layout { measurable, constraints ->
+    val button = measurable.measure(constraints)
+    val words = button[LastBaseline] - button[FirstBaseline] + line.roundToPx()
+    layout(button.width, button.height - ((button.height - words) / 2).coerceAtLeast(0)) { button.place(0, 0) }
+}
 
 /** The reviews that a spread keeps for other days, about how many days they take, and that new words wait as long, unless a few are back already. */
 @Composable
@@ -624,12 +635,10 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     // The bar fills from empty the first time the screen shows, and from where it was after a
     // study session, so the progress just made is visible.
     val animate = LocalAnimations.current
-    var shown by rememberSaveable { mutableFloatStateOf(0f) }
-    val progress = remember { Animatable(if (animate) shown else target) }
+    val progress = rememberSaveable(saver = ProgressSaver) { Animatable(0f) }
     val fillMs = animMs(800)
     LaunchedEffect(target, animate) {
         if (animate) progress.animateTo(target, tween(fillMs, easing = EmphasizedDecelerateEasing)) else progress.snapTo(target)
-        shown = target
     }
     val left = (goal - today.reviewedToday).coerceAtLeast(1)
     val line = when {
@@ -640,7 +649,7 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     }
     val streak = today.streak.current
     val streakSaid = pluralStringResource(Res.plurals.streak_days, streak, grouped(streak))
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
         Text(line, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
         if (streak > 0) {
             Row(Modifier.clearAndSetSemantics { contentDescription = streakSaid }, verticalAlignment = Alignment.CenterVertically) {
@@ -654,7 +663,7 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
     val outline = if (LocalHighContrast.current) Modifier.border(1.dp, MaterialTheme.colorScheme.onPrimaryContainer, CircleShape) else Modifier
     LinearProgressIndicator(
-        progress = { progress.value },
+        progress = { if (animate) progress.value else target },
         modifier = Modifier.fillMaxWidth().height(BAR).then(outline).semantics { contentDescription = reviewed },
         color = MaterialTheme.colorScheme.primary,
         trackColor = trackColor(),
@@ -664,15 +673,24 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     )
 }
 
-/** The day's cards are done. The day isn't over for that: the words that slip and a few new ones stay on offer. */
+/** The day's cards are done. The day isn't over for that: the words that slip and a few new ones stay on offer, at the foot where the panel is [spread]. */
 @Composable
-private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier, inset: Dp) {
+private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier, spread: Boolean, inset: Dp) {
     val today = ui.today
     val done = today.reviewedToday
     val streak = today.streak
     val fresh = today.more().fresh
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(headlineMargins(inset)), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column((if (spread) Modifier.weight(1f) else Modifier).padding(headlineMargins(inset)), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            val tomorrow = @Composable {
+                if (ui.tomorrow > 0) {
+                    Text(
+                        pluralStringResource(if (fresh > 0) Res.plurals.today_tomorrow_more else Res.plurals.today_tomorrow, ui.tomorrow, grouped(ui.tomorrow)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(32.dp))
                 Column {
@@ -700,6 +718,10 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
                     WordRows(slipping, actions.openWord)
                 }
             }
+            if (spread) {
+                tomorrow()
+                Spacer(Modifier.weight(1f))
+            }
             if (slipping.isNotEmpty() || fresh > 0) {
                 SideBySideOrStacked(Modifier.fillMaxWidth()) {
                     if (slipping.isNotEmpty()) PractiseButton(slipping, actions.practise)
@@ -708,13 +730,7 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
                     }
                 }
             }
-            if (ui.tomorrow > 0) {
-                Text(
-                    pluralStringResource(if (fresh > 0) Res.plurals.today_tomorrow_more else Res.plurals.today_tomorrow, ui.tomorrow, grouped(ui.tomorrow)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            if (!spread) tomorrow()
         }
     }
 }

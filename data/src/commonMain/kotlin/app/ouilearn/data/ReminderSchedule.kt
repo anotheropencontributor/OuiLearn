@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineInUse
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStatus
 import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.routine.askingOn
@@ -88,15 +89,19 @@ object ReminderSchedule {
 
     /**
      * What a reminder says when it comes now, or null when there is nothing to remind of: what is left
-     * of the routine on its days, otherwise the cards waiting or what is left of the daily goal. A
-     * routine that only named lessons and texts goes on to the cards once those are done, and so does one
-     * without steps.
+     * of the routine on its days, otherwise the cards waiting or what is left of the daily goal. The goal
+     * is left out of the routine when no card is left for it. A routine that only named lessons and texts
+     * goes on to the cards once those are done, and so does one without steps.
      */
     fun saysNow(settings: Settings, today: RoutineToday?, progress: TodayProgress): Says? {
         if (settings.routine.enabled) {
             val status = (today ?: return null).status
             if (quiet(status, settings.routine)) return null
-            if (!status.finished && status.reminds) return routineLeft(status, today.inUse.askingOn(today.isoDay, today.done, today.today))
+            if (!status.finished && status.reminds) {
+                // The goal can't be reached once the day's cards have run out, and Today calls the day done.
+                val noCards = progress.dueNow <= 0 && progress.newAvailable <= 0
+                return routineLeft(status, today.inUse.askingOn(today.isoDay, today.done, today.today)) { !noCards || it.item.kind != RoutineKind.Reviews }
+            }
         }
         val left = settings.dailyGoal - progress.reviewedToday
         return when {
@@ -142,8 +147,8 @@ object ReminderSchedule {
     /** On a rest day, as in a week off, nothing is left, so nothing is said if the learner asked for that. */
     private fun quiet(status: RoutineStatus, routine: Routine) = !status.reminds && routine.remindOnRoutineDaysOnly
 
-    private fun routineLeft(status: RoutineStatus, asking: List<Routine>): Says? {
+    private fun routineLeft(status: RoutineStatus, asking: List<Routine>, says: (ItemStatus) -> Boolean = { true }): Says? {
         val turns = asking.inTurn(status.remaining.map { it.item.step })
-        return status.remaining.sortedBy { turns.indexOf(it.item.step) }.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
+        return status.remaining.filter(says).sortedBy { turns.indexOf(it.item.step) }.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
     }
 }

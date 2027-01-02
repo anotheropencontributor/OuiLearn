@@ -132,4 +132,12 @@ class RoutinesInUseTest {
         assertEquals(3, fullestDay(listOf(mine, course), emptySet()))
         assertEquals(2, fullestDay(listOf(mine, course), setOf(lesson)))
     }
+
+    @Test
+    fun onlySeveralWithoutANameHaveNumbers() {
+        val (a, b) = List(2) { Routine(items = listOf(cards)) }
+        val named = Routine(name = "French 102", items = listOf(cards))
+        assertEquals(listOf(1, null, 2), listOf(a, named, b).numbers())
+        assertEquals(listOf(null, null), listOf(named, b).numbers())
+    }
 }

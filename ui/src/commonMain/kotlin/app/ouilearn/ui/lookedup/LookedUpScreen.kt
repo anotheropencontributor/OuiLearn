@@ -67,6 +67,7 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.StillReading
@@ -149,6 +150,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
             val days = remember(words, hour) { StudyDay(hour).let { day -> words.groupBy { day.date(it.at) } }.values }
             val list = rememberLazyListState()
             val motion = rememberRowMotion()
+            OpenRowStaysInView(list, if (beside && shown != null) words.firstOrNull { it.inPane == shown }?.key else null)
             LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
                 LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(Spacing.xl))) {
                     item(key = "keep") { LookUpsKeptRow(keeping, trailing = { Chevron() }) { vm.keep(it) } }

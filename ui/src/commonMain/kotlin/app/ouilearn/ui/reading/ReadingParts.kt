@@ -44,7 +44,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -55,6 +54,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.Constraints
@@ -87,6 +88,7 @@ import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.VerdictTitle
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.en
@@ -97,6 +99,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.verdictContainer
@@ -180,7 +183,7 @@ internal fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int
     }
     text.note?.let { note ->
         OverviewSection(stringResource(Res.string.reading_about)) {
-            SelectableText { Text(fr(note), style = MaterialTheme.typography.bodyMedium) }
+            SelectableText { Text(quotesInFrench(fr(note)), style = MaterialTheme.typography.bodyMedium) }
         }
     }
     if (text.glossary.isNotEmpty()) {
@@ -218,7 +221,7 @@ internal fun TextHead(text: ReadingText) {
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Text(
+            WholeText(
                 saidInFrench(fr(text.title)),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },
@@ -274,7 +277,8 @@ internal fun footnoteStyle(): TextStyle = MaterialTheme.typography.bodyMedium.co
 
 /**
  * A paragraph with its speaker. A tap on a word opens its meaning, except while the voice reads: the text
- * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there.
+ * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there. [onLines]
+ * tells where its lines are meanwhile.
  */
 @Composable
 internal fun ParagraphRow(
@@ -290,6 +294,7 @@ internal fun ParagraphRow(
     facing: Dp?,
     gap: Dp,
     covered: Boolean,
+    onLines: (TextLayoutResult) -> Unit,
 ) {
     val style = readerStyle()
     val colors = MaterialTheme.colorScheme
@@ -312,7 +317,7 @@ internal fun ParagraphRow(
         text = {
             val lines: @Composable () -> Unit = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink)
+                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink, onTextLayout = onLines)
                     else MarkedText(fr(french), marks, style, onWord = onWord, color = ink)
                     // French under a line that isn't French, so it shows with the English hidden too.
                     footnote?.let {
@@ -374,7 +379,7 @@ internal fun TwoPages(right: (@Composable () -> Unit)?, gap: Dp, left: @Composab
 internal fun AboutText(note: String, modifier: Modifier = Modifier) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         SelectableText {
-            Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+            Text(quotesInFrench(fr(note)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
         }
     }
 }
@@ -485,16 +490,20 @@ private fun SourceNote(text: ReadingText) {
     }
 }
 
-/** A comprehension question: pick an answer, then see which was right and the line that says so. */
+/** A comprehension question: pick an answer, then see which was right and the line that says so. [picked] is null until then. */
 @Composable
-internal fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys: Boolean, onAnswered: () -> Unit) {
-    var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
+internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, english: Boolean, keys: Boolean, foot: Dp, room: () -> Int, onPick: (String) -> Unit) {
     val choices = remember(key) { Choices.order(q.choices, key) }
     val colors = MaterialTheme.colorScheme
+    // At the foot of the screen, the reason would come in below it. One that was there before stays where the page was left.
+    val reason = remember(key) { BringIntoViewRequester() }
+    var fresh by remember(key) { mutableStateOf(false) }
+    var height by remember(key) { mutableIntStateOf(0) }
+    val below = with(LocalDensity.current) { foot.toPx() }
     fun pick(choice: String) {
         if (picked != null) return
-        picked = choice
-        onAnswered()
+        fresh = true
+        onPick(choice)
     }
     val active = keys && picked == null
     AnswerKeys(count = choices.size, choosing = true, onChoose = { pick(choices[it]) }, onNext = null, enabled = active)
@@ -512,16 +521,17 @@ internal fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, key
         }
         picked?.let { answer ->
             val good = answer == q.answer
+            LaunchedEffect(height > 0) { if (fresh && height > 0) reason.bringIntoView(Rect(0f, 0f, 1f, minOf(height + below, room().toFloat()))) }
             Surface(
                 color = verdictContainer(good),
                 contentColor = verdictInk(good),
                 shape = MaterialTheme.shapes.medium,
                 border = panelOutline(),
-                modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                modifier = Modifier.fillMaxWidth().bringIntoViewRequester(reason).onSizeChanged { height = it.height }.entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     VerdictTitle(good, stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect))
-                    Text(fr(q.why), style = MaterialTheme.typography.bodyMedium)
+                    Text(quotesInFrench(fr(q.why)), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

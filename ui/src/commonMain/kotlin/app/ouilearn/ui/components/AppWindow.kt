@@ -54,6 +54,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -213,11 +215,17 @@ private const val MOST_WAITED = 18
 
 /** How far a window has faded in, and its way out. One with a page in it [waits] until the page has something to show, as it has no height before that. */
 @Stable
-internal class WindowFade(private val scope: CoroutineScope, private val animate: Boolean, private val fadeIn: Int, private val fadeOut: Int, waits: Boolean) {
+internal class WindowFade(private val scope: CoroutineScope, private val animate: Boolean, private val fadeIn: Int, private val fadeOut: Int, waits: Boolean, dimmed: Boolean) {
     private val shown = Animatable(if (animate) 0f else 1f)
-    private var closing = false
+    private var gone = false
     private var built by mutableStateOf(!waits)
+    private var dimmed by mutableStateOf(dimmed)
+    var closing = false
+        private set
     val alpha: Float get() = if (built) shown.value else 0f
+
+    /** How far the page under the window is dimmed. In the place of another window, it is from the start. */
+    val dim: Float get() = if (dimmed) 1f else alpha
 
     suspend fun open() {
         if (!built) {
@@ -226,27 +234,33 @@ internal class WindowFade(private val scope: CoroutineScope, private val animate
             built = true
         }
         if (!closing) shown.animateTo(1f, tween(fadeIn))
+        dimmed = false
     }
 
-    /** Fades out before [then], once however often it is asked. */
+    /** Fades out before [then], once however often it is asked. What [then] itself closes by goes straight on. */
     fun close(then: () -> Unit) {
+        if (gone) return then()
         if (closing) return
         closing = true
-        if (!animate) return then()
+        if (!animate) {
+            gone = true
+            return then()
+        }
         scope.launch {
             shown.animateTo(0f, tween(fadeOut))
+            gone = true
             then()
         }
     }
 }
 
 @Composable
-internal fun rememberWindowFade(waits: Boolean = false): WindowFade {
+internal fun rememberWindowFade(waits: Boolean = false, dimmed: Boolean = false): WindowFade {
     val scope = rememberCoroutineScope()
     val animate = LocalAnimations.current
     val fadeIn = animMs(FADE_IN)
     val fadeOut = animMs(FADE_OUT)
-    return remember { WindowFade(scope, animate, fadeIn, fadeOut, waits) }
+    return remember { WindowFade(scope, animate, fadeIn, fadeOut, waits, dimmed) }
 }
 
 /** The window of an [AppSheet]. It fades in and out where it stands. */
@@ -269,7 +283,8 @@ internal fun AppWindow(
     val close = { fade.close { dismiss() } }
     Dialog(onDismissRequest = close, properties = clearWindowDialog()) {
         WindowFrame(fade, title, size, containerColor, close, held = typed, beside = beside, onOutside = onOutside) {
-            CompositionLocalProvider(LocalSheetHeading provides null) {
+            val choose = { change: () -> Unit -> if (!fade.closing) { change(); close() } }
+            CompositionLocalProvider(LocalSheetHeading provides null, LocalCloseSheet provides choose) {
                 // Another word starts at its top, with nothing selected.
                 key(beside) {
                     DisableSelection {
@@ -314,7 +329,7 @@ internal fun WindowFrame(
     val scrim = MaterialTheme.colorScheme.scrim
     Box(
         Modifier.fillMaxSize()
-            .graphicsLayer { alpha = fade.alpha }
+            .graphicsLayer { alpha = fade.dim }
             .background(scrim.copy(alpha = dim))
             .onPlaced { page[0] = it }
             .pointerInput(Unit) { detectTapGestures { at -> if (!stays && page[0]?.let { outside(it.localToWindow(at)) } != true) close() } },
@@ -334,6 +349,16 @@ internal fun WindowFrame(
                     dismiss { close(); true }
                 }
                 .then(keys)
+                // On its way out it takes no more presses.
+                .onPreviewKeyEvent { fade.closing }
+                .pointerInput(fade) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (fade.closing) event.changes.forEach { it.consume() }
+                        }
+                    }
+                }
                 .arrowsMove(),
         ) {
             CompositionLocalProvider(LocalFold provides null, LocalInWindow provides true, content = content)

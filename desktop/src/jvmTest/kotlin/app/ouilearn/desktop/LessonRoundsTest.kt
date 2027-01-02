@@ -11,16 +11,22 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
 import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lesson
@@ -64,6 +70,82 @@ class LessonRoundsTest : RoundTests() {
         }
     }
 
+    /** The sentence with its gap filled had another size or another line, and the count of right answers came in over it. */
+    @Test
+    fun theQuestionStaysWhereItIsOnceAnswered() {
+        // The filled sentence is short enough for a single word in the first, and a line longer than with its gap in the second.
+        for (id in listOf("a1-introduce", "a2-savoir-connaitre")) {
+            val lesson = lesson(id)
+            play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+                startLesson("Practise (${lesson.exercises.size} questions)")
+                waitForIdle()
+                lesson.exercises.takeWhile { it.type == ExerciseType.Gap }.forEachIndexed { at, exercise ->
+                    fun top() = onNodeWithText(plain(exercise.en)).fetchSemanticsNode().positionInRoot.y
+                    val before = top()
+                    answer(exercise, right = true)
+                    waitForIdle()
+                    assertEquals(before, top(), exercise.fr)
+                    assertEquals(at > 0, shows("${at + 1} in a row"), "${texts()}")
+                    press("Next")
+                    waitForIdle()
+                }
+            }
+        }
+    }
+
+    /** At the largest text size, the stars left the score and its line a column of single words. */
+    @Test
+    fun theStarsGoUnderTheScoreWhereTheyWouldBreakIt() {
+        val lesson = lesson(plainLesson)
+        play({
+            CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) { LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }
+        }, width = 320, height = 2000) {
+            practise(lesson, missed = setOf(0, 1, 4))
+            val score = onNodeWithText("${lesson.exercises.size - 3} out of ${lesson.exercises.size}").fetchSemanticsNode().boundsInRoot
+            val stars = onNode(hasContentDescription("1 of 3 stars")).fetchSemanticsNode().boundsInRoot
+            assertTrue(stars.top >= score.bottom && stars.left < score.right, "$score $stars")
+        }
+    }
+
+    /** Going back to read something again used to throw the answers away. */
+    @Test
+    fun aRoundThatIsLeftForTheLessonGoesOn() {
+        val lesson = lesson(tenseLesson)
+        val count = lesson.exercises.size
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            val close = hasContentDescription("Close") and hasClickAction()
+            startLesson("Practise ($count questions)")
+            waitForIdle()
+            // Nothing is answered yet, so there is nothing to go on with.
+            onNode(close).performClick()
+            waitForIdle()
+            assertFalse(texts().any { it.startsWith("Continue from") }, "${texts()}")
+            startLesson("Practise ($count questions)")
+            waitForIdle()
+            answer(lesson.exercises[0], right = true)
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            answer(lesson.exercises[1], right = true)
+            waitForIdle()
+            // The second question is answered, so it goes on with the third.
+            onNode(close).performClick()
+            waitForIdle()
+            leaveAndComeBack(closed = true)
+            scrollPastTheWords(hasText("Practise ($count questions)"))
+            press("Continue from question 3")
+            waitForIdle()
+            assertTrue(shows("3 of $count"), "${texts()}")
+            lesson.exercises.drop(2).forEach {
+                answer(it, right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(shows("$count out of $count"), "${texts()}")
+        }
+    }
+
     private fun DesktopComposeUiTest.answer(exercise: Exercise, right: Boolean) {
         when (exercise.type) {
             ExerciseType.Gap, ExerciseType.Reply -> press(if (right) exercise.answer else exercise.choices.first { it != exercise.answer })
@@ -92,6 +174,17 @@ class LessonRoundsTest : RoundTests() {
             waitForIdle()
             press("Next")
             waitForIdle()
+        }
+    }
+
+    /** « Saignant, s'il vous plaît. » says little without what it answers. */
+    @Test
+    fun aMissedReplyHasItsQuestionOnTheEndPage() {
+        val lesson = lesson(plainLesson)
+        val reply = lesson.exercises.indexOfFirst { it.type == ExerciseType.Reply }
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = setOf(reply))
+            assertTrue(texts().any { plain(it) == plain(lesson.exercises[reply].line.orEmpty()) }, "${texts()}")
         }
     }
 
@@ -173,6 +266,18 @@ class LessonRoundsTest : RoundTests() {
             assertTrue(texts().any { it.endsWith(added) }, "${texts()}")
             leaveAndComeBack(closed = true)
             waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith(added) } }
+        }
+    }
+
+    @Test
+    fun theLessonIsReadAgainFromItsTop() {
+        val lesson = lesson(plainLesson)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }, height = 600) {
+            practise(lesson, missed = setOf(0, 1, 4))
+            assertFalse(plain(lesson.tip) in texts())
+            press("Read the lesson")
+            waitForIdle()
+            assertTrue(plain(lesson.tip) in texts(), "${texts()}")
         }
     }
 

@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnText
@@ -55,6 +56,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.label
 import app.ouilearn.ui.components.readAs
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -95,7 +97,11 @@ import org.jetbrains.compose.resources.stringResource
 
 /** What a step is called: its [title], and in smaller type what narrows it or what it is. */
 @Immutable
-data class StepName(val title: String, val detail: String? = null)
+data class StepName(val title: String, val detail: String? = null, val french: Boolean = false) {
+    /** The title as it is shown. A text's is French, and a screen reader hears it as such. */
+    @Composable
+    fun shown(): AnnotatedString = if (french) saidInFrench(title) else AnnotatedString(title)
+}
 
 /** What the app knows of a topic, a lesson, or a text that a step names. */
 @Immutable
@@ -177,7 +183,7 @@ fun stepName(step: RoutineStep, titles: Map<RoutineStep, String>): StepName {
         RoutineKind.WhichTense -> StepName(stringResource(step.kind.activity.title), TenseGroup.of(step.of)?.let { stringResource(it.title) })
         RoutineKind.Topic -> StepName(title ?: kindLabel(step.kind))
         RoutineKind.NamedLesson -> if (title == null) StepName(kindLabel(step.kind)) else StepName(title, stringResource(Res.string.today_lesson))
-        RoutineKind.NamedText -> if (title == null) StepName(kindLabel(step.kind)) else StepName(title, stringResource(Res.string.today_text))
+        RoutineKind.NamedText -> if (title == null) StepName(kindLabel(step.kind)) else StepName(title, stringResource(Res.string.today_text), french = true)
         else -> StepName(stringResource(step.kind.activity.title))
     }
 }
@@ -255,7 +261,7 @@ fun stepDetail(item: RoutineItem, named: Map<RoutineStep, Named>, mine: Boolean,
 
 /** A step on the routine's page or in a routine someone sent: its icon, name, what it asks for, and its [days]. */
 @Composable
-fun StepLine(icon: ImageVector, title: String, detail: String, modifier: Modifier = Modifier, days: String? = null, end: @Composable () -> Unit = {}) {
+fun StepLine(icon: ImageVector, title: AnnotatedString, detail: String, modifier: Modifier = Modifier, days: String? = null, end: @Composable () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Row(
         modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = PLACE_INSET, vertical = 10.dp),

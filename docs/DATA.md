@@ -199,6 +199,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
+| For a moment, when OuiLearn is opened a second time: the request to show its window, with the path of a backup if it was opened with one | `.show` |
 | SQLite's library, only where the app's own copy can't be loaded and the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
 | A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
 | The progress there was before a restore, from 2.2.0 ([above](#the-copy-made-before-a-restore)) | `ouilearn-before-restore-<time>-<words>.ouilearn` |
@@ -207,6 +208,8 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A damaged file starts empty. One that is there and can't be read, as while another program holds it, is left as it is until the next start, and what changes meanwhile is lost when the app closes. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. None of these stops the screen that asked.
 
 Backups are the same files on both, so a backup from a phone restores on a computer and the other way round. As on Android, what only matters on one computer (the language, the window, and the sorting history) stays out of backups. Reset puts the language and spelling back to following the computer, as on Android, and leaves the window alone.
+
+Whether OuiLearn opens at a login is kept by the computer, outside this folder ([DESKTOP.md](DESKTOP.md#starting-with-the-computer)). Backups leave it out, and Reset turns it off.
 
 ## iPhone and iPad
 
@@ -436,7 +439,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
 | Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` and `Course` |
-| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, `Tense`, and, from 2.3.0, `Ending`. The target of a `Tense` is a name of `VerbTense` or, from 2.3.0, a `TenseGroup.id` or `compare`. The target of an `Ending` is the ending in `gender.json`, such as `ille`. An earlier version keeps a note linked to one of the new ones, without its page |
+| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, `Tense`, from 2.3.0, `Ending`, and, from 2.4.0, `GrammarWord`. The target of a `Tense` is a name of `VerbTense` or, from 2.3.0, a `TenseGroup.id` or `compare`. The target of an `Ending` is the ending in `gender.json`, such as `ille`, and that of a `GrammarWord` is the `term` in `grammar.json`, such as `dont`. An earlier version keeps a note linked to one of the new ones, without its page |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
@@ -487,6 +490,8 @@ The tag is four letters and digits that a device picks when it first saves into 
 - On Android and the desktop, the JSON is written straight into the file and read as it is unpacked, never held as one string, so a phone with little memory can back up and restore years of reviews. A restore writes the cards and reviews 500 at a time, still in one transaction.
 - A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped.
 - A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. A gzipped file passes that test whatever it holds, so it is checked again once its first bytes are unpacked (`BackupFile.looksLikeJson`), before the rest of it is.
+- A backup that can't be read is told from a file that never was one (`BackupException`). `Damaged` is for an empty file, a damaged or cut gzip or encrypted file, and JSON that stops or breaks after the name of the format. `Newer` is for a higher `version`. Each has its own message, since the learner can copy the file again or update the app.
+- Days of study outside 1970–2243, which only a damaged file has, are left out.
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
 - On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was. The bytes are on the disk before the file is moved, so a power cut can't leave an empty file under the name of a backup.
 

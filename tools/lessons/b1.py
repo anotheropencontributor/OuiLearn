@@ -90,7 +90,7 @@ LESSONS = [
         "Dire ce qu'on pense et demander l'avis des autres.",
         "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French always keeps « que »: "
         "« je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know from experience: « je trouve que ce film "
-        "est long ». All three take the indicatif (the usual form). In the negative, or in a question with inversion, they usually take the subjonctif "
+        "est long ». All three take the indicatif (the usual form). In the negative, or in a question with the verb first (« penses-tu que… ? »), they usually take the subjonctif "
         "(subjunctive) instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all.",
         "penser trouver croire avis opinion vrai",
         [
@@ -189,7 +189,8 @@ LESSONS = [
                   why="'On the other hand' is « d'un autre côté », literally 'from another side'. « Main » isn't used here."),
             translate("I don't agree.", "Je ne suis pas d'accord.", accept=["Je suis pas d'accord.", "Ce n'est pas mon avis.",
                                                                             "Je ne suis pas de cet avis.", "Je ne suis pas du même avis.",
-                                                                            "Je ne partage pas ton avis.", "Je ne partage pas votre avis."],
+                                                                            "Je ne partage pas ton avis.", "Je ne partage pas votre avis.",
+                                                                            "Je suis en désaccord."],
                   why="« Ne… pas » goes around « suis ». In speech the « ne » is often dropped: « je suis pas d'accord »."),
             reply("Tu n'aimes pas le jazz ?", "Don't you like jazz?",
                   ["Si, j'adore ça !", "Moi non plus, j'adore ça !", "Non, j'adore ça !"], "Si, j'adore ça !",
@@ -324,7 +325,8 @@ LESSONS = [
             build("Je te conseille de réserver à l'avance.", "I'd advise you to book in advance.", extra=["à"],
                   why="« Conseiller à quelqu'un de faire quelque chose »: « te » is the person, and « de » goes before the infinitive."),
             translate("You should rest.", "Tu devrais te reposer.",
-                      accept=["Vous devriez vous reposer.", "Il faudrait que tu te reposes.", "Il faudrait que vous vous reposiez."],
+                      accept=["Vous devriez vous reposer.", "Il faudrait que tu te reposes.", "Il faudrait que vous vous reposiez.",
+                              "Tu devrais prendre du repos.", "Vous devriez prendre du repos."],
                   why="« Tu devrais » + the infinitive. To rest is « se reposer », and the pronoun matches the person: « te reposer », « vous reposer »."),
         ],
         more=[
@@ -736,7 +738,7 @@ LESSONS = [
                         ("Il y a du monde ! — Ça, on n'y peut rien.", "'It's crowded!' 'There's nothing we can do about that.'"),
                     ]),
             section("Y and en in the past", "Y et en au passé",
-                    "In compound tenses, both go before the auxiliary: « j'y suis allé », « j'en ai mangé ».",
+                    "In the passé composé, both go before « avoir » or « être »: « j'y suis allé », « j'en ai mangé ».",
                     [
                         ("J'y suis allée deux fois.", "I've been there twice."),
                         ("Tu en as parlé à ta mère ?", "Did you talk to your mother about it?"),

@@ -30,4 +30,9 @@ class PastedTest {
         assertEquals("aujourd'hui", plainLine("aujourd'\u200Bhui"))
         assertEquals("bonjour", plainLine("bon\u00ADjour"))
     }
+
+    @Test
+    fun aPictureLeftBehindIsNoLetter() {
+        assertEquals("le chat", plainLine("\uFFFCle chat\uFFFC"))
+    }
 }

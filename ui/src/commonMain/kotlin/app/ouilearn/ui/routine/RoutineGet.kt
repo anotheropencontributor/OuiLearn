@@ -87,6 +87,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
@@ -96,6 +97,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.heldWhile
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.mistakes.BackBar
@@ -290,47 +292,55 @@ fun RoutineGetScreen(
     val got = read
     val found = got?.shared as? SharedRoutine.Read
     val course = got?.course
-    if (asked != null && got != null && (found != null || course != null)) {
-        val back = if (code != null) close else message::close
+    val shows = asked != null && got != null && (found != null || course != null)
+    val back = if (code != null) close else message::close
+    val wrong = course != null && course.hasErrors(message)
+    if (shows) {
         BackHandler(enabled = resumed && (code == null || message.unsaved != null), onBack = back)
         InWindow(
             typed = message.unsaved != null,
             inner = code == null,
             // The message to correct needs room beside what is wrong with it.
-            size = if (course != null && course.hasErrors(message)) WindowSize.Full else null,
+            size = if (wrong) WindowSize.Full else null,
             leave = close,
         )
-        if (course != null) CourseGet(message, course, vm, back, done, saved, opened)
-        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, sent = !listed, vm, back, done, saved) }
-        return
-    }
-    if (code != null && asked != null && got == null) {
+    } else if (code != null && asked != null && got == null) {
         // Just after the app starts this takes a moment, and the page to paste a message would look as if none had come.
         PageColumn(ReadableWidth) { NotReadYet(close) }
         return
+    } else {
+        BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
+        InWindow(typed = message.unsaved != null)
     }
-    BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
-    InWindow(typed = message.unsaved != null)
-    PageColumn(ReadableWidth) {
-        PasteScreen(
-            message.text,
-            onText = message::write,
-            problem = when (got?.shared) {
-                SharedRoutine.None -> Res.string.routine_code_none
-                SharedRoutine.Damaged -> Res.string.routine_code_damaged
-                SharedRoutine.Newer -> Res.string.routine_code_newer
-                else -> null
-            },
-            onShow = {
-                if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) {
-                    keeper.done()
-                    onText(it)
-                } else {
-                    message.check(it)
-                }
-            },
-            onBack = close,
-        ) { DraftBar(keeper, reset = message::reset) }
+    SideSteps(if (shows) 1 else 0, got to wrong, "message") { step, (read, isWrong) ->
+        if (step == 1) {
+            val weeks = read?.course
+            val one = read?.shared as? SharedRoutine.Read
+            if (weeks != null) CourseGet(message, weeks, isWrong, vm, back, done, saved, opened)
+            else if (one != null) PageColumn(ReadableWidth) { Preview(one, read.texts, read.missing, sent = !listed, vm, back, done, saved) }
+            return@SideSteps
+        }
+        PageColumn(ReadableWidth) {
+            PasteScreen(
+                message.text,
+                onText = message::write,
+                problem = when (read?.shared) {
+                    SharedRoutine.None -> Res.string.routine_code_none
+                    SharedRoutine.Damaged -> Res.string.routine_code_damaged
+                    SharedRoutine.Newer -> Res.string.routine_code_newer
+                    else -> null
+                },
+                onShow = {
+                    if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) {
+                        keeper.done()
+                        onText(it)
+                    } else {
+                        message.check(it)
+                    }
+                },
+                onBack = close,
+            ) { DraftBar(keeper, reset = message::reset) }
+        }
     }
 }
 
@@ -391,11 +401,19 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 
 @Composable
 private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, sent: Boolean, vm: RoutineViewModel, onClose: () -> Unit, onDone: (Int?) -> Unit, onSaved: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
+    // One press counts, however quickly another follows.
+    var pressed by remember { mutableStateOf(false) }
+    val settings = heldWhile(pressed, vm.settings.collectAsStateWithLifecycle().value)
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     val courses by vm.courses.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
+    val once = { leave: () -> Unit ->
+        if (!pressed) {
+            pressed = true
+            leave()
+        }
+    }
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
     var both by rememberSaveable { mutableStateOf(false) }
@@ -431,8 +449,6 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val same = s.routine.enabled && used != null
         val saved = s.savedRoutines.firstOrNull { it.samePlanAs(plan) }
         val left = saved ?: used
-        val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
-        val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         // One sent again under the same name is a newer version, as the weeks of a routine are.
         val older = s.routinesInUse.indexOfFirst { it.course == null && it.items.isNotEmpty() && isSameName(it.name, plan.name) }
         val newer = sent && !same && saved == null && s.routine.enabled && older >= 0
@@ -440,6 +456,10 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         // The one from last week may wait in My routines, where a copy for each week would pile up.
         val stored = if (sent && !same && saved == null && !newer) s.savedRoutines.firstOrNull { it.course == null && isSameName(it.name, plan.name) } else null
         val replaced = stored.takeUnless { both }
+        // A newer version leaves what was still to be done once more as it was.
+        val before = left ?: if (replaces) s.routinesInUse[older] else replaced
+        val again = chosen ?: before?.items.orEmpty().filter { old -> old.again && plan.items.any { it.step == old.step } }.map { it.step.key }
+        val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         val foot: (@Composable ColumnScope.() -> Unit)? = if (same || plan.items.isEmpty()) null else {
             {
                 val adds = new > 0 && room > 0
@@ -450,39 +470,45 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         if (!adds) null else {
                             {
                                 PaleButton(stringResource(Res.string.routine_add_to_mine)) {
-                                    vm.addAll(plan, repeats, notes, texts)
-                                    onDone(mine.beside)
+                                    once {
+                                        vm.addAll(plan, repeats, notes, texts)
+                                        onDone(mine.beside)
+                                    }
                                 }
                             }
                         },
                         if (!saves) null else {
                             {
                                 PaleButton(stringResource(Res.string.routine_save_later)) {
-                                    vm.save(plan, notes, texts, replaced)
-                                    onSaved()
+                                    once {
+                                        vm.save(plan, notes, texts, replaced)
+                                        onSaved()
+                                    }
                                 }
                             }
                         },
                     ),
                 ) { beside ->
-                    vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside, older = replaced)
-                    onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
+                    once {
+                        vm.use(plan, repeats, notes, texts, replaces, at = if (replaces) older else 0, beside = beside, older = replaced)
+                        onDone(if (beside) s.freeNumber else if (replaces) s.routinesInUse[older].beside else null)
+                    }
                 }
                 if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
             }
         }
         ScrollsOverFoot(Modifier.padding(padding).fillPage(), foot = foot) {
-            Text(plan.name ?: stringResource(Res.string.routine_share_unnamed), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+            Text(fr(plan.name ?: stringResource(Res.string.routine_share_unnamed)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             if (newer || stored != null) SameName(stringResource(Res.string.routine_have), both, Modifier.padding(top = Spacing.m)) { both = !both }
             Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                 plan.items.forEachIndexed { i, item ->
                     if (i > 0) PlaceDivider()
-                    val title = stepName(item.step, named.mapValues { it.value.title }).title
+                    val name = stepName(item.step, named.mapValues { it.value.title })
                     // As it is now, or will be once the routine is used: a day that has passed means at once.
                     val then = used?.items?.firstOrNull { same && it.step == item.step } ?: item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step })
                     StepLine(
                         item.kind.stepIcon,
-                        title,
+                        name.shown(),
                         stepDetail(item, named, mine = false, done = item.step in finished),
                         days = itemDays(then, plan.days, day),
                     ) {
@@ -496,7 +522,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                             onClick = { chosen = if (on) again - item.step.key else again + item.step.key },
                             label = { Text(label) },
                             // Several can stand on the page, so a screen reader hears which one this is.
-                            modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s).semantics { contentDescription = "$label, $title" },
+                            modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s).semantics { contentDescription = "$label, ${name.title}" },
                             tick = true,
                         )
                     }

@@ -22,6 +22,9 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.FewerNew
@@ -85,7 +88,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -139,6 +144,7 @@ import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.rememberPanes
+import app.ouilearn.ui.components.rememberReminderChanges
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.showNow
 import app.ouilearn.ui.components.sideStep
@@ -175,15 +181,18 @@ import app.ouilearn.ui.res.autoplay_shown
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
+import app.ouilearn.ui.res.start_with_computer_refused
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.reset_failed
 import app.ouilearn.ui.res.restore_copy_back
 import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
+import app.ouilearn.ui.res.backup_damaged
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
 import app.ouilearn.ui.res.backup_imported_notes_kept
+import app.ouilearn.ui.res.backup_newer
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.direction_en_fr
@@ -203,7 +212,7 @@ import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_paste
-import app.ouilearn.ui.res.routine_paste_body
+import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
@@ -242,6 +251,7 @@ import app.ouilearn.ui.res.theme_system_light
 import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -260,7 +270,7 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         resetAll = c::resetEverything,
         addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
         addListeningCards = { c.study.addListeningCards() },
-        levelChanged = c.study::levelChanged,
+        scopeChanged = c.study::scopeChanged,
         regionPaused = { c.deck.paused.pausedByLearner() },
         newLowered = { FewerNew.lowered(c.settings, c.study) },
         handOver = c.files::handOver,
@@ -282,7 +292,7 @@ fun SettingsScreen(
     onPasteRoutine: () -> Unit,
     onResetDone: () -> Unit,
     resetTick: Int = 0,
-    /** The folder to open at, by its name, or null for the list. */
+    /** The folder to open at, by its name, or [DAILY_LIMITS], or null for the list. */
     startAt: String? = null,
 ) {
     val vm = settingsViewModel()
@@ -354,11 +364,13 @@ fun SettingsScreen(
     }
     // A backup opened from outside the app, or chosen in place of a damaged database, is asked about like a picked one.
     val opened = LocalOpenedBackup.current
-    LaunchedEffect(opened.file) {
-        val file = opened.file ?: return@LaunchedEffect
+    LaunchedEffect(opened.file, opened.waits) {
+        val file = opened.file?.takeIf { !opened.waits } ?: return@LaunchedEffect
+        opened.taken = true
         opened.file = null
         vm.pickedImport(file)
     }
+    DisposableEffect(opened) { onDispose { opened.taken = false } }
     val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
     val openSettingsLabel = stringResource(Res.string.action_open_settings)
     val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
@@ -376,6 +388,7 @@ fun SettingsScreen(
     var exportDialog by exportDialogState
     val editingReminderIndexState = rememberSaveable { mutableStateOf<Int?>(null) }
     var editingReminderIndex by editingReminderIndexState
+    val reminders = rememberReminderChanges(snackbar, vm::update)
     val resetDialogState = rememberSaveable { mutableStateOf(false) }
     var resetDialog by resetDialogState
     val levelCheckDialogState = rememberSaveable { mutableStateOf(false) }
@@ -391,14 +404,17 @@ fun SettingsScreen(
     // Kept while a page opened from a folder is on top, so Back from the routine or About returns to
     // that folder. The tab itself opens on the list, unless a page led to one folder ([startAt]).
     var query by rememberSaveable { mutableStateOf("") }
-    var openName by rememberSaveable { mutableStateOf(startAt) }
+    var openName by rememberSaveable { mutableStateOf(folderNamed(startAt)) }
+    val toLimits = rememberSaveable { mutableStateOf(startAt == DAILY_LIMITS) }
     var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     if (resetTick != handledResetTick) {
         handledResetTick = resetTick
         query = ""
-        openName = startAt
+        openName = folderNamed(startAt)
+        toLimits.value = startAt == DAILY_LIMITS
     }
     val folderAt = rememberSaveable(openName) { mutableIntStateOf(0) }
+    val limits = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val speed = LocalAnimationSpeed.current
@@ -418,14 +434,14 @@ fun SettingsScreen(
     }
     // The open folder's rows, or every row that matches while searching.
     val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
-        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, englishState, languageState) }
+        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, reminders, englishState, languageState) }
         if (nav.query.isNotEmpty()) {
             CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
                 ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
-                ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_body), onPasteRoutine)
+                ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_line), onPasteRoutine)
             }
         }
-        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }
+        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm, Modifier.onPlaced { limits.value = it }) }
         Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
         Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
         Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, offersComputerVoice, s, vm) }
@@ -446,6 +462,8 @@ fun SettingsScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
     // With room for both, the folders stay listed beside the open one, as in a desktop app's preferences.
     val twoPane = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+    // What a search finds stands beside the list whichever folder is open. Alone, it stands on the list's own page, under the field.
+    LaunchedEffect(twoPane, trimmedQuery.isEmpty()) { if (!twoPane && trimmedQuery.isNotEmpty()) openName = null }
     // Beside the list, Back returns from a picked folder to the first one, then leaves Settings.
     BackInPlace(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
@@ -526,7 +544,7 @@ fun SettingsScreen(
                     ) { shown ->
                         val match = SearchMatch()
                         val nav = SettingsNav(trimmedQuery, shown, match)
-                        SettingsPage(rememberFolderScroll(shown, folderAt), busy) {
+                        SettingsPage(rememberFolderScroll(shown, folderAt).also { if (shown == SettingsFolder.Study) StartAtLimits(toLimits, limits.value, it) }, busy) {
                             if (shown != null) {
                                 Text(
                                     stringResource(shown.title),
@@ -556,7 +574,7 @@ fun SettingsScreen(
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
             if (shown == null) FocusComesBack(kept)
-            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
+            SettingsPage(rememberFolderScroll(shown, folderAt).also { if (shown == SettingsFolder.Study) StartAtLimits(toLimits, limits.value, it) }, busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier) {
                 if (shown == null) searchField()
                 if (shown == null) rateCard()
                 if (nav.query.isEmpty() && shown == null) FolderRows(firstFolder, onOpen = { folder -> leave { openName = folder.name } }, onRoutine)
@@ -606,14 +624,7 @@ fun SettingsScreen(
             onDismiss = { editingReminderIndex = null },
             onSave = { minutes ->
                 editingReminderIndex = null
-                vm.update { cur ->
-                    val updated = if (idx in cur.reminderTimes.indices) {
-                        cur.reminderTimes.toMutableList().apply { this[idx] = minutes }
-                    } else {
-                        cur.reminderTimes + minutes
-                    }
-                    cur.withReminderTimes(updated)
-                }
+                reminders.save(times, times.getOrNull(idx), minutes)
             },
         )
     }
@@ -625,7 +636,7 @@ fun SettingsScreen(
             onDismiss = { levelCheckDialog = false },
             onApply = { level ->
                 levelCheckDialog = false
-                vm.update { it.copy(startLevel = level) }
+                vm.update { it.withStartLevel(level) }
             },
         )
     }
@@ -648,6 +659,7 @@ fun SettingsScreen(
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
         is BackupPrompt.ConfirmImport -> ConfirmRestore(
+            p.look,
             onConfirm = { vm.import(p.uri, p.password) },
             onCancel = vm::dismissPrompt,
             onBackUpFirst = {
@@ -677,6 +689,24 @@ private fun rememberFolderScroll(shown: SettingsFolder?, at: MutableIntState): S
     if (shown != null) LaunchedEffect(scroll) { snapshotFlow { scroll.value }.collect { at.intValue = it } }
     return scroll
 }
+
+/** Takes the Study folder to its [limits] once, when a page led to them ([asked]). They are further down than a phone shows. */
+@Composable
+private fun StartAtLimits(asked: MutableState<Boolean>, limits: LayoutCoordinates?, scroll: ScrollState) {
+    if (!asked.value || limits == null) return
+    LaunchedEffect(limits) {
+        // The folder as it was last open is gone, and this one is about to say where its limits are.
+        if (!limits.isAttached) return@LaunchedEffect
+        // The folder can still be open from before, scrolled to any place.
+        scroll.scrollTo(limits.positionInParent().y.roundToInt())
+        asked.value = false
+    }
+}
+
+/** What opens Settings at the daily limits of the Study folder, in place of a folder's name. */
+internal const val DAILY_LIMITS = "DailyLimits"
+
+private fun folderNamed(startAt: String?): String? = if (startAt == DAILY_LIMITS) SettingsFolder.Study.name else startAt
 
 /** The groups Settings is split into, in the order they're listed. */
 internal enum class SettingsFolder(val title: StringResource, val summary: StringResource, val icon: ImageVector) {
@@ -770,11 +800,15 @@ private fun FolderRows(first: FocusRequester, onOpen: (SettingsFolder) -> Unit, 
     }
 }
 
+/** A name in the list beside the open folder. In large text it can take two lines, which keep clear of the rows around them. */
+@Composable
+private fun ListName(name: String) = Text(name, Modifier.padding(vertical = Spacing.s))
+
 /** A folder in the list beside the open one, marked while it is open. */
 @Composable
 private fun FolderItem(folder: SettingsFolder, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     NavigationDrawerItem(
-        label = { Text(stringResource(folder.title)) },
+        label = { ListName(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
         onClick = pressInList(selected, onClick),
@@ -786,7 +820,7 @@ private fun FolderItem(folder: SettingsFolder, selected: Boolean, modifier: Modi
 @Composable
 private fun RoutineItem(onClick: () -> Unit) {
     NavigationDrawerItem(
-        label = { Text(stringResource(Res.string.settings_routine)) },
+        label = { ListName(stringResource(Res.string.settings_routine)) },
         icon = { Icon(Icons.Outlined.EventRepeat, contentDescription = null) },
         badge = { Chevron() },
         selected = false,
@@ -938,6 +972,8 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
+        SettingsMessage.BackupNewer -> Res.string.backup_newer
+        SettingsMessage.BackupDamaged -> Res.string.backup_damaged
         SettingsMessage.RestoreNotSaved -> Res.string.restore_not_saved
         SettingsMessage.ResetFailed -> Res.string.reset_failed
         SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
@@ -946,4 +982,5 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.NoFrenchVoice -> Res.string.listen_no_voice
         SettingsMessage.VoiceFailed -> Res.string.listen_voice_failed
         SettingsMessage.SoundInUse -> Res.string.listen_busy
+        SettingsMessage.StartRefused -> Res.string.start_with_computer_refused
     }

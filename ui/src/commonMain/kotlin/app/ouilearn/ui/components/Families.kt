@@ -24,8 +24,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -85,6 +87,7 @@ import app.ouilearn.ui.res.family_want
 import app.ouilearn.ui.res.family_weather
 import app.ouilearn.ui.res.family_work
 import app.ouilearn.ui.res.phrase_count
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -165,25 +168,33 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
             onClick { open = true; true }
         },
     )
-    if (open) {
-        FamilySheet(picked, families, counts, help, onDismiss = { open = false }) {
-            open = false
-            onPick(it)
-        }
+    // The numbers are there in a moment. Arriving after the sheet, they would wrap its chips again under the finger.
+    var ready by remember { mutableStateOf(false) }
+    LaunchedEffect(open, counts != null) {
+        if (open && counts == null) delay(COUNT_WAIT_MS)
+        ready = open
+    }
+    if (open && ready) {
+        FamilySheet(picked, families, counts, help, onDismiss = { open = false }, onPick)
     }
 }
+
+/** How long the sheet waits for its numbers. Without them by then, it does without, and only the learner's own cards still come in. */
+private const val COUNT_WAIT_MS = 300L
 
 @Composable
 private fun FamilySheet(
     picked: FamilyChoice?,
     families: List<PhraseFamily>,
-    counts: Map<FamilyChoice, Int>?,
+    now: Map<FamilyChoice, Int>?,
     help: String,
     onDismiss: () -> Unit,
     onPick: (FamilyChoice?) -> Unit,
 ) {
+    val counts = remember { now }
     AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.family_title), fullHeight = true, size = WindowSize.Roomy, margin = 20.dp) {
         val scroll = rememberScrollState()
+        val close = LocalCloseSheet.current
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(
                 Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 20.dp, end = 20.dp, bottom = sheetEnd(20.dp)),
@@ -192,9 +203,10 @@ private fun FamilySheet(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SheetTitle()
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
+                    ChoiceChip(selected = picked == null, onClick = { close { onPick(null) } }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }
-                val own = FamilyChoice.own.takeIf { counts?.contains(it) == true || picked == it }
+                // It stands last, so it can come in late without moving the others.
+                val own = FamilyChoice.own.takeIf { now?.contains(it) == true || picked == it }
                 families.groupBy { it.group }.forEach { (group, ofGroup) ->
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
@@ -210,7 +222,7 @@ private fun FamilySheet(
                                 val counted = if (count == null) name else "$name, ${pluralStringResource(Res.plurals.phrase_count, count, grouped(count))}"
                                 ChoiceChip(
                                     selected = picked == choice,
-                                    onClick = { onPick(choice) },
+                                    onClick = { close { onPick(choice) } },
                                     label = { Text(if (count == null) name else "$name\u00A0·\u00A0${grouped(count)}", Modifier.semantics { contentDescription = counted }) },
                                     // Picking one leaves the others, which a chip's own role, a tick box, wouldn't say.
                                     modifier = Modifier.semantics { role = Role.RadioButton },

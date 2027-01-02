@@ -34,7 +34,6 @@ import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
-import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.offersFirstWeeks
 import app.ouilearn.ui.browse.SlippingWord
@@ -51,7 +50,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.today_taken_off
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -235,18 +233,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     }
 
     /** The study day's number, and the next one's as soon as it starts. */
-    private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
-        flow {
-            while (true) {
-                // Made again each time, as a trip changes the time zone.
-                val day = StudyDay(hour)
-                val now = nowMillis()
-                emit(day.dayNumber(now))
-                // In steps, as a coroutine's delay stops counting while the phone sleeps.
-                delay((day.end(now) - now + 1_000).coerceIn(1_000L, 60_000L))
-            }
-        }
-    }.distinctUntilChanged()
+    private val day: Flow<Long> = data.stats.day()
 
     private val firstDays: Flow<Int?> = data.firstDays()
 
@@ -338,7 +325,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             .map { learned ->
                 val last = learned.takeLast(WORDS).map { it.id }
                 val entries = data.deck.getAll(last)
-                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.inList(it) ?: it.term, it.en.firstOrNull().orEmpty()) } }
+                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.inList(it) ?: it.shownTerm(), it.en.firstOrNull().orEmpty()) } }
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

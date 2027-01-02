@@ -50,11 +50,13 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.DaysStudied
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
+import app.ouilearn.data.own
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.HeldPlace
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.shownAtFirst
@@ -111,7 +113,7 @@ internal fun RoutinePanel(
     o: Overview,
     goals: List<GoalProgress>,
     onOpenStep: (RoutineStep) -> Unit,
-    onAddStep: () -> Unit,
+    onAddStep: (Int?) -> Unit,
     onFirstWeeks: (() -> Unit)?,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
@@ -126,7 +128,7 @@ internal fun RoutinePanel(
                 Box(within.padding(vertical = Spacing.s)) {
                     Beside(
                         main = {
-                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_active) else routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                            Text(if (t.inUse.size > 1) stringResource(Res.string.routines_active) else fr(routine.name ?: stringResource(Res.string.routine_title)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                         },
                     ) {
                         if (streak > 0) StreakLine(pluralStringResource(Res.plurals.celebrate_streak, streak, streak))
@@ -169,7 +171,7 @@ internal fun RoutinePanel(
             val more = t.status.items.size - shown.size
             if (more > 0) LinkRow(pluralStringResource(Res.plurals.routine_more_steps, more, more), onEdit)
             if (t.status.items.isEmpty() || routine.onlyFlashcards) {
-                LinkRow(stringResource(Res.string.routine_add_step), onAddStep, plus = true)
+                LinkRow(stringResource(Res.string.routine_add_step), { onAddStep(t.inUse.map { it.routine }.own.beside) }, plus = true)
             }
             if (routine.onlyFlashcards && onFirstWeeks != null) LinkRow(stringResource(Res.string.routine_first_weeks_see), onFirstWeeks)
             if (goals.isNotEmpty()) {
@@ -185,7 +187,7 @@ internal fun RoutinePanel(
 internal fun RoutineWeek(t: RoutineToday, days: DaysStudied, modifier: Modifier = Modifier, key: Boolean = true) =
     WeekRow(LocalDate.fromEpochDays(t.today), modifier, key) { day, name -> dayOf(day, name, t, days) }
 
-private fun Overview.daysStudied() = DaysStudied(streak.current, calendar.mapNotNullTo(HashSet()) { (date, reviews) -> date.takeIf { reviews > 0 } }, goalDays, firstStudied())
+private fun Overview.daysStudied() = DaysStudied(streak.current, calendar.mapNotNullTo(HashSet()) { (date, reviews) -> date.takeIf { reviews > 0 } }, goalDays, firstDay)
 
 /** How [day] of this week stands, and what a screen reader says for it. */
 @Composable
@@ -220,7 +222,7 @@ private fun StepRow(status: ItemStatus, name: StepName, named: Boolean, muted: B
         val title = @Composable {
             HeldPlace(!named && status.item.kind.needsOf) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
+                    Text(name.shown(), style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
                     name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
                 }
             }

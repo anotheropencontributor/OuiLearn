@@ -197,6 +197,42 @@ class OwnTextPagesTest {
         }
     }
 
+    /** An article shared from a browser has its heading for a title, and is seen before it is added. */
+    @Test
+    fun anyTextSharedFromAnotherAppCanBeAddedToReading() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            val article = "Le marché de Noël\n\nIl ouvre samedi à dix heures.\n\nOn y trouve des jouets et du pain d’épices."
+            setContent { Screens(app, launch = Launch.shared("$article\nhttps://example.org/marche"), onLaunchHandled = {}) }
+            waitFor("Keep this text?")
+            assertTrue(!shows("Make cards"))
+            click("Add to Reading")
+            waitFor("It stays on this device until you share it.")
+            assertEquals(emptyList(), app.texts)
+            click("Add to Reading")
+            waitFor("This text doesn’t come with OuiLearn, which hasn’t checked its French.")
+            val added = app.texts.single()
+            assertEquals("Le marché de Noël", added.title)
+            assertEquals(listOf("Il ouvre samedi à dix heures.", "On y trouve des jouets et du pain d’épices."), added.own?.paragraphs?.map { it.fr })
+        }
+    }
+
+    /** Another text pasted over a message isn't called what the message was. */
+    @Test
+    fun aTextPastedOverAMessageHasItsOwnTitle() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openReading()
+            click("Add a text")
+            write("The text", OwnTextForm.write(weekend))
+            waitFor(weekend.title)
+            write("The text", "Le marché\n\nIl y a des pommes.\n\nIl y a du pain.")
+            click("Add to Reading")
+            waitFor { app.texts.isNotEmpty() }
+            assertEquals("Le marché", app.texts.single().title)
+            assertEquals(null, app.texts.single().own?.level)
+        }
+    }
+
     @Test
     fun whatIsWrongIsSaidLineByLine() = withApp { app ->
         val wrong = OwnTextForm.write(weekend).replace("level | A2", "level | B3").replace("fr | ", "").replace("\n:end", "\npicture | the old town")

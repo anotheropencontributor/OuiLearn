@@ -40,6 +40,7 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import androidx.room.Room
@@ -339,6 +340,33 @@ class BackupManagerTest {
         val photo = File.createTempFile("photo", ".jpg", tempDir()).apply { writeBytes(byteArrayOf(-1, -40, -1, -32, 0, 16)) }
         val failure = runCatching { manager.import(photo, null) }.exceptionOrNull()
         assertTrue(failure is BackupException.Unsupported)
+    }
+
+    @Test
+    fun anEmptyFileIsADamagedBackup() = runBlocking {
+        val empty = File.createTempFile("empty", ".ouilearn", tempDir())
+        assertTrue(runCatching { manager.import(empty, null) }.exceptionOrNull() is BackupException.Damaged)
+    }
+
+    /** The pages that show dates would stop on them. */
+    @Test
+    fun daysOutsideTheCalendarAreLeftOut() = runBlocking {
+        deckReady.value = true
+        val days = listOf(Long.MIN_VALUE, -1L, 20_000L, Long.MAX_VALUE)
+        manager.import(backupFile(activity = BackupActivity(routineDays = days, goalDays = days, goalDaysThrough = 20_000L, restDays = days, restDaysThrough = 20_000L)), null)
+        val state = ActivityProgress.read(db)
+        assertEquals(listOf(setOf(20_000L), setOf(20_000L), setOf(20_000L)), listOf(state.goalDays, state.restDays, state.routineDays))
+    }
+
+    @Test
+    fun aBackupIsLookedIntoWithoutChangingAnything() = runBlocking {
+        deckReady.value = true
+        install("here", "marked")
+        db.cards().upsert(db.cards().all().first { it.entryId == "marked" }.copy(flag = Flag.Mastered))
+        val before = db.cards().all()
+        val look = manager.look(backupFile(card("lx-one"), card("lx-one").copy(direction = "EnToFr"), card("lx-two"), card("lx-new").copy(state = "New")), null)
+        assertEquals(BackupLook(null, 2, 1), look)
+        assertEquals(before, db.cards().all())
     }
 
     @Test

@@ -131,7 +131,7 @@ Unzip the file anywhere, such as a USB stick, and open `OuiLearn.exe` in the `Ou
 
 #### Updating
 
-Download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
+Download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again. The installer doesn’t remember a folder you chose yourself, so choose the same one again.
 
 #### Where your progress is
 
@@ -195,6 +195,8 @@ Your progress is in `~/.var/app/io.github.anotheropencontributor.ouilearn/data/o
 
 #### Uninstalling
 
+Turn off **Start with the computer** in **Settings**, **General** first, if you use it.
+
 `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` removes the app and keeps your progress. Add `--delete-data` to remove your progress too.
 
 ### Debian, Ubuntu, and Fedora packages
@@ -222,7 +224,7 @@ Your progress is in `~/.local/share/ouilearn`.
 
 #### Uninstalling
 
-`sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above.
+`sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above. If you had **Start with the computer** on, `~/.config/autostart/ouilearn.desktop` stays too. It does nothing without OuiLearn, and you can delete it.
 
 ## Moving your progress
 
@@ -232,7 +234,9 @@ OuiLearn doesn’t sync between devices, but a backup moves your progress, your 
 2. Copy the file to the new device.
 3. If OuiLearn is new there, choose **I have a backup** on its first page. Otherwise choose **Settings**, **Backups and data**, **Restore backup**.
 
-This works between phones and computers in both directions. The new device needs the same version of OuiLearn or a later one. Restoring replaces the progress on the device you restore to, and keeps notes that are only there. OuiLearn saves a copy of what it replaces first, and **Go back to before a restore** in **Backups and data** brings that back. To bring over your notes and nothing else, choose **Get notes from a backup** instead.
+On a computer you can also double-click the file. OuiLearn then asks before it replaces anything. With a portable version, right-click the file, choose **Open with**, and pick `OuiLearn.exe`.
+
+This works between phones and computers in both directions. The new device needs the same version of OuiLearn or a later one. Restoring replaces the progress on the device you restore to, and keeps the notes there and the texts you added to **Reading**. OuiLearn saves a copy of what it replaces first, and **Go back to before a restore** in **Backups and data** brings that back. To bring over only your notes and those texts, choose **Get notes from a backup** instead.
 
 ## After an update
 

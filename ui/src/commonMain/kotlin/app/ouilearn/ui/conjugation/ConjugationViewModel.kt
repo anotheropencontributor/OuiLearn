@@ -158,9 +158,10 @@ class ConjugationViewModel(
         _ready.value = false
         loading?.cancel()
         loading = viewModelScope.launch {
+            // First, and without the deck: the card names its tenses while it still says that it is loading.
+            _beginning.value = beginsVerbs()
             deckReady.first { it }
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
-            _beginning.value = beginsVerbs()
             _verbs.value = deck.trainers.conjugationVerbs(settings)
             startedVerbs = deck.startedAmong(everyVerb.map { it.id })
             meanings = deck.trainers.verbMeanings(settings)
@@ -274,7 +275,7 @@ class ConjugationViewModel(
             else -> _verbs.value.orEmpty()
         }
         if (verbs.isEmpty()) return null
-        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings, asks.beside)
+        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings, asks.beside, ConjugationDrill.commonUpTo(_level.value))
     }
 
     /** The round as text, for a page Android may close; empty when there is none. See [restore]. */

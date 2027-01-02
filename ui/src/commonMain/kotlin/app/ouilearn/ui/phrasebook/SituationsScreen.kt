@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.QuestionAnswer
@@ -59,8 +57,10 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FoldArrow
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
@@ -70,7 +70,9 @@ import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
@@ -172,7 +174,9 @@ private fun Situations(
     val french = frenchUi()
     val otherTitle = stringResource(Res.string.phrasebook_other)
     val listState = rememberLazyListState()
+    val motion = rememberRowMotion()
     ScrollToTopOnReselect(listState)
+    OpenRowStaysInView(listState, shown)
     TabPageList(
         state = listState,
         contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = tabPageBottom(16.dp)),
@@ -203,11 +207,11 @@ private fun Situations(
             val inFolder = b.situations.filter { if (id == OTHER) it.group !in known else it.group == id }
             val isOpen = id in folders
             item(key = "folder-$id") {
-                FolderHeader(title, inFolder.size, isOpen) { onToggle(id) }
+                FolderHeader(title, inFolder.size, isOpen, moving(motion)) { onToggle(id) }
             }
             if (isOpen) {
                 items(inFolder, key = { it.id }) { s ->
-                    Panel(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth(), open = s.id == shown) {
+                    Panel(onClick = { onOpen(s.id) }, modifier = moving(motion).fillMaxWidth(), open = s.id == shown) {
                         Column(Modifier.padding(TitledMargins)) {
                             WholeText(fr(s.title(french)), style = MaterialTheme.typography.titleMedium)
                             val count = b.counts[s.id] ?: 0
@@ -229,13 +233,13 @@ private fun Situations(
 private const val OTHER = "other"
 
 @Composable
-private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () -> Unit) {
+private fun FolderHeader(title: String, count: Int, open: Boolean, modifier: Modifier, onToggle: () -> Unit) {
     Surface(
         onClick = onToggle,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = panelOutline(),
-        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }.unfolds(open, onToggle),
+        modifier = modifier.fillMaxWidth().semantics { role = Role.Button }.unfolds(open, onToggle),
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -253,11 +257,7 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Icon(
-                if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                contentDescription = null,
-                modifier = Modifier.padding(start = 8.dp),
-            )
+            FoldArrow(open, Modifier.padding(start = 8.dp))
         }
     }
 }

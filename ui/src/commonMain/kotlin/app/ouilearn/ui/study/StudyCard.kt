@@ -78,7 +78,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -145,6 +144,7 @@ import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
+import app.ouilearn.ui.components.afterDoubleTap
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.asTallAsLetters
@@ -352,7 +352,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
+                CardLead(state, scroll, least = if (afloat && underSwitch) (if (low) 0.dp else 12.dp) else if (state.easier) 8.dp else 24.dp)
                 front(state, false)
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
                 Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
@@ -594,7 +594,10 @@ private fun FoldedCard(
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (state.revealed) {
                         key(state.cardToken) {
-                            HalfColumn(rememberScrollState(), Modifier.entrance(rememberArrival(), rise = 12.dp), middle = !fold.across, fadeColor = panel) { back(state) }
+                            HalfColumn(rememberScrollState(), Modifier.entrance(rememberArrival(), rise = 12.dp), middle = !fold.across, fadeColor = panel) {
+                                // From the top of its panel, the answer stands as far below the edge as the buttons stand over it.
+                                Box(Modifier.padding(top = if (fold.across) Spacing.m else 0.dp)) { back(state) }
+                            }
                         }
                     }
                 }
@@ -749,7 +752,7 @@ private fun ListeningPrompt(
             )
         }
         TextButton(onClick = { shown = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.study_listening_show_word))
+            Text(stringResource(Res.string.study_listening_show_word), textAlign = TextAlign.Center)
         }
     }
 }
@@ -790,10 +793,7 @@ internal fun rememberSettled(): () -> Boolean {
     var settled by remember { mutableStateOf(false) }
     val doubleTap = LocalViewConfiguration.current.doubleTapTimeoutMillis
     LaunchedEffect(Unit) {
-        // Counted in frames, so a test that waits for the page to come to rest waits for this too.
-        val start = withFrameMillis { it }
-        var now = start
-        while (now - start < doubleTap) now = withFrameMillis { it }
+        afterDoubleTap(doubleTap)
         settled = true
     }
     return { settled }

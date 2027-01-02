@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "words": [
   {
    "id": "lx-penser-verb",
@@ -32,13 +32,13 @@
    "level": "A1"
   },
   {
-   "id": "lx-genial-adj",
-   "term": "génial",
+   "id": "lx-fermer-verb",
+   "term": "fermer",
    "level": "A1"
   },
   {
-   "id": "lx-descendre-verb",
-   "term": "descendre",
+   "id": "lx-coucher-verb",
+   "term": "coucher",
    "level": "A1"
   },
   {
@@ -67,8 +67,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-prefere-adj",
-   "term": "préféré",
+   "id": "lx-jardin-noun",
+   "term": "jardin",
    "level": "A1"
   },
   {
@@ -297,8 +297,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-verso-noun",
-   "term": "verso",
+   "id": "lx-hivernal-adj",
+   "term": "hivernal",
    "level": "B1"
   },
   {
@@ -347,8 +347,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-audacieux-adj",
-   "term": "audacieux",
+   "id": "lx-buisson-noun",
+   "term": "buisson",
    "level": "B2"
   },
   {
@@ -392,8 +392,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-ressemblant-adj",
-   "term": "ressemblant",
+   "id": "lx-injoignable-adj",
+   "term": "injoignable",
    "level": "B2"
   },
   {
@@ -427,8 +427,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-aeration-noun",
-   "term": "aération",
+   "id": "lx-chevet-noun",
+   "term": "chevet",
    "level": "C1"
   },
   {
@@ -452,8 +452,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-debarquement-noun",
-   "term": "débarquement",
+   "id": "lx-mefiance-noun",
+   "term": "méfiance",
    "level": "C1"
   },
   {
@@ -467,18 +467,18 @@
    "level": "C1"
   },
   {
-   "id": "lx-embraser-verb",
-   "term": "embraser",
+   "id": "lx-demangeaison-noun",
+   "term": "démangeaison",
    "level": "C1"
   },
   {
-   "id": "lx-monarque-noun",
-   "term": "monarque",
+   "id": "lx-etourdi-adj",
+   "term": "étourdi",
    "level": "C1"
   },
   {
-   "id": "lx-inculquer-verb",
-   "term": "inculquer",
+   "id": "lx-proue-noun",
+   "term": "proue",
    "level": "C1"
   },
   {

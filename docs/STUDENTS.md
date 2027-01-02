@@ -64,7 +64,7 @@ Open Today. Do your flashcards first, then the steps of your routine. Some come 
 
 When a new week starts, Today says so. Nothing changes until you choose the button there, such as **Use week 4**. If your teacher wants you on another week, open your routine and choose it in the list of weeks. The list also shows which earlier weeks have a lesson or text you haven't finished.
 
-If your teacher changes the plan, paste the new message in the same way. It takes the place of the routine with that name, and what you've done stays done.
+If your teacher changes the plan, paste the new message in the same way. It takes the place of the routine with that name, and what you've done stays done. Keep the name the routine came with, or the next message is added as another one.
 
 Your teacher may also send you a text to read. In Learn, open **Reading**, choose **Add a text**, and paste the whole message. It stays under **Your texts**.
 

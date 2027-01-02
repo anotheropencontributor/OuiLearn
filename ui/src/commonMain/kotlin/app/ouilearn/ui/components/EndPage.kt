@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -113,6 +114,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    NewUnderFinger()
     val scroll = rememberScrollState()
     // It moves from one layout to the other with the rows it has opened.
     val nowSaid by rememberUpdatedState(content)
@@ -229,7 +231,11 @@ fun EndChoices(onMissed: (() -> Unit)?, onward: Pair<String, () -> Unit>?, onDon
 /** How a round went: [right] out of [asked], a [line] on what that means, and at the end of the row what it earned. */
 @Composable
 fun EndScore(right: Int, asked: Int, line: String?, earned: (@Composable () -> Unit)? = null) {
-    EndTitle(stringResource(Res.string.round_score, right, asked), line, earned)
+    val score = stringResource(Res.string.round_score, right, asked)
+    // What was earned goes under them where the score would need a second line beside it.
+    EndOrUnder(end = { earned?.invoke() }, modifier = Modifier.fillMaxWidth(), gap = if (earned == null) 0.dp else Spacing.l, under = Spacing.s) {
+        EndWords(score, line, Modifier.width(IntrinsicSize.Max))
+    }
 }
 
 /**
@@ -252,16 +258,21 @@ fun RoundScore(right: Int, asked: Int, allRight: Boolean) =
 @Composable
 fun EndTitle(title: String, line: String?, earned: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp).linesToSize(),
-                modifier = Modifier.semantics { heading() },
-                autoSize = WholeWords(min = 16.sp, max = 28.sp),
-            )
-            if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        Box(Modifier.weight(1f)) { EndWords(title, line) }
         earned?.invoke()
+    }
+}
+
+@Composable
+private fun EndWords(title: String, line: String?, modifier: Modifier = Modifier) {
+    Column {
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp).linesToSize(),
+            modifier = modifier.semantics { heading() },
+            autoSize = WholeWords(min = 16.sp, max = 28.sp),
+        )
+        if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -305,6 +316,8 @@ class MissedSentence(
     val page: NotePage? = null,
     /** Opens the page that explains it; null on a round about that page alone. */
     val onRule: (() -> Unit)? = null,
+    /** The French it answers, where it says little without it. */
+    val replyTo: String? = null,
 )
 
 /** [sentences] on a yellow panel each, those put right after the others. A page with room for it has them two by two. */
@@ -331,8 +344,12 @@ private val MISSED_WIDTH = 360.dp
 
 @Composable
 private fun Missed(missed: MissedSentence, onListen: (String) -> Unit, modifier: Modifier) {
-    NotePanel(french = { Text(missed.french) }, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
-        missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    val french = @Composable {
+        missed.replyTo?.let { Text(saidInFrench(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = Spacing.xs)) }
+        Text(missed.french)
+    }
+    NotePanel(french = french, modifier = modifier, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
+        missed.reason?.let { Text(quotesInFrench(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         val answer = @Composable {
             // Two lines are as tall as the button, and would lose the room it gives up.
             Column(Modifier.padding(vertical = if (missed.onRule == null) 0.dp else BUTTON_ROOM), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {

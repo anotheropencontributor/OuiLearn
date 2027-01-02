@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.lessons
 
+import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.Drill
@@ -222,13 +223,20 @@ object Lessons {
 
     /**
      * A typed gap: case, spacing and punctuation don't count; a missing accent is a slip unless [strictAccents].
-     * One that makes a wrong choice of the exercise, « fut » for « fût », is as wrong as picking it.
+     * One that makes a wrong choice of the exercise, « fut » for « fût » or « dit il » for « dit-il », is as wrong as picking it.
      * [Exercise.accept] lists the other words that fit, « manqué » for « raté ».
      */
     fun checkTyped(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult {
         val result = Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer, accept = exercise.accept), given, strictAccents)
-        return if (result == DrillResult.AccentSlip && isWrongChoice(exercise, given)) DrillResult.Wrong else result
+        return when {
+            result == DrillResult.AccentSlip && isWrongChoice(exercise, given) -> DrillResult.Wrong
+            // Hyphens don't count either, except where the choices differ by one.
+            result == DrillResult.Correct && '-' in exercise.answer && exercise.choices.any { it != exercise.answer && asWritten(it) == asWritten(given) } -> DrillResult.Wrong
+            else -> result
+        }
     }
+
+    private fun asWritten(text: String) = AnswerChecker.tidy(text).lowercase().replace(whitespace, " ")
 
     /** Whether a wrong typed answer has the letters of a right one and only its accents are off: « a bientôt » for « à bientôt ». Where the hyphen is a tile, one that is missing or misplaced is a mistake of its own. */
     fun accentsOnly(exercise: Exercise, given: String): Boolean = !exercise.apart && Mistakes.sameLetters(listOf(exercise.answer) + exercise.accept, given)
@@ -309,7 +317,8 @@ object Lessons {
             // Rebuilt from tiles, not typed: an example lists only other orders of its own words, so a
             // typed translation would mark correct French wrong.
             .map { line -> Exercise(ExerciseType.Build, en = line.en, answer = line.fr, accept = line.accept) }
-        return (lesson.exercises.shuffled(random).take(4) + made).shuffled(random)
+        // A lesson can ask about one sentence in two ways, which is once too often in a round this short.
+        return (lesson.exercises.shuffled(random).distinctBy { it.sentence }.take(4) + made).shuffled(random)
     }
 
     /**

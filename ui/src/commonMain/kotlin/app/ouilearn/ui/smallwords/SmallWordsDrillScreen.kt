@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -49,7 +50,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -82,6 +82,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SmallWordsPractice
 import app.ouilearn.data.Trainer
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -97,6 +98,7 @@ import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
@@ -119,6 +121,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -293,6 +296,7 @@ fun SmallWordsDrillScreen(
         var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
+            Modifier.imePadding(),
             overview = if (turns.done) null else { { if (endless) EndlessOverview(correct, answered) else RoundOverview(turns.index, turns.length) } },
             halves = true,
             pairs = turns.done,
@@ -528,10 +532,10 @@ private fun Question(
                     asked = !good && picked == null,
                 ) {
                     FrenchText(filledSentence(question, shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                    Text(why, style = MaterialTheme.typography.bodyMedium)
+                    Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
                     // Beside why the right word fits, why the other one doesn't.
                     val other = picked?.takeIf { !good }?.let(about)
-                    if (other != null) Text(said(other), style = MaterialTheme.typography.bodyMedium)
+                    if (other != null) Text(quotesInFrench(said(other)), style = MaterialTheme.typography.bodyMedium)
                     val others = (listOf(question.answer) + question.also) - shown
                     if (others.isNotEmpty()) {
                         Text(stringResource(Res.string.places_also, others.map { wordLabel(it) }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
@@ -551,13 +555,12 @@ private fun Question(
                 line = stringResource(Res.string.places_question),
                 asked = gap,
                 filled = fr(question.sentence),
+                tags = if (cameBack) { { AgainTag() } } else null,
                 under = { CentredLine(en(question.english), MaterialTheme.typography.bodyMedium) },
             ) { style ->
                 if (result != null) FrenchText(filledSentence(question, shown), style, answered = true)
                 else {
-                    // Read aloud with a pause for the gap rather than the underscores.
-                    val spoken = saidInFrench(gap.replace(GAP, "…"))
-                    Text(gap, style = style, modifier = Modifier.clearAndSetSemantics { text = spoken })
+                    GapText(gap, GAP, style)
                 }
             }
         },
@@ -569,7 +572,7 @@ private fun Question(
             WordChoices(question, picked) { pick(it) }
         }
         if (result == null && question.typable) {
-            TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            TextButton(onClick = { stray = null; onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
         }
@@ -593,7 +596,7 @@ private fun NotCounted(typed: String, why: String?, words: List<String>) {
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.words_not_counted, fr(typed.trim())), style = MaterialTheme.typography.titleSmall)
-            if (why != null) Text(why, style = MaterialTheme.typography.bodyMedium)
+            if (why != null) Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
             // « Ce dont » stays on one line.
             Text(stringResource(Res.string.words_among, words.map { wordLabel(it).replace(' ', '\u00A0') }.joinToString(", ")), style = MaterialTheme.typography.bodyMedium)
         }
@@ -665,7 +668,7 @@ private fun WordChoices(question: SmallWordQuestion.Gap, picked: String?, onPick
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 // The tick or the cross takes the key's place, which does nothing once answered.
-                                if (right || wrong) SmallMark(right) else if (picked == null) ChoiceKeyHint(index)
+                                if (right || wrong) SmallMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.offset(y = 3.dp))
                                 Text(if (word == SmallWordQuestion.NO_WORD) AnnotatedString(labels[index]) else saidInFrench(labels[index]), style = style.copy(lineHeight = style.fontSize * 1.1f), softWrap = false)
                             }
                         }

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -87,8 +88,10 @@ enum class TrainerLayout { One, Two, Large }
  * A trainer's first page: the [card] that says what will be asked, single [choices] to start at once,
  * and French [worth] keeping. On a wide page the choices stand beside the other two, and [onHeights]
  * is told how tall the two columns are. With [across], the card and what is worth keeping stand side by
- * side there, equally tall, and the choices have the whole width under them. [rest] comes under them
- * all. [padding] is the Scaffold's.
+ * side there, equally tall, and the choices have the whole width under them. What goes [under] the card
+ * stands in its column. With [few] choices, they
+ * stand under the card, and what is worth keeping has the other column. [rest] comes under them all.
+ * [padding] is the Scaffold's.
  */
 @Composable
 fun TrainerPage(
@@ -98,6 +101,8 @@ fun TrainerPage(
     worth: @Composable ColumnScope.(TrainerLayout) -> Unit,
     rest: (@Composable ColumnScope.(TrainerLayout) -> Unit)? = null,
     across: Boolean = false,
+    few: Boolean = false,
+    under: @Composable () -> Unit = {},
     onHeights: (left: Int, right: Int) -> Unit = { _, _ -> },
 ) {
     QuietAfterwards()
@@ -119,23 +124,27 @@ fun TrainerPage(
                     val columns = rememberFoldColumns(Spacing.l)
                     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl)) {
                         Row(Modifier.fillMaxWidth().then(columns.modifier).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columns.gap)) {
-                            Box(Modifier.weight(columns.first).fillMaxHeight(), propagateMinConstraints = true) { card() }
+                            Column(Modifier.weight(columns.first).fillMaxHeight()) {
+                                Box(Modifier.weight(1f), propagateMinConstraints = true) { card() }
+                                under()
+                            }
                             Column(Modifier.weight(columns.second).fillMaxHeight()) { worth(shape) }
                         }
                         choices(shape)
                         rest?.invoke(this, shape)
                     }
                 } else if (shape != TrainerLayout.One) {
-                    val columns = rememberFoldColumns(Spacing.xl, second = if (shape == TrainerLayout.Large) LARGE_SHARE else 1f)
+                    val columns = rememberFoldColumns(Spacing.xl, second = if (shape == TrainerLayout.Large && !few) LARGE_SHARE else 1f)
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s).then(columns.modifier),
                         horizontalArrangement = Arrangement.spacedBy(columns.gap),
                     ) {
                         Column(Modifier.weight(columns.first).readWhole().onSizeChanged { told(0, it.height) }) {
                             card()
-                            worth(shape)
+                            under()
+                            if (few) choices(shape) else worth(shape)
                         }
-                        Column(Modifier.weight(columns.second).readWhole().onSizeChanged { told(1, it.height) }) { choices(shape) }
+                        Column(Modifier.weight(columns.second).readWhole().onSizeChanged { told(1, it.height) }) { if (few) worth(shape) else choices(shape) }
                     }
                     if (rest != null) {
                         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(shape) }
@@ -143,6 +152,7 @@ fun TrainerPage(
                 } else {
                     Column(Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl)) {
                         card()
+                        under()
                         choices(shape)
                         worth(shape)
                         rest?.invoke(this, shape)
@@ -156,10 +166,29 @@ fun TrainerPage(
 /** The choices' part of a large window, beside one part for the card. */
 private const val LARGE_SHARE = 1.6f
 
-/** The column of a trainer's page: the whole of a large window while it [starts], and nothing to keep to in a round, which centres itself. */
+/**
+ * The column of a trainer's page: the whole of a large window while it [starts], and nothing to keep to in a round or
+ * in its choices, which centre themselves. The top bar is [still] from the one to the other.
+ */
 @Composable
-fun TrainerColumn(starts: Boolean, content: @Composable () -> Unit) =
-    PageColumn(if (starts) LargePageWidth * readingScale() else Dp.Unspecified, content = content)
+fun TrainerColumn(starts: Boolean, still: Boolean = starts, content: @Composable () -> Unit) {
+    val large = LargePageWidth * readingScale()
+    PageColumn(if (starts) large else Dp.Unspecified, bar = if (still) large else Dp.Unspecified, content = content)
+}
+
+/** A trainer's first page, or every choice while it is [changing]. Its top bar stays, as the two have the same. */
+@Composable
+internal fun TrainerSteps(changing: Boolean, content: @Composable (changing: Boolean) -> Unit) =
+    SideSteps(if (changing) 1 else 0, Unit, "trainer") { step, _ ->
+        // The column of the page is already the other step's while this one leaves.
+        val width = if (step == 0) Modifier.wrapContentWidth().widthIn(max = LargePageWidth * readingScale()).fillMaxWidth() else Modifier
+        Box(width, propagateMinConstraints = true) { content(step == 1) }
+    }
+
+/** The page under a trainer's [topBar]: its first one, or every choice while it is [changing]. */
+@Composable
+internal fun TrainerScaffold(changing: Boolean, topBar: @Composable () -> Unit, content: @Composable (PaddingValues, changing: Boolean) -> Unit) =
+    PageScaffold(topBar = topBar) { padding -> TrainerSteps(changing) { content(padding, it) } }
 
 /** Stops the voice when the page is left: a verb in every person or an ending's exceptions take a while to read. */
 @Composable
@@ -170,7 +199,8 @@ fun QuietAfterwards() {
 
 /**
  * What a trainer asks when **Start** is pressed: its [title] with a [label] over it, the [parts] that are
- * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice.
+ * mixed, the rest in [lines], and how the last round went. **Change** leads to every choice. A [low] card
+ * has **Start** beside its text where that leaves the text enough room.
  */
 @Composable
 fun TrainerCard(
@@ -184,11 +214,11 @@ fun TrainerCard(
     ready: Boolean = true,
     loading: Boolean = false,
     problem: String? = null,
+    low: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
-        Column(Modifier.padding(if (label == null) headlineMargins() else TitledMargins), verticalArrangement = Arrangement.SpaceBetween) {
-            // The buttons stay at the foot of a card that the one beside it makes taller.
+        val says = @Composable {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (label != null) Text(label, style = MaterialTheme.typography.labelLarge)
                 Text(
@@ -211,10 +241,21 @@ fun TrainerCard(
                     if (problem != null) Text(problem, style = even)
                 }
             }
+        }
+        val start = @Composable {
+            Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
+                Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
+            }
+        }
+        val margins = if (label == null) headlineMargins() else TitledMargins
+        if (low && onChange == null) {
+            return@Surface EndOrUnder({ start() }, Modifier.padding(margins), gap = Spacing.l, under = 6.dp + Spacing.s, lower = margins.middleDrop) { says() }
+        }
+        // The buttons stay at the foot of a card that the one beside it makes taller.
+        Column(Modifier.padding(margins), verticalArrangement = Arrangement.SpaceBetween) {
+            says()
             PanelButtons(Modifier.padding(top = 6.dp + Spacing.s)) {
-                Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
-                    Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
-                }
+                start()
                 if (onChange != null) {
                     OutlinedButton(
                         onClick = onChange,
@@ -293,13 +334,13 @@ fun TrainerHeading(text: String, link: String? = null, waiting: Boolean = false,
 /** One thing to practise at once: its [name] and what it asks. */
 class TrainerChoice(val name: String, val help: String, val onClick: () -> Unit)
 
-/** [choices] one under the other, each a row to press. */
+/** [choices] one under the other, each a row to press. With [fill], they share the height there is. */
 @Composable
-fun TrainerChoices(choices: List<TrainerChoice>) {
-    Panel(Modifier.fillMaxWidth()) {
+fun TrainerChoices(choices: List<TrainerChoice>, fill: Boolean = false) {
+    Panel(Modifier.fillMaxWidth().then(if (fill) Modifier.fillMaxHeight() else Modifier)) {
         choices.forEachIndexed { i, choice ->
             if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
-            PressRow(choice.onClick) {
+            PressRow(choice.onClick, if (fill) Modifier.weight(1f) else Modifier) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(choice.name, style = MaterialTheme.typography.titleSmall)
                     Text(choice.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -248,7 +248,6 @@ a-la-hate	hurriedly
 a-la-limite	at a pinch
 a-la-limite	if it comes to it
 a-la-limite	if necessary
-a-la-limite	in a pinch
 a-la-limite	if push comes to shove
 a-la-limite	if pushed
 a-la-limite	if absolutely necessary
@@ -501,8 +500,8 @@ accent-circonflexe	circumflex
 accessibilite	access
 accessibilite	ease of access
 accrocher-ses-patins	to call it quits
-accrocher-ses-patins	to hang up one's skates
 accrocher-ses-patins	to give up a career
+accrocher-ses-patins	to hang up one's boots
 achaler	to annoy
 achaler	to bug
 actuellement	now
@@ -682,7 +681,6 @@ au-bout-de	at the other end of
 au-bout-de	after a period of
 au-bout-du-compte	ultimately
 au-bout-du-compte	at the end of the day
-au-bout-du-rouleau	to be at the end of one's rope
 au-bout-du-rouleau	to be burned out
 au-bout-du-rouleau	to be burnt out
 au-bout-du-rouleau	to be worn out
@@ -693,7 +691,7 @@ au-bout-du-rouleau	to be shattered
 au-cas-ou	in the event that
 au-cas-ou	if by any chance
 au-cas-ou	in the case where
-au-chaud	where it's warm
+au-chaud	warm
 au-chomage	jobless
 au-chomage	on the dole
 au-chomage	out of a job
@@ -1012,7 +1010,6 @@ avoir-la-flemme	to not be bothered
 avoir-la-frite	to be full of beans
 avoir-la-frite	to feel great
 avoir-la-frousse	to be terrified
-avoir-la-main-verte	to have a green thumb
 avoir-la-main-verte	to be good with plants
 avoir-la-main-verte	to be green-fingered
 avoir-la-main-verte	to be good at gardening
@@ -2979,12 +2976,12 @@ diligent	hard-working
 diligent	prompt
 dindon-de-la-farce	to be duped
 dindon-de-la-farce	to be taken for a ride
-dindon-de-la-farce	to be the butt of the joke
 dindon-de-la-farce	to be fooled
 dindon-de-la-farce	to get fooled
 dindon-de-la-farce	to be the fool
 dindon-de-la-farce	to be made a fool of
 dindon-de-la-farce	to be the sucker
+dindon-de-la-farce	to be the fall guy
 dire-du-mal-de	to bad-mouth
 dire-du-mal-de	to speak badly of
 dire-du-mal-de	to speak badly about
@@ -3144,7 +3141,6 @@ en-avoir-par-dessus-la-tete	to be sick and tired of
 en-avoir-par-dessus-la-tete	to be up to here
 en-avoir-par-dessus-la-tete	to have had enough
 en-avoir-par-dessus-la-tete	to be sick of
-en-avoir-par-dessus-la-tete	to have had it up to here
 en-avoir-par-dessus-la-tete	to have had enough of
 en-avoir-par-dessus-la-tete	to be sick of it
 en-avoir-plein-le-casque	to have had it
@@ -3153,6 +3149,7 @@ en-avoir-plein-le-casque	to have had it up to here
 en-avoir-plein-le-casque	to be sick of it
 en-avoir-plein-le-casque	to be sick of
 en-avoir-plein-le-dos	to be sick and tired
+en-avoir-plein-le-dos	to be fed up to the back teeth (with)
 en-avoir-pour	it will take
 en-avoir-pour	to take
 en-avoir-pour	to take time
@@ -3676,7 +3673,6 @@ etendoir	airer
 ethylometre	breath tester
 ethylotest	breath tester
 etoile-de-mer	sea star
-etre-a-bout	to be at the end of one's rope
 etre-a-bout	to be exhausted
 etre-a-bout	to be at the end of one's strength
 etre-a-bout	to be at one's wits' end
@@ -4547,6 +4543,7 @@ fr-prendre-un-rateau	to be turned down
 fr-prendre-un-rateau	to get rejected
 fr-prendre-un-rateau	to be rejected
 fr-prendre-un-rateau	to get shot down
+fr-prendre-un-rateau	to get knocked back (by someone you fancy)
 fr-prendre-une-gamelle	to fall over
 fr-prendre-une-gamelle	to come a cropper
 fr-prendre-une-gamelle	to have a fall
@@ -5570,7 +5567,10 @@ louangeur	flattering
 ls-a1-directions-je-cherche-la-rue-victor-hugo	I'm looking for Victor Hugo Street.
 ls-b1-opinion-pour-moi-ce-n-est-pas	For me, it's not important.
 ls-b2-animal-idioms-apres-le-sport-j-ai-une	After sport, I'm starving.
+ls-b2-character-idioms-leur-fils-a-la-langue-bien	Their son has the gift of the gab.
 ls-b2-debate-d-une-part-c-est-moins	On the one hand it's cheaper; on the other, it's greener.
+ls-b2-food-idioms-il-faut-toujours-qu-elle-mette	She always has to stick her oar in.
+ls-b2-mood-idioms-j-en-ai-par-dessus-la	I'm fed up to the back teeth with this building work.
 ls-b2-news-d-apres-un-temoin-l-incendie	According to a witness, the fire started at around midnight.
 ls-b2-purpose-range-tes-affaires-de-facon-a	Put your things away so as to leave room to get past.
 ls-c1-connectors-il-est-fatigue-en-effet-il	He's tired; indeed, he hasn't slept.
@@ -5578,6 +5578,9 @@ ls-c1-emphasis-c-est-demain-que-je-pars	It's tomorrow that I'm leaving.
 ls-c1-possessive-pronouns-a-chacun-le-sien	Each to their own.
 ls-c1-possessive-pronouns-a-chacun-le-sien	To each what is theirs.
 ls-c1-possessive-pronouns-a-chacun-le-sien	To each their own.
+ls-c1-slang-ca-me-saoule	It's doing my head in.
+ls-c1-slang-j-ai-le-seum	I'm gutted.
+ls-c1-slang-on-se-capte-plus-tard	Catch you later?
 lunette-astronomique	refracting telescope
 lunette-astronomique	rear windscreen
 lunette-astronomique	rear windshield
@@ -5888,7 +5891,6 @@ lx-animateur-noun	facilitator
 lx-animateur-noun	moderator
 lx-animer-verb	to animate
 lx-annales-noun	past papers
-lx-annexe-noun	annex
 lx-annuaire-noun	phone directory
 lx-annulation-noun	cancelation
 lx-annuler-verb	to call off
@@ -6140,7 +6142,6 @@ lx-baisser-verb	to reduce
 lx-balade-noun	outing
 lx-balader-verb	to take a walk
 lx-baladeur-noun	walkman
-lx-balance-noun	scale
 lx-balancer-verb	to chuck
 lx-balancer-verb	to throw
 lx-balayage-noun	sweep
@@ -6227,7 +6228,6 @@ lx-benefice-noun	earning
 lx-benefice-noun	earnings
 lx-beneficier-verb	to receive
 lx-benevolat-noun	volunteer work
-lx-benevole-adj	volunteer
 lx-bequille-noun	crutches
 lx-bercail-noun	fold
 lx-bercail-noun	home
@@ -6245,7 +6245,6 @@ lx-bible-noun	comprehensive text
 lx-bic-noun	Bic
 lx-bide-noun	fiasco
 lx-bidon-adj	bogus
-lx-bidon-adj	phony
 lx-bidon-noun	jerry can
 lx-bidonner-verb	to fabricate
 lx-bidouiller-verb	to fiddle
@@ -6308,7 +6307,6 @@ lx-blondinet-noun	blonde girl
 lx-blondir-verb	to brown
 lx-blottir-verb	to snuggle
 lx-blouse-noun	white coat
-lx-blush-noun	blush
 lx-bobonne-noun	wife
 lx-boeuf-noun	steer
 lx-boite-noun	employer
@@ -6746,7 +6744,6 @@ lx-circuler-verb	to run
 lx-circuler-verb	to travel
 lx-cite-noun	council estate
 lx-cite-noun	town
-lx-citronnade-noun	lemonade
 lx-clair-adj	bright
 lx-clairement-adv	obviously
 lx-clairement-adv	plainly
@@ -6824,7 +6821,6 @@ lx-colon-noun	colonizer
 lx-colon-noun	colonial settler
 lx-colon-noun	camper
 lx-colon-noun	child at a holiday camp
-lx-colporteur-noun	peddler
 lx-coltiner-verb	to lug
 lx-coltiner-verb	to get stuck with
 lx-combat-noun	fighting
@@ -7366,7 +7362,6 @@ lx-demolir-verb	to knock down
 lx-demolir-verb	to tear down
 lx-demon-noun	daemon
 lx-demon-noun	devil
-lx-demonte-pneu-noun	tire iron
 lx-demonter-verb	to disassemble
 lx-demonter-verb	to take apart
 lx-demontrer-verb	to show
@@ -7383,7 +7378,6 @@ lx-depannage-noun	roadside repair
 lx-depanner-verb	to fix
 lx-depanner-verb	to help
 lx-depart-noun	leaving
-lx-depassement-noun	passing
 lx-depasser-verb	to go beyond
 lx-depasser-verb	to go over
 lx-depasser-verb	to pass
@@ -7997,7 +7991,6 @@ lx-entrant-noun	entrant
 lx-entrave-noun	hobble
 lx-entraver-verb	to fetter
 lx-entre-deux-noun	gap
-lx-entree-noun	appetiser
 lx-entree-noun	hall
 lx-entrepreneur-noun	businessman
 lx-entrepreneur-noun	businessperson
@@ -8232,8 +8225,6 @@ lx-exposer-verb	to display
 lx-exposer-verb	to show
 lx-exposition-noun	exhibit
 lx-exprimer-verb	to voice
-lx-expulser-verb	to deport
-lx-expulser-verb	to evict
 lx-expulser-verb	to kick out
 lx-expulser-verb	to throw out
 lx-extensible-adj	extensible
@@ -8749,7 +8740,6 @@ lx-grossir-verb	to gain weight
 lx-grossir-verb	to get fatter
 lx-grotesque-adj	farcical
 lx-grouiller-verb	to hurry
-lx-groupe-noun	band
 lx-gruau-noun	gruel
 lx-gruger-verb	to dupe
 lx-guere-adv	barely
@@ -8818,7 +8808,6 @@ lx-histoire-noun	tale
 lx-homosexuel-adj	gay
 lx-honnete-adj	fair
 lx-honnete-adj	truthful
-lx-hors-d-oeuvre-noun	appetiser
 lx-hors-d-oeuvre-noun	appetizers
 lx-hotesse-noun	air hostess
 lx-hotesse-noun	stewardess
@@ -9131,7 +9120,6 @@ lx-irrecuperable-adj	beyond help
 lx-isole-adj	remote
 lx-isole-adj	secluded
 lx-isolement-noun	seclusion
-lx-isoloir-noun	voting booth
 lx-itineraire-noun	directions
 lx-ivre-adj	intoxicated
 lx-ivre-adj	drunken
@@ -9145,7 +9133,6 @@ lx-jalousie-noun	envy
 lx-jaloux-adj	envious
 lx-jamaicain-adj	of Jamaica
 lx-jamais-adv	not ever
-lx-jambiere-noun	shinguard
 lx-jante-noun	wheelrim
 lx-jaquette-noun	jacket
 lx-jardin-noun	back garden
@@ -9334,8 +9321,6 @@ lx-lotissement-noun	lot
 lx-louche-adj	fishy
 lx-louche-adj	sketchy
 lx-louer-verb	to hire out
-lx-louer-verb	to let
-lx-louer-verb	to rent out
 lx-loulou-noun	sweetie
 lx-loulou-noun	honey
 lx-loup-noun	bass
@@ -9347,7 +9332,6 @@ lx-lourd-adj	loaded with
 lx-ludique-adj	playful
 lx-luire-verb	to gleam
 lx-luire-verb	to glow
-lx-luminaire-noun	light fixture
 lx-lunaire-adj	absurd
 lx-lunette-noun	eyeglasses
 lx-lunette-noun	specs
@@ -9764,7 +9748,6 @@ lx-nouveaute-noun	new item
 lx-nouveaute-noun	new product
 lx-nouveaute-noun	something new
 lx-nouvelle-noun	piece of information
-lx-noyau-noun	pit
 lx-nuage-noun	clouds
 lx-nuance-noun	dynamics
 lx-nuee-noun	host
@@ -10104,9 +10087,7 @@ lx-pile-noun	pillar
 lx-piller-verb	to pillage
 lx-pilotage-noun	pilotage
 lx-pilule-noun	birth control pill
-lx-piment-noun	chili
 lx-piment-noun	chile
-lx-piment-noun	chili pepper
 lx-piment-noun	hot pepper
 lx-pimpant-adj	dapper
 lx-pince-noun	tweezers
@@ -10444,6 +10425,7 @@ lx-psychopathe-noun	psycho
 lx-psychotrope-noun	psychoactive drug
 lx-puant-adj	stinky
 lx-pub-noun	commercial
+lx-publiciste-noun	publicist
 lx-publicitaire-adj	publicity
 lx-puce-noun	bullet
 lx-puce-noun	microchip
@@ -10747,7 +10729,6 @@ lx-regler-verb	to fix
 lx-regler-verb	to pay
 lx-regler-verb	to resolve
 lx-regler-verb	to solve
-lx-reglisse-noun	licorice
 lx-regorger-verb	to abound
 lx-regretter-verb	to be sorry
 lx-regrouper-verb	to gather together
@@ -11318,7 +11299,6 @@ lx-soudain-adv	all at once
 lx-soudainement-adv	all of a sudden
 lx-soude-noun	lye
 lx-souffler-verb	to take a breather
-lx-souffre-douleur-noun	punching bag
 lx-souffrir-verb	to be in pain
 lx-souiller-verb	to profane
 lx-souiller-verb	to blacken
@@ -11358,7 +11338,6 @@ lx-souvenir-verb	to recall
 lx-souvent-adv	frequently
 lx-specialement-adv	particularly
 lx-specialite-noun	major
-lx-specialite-noun	specialty
 lx-spectateur-noun	audience member
 lx-spectateur-noun	viewer
 lx-spherique-adj	spheric
@@ -12262,7 +12241,6 @@ mettre-la-charrue-avant-les-boeufs	to put the plough before the ox
 mettre-la-main-a-la-pate	to chip in
 mettre-la-main-a-la-pate	to get one's hands dirty
 mettre-la-main-a-la-pate	to help out
-mettre-la-main-a-la-pate	to pitch in
 mettre-la-main-a-la-pate	to roll up one's sleeves
 mettre-la-main-a-la-pate	to get stuck in
 mettre-la-main-a-la-pate	to do one's bit
@@ -12279,7 +12257,6 @@ mettre-la-puce	to arouse suspicions
 mettre-la-puce	to give someone a hint
 mettre-le-feu	to set alight
 mettre-le-feu	to start a fire
-mettre-les-pieds-dans-le-plat	to put one's foot in one's mouth
 mettre-les-points-sur-les-i	to get things straight
 mettre-les-points-sur-les-i	to make it crystal clear
 mettre-les-points-sur-les-i	to set things straight
@@ -12301,7 +12278,6 @@ mettre-sa-main-au-feu	to bet one's bottom dollar
 mettre-sa-main-au-feu	to stake one's life
 mettre-sa-main-au-feu	to bet one's life
 mettre-son-grain-de-sel	to give one's two cents
-mettre-son-grain-de-sel	to put in one's two cents
 mettre-son-grain-de-sel	to put one's two cents in
 mettre-son-grain-de-sel	to put one's oar in
 mettre-son-grain-de-sel	to interfere
@@ -12339,7 +12315,6 @@ mieux-vaut	it's best to
 mieux-vaut	it would be better to
 mieux-vaut	you'd better
 mieux-vaut	it's preferable to
-mieux-vaut-prevenir	an ounce of prevention is worth a pound of cure
 mieux-vaut-prevenir	prevention is better than a cure
 mieux-vaut-prevenir	it's better to be safe than sorry
 mieux-vaut-prevenir	an ounce of prevention is better than a pound of cure
@@ -12375,6 +12350,7 @@ mis-a-part	not counting
 mis-a-part	with the exception of
 mise-en-jambes	warming up
 mitaine	mittens
+mk-sympathique-il-soutient-notre-cause	He supports our cause.
 mode-de-vie	way of living
 moi-aussi	so do I
 moi-aussi	neither do I
@@ -12920,7 +12896,6 @@ par-manque-de	due to lack of
 par-manque-de	for want of
 par-moments	sometimes
 par-moments	at moments
-par-quatre-chemins	not to beat around the bush
 par-quatre-chemins	to go straight to the point
 par-quatre-chemins	to get to the point
 par-quatre-chemins	to be direct
@@ -12983,7 +12958,6 @@ pas-de-chance	hard lines
 pas-de-chance	that's tough luck
 pas-de-chance	too bad
 pas-de-fumee-sans-feu	no smoke without fire
-pas-de-fumee-sans-feu	where there's smoke, there's fire
 pas-de-fumee-sans-feu	there's no smoke without a fire
 pas-de-fumee-sans-feu	there isn't smoke without fire
 pas-de-fumee-sans-feu	where there's smoke there's a fire
@@ -13626,7 +13600,6 @@ qc-astheure	right now
 qc-astheure	at the moment
 qc-avant-midi	forenoon
 qc-avertisseur-de-fumee	fire alarm
-qc-avoir-le-pouce-vert	to have a green thumb
 qc-avoir-le-pouce-vert	to be good with plants
 qc-avoir-le-pouce-vert	to be green-fingered
 qc-avoir-le-pouce-vert	to be good at gardening
@@ -13940,7 +13913,6 @@ qc-sac-d-ecole	book bag
 qc-salle-de-lavage	utility room
 qc-savon-a-vaisselle	dishwashing liquid
 qc-savon-a-vaisselle	dish detergent
-qc-se-mettre-les-pieds-dans-les-plats	to put one's foot in one's mouth
 qc-secheuse	dryer
 qc-secheuse	tumble drier
 qc-secheuse	drier
@@ -14143,7 +14115,6 @@ raconter-des-salades	to tell lies
 raconter-des-salades	to make things up
 raconter-des-salades	to talk nonsense
 raconter-des-salades	to make up stories
-raison-du-plus-fort	might makes right
 rappeler-a-l-ordre	to bring back into line
 rasoir-adj	tedious
 rasoir-adj	dreary
@@ -14702,7 +14673,6 @@ se-laisser-infinitif	to allow oneself to be
 se-laisser-infinitif	to let oneself get
 se-lever-du-pied-gauche	to get out of the wrong side of bed
 se-lever-du-pied-gauche	to get out of the wrong side of the bed
-se-lever-du-pied-gauche	to get up on the wrong side of the bed
 se-lever-du-pied-gauche	to wake up on the wrong side of the bed
 se-lever-du-pied-gauche	to wake up in a bad mood
 se-lever-du-pied-gauche	to get up on the wrong side of bed
@@ -14781,7 +14751,6 @@ se-targuer-de	to brag of
 se-targuer-de	to crow about
 se-targuer-de	to pride oneself in
 se-targuer-de	to pride oneself upon
-se-tater	to be of two minds
 se-tater	to be on the fence
 se-tater	to be undecided
 se-tater	to hesitate
@@ -15141,7 +15110,6 @@ tel-quel	as they are
 telecopier	to send by fax
 telesiege	ski lift
 tellement-que	to such an extent that
-tempete-dans-un-verre-d-eau	a tempest in a teapot
 tempete-dans-un-verre-d-eau	much ado about nothing
 tempete-dans-un-verre-d-eau	a storm in a glass of water
 tempete-dans-un-verre-d-eau	a tempest in a teacup
@@ -15403,7 +15371,6 @@ tourner-au-vinaigre	to turn out badly
 tourner-au-vinaigre	to take a turn for the worse
 tourner-au-vinaigre	to go bad
 tourner-au-vinaigre	to go badly
-tourner-autour-du-pot	to beat around the bush
 tourner-autour-du-pot	to avoid the subject
 tourner-autour-du-pot	to avoid the issue
 tourner-autour-du-pot	to dodge the issue
@@ -16236,7 +16203,6 @@ tp-reseaux-sociaux	social networks
 tp-retraite-personne	pensioner
 tp-retraite-personne	retired man
 tp-rocher-perce	Rocher Percé
-tp-s-entendre-bien	to get along well with
 tp-s-entendre-bien	to get along with
 tp-s-entendre-bien	to get on with
 tp-s-entendre-bien	to be on good terms with
@@ -16281,13 +16247,15 @@ tp-se-faire-vacciner	to get immunised
 tp-se-faire-vacciner	to be immunised
 tp-se-faire-vacciner	to get a jab
 tp-se-presenter	to run for election
-tp-se-presenter	to stand for election
 tp-se-presenter	to stand as a candidate
 tp-se-presenter	to run as a candidate
 tp-se-presenter	to be a candidate
 tp-se-presenter	to run in an election
 tp-se-presenter	to stand for office
 tp-se-presenter	to put oneself forward
+tp-se-presenter	to run
+tp-se-presenter	to stand
+tp-se-presenter	to stand in an election
 tp-se-reconcilier	to make peace
 tp-se-reconcilier	to reconcile
 tp-se-reconcilier	to patch things up
@@ -16520,7 +16488,6 @@ une-bonne-pate	a good person
 une-bonne-pate	a softy
 une-bonne-pate	a good guy
 une-bonne-pate	a nice guy
-une-goutte-d-eau-dans-la-mer	a drop in the bucket
 une-goutte-d-eau-dans-la-mer	a drop of water in the ocean
 une-goutte-d-eau-dans-la-mer	a drop in the sea
 une-goutte-d-eau-dans-la-mer	a drop of water in the sea

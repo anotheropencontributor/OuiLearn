@@ -21,11 +21,15 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.cinterop.CValue
 import kotlinx.cinterop.ObjCSignatureOverride
+import kotlinx.cinterop.objcPtr
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryAmbient
@@ -70,6 +74,8 @@ class IosSpeaker : Speaker {
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
     private val _lastSaid = MutableStateFlow<Said?>(null)
     override val lastSaid: StateFlow<Said?> = _lastSaid.asStateFlow()
+    private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
+    override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
     private var current: AVSpeechUtterance? = null
 
     /** What [current] owes its answer to, when it is part of a text being [read]. */
@@ -92,7 +98,7 @@ class IosSpeaker : Speaker {
 
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString: CValue<NSRange>, utterance: AVSpeechUtterance) {
             val at = willSpeakRangeOfSpeechString.useContents { location.toInt() }
-            onMain { if (current === utterance) _lastSaid.value = Said(utterance.speechString, at) }
+            onMain { if (utterance.isSame(current)) _lastSaid.value = Said(utterance.speechString, at) }
         }
     }
 
@@ -107,7 +113,11 @@ class IosSpeaker : Speaker {
         if (_speaking.value == text) return stop()
         // The session is kept from one word to the next, or music would jump up and down between them.
         hush()
-        val _ = playSession(AVAudioSessionCategoryOptionDuckOthers)
+        if (!playSession(AVAudioSessionCategoryOptionDuckOthers)) {
+            quietSession()
+            _unread.tryEmit(SpeechEnd.Busy)
+            return
+        }
         begin(text, settings, voice(accent(settings)), null)
     }
 
@@ -169,7 +179,7 @@ class IosSpeaker : Speaker {
     }
 
     private fun finished(utterance: AVSpeechUtterance, how: SpeechEnd) {
-        if (current !== utterance) return
+        if (!utterance.isSame(current)) return
         val end = ending
         current = null
         ending = null
@@ -236,4 +246,15 @@ class IosSpeaker : Speaker {
     }
 
     private fun onMain(block: () -> Unit) = dispatch_async(dispatch_get_main_queue(), block)
+}
+
+/**
+ * Whether this is the very utterance [other] is. Kotlin wraps an Objective-C object anew each time iOS hands it
+ * over, so `===` is false even for the same one.
+ */
+private fun AVSpeechUtterance.isSame(other: AVSpeechUtterance?): Boolean = other != null && objcPtr() == other.objcPtr()
+
+/** How the speaker tells one utterance from another, for the app's tests: nothing is read. */
+object SpeechCheck {
+    fun same(one: AVSpeechUtterance, other: AVSpeechUtterance): Boolean = one.isSame(other)
 }

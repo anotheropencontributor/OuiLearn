@@ -151,6 +151,7 @@ fun PageScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     if (LocalPageWindow.current != null) return WindowScaffold(topBar, bottomBar, snackbarHost, content)
+    val second = remember { SecondTap() }
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -169,12 +170,13 @@ fun PageScaffold(
         val density = LocalDensity.current.density
         SideEffect { scroll.density = density }
         val wide = LocalWideLayout.current
-        Box(Modifier.fillMaxSize().onGloballyPositioned { scroll.page = it }) {
+        // The bar stays as it is, and its Undo may be meant twice.
+        Box(Modifier.fillMaxSize().leavesOutSecondTap(second).onGloballyPositioned { scroll.page = it }) {
             if (wide) PageSides(scroll)
             // A page without a column of the scaffold's may centre one itself, and says where it is.
             val place = if (column.isSpecified) Modifier.onGloballyPositioned { scroll.column = it.boundsInParent() } else Modifier
             Box(Modifier.fillMaxSize().wrapContentWidth().widthIn(max = column).fillMaxWidth().then(place)) {
-                CompositionLocalProvider(LocalPageScroll provides scroll.takeIf { wide }) { content(padding) }
+                CompositionLocalProvider(LocalPageScroll provides scroll.takeIf { wide }, LocalSecondTap provides second) { content(padding) }
             }
         }
     }

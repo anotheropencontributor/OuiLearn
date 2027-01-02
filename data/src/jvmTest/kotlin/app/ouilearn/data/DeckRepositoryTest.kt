@@ -263,6 +263,34 @@ class DeckRepositoryTest {
         }
     }
 
+    /** Two words with the same English and not the same thing: the card's brackets say which, so the other is a near miss. */
+    @Test
+    fun aWordForAnotherThingIsANearMiss() = runBlocking {
+        val ids = setOf(
+            "lx-donneur-noun", "lx-donateur-noun", "lx-gouttiere-noun", "lx-caniveau-noun", "lx-palme-noun", "lx-paume-noun",
+            "lx-arene-noun", "qc-arena", "lx-temporal-adj", "lx-temporel-adj", "lx-boussole-noun", "lx-compas-noun",
+        )
+        val entries = listOf("frequency", "core").flatMap { DeckParser.parse(SourceAssets().read("deck/$it.json")).entries }.filter { it.id in ids }
+        val cards = entries.associateBy { it.id }
+        assertEquals(ids, cards.keys)
+        DeckInstaller(db).install(Deck(id = "extra", version = 1, name = "Extra", license = "CC BY-SA 4.0", entries = entries))
+        suspend fun check(typed: String, id: String): Verdict {
+            val card = cards.getValue(id)
+            return AnswerChecker(formsOf = deck.answers.readingsOf(typed))
+                .checkFrench(typed, card, Region.France, deck.answers.sameMeaning(card, typed), deck.answers.mixedUp(card, typed)).verdict
+        }
+        val nearMisses = listOf(
+            "donneur" to "lx-donateur-noun", "donateur" to "lx-donneur-noun", "gouttière" to "lx-caniveau-noun", "paume" to "lx-palme-noun",
+            "arène" to "qc-arena", "temporal" to "lx-temporel-adj",
+        )
+        nearMisses.forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.Close, check(typed, id)) }
+        // Right for the English the card shows, if less usual.
+        listOf("aréna" to "lx-arene-noun", "compas" to "lx-boussole-noun", "boussole" to "lx-compas-noun")
+            .forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.SameEnglish, check(typed, id)) }
+        // "Donor" is still right for both.
+        listOf("lx-donneur-noun", "lx-donateur-noun").forEach { assertEquals(Verdict.Correct, AnswerChecker().checkEnglish("donor", cards.getValue(it)).verdict) }
+    }
+
     @Test
     fun aWordWithTheSameEnglishIsMarkedFairly() = runBlocking {
         val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json"))
@@ -303,6 +331,44 @@ class DeckRepositoryTest {
         }
     }
 
+    /** With the words of the real decks, as the lines of differences.json mark them. */
+    @Test
+    fun aWordThatOnlySharesSomeEnglishIsANearMiss() = runBlocking {
+        val close = mapOf(
+            "lx-arrestation-noun" to listOf("arrêt"), "lx-boule-noun" to listOf("balle", "ballon"), "lx-cabane-noun" to listOf("cabine"),
+            "lx-change-noun" to listOf("changement"), "lx-changement-noun" to listOf("change"), "lx-comptoir-noun" to listOf("guichet"),
+            "lx-guichet-noun" to listOf("comptoir"), "lx-sonnette-noun" to listOf("cloche"), "lx-gacher-verb" to listOf("ruiner"),
+            "lx-ruiner-verb" to listOf("gâcher"), "lx-porte-noun" to listOf("portière"), "lx-tarder-verb" to listOf("retarder"),
+            "lx-retarder-verb" to listOf("tarder"), "lx-benevole-adj" to listOf("volontaire"), "lx-volontaire-adj" to listOf("bénévole"),
+            "lx-hibou-noun" to listOf("chouette"), "lx-chouette-noun" to listOf("hibou"),
+            "lx-scooter-noun" to listOf("trottinette"), "lx-trottinette-noun" to listOf("scooter"), "lx-discuter-verb" to listOf("disputer"),
+            "lx-disputer-verb" to listOf("discuter"), "lx-doux-adj" to listOf("sucré"), "lx-sucre-adj" to listOf("doux"),
+            "lx-fourchette-noun" to listOf("fourche"), "seculier" to listOf("séculaire"),
+        )
+        // The English on these cards is as right for the other word, if less usual.
+        val right = mapOf(
+            "lx-bise-noun" to listOf("bisou"), "lx-chanson-noun" to listOf("chant"), "lx-hauteur-noun" to listOf("taille"),
+            "lx-pile-noun" to listOf("batterie"), "lx-loi-noun" to listOf("droit"), "lx-empecher-verb" to listOf("prévenir"),
+            "lx-pouvoir-noun" to listOf("puissance"), "lx-deguisement-noun" to listOf("costume"),
+        )
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            suspend fun verdicts(pairs: Map<String, List<String>>) = pairs.flatMap { (id, words) ->
+                val card = repo.get(id)!!
+                words.map { typed ->
+                    val checker = AnswerChecker(formsOf = repo.answers.readingsOf(typed))
+                    "$id: $typed" to checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card, typed), repo.answers.mixedUp(card, typed)).verdict
+                }
+            }
+            assertEquals(emptyList<Any>(), verdicts(close).filter { it.second != Verdict.Close })
+            assertEquals(emptyList<Any>(), verdicts(right).filter { it.second != Verdict.Alternative && it.second != Verdict.SameEnglish })
+        } finally {
+            fresh.close()
+        }
+    }
+
     @Test
     fun theSingularOfAPluralTitleIsStillItsWord() = runBlocking {
         fun noun(id: String, term: String, vararg en: String, gender: Gender) =
@@ -335,6 +401,36 @@ class DeckRepositoryTest {
             assertEquals(Verdict.SameEnglish, check("une sucrerie", sweet))
             assertEquals(Verdict.SameEnglish, check("un bonbon", sweets))
             assertEquals("lunettes", answers.typedWord("une lunette", waste)!!.term)
+        } finally {
+            fresh.close()
+        }
+    }
+
+    /** With the real decks: a word whose English only looks the same is a near miss, and one that fits the English shown is right. */
+    @Test
+    fun wordsToldApartCountOnlyWhereTheirEnglishFits() = runBlocking {
+        val close = mapOf(
+            "lx-apparence-noun" to listOf("apparition"), "lx-immatriculation-noun" to listOf("inscription"),
+            "lx-inscription-noun" to listOf("immatriculation"), "lx-malle-noun" to listOf("coffre"), "lx-morsure-noun" to listOf("piqûre", "bouchée"),
+            "lx-piqure-noun" to listOf("morsure"), "lx-bouchee-noun" to listOf("morsure"), "lx-equilibre-noun" to listOf("balance"),
+            "lx-cap-noun" to listOf("cape"), "lx-cape-noun" to listOf("cap"),
+        )
+        val right = mapOf(
+            "lx-assassinat-noun" to listOf("meurtre"), "lx-cargaison-noun" to listOf("chargement"), "lx-verrou-noun" to listOf("serrure"),
+            "lx-blouse-noun" to listOf("chemisier"), "lx-elargir-verb" to listOf("agrandir"), "lx-ordonnance-noun" to listOf("prescription"),
+            "lx-mondial-adj" to listOf("global"), "tp-echeance" to listOf("délai"),
+        )
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            suspend fun verdict(id: String, typed: String): Verdict {
+                val card = repo.get(id)!!
+                val answers = repo.answers
+                return AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            }
+            for ((id, words) in close) for (typed in words) assertEquals("$id: $typed", Verdict.Close, verdict(id, typed))
+            for ((id, words) in right) for (typed in words) assertTrue("$id: $typed", verdict(id, typed) in setOf(Verdict.Alternative, Verdict.SameEnglish))
         } finally {
             fresh.close()
         }

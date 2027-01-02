@@ -598,6 +598,9 @@ private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifi
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
+        // Once it is checked, the sentence is still there to be read.
+        colors = ButtonDefaults.outlinedButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurface),
+        border = ButtonDefaults.outlinedButtonBorder(),
         contentPadding = TILE_ROOM,
         shapes = pressShapes(MaterialTheme.shapes.small),
     ) {

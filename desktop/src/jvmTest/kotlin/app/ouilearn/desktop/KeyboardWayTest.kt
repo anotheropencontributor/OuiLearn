@@ -42,6 +42,7 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.data.Autoplay
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.Launch
@@ -67,6 +68,21 @@ class KeyboardWayTest {
         waitUntilFocused("Conjugation")
         press(Key.Tab)
         assertContains(focused(), "Le or la?")
+    }
+
+    /** Its choices take the page's place without being a page of their own, and so does what a step of a routine is chosen from. */
+    @Test
+    fun goingBackFromTheChoicesReturnsToTheButtonThatOpenedThem() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        press(Key.Enter)
+        waitFor("Recommended for A1")
+        tabTo("Change")
+        press(Key.Enter)
+        waitUntil("the choices", timeoutMillis = 30_000) { !shows("Recommended for A1") }
+        press(Key.Tab)
+        escape()
+        waitUntilFocused("Change")
     }
 
     @Test
@@ -128,7 +144,7 @@ class KeyboardWayTest {
 
     /** The question moves aside for its answer in a low window, and the keyboard still goes on from there. */
     @Test
-    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440) {
+    fun enterGoesOnFromAnAnswerBesideItsQuestion() = inApp(width = 900, height = 440, autoplay = Autoplay.Never) {
         waitFor("Conjugation")
         click("Conjugation")
         click("Start")
@@ -503,8 +519,7 @@ class KeyboardWayTest {
         assertTrue(canUndo())
         press(Key.Tab, Key.ShiftLeft)
         tabTo("Undo")
-        press(Key.Spacebar)
-        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        undoAll { press(Key.Spacebar) }
         assertTrue(shows("Show answer"))
     }
 
@@ -518,11 +533,7 @@ class KeyboardWayTest {
         press(Key.Z, commandKey)
         assertTrue(canUndo(), "the letter goes first")
         gradeTyped()
-        repeat(2) {
-            press(Key.Z, commandKey)
-            waitUntilCursor()
-        }
-        waitUntil("the first card again", timeoutMillis = 30_000) { !canUndo() }
+        undoAll { press(Key.Z, commandKey) }
     }
 
     /** The keys gave the tile its frame, so the click made on the page in between has no say. */
@@ -588,9 +599,16 @@ class KeyboardWayTest {
 
     private fun DesktopComposeUiTest.waitForGrades() = waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
 
+    /** Goes back to the first card. While one undo is being saved, the app ignores the next [press], which then comes again. */
+    private fun DesktopComposeUiTest.undoAll(press: () -> Unit) = waitUntil("the first card again", timeoutMillis = 30_000) {
+        if (canUndo()) press()
+        !canUndo()
+    }
+
     private fun DesktopComposeUiTest.canUndo() = onAllNodes(hasContentDescription("Undo") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
+    /** With [autoplay] on, a computer without a French voice says so once at the foot of the page, over what stands there. */
+    private fun inApp(launch: Launch? = null, width: Int = 1440, height: Int = 900, tour: Boolean = false, tabs: RailSide = RailSide.Left, autoplay: Autoplay = Autoplay.WhenShown, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs, autoplay = autoplay) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = height) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher

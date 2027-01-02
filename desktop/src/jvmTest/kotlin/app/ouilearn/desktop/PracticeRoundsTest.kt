@@ -89,6 +89,7 @@ class PracticeRoundsTest : RoundTests() {
                 // A noun with two genders is asked with one of its meanings, which can be spelled like the noun.
                 val question = genders.getValue(term).let { all -> all.firstOrNull { plain(it.meaning) in on - term } ?: all.first() }
                 val again = question.id in asked
+                assertEquals(again, shows("Again"), "question $place")
                 // The first, the second, and the last word of the round are missed, and one again when it is back.
                 val wrong = place in listOf(1, 2, 22) || (again && missed.first() == question.id)
                 val masculine = (question.gender == NounGender.Masculine) != wrong
@@ -253,7 +254,7 @@ class PracticeRoundsTest : RoundTests() {
     fun aMistakesRoundScoresFirstTriesAndCountsAsRightWhatTheLearnerSaysWas() {
         val mistakes = runBlocking { container.content.mistakes().mistakes }
         val mistake = mistakes.first { m -> m.drills.size >= 3 && m.drills.any { !it.isChoice } && m.drills.any { it.isChoice } && m.drills.map { it.prompt }.toSet().size == m.drills.size }
-        val byPrompt = mistake.drills.associateBy { plain(it.prompt) }
+        val byPrompt = mistake.drills.associateBy { heardAs(it.prompt) }
         play({ DrillScreen(mistake.id, onBack = {}, onOpenMistake = {}) }) {
             val size = mistake.drills.size
             waitUntil(timeoutMillis = 60_000) { shows("1 of $size") }
@@ -304,7 +305,7 @@ class PracticeRoundsTest : RoundTests() {
             // What was missed is a round of its own, which isn't another drill done.
             press("Practise what you missed")
             waitForIdle()
-            assertTrue(shows("1 of 1") && plain(missed.single().prompt) in texts(), "${texts()}")
+            assertTrue(shows("1 of 1") && heardAs(missed.single().prompt) in texts(), "${texts()}")
             leaveAndComeBack(closed = true)
             waitUntil(timeoutMillis = 30_000) { shows("1 of 1") }
             press(missed.single().answer)
@@ -321,7 +322,7 @@ class PracticeRoundsTest : RoundTests() {
 
     @Test
     fun goingOverAMixLeavesItsResult() {
-        val drills = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.groupBy { plain(it.prompt) }
+        val drills = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.groupBy { heardAs(it.prompt) }
         play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
             /** Asks for the answer to every typed question and gets the choices wrong the first time. */
@@ -653,7 +654,7 @@ class PracticeRoundsTest : RoundTests() {
     @Test
     fun aMixAsksAboutMistakesNearTheLevel() {
         runBlocking { container.settings.update { it.copy(startLevel = Level.C1) } }
-        val near = runBlocking { container.content.mistakes().mistakes }.filter { it.level in setOf(Level.B2, Level.C1) }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        val near = runBlocking { container.content.mistakes().mistakes }.filter { it.level in setOf(Level.B2, Level.C1) }.flatMap { it.drills }.map { heardAs(it.prompt) }.toSet()
         play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
             assertTrue(texts().any { it in near }, "${texts()}")
@@ -663,7 +664,7 @@ class PracticeRoundsTest : RoundTests() {
     /** Settings is a shortcut away from any page, and the level can change there while a round waits behind it. */
     @Test
     fun aRoundThatWaitsKeepsItsQuestionsWhenTheLevelChanges() {
-        val prompts = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.map { plain(it.prompt) }.toSet()
+        val prompts = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.map { heardAs(it.prompt) }.toSet()
         play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
             val asked = texts().filter { it in prompts }

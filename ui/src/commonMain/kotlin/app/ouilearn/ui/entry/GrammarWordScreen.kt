@@ -48,9 +48,11 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
@@ -78,11 +80,14 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.title
+import app.ouilearn.ui.notes.NotesOnPage
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -213,6 +218,7 @@ fun GrammarWordScreen(
     onOpenEntry: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
+    onOpenNote: (Any) -> Unit = {},
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectOnceInPlace { it != null }
@@ -229,6 +235,7 @@ fun GrammarWordScreen(
                 "",
                 actions = {
                     LeaveLinksButton()
+                    WriteNoteButton(NotePage(NoteLinkKind.GrammarWord, term))
                     if (reportButtonsOn()) {
                         BarButton(stringResource(Res.string.report_title_word), "flag", onClick = { reportOpen = true }) {
                             Tip(stringResource(Res.string.report_title_word)) {
@@ -276,7 +283,7 @@ fun GrammarWordScreen(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CentredLine(en(word.gloss), MaterialTheme.typography.titleLarge, colors.onSurface) }
                 }
                 // A note is English with French in it, so it is spaced as French is.
-                word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
+                word.note?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
                 val card = state.cardId
                 if (card == null) {
                     Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
@@ -304,6 +311,7 @@ fun GrammarWordScreen(
                     onOpenLink,
                 )
                 state.places?.let { EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = null) }
+                NotesOnPage(NotePage(NoteLinkKind.GrammarWord, word.term), onOpenNote, Modifier.padding(top = 8.dp))
             }
         }
     }

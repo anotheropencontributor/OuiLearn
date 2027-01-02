@@ -334,6 +334,7 @@ internal fun BrowseFilterSheet(
             EndOrUnder(
                 end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                reach = 12.dp,
             ) {
                 Text(stringResource(Res.string.browse_filters), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }
@@ -367,7 +368,7 @@ internal fun BrowseFilterSheet(
                     }
                 }
 
-                FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel) }
+                FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel, tick = false) }
 
                 FilterSection(stringResource(Res.string.browse_filter_region)) {
                     listOf(Region.France, Region.Quebec).forEach { r ->

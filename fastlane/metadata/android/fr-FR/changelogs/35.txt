@@ -1,0 +1,9 @@
+Les exercices de conjugaison, d’expressions et d’erreurs fréquentes lisent la bonne réponse à voix haute, et vos réponses écrites sont mieux évaluées.
+
+« Annuler » couvre plus de cas. Avec plusieurs routines, une nouvelle étape indique la sienne.
+
+Les animations sont plus fluides et les pages mieux adaptées au grand texte et aux tablettes.
+
+Le widget et les rappels suivent la langue de l’application.
+
+Plus de notes expliquent les mots que l’on confond, et beaucoup de défauts sont corrigés.

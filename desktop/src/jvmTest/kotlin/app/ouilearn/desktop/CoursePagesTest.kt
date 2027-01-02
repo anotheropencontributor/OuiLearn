@@ -55,6 +55,7 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -437,6 +438,22 @@ class CoursePagesTest {
         }
     }
 
+    /** A student in week 2 gets a correction to week 1, which has gone by. It is kept, and nothing sends them back. */
+    @Test
+    fun aCorrectionToAnotherWeekIsOnlySaved() = withApp { app ->
+        keep(app, 2)
+        val before = app.settings.routine
+        val first = message.replace("Daily life", "Daily routine").replace("week 2 | | The past\nevery day | flashcards\nTue Thu | topic | food | 10\nweek 3 | | A week off\n", "")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(first), onLaunchHandled = {}) }
+            waitFor("Save")
+            assertTrue(!shows("Use week 1"))
+            click("Save")
+            waitFor { app.abouts == listOf("Daily routine", "The past", "A week off") }
+            assertEquals(before, app.settings.routine)
+        }
+    }
+
     /** The message above as it is kept, with the learner in its week [number]. */
     private fun keep(app: DesktopApp, number: Int) = runBlocking {
         val id = app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!).id }
@@ -578,6 +595,41 @@ class CoursePagesTest {
         }
     }
 
+    /** The weeks are saved before the one in use, and the page doesn't offer to use that one in between. */
+    @Test
+    fun theWeekInUseStaysInUseWhileItMoves() = withApp { app ->
+        keep(app, 1)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Week 1: Daily life")
+            waitFor("Week 2: The past")
+            click("Week 1: Daily life")
+            waitFor("Week 1 is in use.")
+            click("Edit")
+            fun moveEarlier(row: String, until: () -> Boolean) {
+                click(row)
+                val button = hasText("Move week 2 earlier") and hasClickAction()
+                waitFor { inFront(button).fetchSemanticsNodes().isNotEmpty() }
+                inFront(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                // Every frame, as it was only there for a moment.
+                mainClock.autoAdvance = false
+                val end = System.nanoTime() + 30_000_000_000L
+                do {
+                    mainClock.advanceTimeByFrame()
+                    assertFalse(texts().any { it.startsWith("Use week") }, "${texts()}")
+                } while (!until() && System.nanoTime() < end)
+                assertTrue(until())
+                mainClock.autoAdvance = true
+            }
+            repeat(3) {
+                moveEarlier("Week 2: The past") { app.settings.routine.week == 2 && shows("Week 2: Daily life") }
+                moveEarlier("Week 2: Daily life") { app.settings.routine.week == 1 && shows("Week 1: Daily life") }
+            }
+        }
+    }
+
     /** Whoever gets the routine early sees when it starts on every page, and can move it. */
     @Test
     fun aRoutineSaysWhenItStartsAndTheDayCanBeChanged() = withApp { app ->
@@ -623,6 +675,25 @@ class CoursePagesTest {
             waitFor("French 102")
             // The lesson waits for its Tuesday.
             assertTrue("Lesson" !in texts() && !shows("Describe your day"), texts().toString())
+        }
+    }
+
+    /** The calendar opens where the chosen day is, also when the routine began in an earlier month. */
+    @Test
+    fun theStartDateOpensOnTheMonthItIsIn() = withApp { app ->
+        // Today is Wednesday 4 March 2026.
+        val dated = message.replace("week 1 |", "week 1 | 2026-02-23").replace("week 2 |", "week 2 | 2026-03-02").replace("week 3 |", "week 3 | 2026-03-09")
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(dated), onLaunchHandled = {}) }
+            waitFor("Use week 2")
+            click("Use week 2")
+            waitFor { app.settings.routine.week == 2 }
+            waitFor("3 weeks · Started Monday 23 February")
+            click("Week 2: The past")
+            click("Started Monday 23 February")
+            waitFor("February 2026")
+            click("Next month")
+            waitFor("March 2026")
         }
     }
 

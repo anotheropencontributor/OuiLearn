@@ -65,6 +65,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -91,6 +92,7 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.collectOnceInPlace
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -155,6 +157,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -226,7 +229,8 @@ private fun ReadingPage(
     var english by rememberSaveable { mutableStateOf(false) }
     // New on each visit, so the answers to Did you understand? aren't in the same places every time.
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
-    var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
+    // Kept here, as a page that is turned forgets what it held.
+    var answers by rememberSaveable(id, visit, stateSaver = ANSWERS) { mutableStateOf(emptyMap<Int, String>()) }
     val french = frenchUi()
     val points = ui.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }
     val culture = if (ui.text?.culture == null) emptyList() else listOf(AppLink(LinkKind.Culture, "", stringResource(Res.string.culture_title), asWritten = true))
@@ -292,7 +296,8 @@ private fun ReadingPage(
         fun turnTo(to: Int, atEnd: Boolean = false) {
             if (to !in pages.indices || to == shownPage) return
             // The voice goes along to the page the learner turns to, and brings it up itself.
-            if (heard != null) return vm.listening.moveTo(pages[to].firstParagraph)
+            // Without a voice there is nothing to take along, and the page is turned to read on by eye.
+            if (heard?.quiet == true) vm.listening.close() else if (heard != null) return vm.listening.moveTo(pages[to].firstParagraph)
             place.turnTo(to, atEnd)
         }
         // The list of the page in view, for Page Down and Page Up.
@@ -479,6 +484,41 @@ private fun ReadingPage(
                             led = false
                         }
                     }
+                    // Down a paragraph taller than the page, the line the voice is at stays in view too. Once the
+                    // learner scrolls, the page is theirs until the voice is taken elsewhere or comes to the next paragraph.
+                    val linesOf = remember(cueList) { mutableMapOf<Int, TextLayoutResult>() }
+                    LaunchedEffect(cueList, heard?.place, heard?.playing) {
+                        val now = heard?.takeIf { it.playing } ?: return@LaunchedEffect
+                        val index = head + now.at - onPage.firstParagraph
+                        var left: Pair<Int, Int>? = null
+                        while (true) {
+                            delay(LOOK_AGAIN_MS)
+                            if (led) {
+                                left = null
+                                continue
+                            }
+                            val stands = cueList.firstVisibleItemIndex to cueList.firstVisibleItemScrollOffset
+                            if (left != null && stands != left) break
+                            left = stands
+                            val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index } ?: continue
+                            val end = minOf(cueList.layoutInfo.viewportEndOffset, if (under && line != null) line.pixels - with(density) { line.fold.margin.roundToPx() } else Int.MAX_VALUE)
+                            if (item.size <= end - above) continue
+                            val lines = linesOf[now.at] ?: continue
+                            val along = vm.listening.along()
+                            val at = lines.getLineForOffset((along * lines.layoutInput.text.length).toInt())
+                            val top = item.offset + lines.getLineTop(at)
+                            val by = top - end * LINE_STANDS_AT
+                            if (top >= 0 && item.offset + lines.getLineBottom(at) <= end - above / 2) continue
+                            if (if (by > 0) !cueList.canScrollForward else !cueList.canScrollBackward) continue
+                            led = true
+                            try {
+                                if (animate) cueList.animateScrollBy(by) else cueList.scrollBy(by)
+                            } finally {
+                                led = false
+                            }
+                            left = null
+                        }
+                    }
                     if (at == shownPage) {
                         LaunchedEffect(cueList, heard?.at, heard?.playing) {
                             readsAlone = false
@@ -498,6 +538,7 @@ private fun ReadingPage(
                     val rightPage = if (facing && line != null) with(density) { (line.length - line.pixels).toDp() } else 0.dp
                     val foldMargin = line?.fold?.margin ?: 0.dp
                     val englishWidth = rightPage - foldMargin - 20.dp
+                    val foot = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp
                     ReaderColumn(full = facing) {
                         LazyScrollCueBox(
                             state = cueList,
@@ -508,7 +549,7 @@ private fun ReadingPage(
                         ) {
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
-                                contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
+                                contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = foot),
                                 verticalArrangement = Arrangement.spacedBy(PARAGRAPHS_APART),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
@@ -562,6 +603,7 @@ private fun ReadingPage(
                                             facing = englishWidth.takeIf { facing },
                                             gap = foldMargin * 2,
                                             covered = halfTaken,
+                                            onLines = { linesOf[n] = it },
                                         )
                                     }
                                 }
@@ -582,11 +624,10 @@ private fun ReadingPage(
                                     val offset = pages.take(at).sumOf { it.questions.size }
                                     itemsIndexed(onPage.questions, key = { i, _ -> "question-${offset + i}" }) { i, q ->
                                         val n = offset + i
-                                        val done = answeredQuestions.split(',').mapNotNull { it.toIntOrNull() }
                                         // The number keys answer the first question still open on this page.
-                                        val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in done }
-                                        QuestionCard(q, key = "${text.id}-$visit-$n", english = english, keys = n == first) {
-                                            answeredQuestions = (done + n).joinToString(",")
+                                        val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in answers }
+                                        QuestionCard(q, key = "${text.id}-$visit-$n", picked = answers[n], english = english, keys = n == first, foot = foot, room = { cueList.layoutInfo.viewportSize.height }) {
+                                            answers = answers + (n to it)
                                         }
                                     }
                                 }
@@ -637,9 +678,14 @@ private fun ReadingPage(
             // The bar counts the paragraphs that have come into view and the questions answered, so a
             // text short enough to show whole isn't finished the moment it opens.
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
-            val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
+            val taken = reached + answers.size
             if (book && halfTaken) OverviewPanel(true, readFirst = false) { Box(Modifier.fillMaxSize()) { otherHalf() } }
-            else Overview(beside, foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null) {
+            else Overview(
+                beside,
+                foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null,
+                // A text of the learner's own starts with its title, the others with their level.
+                above = if (text.own != null) headlineMargins(20.dp).calculateTopPadding() else 20.dp,
+            ) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
             if (paged && !panel && heard == null && !(under && sheet != null)) {
@@ -742,6 +788,12 @@ private fun OwnButtons(id: String, read: Boolean, beside: Boolean, onMarkRead: (
     )
 }
 
+/** The answer picked for each question of the text, by the question's number. */
+private val ANSWERS = listSaver<Map<Int, String>, String>(
+    save = { picked -> picked.map { (question, answer) -> "$question=$answer" } },
+    restore = { saved -> saved.associate { it.substringBefore('=').toInt() to it.substringAfter('=') } },
+)
+
 private val PAGE_KEYS = listOf(ShortcutAction.NextPage, ShortcutAction.PreviousPage)
 private val LISTEN_KEY = listOf(ShortcutAction.Listen)
 
@@ -765,6 +817,9 @@ private val READER_WIDTH = 680.dp
 
 /** How far down the half above a fold a word stands whose panel has come up under it. */
 private const val WORD_STANDS_AT = 0.6f
+
+/** How far down the page the line being read is brought when it has left it. */
+private const val LINE_STANDS_AT = 0.25f
 
 /** Down to the foot of the title at the head of a text or a page of one. */
 private val TITLE_ROOM = 56.dp

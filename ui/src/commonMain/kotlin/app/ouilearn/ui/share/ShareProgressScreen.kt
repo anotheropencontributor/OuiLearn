@@ -94,6 +94,7 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LocalCloseSheet
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
@@ -280,10 +281,7 @@ internal fun PicturePage(
     }
     val slot = changing
     if (slot != null && shown != null) {
-        ChooseWord(choices, onDismiss = { changing = null }) {
-            onChoose(slot.takeIf { it >= 0 }, it)
-            changing = null
-        }
+        ChooseWord(choices, onDismiss = { changing = null }) { onChoose(slot.takeIf { it >= 0 }, it) }
     }
 }
 
@@ -486,17 +484,21 @@ private fun ButtonLabel(icon: ImageVector, label: String) {
 
 /** The words of the period, to put another in the place of the one tapped. The learner's own cards come last. */
 @Composable
-private fun ChooseWord(choices: List<SharedWord>, onDismiss: () -> Unit, onPick: (SharedWord) -> Unit) {
+private fun ChooseWord(now: List<SharedWord>, onDismiss: () -> Unit, onPick: (SharedWord) -> Unit) {
+    // Those it opened with, as the word picked leaves the list while the sheet closes.
+    val choices = remember { now }
     val own = choices.indexOfFirst { it.own }
     AppSheet(onDismissRequest = onDismiss, title = stringResource(Res.string.share_choose), size = WindowSize.Compact) {
+        val close = LocalCloseSheet.current
+        val pick = { word: SharedWord -> close { onPick(word) } }
         val list = rememberLazyListState()
         LazyScrollCueBox(state = list, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             LazyColumn(state = list, modifier = Modifier.fillMaxWidth()) {
                 item { SheetTitle(Modifier.padding(horizontal = 24.dp, vertical = Spacing.s)) }
-                items(if (own < 0) choices else choices.subList(0, own), key = { it.id }) { WordRow(it, onPick) }
+                items(if (own < 0) choices else choices.subList(0, own), key = { it.id }) { WordRow(it, pick) }
                 if (own >= 0) {
                     item { SheetHeading(stringResource(Res.string.share_own)) }
-                    items(choices.subList(own, choices.size), key = { it.id }) { WordRow(it, onPick) }
+                    items(choices.subList(own, choices.size), key = { it.id }) { WordRow(it, pick) }
                 }
                 item { Box(Modifier.padding(bottom = Spacing.l)) }
             }

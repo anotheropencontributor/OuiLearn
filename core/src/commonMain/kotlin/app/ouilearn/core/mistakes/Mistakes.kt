@@ -16,6 +16,7 @@ import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.near
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.practice.LevelMix
 import app.ouilearn.core.practice.Mixed
@@ -67,7 +68,12 @@ data class Drill(
 
     /** « Cette route est large » means… asks for the English. Every other answer is French. */
     val answerInEnglish: Boolean get() = prompt.endsWith("means…")
+
+    /** English to say in French, such as "in Japan", and not a question with its own words, such as "Which is correct?". */
+    val saysInFrench: Boolean get() = Lessons.GAP !in prompt && !answerInEnglish && !ABOUT_FRENCH.containsMatchIn(prompt)
 }
+
+private val ABOUT_FRENCH = Regex("\\bwhich\\b|^How are ", RegexOption.IGNORE_CASE)
 
 enum class DrillResult { Correct, AccentSlip, Wrong }
 

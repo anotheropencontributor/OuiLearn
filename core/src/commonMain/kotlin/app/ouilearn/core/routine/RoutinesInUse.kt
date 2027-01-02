@@ -70,6 +70,12 @@ fun List<RoutineInUse>.askingOn(isoDay: Int, done: Set<RoutineStep> = emptySet()
     map { it.routine to it.routine.copy(enabled = true).status(emptyMap(), isoDay, done, day, off = it.isOff(day)) }
         .filter { (_, status) -> status.reminds }.map { (routine, status) -> routine.copy(items = status.items.map { it.item }) }
 
+/** The number that tells each of these routines without a name from the others, from 1 in their order. Null for one with a name, and for the only one without. */
+fun List<Routine>.numbers(): List<Int?> {
+    val nameless = filter { it.name == null }
+    return map { one -> nameless.indexOfFirst { it === one }.takeIf { it >= 0 && nameless.size > 1 }?.plus(1) }
+}
+
 /** The steps of [left] in turn: the next one of each of these routines, before a second one of any. */
 fun List<Routine>.inTurn(left: List<RoutineStep>): List<RoutineStep> {
     val each = map { routine -> routine.items.map { it.step }.filter { it in left } }

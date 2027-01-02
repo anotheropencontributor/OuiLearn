@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -65,6 +64,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -80,6 +81,7 @@ import app.ouilearn.core.reading.HeardPlace
 import app.ouilearn.data.TextSpeeds
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.Tip
@@ -184,14 +186,30 @@ internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, speed: Float, liste
     }
 }
 
-/** Which paragraph is read. With large text the speed and the cross go under it, which would break in the middle of a word beside them. */
+/** Which paragraph is read, with the speed and the cross. With large text they go under it, the cross still at the end of the line. */
 @Composable
 private fun PlaceAndEnd(at: Int, paragraphs: Int, speed: Float, listening: Listening) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+    Layout(content = {
         Place(at, paragraphs, Modifier)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Speed(speed, listening)
-            Close(listening, Modifier.offset(x = Spacing.m))
+        Speed(speed, listening)
+        Close(listening)
+    }) { (place, chip, cross), constraints ->
+        val width = constraints.maxWidth
+        val end = cross.measure(Constraints())
+        val pace = chip.measure(Constraints(maxWidth = width))
+        // The cross itself, and not its button, ends where the panel's words do.
+        val endAt = width - end.width + Spacing.m.roundToPx()
+        val paceAt = endAt - Spacing.xs.roundToPx() - pace.width
+        val beside = place.maxIntrinsicWidth(Constraints.Infinity) <= paceAt - Spacing.m.roundToPx()
+        val name = place.measure(Constraints(maxWidth = width))
+        val row = maxOf(pace.height, end.height, if (beside) name.height else 0)
+        // On a line of its own, the place keeps off the edge of the panel as it does beside the cross.
+        val top = if (beside) (row - name.height) / 2 else Spacing.s.roundToPx()
+        val rowAt = if (beside) 0 else top + name.height
+        layout(width, rowAt + row) {
+            name.placeRelative(0, top)
+            pace.placeRelative(if (beside) paceAt else 0, rowAt + (row - pace.height) / 2)
+            end.placeRelative(endAt, rowAt + (row - end.height) / 2)
         }
     }
 }
@@ -276,10 +294,10 @@ private fun Speed(speed: Float, listening: Listening) {
 }
 
 @Composable
-private fun Close(listening: Listening, modifier: Modifier = Modifier) {
+private fun Close(listening: Listening) {
     val label = stringResource(Res.string.listen_stop)
     Tip(label) {
-        IconButton(onClick = listening::close, modifier = modifier) { Icon(Icons.Outlined.Close, contentDescription = label) }
+        IconButton(onClick = listening::close) { Icon(Icons.Outlined.Close, contentDescription = label) }
     }
 }
 
@@ -346,7 +364,7 @@ private fun NoVoice(listening: Listening, ground: Color) {
                 }
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        PanelButtons {
             val open = system.hasSpeechSettings
             FilledTonalButton(
                 onClick = {

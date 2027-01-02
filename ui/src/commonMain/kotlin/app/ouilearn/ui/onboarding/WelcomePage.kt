@@ -61,6 +61,8 @@ import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.backup_damaged_languages
+import app.ouilearn.ui.res.backup_newer_languages
 import app.ouilearn.ui.res.backup_unreadable_languages
 import app.ouilearn.ui.res.backup_unsupported_languages
 import app.ouilearn.ui.res.onboarding_language
@@ -234,7 +236,7 @@ internal fun rememberRestore(progress: Boolean?, onRestored: () -> Unit): Restor
         }
     }
     LaunchedEffect(prompt, progress) { if (progress == false) (prompt as? BackupPrompt.ConfirmImport)?.let { vm.import(it.uri, it.password) } }
-    if (progress == true) (prompt as? BackupPrompt.ConfirmImport)?.let { asked -> ConfirmRestore(onConfirm = { vm.import(asked.uri, asked.password) }, onCancel = vm::dismissPrompt) }
+    if (progress == true) (prompt as? BackupPrompt.ConfirmImport)?.let { asked -> ConfirmRestore(asked.look, onConfirm = { vm.import(asked.uri, asked.password) }, onCancel = vm::dismissPrompt) }
     (prompt as? BackupPrompt.ImportPassword)?.let { asked ->
         PasswordDialog(wrong = asked.wrong, onDismiss = vm::dismissPrompt, onConfirm = { vm.confirmPassword(asked.uri, it) })
     }
@@ -258,6 +260,8 @@ private val SettingsMessage.languages: StringArrayResource?
     get() = when (this) {
         SettingsMessage.BackupUnreadable -> Res.array.backup_unreadable_languages
         SettingsMessage.BackupUnsupported -> Res.array.backup_unsupported_languages
+        SettingsMessage.BackupNewer -> Res.array.backup_newer_languages
+        SettingsMessage.BackupDamaged -> Res.array.backup_damaged_languages
         SettingsMessage.RestoreNotSaved -> Res.array.restore_not_saved_languages
         else -> null
     }

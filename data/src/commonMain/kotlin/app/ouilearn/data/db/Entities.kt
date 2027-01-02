@@ -123,6 +123,9 @@ data class EntryRow(
 /** Reviews per quarter hour; [day] is the quarter-hour number since the epoch. Local days are worked out in Kotlin, where time zones are known. */
 data class DayCount(val day: Long, val count: Int, val millis: Long)
 
+/** When a card is due. It is [busy] when another card of its word was answered today or is in its steps, so that it waits until tomorrow. */
+data class Upcoming(val entryId: String, val due: Long, val busy: Boolean)
+
 @Entity(tableName = "entry_topics", primaryKeys = ["topic", "entryId"], indices = [Index("entryId")])
 data class EntryTopicEntity(val topic: String, val entryId: String)
 
@@ -142,7 +145,7 @@ data class EasyWord(val id: String, val term: String, val gloss: String, val lev
  * A word of an easier level, for the order they are sorted in. [elsewhere] is true for a word of the region the
  * learner doesn't study first, and [phrase] for a card of the core deck.
  */
-data class EasierWord(val id: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
+data class EasierWord(val id: String, val type: String, val elsewhere: Boolean, val phrase: Boolean, val topic: String?, val untouched: Boolean)
 
 /** An entry's id and its full json, for work that reads one field of every entry. */
 data class EntryJson(val id: String, val json: String)

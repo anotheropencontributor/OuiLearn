@@ -269,4 +269,21 @@ class CourseWeeksTest {
         assertEquals(listOf(false, false, true, true), listOf(monday - 1, monday + 5, monday + 6, monday + 100).map { dated.isUnderWay(it) })
         assertEquals(listOf(monday, monday, monday + 7), listOf(monday, monday + 5, monday + 6).map(Routine::mondayFor))
     }
+
+    /** A correction to a week that isn't the learner's turn leaves them in the one they are in. */
+    @Test
+    fun aCorrectedWeekIsOfferedOnlyWhenItIsTheOneToUse() {
+        val monday = 20_465L
+        val dated = course("abcde").startingOn(monday)
+        for (all in listOf(dated, dated.startingOn(null))) {
+            fun offered(number: Int, inUse: Int?) = Course(all.name, listOf(all.week(number)!!)).let { all.nextOf(it, all.updatedBy(it), monday + 15, inUse)?.number }
+            assertEquals(listOf(null, null, 3, null), listOf(1, 2, 3, 5).map { offered(it, inUse = 3) })
+            assertEquals(3, offered(3, inUse = 2))
+        }
+        // Who uses none of it yet begins where the calendar is, and a week they didn't have is one to go on to.
+        val fifth = Course(dated.name, listOf(dated.week(5)!!))
+        assertEquals(5, dated.nextOf(fifth, dated, monday + 15, inUse = null)?.number)
+        val four = dated.copy(weeks = dated.weeks.take(4))
+        assertEquals(5, four.nextOf(fifth, four.updatedBy(fifth), monday + 25, inUse = 4)?.number)
+    }
 }

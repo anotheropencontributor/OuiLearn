@@ -123,7 +123,9 @@ class HalfFoldedTest : RoundTests() {
                 fold(way)
                 assertTrue(shows("Synonyms"), "the answer closed at $way")
             }
-            assertTrue(placeOf(hasText("lancer") and hasClickAction().not()).top > 450f)
+            // Clear of the edge of its panel, which starts at the fold.
+            val answer = placeOf(hasText("lancer") and hasClickAction().not()).top
+            assertTrue(answer >= 450f + 24f, "$answer")
             assertTrue(placeOf(question).bottom < 450f)
             assertTrue(placeOf(hasContentDescription("Good", substring = true) and hasClickAction()).top > 450f)
         }
@@ -255,8 +257,8 @@ class HalfFoldedTest : RoundTests() {
     @Test
     fun twoColumnsMeetAtTheFoldAndAreEvenWithoutOne() = folded(867, { CompositionLocalProvider(LocalWideLayout provides true) { GenderScreen(onBack = {}, onPractise = { _, _ -> }) } }) {
         val left = button("Start")
-        val right = hasText("Endings only") and hasClickAction()
-        waitUntil(timeoutMillis = 60_000) { shows("Start") && shows("Endings only") }
+        val right = hasText("An ending and its exceptions")
+        waitUntil(timeoutMillis = 60_000) { shows("Start") && shows("An ending and its exceptions") }
         val flat = placeOf(right)
         assertTrue(flat.left in 433f..475f, "$flat")
         fold(BESIDE_BARS)

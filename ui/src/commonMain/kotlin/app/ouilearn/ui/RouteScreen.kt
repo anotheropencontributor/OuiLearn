@@ -109,6 +109,7 @@ import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.CardSettingsScreen
+import app.ouilearn.ui.settings.DAILY_LIMITS
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.share.ShareCourseProgressScreen
@@ -324,6 +325,7 @@ private fun GrammarWordPage(term: String, nav: Navigator, onBack: (() -> Unit)?)
     onOpenEntry = { nav.open(EntryRoute(it)) },
     onOpenLink = linkOpener(nav),
     onOpenText = textOpener(nav),
+    onOpenNote = { nav.open(it) },
 )
 
 /** The pages a [WordPane] shows. */
@@ -383,7 +385,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         if (LocalPageWindow.current != null) return@UnsavedNotice page()
         NoteMessages {
             when (route) {
-                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is WhichTenseRoute, is WhichTenseDrillRoute, CompareTensesRoute -> NoteFrame(recording, content = page)
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is GrammarWordRoute, is WhichTenseRoute, is WhichTenseDrillRoute, CompareTensesRoute -> NoteFrame(recording, content = page)
                 // A list keeps room for what is open beside it.
                 BrowseRoute, SearchRoute, is WordsRoute, LookedUpRoute, SituationsRoute, is LookUpRoute -> NoteFrame(recording, least = TWO_PANE_WIDTH, content = page)
                 else -> page()
@@ -458,6 +460,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
+            onLimits = { nav.openSettings(DAILY_LIMITS) },
             onRoutineStep = { openStep(it) },
             tilesMoving = tabs.tilesMoving,
         )
@@ -745,7 +748,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },
             onEditRoutine = { nav.open(RoutineRoute()) },
-            onAddStep = { nav.open(RoutineAddRoute()) },
+            onAddStep = { nav.open(RoutineAddRoute(beside = it)) },
             onFirstWeeks = { nav.open(FirstWeeksRoute) },
             onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },

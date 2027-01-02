@@ -66,6 +66,9 @@ class OverviewTest {
     private val round = "Question 1 of 20"
     private val folded = "Goal:"
 
+    /** The sidebar and the panel scroll the page's list too, but have no place of their own in it. */
+    private val lists = hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+
     @Test
     fun aWideWindowShowsTheOverviewBesideTheText() = withApp { app ->
         runDesktopComposeUiTest(width = 1280, height = 800) {
@@ -75,8 +78,7 @@ class OverviewTest {
             // Once, in the panel, and no longer at the end of the text.
             assertEquals(1, onAllNodesWithText(glossary).fetchSemanticsNodes().size)
             // The text's list is still the first that scrolls, ahead of the panel.
-            val scrolling = onAllNodes(hasScrollAction()).fetchSemanticsNodes()
-            assertEquals(2, scrolling.size)
+            assertEquals(2, onAllNodes(lists).fetchSemanticsNodes().size)
             onAllNodes(hasScrollAction()).onFirst().assert(hasScrollToIndexAction())
 
             leaveToLearn()
@@ -94,7 +96,7 @@ class OverviewTest {
             // the head a narrow page has, and is the only thing that scrolls.
             click(panel)
             waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(outline).fetchSemanticsNodes().isEmpty() }
-            assertEquals(1, onAllNodes(hasScrollAction()).fetchSemanticsNodes().size)
+            assertEquals(1, onAllNodes(lists).fetchSemanticsNodes().size)
             assertTrue(onAllNodesWithText(aim).fetchSemanticsNodes().isEmpty())
             // It stays aside through the lesson's questions and back from them.
             val start = hasText("Practi", substring = true) and hasClickAction()
@@ -315,10 +317,10 @@ class OverviewTest {
         runDesktopComposeUiTest(width = 1440, height = 810) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Le or la", substring = true)
-            waitFor("Or start one of these")
+            waitFor("An ending and its exceptions")
             // Back is at the page's edge, and the page keeps to a column in the middle.
             val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
-            val mode = bounds("Or start one of these")
+            val mode = bounds("An ending and its exceptions")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
             // It is turned again for as long as the page is still taking in what it shows.
@@ -327,7 +329,7 @@ class OverviewTest {
                     moveTo(Offset(1400f, 500f))
                     scroll(3f)
                 }
-                bounds("Or start one of these").top < mode.top
+                bounds("An ending and its exceptions").top < mode.top
             }
         }
     }

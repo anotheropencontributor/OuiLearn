@@ -82,7 +82,6 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
-import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.ScrollCueBox
@@ -95,11 +94,15 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
@@ -149,6 +152,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.AddToDay
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -183,21 +187,22 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
     val leave = { if (changing) changing = false else onBack() }
 
     ComeInWith(ready = settings != null && file != null && words != null)
-    TrainerColumn(starts = !changing) {
-        PageScaffold(
+    TrainerColumn(starts = !changing, still = true) {
+        TrainerScaffold(
+            changing,
             topBar = {
                 BackBar(stringResource(Res.string.small_words_title), leave) {
                     RewardsButton()
                     InfoButton(FeatureInfo.SmallWords)
                 }
             },
-        ) { padding ->
-            val s = settings ?: return@PageScaffold
-            if (changing) {
+        ) { padding, isChanging ->
+            val s = settings ?: return@TrainerScaffold
+            if (isChanging) {
                 CentredColumn(padding) {
                     SetupPage(ready = true, onStart = startChosen) { Setup(practice, s.startLevel) { container.smallWordsSetup.choose(it) } }
                 }
-                return@PageScaffold
+                return@TrainerScaffold
             }
             TrainerPage(
                 padding,
@@ -217,8 +222,8 @@ fun SmallWordsScreen(onBack: () -> Unit, onPractise: (words: String?, endless: B
                     )
                 },
                 across = true,
+                under = { AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.m)) },
                 choices = { layout ->
-                    AddToDay(TodayTile.SmallWords, RoutineKind.SmallWords, Modifier.padding(top = Spacing.m))
                     val order = remember(s.startLevel) { WordGroup.order(s.startLevel) }
                     val shown = if (wide || allGroups) order else order.take(ON_A_PHONE)
                     val all = if (allGroups) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
@@ -287,7 +292,8 @@ private fun ColumnScope.Setup(practice: SmallWordsPractice, level: Level, onChoo
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    // The words of these buttons stand level with the headings, not the edges of their room to touch.
+    FlowRow(Modifier.bleed(Spacing.m), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (groups.size < WordGroup.entries.size) {
             TextButton(onClick = { onChoose(practice.copy(groups = WordGroup.entries.toSet())) }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.words_all))
@@ -327,7 +333,7 @@ private fun SentencePanel(words: SmallWords, question: SmallWordQuestion, settin
         pin = if (page == null) null else { { PinButton(question.sentence, en(question.english) + "\n" + whyOf(words, question), page) } },
     ) {
         Text(en(question.english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(whyOf(words, question), style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(whyOf(words, question)), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -426,10 +432,9 @@ internal fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords,
 /** The lessons and the common mistakes that lead to each group. */
 @Composable
 private fun pagesOn(): Map<WordGroup, List<AppLink>> {
-    val content = appContainer().content
     val french = frenchUi()
-    val lessons by produceState(emptyList<Lesson>()) { value = content.lessons().lessons }
-    val mistakes by produceState(emptyList<Mistake>()) { value = content.mistakes().mistakes }
+    val lessons = keptWithPage("words-lessons", emptyList<Lesson>()) { data -> flow { emit(data.content.lessons().lessons) } }
+    val mistakes = keptWithPage("words-mistakes", emptyList<Mistake>()) { data -> flow { emit(data.content.mistakes().mistakes) } }
     val slips = mistakes.map { it to AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }
     return remember(lessons, slips, french) {
         val taught = lessons.map { it.practice to AppLink(LinkKind.Lesson, it.id, it.title(french)) } + slips.map { (mistake, link) -> mistake.practice to link }

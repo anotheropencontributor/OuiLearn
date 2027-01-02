@@ -41,8 +41,8 @@ android {
         applicationId = "io.github.anotheropencontributor.ouilearn"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = 34
-        versionName = "2.3.1"
+        versionCode = 35
+        versionName = "2.4.0"
         // A beta installs beside the normal app, under a name of its own, so that it can never open
         // or replace the progress there. DataFolder does the same for the desktop.
         val beta = "-beta" in versionName.orEmpty()
@@ -91,9 +91,19 @@ android {
         localeFilters += listOf("en", "en-rCA", "en-rUS", "fr", "fr-rCA")
     }
 
+    // Google Play would send a phone only the words of its own languages. For someone who picks French in the app
+    // on an English phone, the widget, the reminders, and the shortcuts would stay in English. The APK has them all.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     dependenciesInfo {
+        // Only Google can read the list in an APK, and F-Droid takes no APK with one. In the bundle it lets
+        // Google Play warn about a library version with a known fault.
         includeInApk = false
-        includeInBundle = false
+        includeInBundle = true
     }
 
     packaging {

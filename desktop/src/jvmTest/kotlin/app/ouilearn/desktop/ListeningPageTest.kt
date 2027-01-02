@@ -45,6 +45,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
@@ -61,6 +62,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import app.ouilearn.ui.platform.commandIsMeta
@@ -94,6 +96,7 @@ class ListeningPageTest {
 
     private class Voice : Speaker {
         override val speaking = MutableStateFlow<String?>(null)
+        override val lastSaid = MutableStateFlow<Said?>(null)
         var french = true
 
         @Volatile
@@ -543,6 +546,48 @@ class ListeningPageTest {
         }
     }
 
+    @Test
+    fun withoutAFrenchVoiceAPageCanStillBeTurned() {
+        voice.french = false
+        page(NECKLACE, listen = true, wide = true) {
+            waitFor("No French voice on this device")
+            press("3. Le bal")
+            waitFor("Page 3 of 5")
+            assertFalse(shows("No French voice on this device"))
+            assertFalse(shows("Stop listening"))
+        }
+    }
+
+    /** A paragraph pasted without breaks can be several times as tall as the page. */
+    @Test
+    fun thePageFollowsTheVoiceDownALongParagraph() {
+        val long = List(40) { "Phrase numéro ${it + 1}, il neige ce matin à Québec." }.joinToString(" ")
+        val id = runBlocking { container.texts.add(OwnText("La neige", listOf(OwnParagraph(long), OwnParagraph("La fin.")))) }
+        page(id, listen = true) {
+            waitFor("Paragraph 1 of 2")
+            fun top() = onAllNodes(isSelected() and hasText("Phrase numéro 1,", substring = true)).onFirst().fetchSemanticsNode().positionInRoot.y
+            fun says(part: Float) {
+                voice.lastSaid.value = Said(long, (long.length * part).toInt())
+                mainClock.advanceTimeBy(1_000)
+                waitForIdle()
+            }
+            says(0.05f)
+            val start = top()
+            says(0.1f)
+            assertEquals(start, top())
+            says(0.6f)
+            val further = top()
+            assertTrue(further < start - 200, "$start, $further")
+            // Scrolled by hand, the page stays where the learner put it.
+            onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { swipeDown(startY = 200f, endY = 500f) }
+            mainClock.advanceTimeBy(1_000)
+            val byHand = top()
+            assertTrue(byHand > further)
+            says(0.9f)
+            assertEquals(byHand, top())
+        }
+    }
+
     /** Closing the panel leaves the end of the page in view, which says nothing about how far the learner got. */
     @Test
     fun leavingTheVoiceBeforeTheEndMarksNothingUntilThePageIsScrolled() {
@@ -594,6 +639,50 @@ class ListeningPageTest {
             // The place has a line of its own, and the speed is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
             assertTrue(bounds("0.6×").top >= bounds("Paragraph 1 of 5").bottom - 1f)
+            // The cross stays at the end of the line, as it is with smaller text.
+            val cross = onAllNodes(hasContentDescription("Stop listening")).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(cross.right > 290f, "$cross")
+        }
+    }
+
+    @Test
+    fun anAnswerIsStillThereAfterThePageIsTurned() = page(NECKLACE) {
+        val question = runBlocking { container.content.reading().texts.first { it.id == NECKLACE }.questions.first { it.page == 0 } }
+        val region = runBlocking { container.settings.current() }.region
+        val answer = Punctuation.display(question.answer, region)
+        val why = Punctuation.display(question.why, region)
+        fun goTo(text: String) = onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(text, substring = true))
+        waitFor("Listen to the whole text")
+        goTo(answer)
+        assertFalse(shows(why))
+        press(answer)
+        goTo(why)
+        press("Next page")
+        waitFor("Previous page")
+        press("Previous page")
+        waitFor("Listen to the whole text")
+        goTo(why)
+    }
+
+    /** Answered at the foot of the screen, a question had its reason below it, or under the bar of a text with pages. */
+    @Test
+    fun theReasonOfAnAnswerComesIntoView() {
+        for (id in listOf(MILKMAID, NECKLACE)) page(id) {
+            val text = runBlocking { container.content.reading().texts.first { it.id == id } }
+            val region = runBlocking { container.settings.current() }.region
+            val question = text.pages.first().questions.first()
+            val answer = hasText(Punctuation.display(question.answer, region)) and hasClickAction()
+            val list = onAllNodes(hasScrollToIndexAction()).onFirst()
+            waitFor("Listen")
+            list.performScrollToNode(answer)
+            val foot = list.fetchSemanticsNode().boundsInRoot.bottom - if (text.pages.size > 1) 96 else 32
+            val at = onAllNodes(answer).onFirst().fetchSemanticsNode()
+            list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, at.positionInRoot.y + at.size.height - foot) }
+            waitForIdle()
+            onAllNodes(answer).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitForIdle()
+            val why = onNode(hasText(Punctuation.display(question.why, region))).fetchSemanticsNode()
+            assertTrue(why.positionInRoot.y + why.size.height <= foot, "$id ${why.positionInRoot}")
         }
     }
 
@@ -610,9 +699,9 @@ class ListeningPageTest {
     fun aDeviceThatKeepsItsSoundIsExplained() = page(MILKMAID, listen = true) {
         waitFor("Paragraph 1 of 5")
         voice.ends(SpeechEnd.Busy)
-        waitFor("Your device is using its sound for something else")
+        waitFor("The sound is in use")
         assertTrue(shows("Paragraph 1 of 5"))
         press("Continue listening")
-        assertFalse(shows("Your device is using its sound"))
+        assertFalse(shows("The sound is in use"))
     }
 }

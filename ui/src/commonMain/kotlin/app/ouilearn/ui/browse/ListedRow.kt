@@ -47,6 +47,7 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.FocusSpot
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.en
@@ -140,7 +141,7 @@ internal fun ListedRow(
                         content = {
                             TermAndTags(fr(row.term), look.french) {
                                 // « fin de semaine » and « week-end » have the same meaning beside them.
-                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
+                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender }, onTint = open)
                             }
                         },
                         supportingContent = {
@@ -180,7 +181,8 @@ private fun Modifier.wordRow(key: String, open: Boolean, focused: MutableState<S
 private fun TermAndTags(term: String, style: TextStyle, tags: @Composable () -> Unit) {
     if (largeText()) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            Text(saidInFrench(term), style = style)
+            // The level and the progress beside it leave little room for a long word.
+            WholeText(saidInFrench(term), style)
             tags()
         }
     } else {

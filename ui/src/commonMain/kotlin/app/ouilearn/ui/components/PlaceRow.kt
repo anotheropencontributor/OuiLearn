@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.ExampleStyle
@@ -44,7 +45,7 @@ import app.ouilearn.ui.theme.Spacing
 
 /**
  * A line of a page that leads to another: an [icon], its [name], a [line] about it, and an arrow.
- * [french] sets the name as French to learn, in the card font. [open] tints the row of the page
+ * [french] sets the name as French to learn, in the card font, and [frenchLine] says that the line is an example. [open] tints the row of the page
  * shown beside the list.
  */
 @Composable
@@ -55,6 +56,7 @@ fun PlaceRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     french: Boolean = false,
+    frenchLine: Boolean = false,
     open: Boolean = false,
     lines: Int = 2,
 ) {
@@ -76,7 +78,7 @@ fun PlaceRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (french) WholeText(saidInFrench(name), style = ExampleStyle.copy(fontFamily = LocalCardFont.current)) else WholeText(name, style = MaterialTheme.typography.titleSmall)
             if (!line.isNullOrEmpty()) {
-                Text(line, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = if (largeText()) maxOf(lines, LARGE_LINES) else lines, overflow = TextOverflow.Ellipsis)
+                Text(if (frenchLine) saidInFrench(line) else AnnotatedString(line), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = if (largeText()) maxOf(lines, LARGE_LINES) else lines, overflow = TextOverflow.Ellipsis)
             }
         }
         Chevron(presses = presses)
@@ -84,7 +86,7 @@ fun PlaceRow(
 }
 
 /** Large text takes twice the lines or more, so a line that is whole at the usual size isn't cut short. */
-private const val LARGE_LINES = 5
+private const val LARGE_LINES = 7
 
 /** How far a [PlaceRow] keeps what it holds from its edges, so a press shows around it. A page takes as much off its own margin. */
 val PLACE_INSET = 8.dp

@@ -46,7 +46,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_undo
-import app.ouilearn.ui.res.backup_failed
+import app.ouilearn.ui.res.backup_damaged
+import app.ouilearn.ui.res.backup_newer
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.notes_take_added
@@ -122,7 +123,7 @@ class TakeNotesViewModel(private val data: DataServices) : ViewModel() {
     }
 
     fun noPicker() {
-        state = Taking.Told(Res.string.backup_failed)
+        state = Taking.Told(Res.string.backup_unreadable)
     }
 
     fun dismiss() {
@@ -139,6 +140,10 @@ class TakeNotesViewModel(private val data: DataServices) : ViewModel() {
                 block()
             } catch (e: CancellationException) {
                 throw e
+            } catch (_: BackupException.Newer) {
+                state = Taking.Told(Res.string.backup_newer)
+            } catch (_: BackupException.Damaged) {
+                state = Taking.Told(Res.string.backup_damaged)
             } catch (_: BackupException) {
                 state = Taking.Told(Res.string.backup_unsupported)
             } catch (_: Exception) {

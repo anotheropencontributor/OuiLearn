@@ -1,5 +1,5 @@
 {
- "version": 42,
+ "version": 43,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -124,7 +124,7 @@
     },
     {
      "fr": "Le chat a faim à six heures. Ses croquettes sont dans le placard, à côté du café.",
-     "en": "The cat is hungry at six. His biscuits are in the cupboard, next to the coffee."
+     "en": "The cat is hungry at six. His dry food is in the cupboard, next to the coffee."
     },
     {
      "fr": "Demain, c'est samedi : on fait les courses ensemble ? Il n'y a plus de lait, plus de pain et plus de fromage !",
@@ -142,7 +142,7 @@
     },
     {
      "term": "croquettes",
-     "en": "dry pet food, biscuits",
+     "en": "dry pet food",
      "card": "lx-croquette-noun"
     },
     {
@@ -1313,11 +1313,11 @@
     },
     {
      "fr": "À la maison, sa femme regarde le pain.\n« Il est petit, ce pain !\n— Oui, dit Hugo. Il y a une souris dans le quartier.\n— Une souris ? Avec un pull bleu ? »",
-     "en": "At home, his wife looks at the bread.\n\"That's a small loaf!\"\n\"Yes,\" says Hugo. \"There's a mouse in the neighbourhood.\"\n\"A mouse? In a blue jumper?\""
+     "en": "At home, his wife looks at the bread.\n\"That's a small loaf!\"\n\"Yes,\" says Hugo. \"There's a mouse in the neighbourhood.\"\n\"A mouse? In a blue sweater?\""
     },
     {
      "fr": "Hugo regarde son pull bleu. Il y a du pain partout.",
-     "en": "Hugo looks at his blue jumper. There's bread all over it."
+     "en": "Hugo looks at his blue sweater. There's bread all over it."
     }
    ],
    "glossary": [
@@ -1819,7 +1819,7 @@
     },
     {
      "fr": "Alors, le manteau va sous le costume. Et un chandail. Et des bottes. Maintenant, Félix est un très gros fantôme.",
-     "en": "So the coat goes under the costume. And a jumper. And boots. Now Félix is a very big, round ghost."
+     "en": "So the coat goes under the costume. And a sweater. And boots. Now Félix is a very big, round ghost."
     },
     {
      "fr": "Les enfants vont de maison en maison.\n« Joyeuse Halloween !\n— Oh, un beau bonhomme de neige ! dit une dame.\n— Je suis un fantôme ! » dit Félix.",
@@ -3268,7 +3268,7 @@
     },
     {
      "fr": "La semaine suivante, Léa envoie un message : « Samedi, apéro dînatoire chez moi ! » Karim est content. Un apéro dînatoire, c'est un apéro avec beaucoup de choses à manger. Après, on n'a plus besoin de dîner.",
-     "en": "The next week, Léa sends a message: \"Saturday, apéro dînatoire at mine!\" Karim is happy. An apéro dînatoire is an apéro with lots of things to eat. Afterwards, you don't need dinner any more."
+     "en": "The next week, Léa sends a message: \"Saturday, apéro dînatoire at my place!\" Karim is happy. An apéro dînatoire is an apéro with lots of things to eat. Afterwards, you don't need dinner any more."
     }
    ],
    "glossary": [
@@ -4051,7 +4051,7 @@
     },
     {
      "fr": "« On a gagné ? demande Alice après.\n— Non, vous avez perdu huit à zéro.\n— C'était la plus belle partie de ma vie ! » dit-elle.",
-     "en": "\"Did we win?\" asks Alice afterwards.\n\"No, you lost eight-nil.\"\n\"It was the best game of my life!\" she says."
+     "en": "\"Did we win?\" asks Alice afterwards.\n\"No, you lost eight to nothing.\"\n\"It was the best game of my life!\" she says."
     }
    ],
    "glossary": [
@@ -4503,7 +4503,7 @@
     },
     {
      "fr": "Je suis passée à la pharmacie avec l'ordonnance. Le sirop est dans le frigo. Hugo doit en prendre une cuillère à quatre heures, avec un yaourt. Il n'aime pas le goût, alors il va te raconter qu'il l'a déjà pris. Ce n'est pas vrai !",
-     "en": "I stopped at the chemist's with the prescription. The syrup is in the fridge. Hugo has to take a spoonful at four o'clock, with a yoghurt. He doesn't like the taste, so he's going to tell you he's already taken it. It isn't true!"
+     "en": "I stopped at the pharmacy with the prescription. The syrup is in the fridge. Hugo has to take a spoonful at four o'clock, with a yoghurt. He doesn't like the taste, so he's going to tell you he's already taken it. It isn't true!"
     },
     {
      "fr": "Il a encore un peu de fièvre et il doit boire beaucoup d'eau. Il n'a pas très faim, mais il y a de la soupe et de la compote. Il peut lire ou jouer aux cartes avec toi. Pas de football dans le salon, s'il te plaît !",
@@ -4642,7 +4642,7 @@
     },
     {
      "term": "en solde",
-     "en": "in the sale"
+     "en": "on sale, reduced"
     },
     {
      "term": "remboursés",
@@ -5213,7 +5213,7 @@
    "paragraphs": [
     {
      "fr": "À louer : beau deux-pièces de 40 mètres carrés à Nantes, près du centre. Troisième étage sans ascenseur. Cuisine équipée, balcon. 680 euros par mois, charges comprises. Visites samedi matin.",
-     "en": "To let: lovely one-bedroom flat, 40 square metres, in Nantes, near the centre. Third floor, no lift. Fitted kitchen, balcony. 680 euros a month, service charges included. Viewings on Saturday morning."
+     "en": "For rent: lovely one-bedroom flat, 40 square metres, in Nantes, near the centre. Third floor, no lift. Fitted kitchen, balcony. 680 euros a month, service charges included. Viewings on Saturday morning."
     },
     {
      "fr": "Samedi, dix heures. Thomas monte les trois étages et sonne à la porte.",
@@ -6530,7 +6530,7 @@
     },
     {
      "term": "sacs-poubelle",
-     "en": "bin bags (sac-poubelle)"
+     "en": "bin bags, garbage bags (sac-poubelle)"
     },
     {
      "term": "dinde",
@@ -6749,7 +6749,7 @@
     },
     {
      "term": "glacière",
-     "en": "cool box"
+     "en": "cool box (UK), cooler (US)"
     },
     {
      "term": "parasol",
@@ -7186,7 +7186,7 @@
     },
     {
      "term": "trottoir",
-     "en": "pavement"
+     "en": "pavement (UK), sidewalk (US)"
     },
     {
      "term": "escaliers extérieurs",
@@ -7383,7 +7383,7 @@
     },
     {
      "fr": "Les deux Français ne se connaissent pas, parlent très mal anglais et ne sont pas des héros. Pourtant, ils doivent aider les aviateurs à traverser le pays. Ils voyagent en train, en camion, à pied et même en planeur, avec des soldats allemands derrière eux.",
-     "en": "The two Frenchmen don't know each other, speak very poor English, and aren't heroes. Yet they have to help the airmen cross the country. They travel by train, by lorry, on foot, and even by glider, with German soldiers behind them."
+     "en": "The two Frenchmen don't know each other, speak very poor English, and aren't heroes. Yet they have to help the airmen cross the country. They travel by train, by truck, on foot, and even by glider, with German soldiers behind them."
     },
     {
      "fr": "Le film est sorti en 1966, une vingtaine d'années après la guerre. Pour des gens qui avaient connu cette époque, en rire ensemble n'était pas si simple. Plus de dix-sept millions de billets ont été vendus, et pendant plus de trente ans, aucun film n'a fait mieux en France.",
@@ -8117,7 +8117,7 @@
     },
     {
      "term": "éboueurs",
-     "en": "bin collectors"
+     "en": "bin collectors (UK), garbage collectors (US)"
     },
     {
      "term": "bac",
@@ -15752,7 +15752,7 @@
     },
     {
      "term": "plaques d'immatriculation",
-     "en": "number plates"
+     "en": "number plates (UK), license plates (US)"
     },
     {
      "term": "se faire l'écho de",
@@ -23871,7 +23871,7 @@
     },
     {
      "term": "stationnement",
-     "en": "car park (Québec)"
+     "en": "car park (UK), parking lot (US), in Québec"
     },
     {
      "term": "insouciance",

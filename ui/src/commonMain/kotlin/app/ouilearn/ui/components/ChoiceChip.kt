@@ -12,10 +12,12 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
@@ -66,7 +68,7 @@ fun ChipRows(modifier: Modifier = Modifier, side: Alignment.Horizontal = Alignme
 /**
  * A chip that is one of several choices. Chosen, it has an outline in the main colour besides its
  * fill, and with [tick] a tick, for a list with room for the chip to grow. [over] is the padding over and under
- * its label, if any.
+ * its label, so that a second line doesn't touch the edges.
  */
 @Composable
 fun ChoiceChip(
@@ -77,12 +79,12 @@ fun ChoiceChip(
     tick: Boolean = false,
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
-    over: Dp = 0.dp,
+    over: Dp = 4.dp,
 ) {
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = label,
+        label = { Box(Modifier.padding(vertical = over)) { label() } },
         modifier = modifier.chipHeight(over = over).heardAsTicked(selected),
         leadingIcon = leadingIcon ?: if (tick && selected) {
             { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }

@@ -52,6 +52,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.FinishedPage
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalPageWindow
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageScaffold
@@ -66,6 +67,7 @@ import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.onboarding.SetupColumn
 import app.ouilearn.ui.onboarding.SetupColumns
 import app.ouilearn.ui.onboarding.SetupHeading
 import app.ouilearn.ui.onboarding.SetupLine
@@ -167,6 +169,7 @@ internal fun LevelFinishedPage(levels: List<Level>, onClose: () -> Unit) {
             )
             if (next != null) SetupLine(stringResource(Res.string.level_finished_later))
         }
+        val fold = LocalFold.current
         val foot: @Composable () -> Unit = {
             if (next == null) {
                 Button(onClick = onClose, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).arrowsStartHere()) { Text(stringResource(Res.string.action_continue)) }
@@ -187,7 +190,7 @@ internal fun LevelFinishedPage(levels: List<Level>, onClose: () -> Unit) {
                         moveUp(Modifier)
                         stay(Modifier)
                     }
-                } else if (!room && window.width >= SIDE_BY_SIDE) {
+                } else if (!room && fold == null && window.width >= SIDE_BY_SIDE) {
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         moveUp(Modifier.weight(1f))
                         stay(Modifier.weight(1f))
@@ -206,10 +209,17 @@ internal fun LevelFinishedPage(levels: List<Level>, onClose: () -> Unit) {
             }
         } else {
             Box(Modifier.padding(padding).navigationBarsPadding().padding(horizontal = margin)) {
-                SetupColumns(
-                    about = { if (room) LevelStairs(page, moved, played, stairs, onPlayed = { played = true }, onThere = { there = true }) },
-                    foot = { foot() },
-                ) { told() }
+                if (room) {
+                    SetupColumns(
+                        about = { LevelStairs(page, moved, played, stairs, onPlayed = { played = true }, onThere = { there = true }) },
+                        foot = { foot() },
+                    ) { told() }
+                } else if (fold != null) {
+                    SetupColumns(about = { told() }, foot = { foot() }) {}
+                } else {
+                    // Two columns would leave the stairs' side empty.
+                    SetupColumn(foot = { foot() }) { told() }
+                }
             }
         }
     }

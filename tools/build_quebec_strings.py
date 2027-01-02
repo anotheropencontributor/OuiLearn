@@ -48,6 +48,8 @@ FIRST_PAGE = [
     "setup_look",
     "backup_unreadable",
     "backup_unsupported",
+    "backup_newer",
+    "backup_damaged",
     "restore_not_saved",
 ]
 

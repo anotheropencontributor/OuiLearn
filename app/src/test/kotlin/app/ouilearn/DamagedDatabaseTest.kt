@@ -103,7 +103,7 @@ class DamagedDatabaseTest {
         val damaged = file.readBytes()
         ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
             compose.waitUntil(20_000) { shows("Nothing seems to be missing.") }
-            assertTrue(shows("Your notes and texts"))
+            assertTrue(shows("Your notes and the texts you added to Reading"))
             scenario.recreate()
             compose.waitUntil(10_000) { shows("Nothing seems to be missing.") }
             assertArrayEquals(damaged, file.readBytes())

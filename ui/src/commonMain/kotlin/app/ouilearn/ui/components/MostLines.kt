@@ -59,5 +59,7 @@ private fun String.tooMuch(before: String, most: Int): IntRange? {
     val over = length - maxOf(most, before.length)
     if (over <= 0) return null
     val end = length - commonSuffixWith(before).length
-    return end - over..<end
+    // The half of an emoji left before the cut goes with the rest of it.
+    val start = (end - over).let { if (it > 0 && this[it - 1].isHighSurrogate()) it - 1 else it }
+    return start..<end
 }

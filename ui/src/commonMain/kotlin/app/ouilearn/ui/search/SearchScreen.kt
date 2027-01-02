@@ -98,6 +98,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
@@ -116,6 +117,7 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceRow
@@ -125,12 +127,16 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WordMenu
+import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -167,6 +173,7 @@ import app.ouilearn.ui.res.search_all_expressions
 import app.ouilearn.ui.res.search_all_words
 import app.ouilearn.ui.res.search_hint
 import app.ouilearn.ui.res.search_mistake_line
+import app.ouilearn.ui.res.search_near
 import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.res.search_none_help
 import app.ouilearn.ui.res.search_number
@@ -209,6 +216,8 @@ data class WordHit(
     val region: Region? = null,
     /** The word whose page has [term], when that is a sentence. */
     val of: String? = null,
+    /** How it stands among the cards, for its right-click menu. */
+    val row: EntryRow? = null,
 ) {
     /** Its page's name beside the results. */
     val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
@@ -233,6 +242,8 @@ data class SearchUi(
     val notes: List<NoteLine> = emptyList(),
     /** What was typed, in words, when it is a number without a card: « quarante-sept » for 47. */
     val number: String? = null,
+    /** The words spelled nearly like what was typed, when no word was found. */
+    val near: List<WordHit> = emptyList(),
 ) {
     /** How many rows a group shows before the rest are asked for: more when no other group follows it. A part of Settings takes no room from the words. */
     val few: Int
@@ -243,6 +254,13 @@ data class SearchUi(
             words, expressions, content.points, notes, content.lessons, content.practice + listOfNotNull(verb), content.topics,
             content.situations, content.texts, content.places.filterNot { it.inSettings },
         ).count { it.isNotEmpty() }
+
+    /** The key of the row that [open] was opened from. */
+    fun rowOf(open: String): String? = when (open.substringBefore(':')) {
+        POINT -> "p:" + open.substringAfter(':')
+        SITUATION -> "s:" + open.substringAfter(':')
+        else -> (words + expressions).firstOrNull { it.inPane == open }?.let { "w:${it.id ?: it.term}" }
+    }
 
     val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
 
@@ -291,15 +309,15 @@ class SearchViewModel(
         if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), expressionsFirst = false, pointsFirst = false, null, ContentHits(), library.points)
         val closest = results.items.filterNot { it.isExpression }.take(WORDS)
         val expressions = results.items.filter { it.isExpression }.take(WORDS)
-        val entries = deck.getAll((closest + expressions).filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
+        val entries = deck.getAll((closest + expressions + results.near).filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
         fun hit(item: BrowseItem): WordHit =
             when (item) {
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
                     // « j'ai soif » for "I'm thirsty", with the word whose page it is on beside its meaning.
-                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term) }
-                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
+                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term, row = row) }
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional(), row = row)
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
@@ -322,7 +340,7 @@ class SearchViewModel(
         val isPlural = ' ' !in query.trim() && results.items.take(WORDS).any { typed.isExactly("${it.displayTerm}s") || typed.formMatch(it.meaning) < 2 }
         val pointsFirst = (onlyMentioned || isTerm) && content.points.any { it.isNamed(query) } ||
             !isWord && content.points.firstOrNull()?.isCalled(query, byTitle = isPlural) == true
-        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
+        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number, near = results.near.map(::hit))
     }
 
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
@@ -628,9 +646,10 @@ private fun Results(
         // What was found for the letters before stays until the new results are in.
         val found = ui?.takeIf { it.query.isNotBlank() } ?: return@Column
         if (found.isEmpty) {
-            if (found.query == typed) NothingFound(typed.trim(), onAdd)
+            if (found.query == typed) NothingFound(typed.trim(), found.near, open, onWord, onAdd)
             return@Column
         }
+        OpenRowStaysInView(list, open?.let(found::rowOf))
         LazyScrollCueBox(
             state = list,
             fadeColor = MaterialTheme.colorScheme.background,
@@ -657,15 +676,7 @@ private fun Results(
                     val hits = closest.take(shownAtFirst(count, found.few))
                     group(part.label, first)
                     items(hits, key = { "w:${it.id ?: it.term}" }) { word ->
-                        PlaceRow(
-                            part.icon,
-                            fr(word.term),
-                            listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
-                            { onWord(word) },
-                            french = true,
-                            open = open == word.inPane,
-                            lines = 1,
-                        )
+                        WordRow(word, part, open == word.inPane, onWord)
                     }
                     if (count > hits.size) {
                         item(key = "all-${part.name}") {
@@ -836,26 +847,57 @@ private fun Place(place: SearchPlace, onOpen: (SearchPlace) -> Unit) {
 }
 
 @Composable
+private fun WordRow(word: WordHit, part: ListPart, open: Boolean, onWord: (WordHit) -> Unit) {
+    val menu = {
+        word.id?.let { id ->
+            val card = word.row?.menuState()
+            WordMenuState(id, word.term, canAdd = card?.canAdd == true, flag = card?.flag)
+        }
+    }
+    WordMenu(menu, onOpen = { onWord(word) }) {
+        PlaceRow(
+            part.icon,
+            fr(word.term),
+            listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
+            { onWord(word) },
+            french = true,
+            open = open,
+            lines = 1,
+        )
+    }
+}
+
+@Composable
 private fun SeeAll(text: String, onClick: () -> Unit) {
     TextButton(onClick, contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.heightIn(min = 48.dp)) { Text(text) }
 }
 
 @Composable
-private fun NothingFound(query: String, onAdd: (String) -> Unit) {
-    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        Text(
-            stringResource(Res.string.search_none, query),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics {
-                heading()
-                liveRegion = LiveRegionMode.Polite
-            },
-        )
-        Text(stringResource(Res.string.search_none_help), style = MaterialTheme.typography.bodyLarge)
-        FilledTonalButton(onClick = { onAdd(query) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(Spacing.s))
-            Text(stringResource(Res.string.search_add_own), textAlign = TextAlign.Center)
+private fun NothingFound(query: String, near: List<WordHit>, open: String?, onWord: (WordHit) -> Unit, onAdd: (String) -> Unit) {
+    val scroll = rememberScrollState()
+    ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = tabPageBottom(0.dp)).padding(horizontal = Spacing.l, vertical = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Text(
+                stringResource(Res.string.search_none, query),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics {
+                    heading()
+                    liveRegion = LiveRegionMode.Polite
+                },
+            )
+            if (near.isEmpty()) {
+                Text(stringResource(Res.string.search_none_help), style = MaterialTheme.typography.bodyLarge)
+            } else {
+                Column(Modifier.bleed(PLACE_INSET)) {
+                    GroupHeading(stringResource(Res.string.search_near), Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, bottom = Spacing.xs))
+                    near.forEach { WordRow(it, ListPart.Words, open == it.inPane, onWord) }
+                }
+            }
+            FilledTonalButton(onClick = { onAdd(query) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(Spacing.s))
+                Text(stringResource(Res.string.search_add_own), textAlign = TextAlign.Center)
+            }
         }
     }
 }

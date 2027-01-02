@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Level
+import app.ouilearn.data.BackupLook
 import app.ouilearn.data.BackupManager
 import app.ouilearn.data.CopyNotSavedException
 import app.ouilearn.data.HandedOver
@@ -45,7 +46,7 @@ import kotlinx.coroutines.withContext
 
 sealed interface BackupPrompt {
     data class ImportPassword(val uri: String, val wrong: Boolean = false) : BackupPrompt
-    data class ConfirmImport(val uri: String, val password: CharArray?) : BackupPrompt
+    data class ConfirmImport(val uri: String, val password: CharArray?, val look: BackupLook) : BackupPrompt
 
     /** The progress here couldn't be saved first, so nothing was changed yet. */
     data class NoCopy(val source: RestoreSource) : BackupPrompt
@@ -74,6 +75,8 @@ enum class SettingsMessage {
     BackupFailed,
     BackupUnreadable,
     BackupUnsupported,
+    BackupNewer,
+    BackupDamaged,
 
     /** The device had no room for the restore, and nothing was changed. */
     RestoreNotSaved,
@@ -92,6 +95,9 @@ enum class SettingsMessage {
 
     /** The device keeps its sound for something else, such as a call. */
     SoundInUse,
+
+    /** The computer didn't let the app start by itself, or stop doing so. */
+    StartRefused,
 }
 
 class SettingsViewModel(
@@ -108,8 +114,8 @@ class SettingsViewModel(
     private val addPassedLessonSentences: suspend () -> Unit = {},
     /** Gives every word a listening card, for when listening cards are turned on. */
     private val addListeningCards: suspend () -> Unit = {},
-    /** Keeps the words already started going when the learner's level changes. */
-    private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
+    /** Keeps the words already started going when the learner's level or regions change. */
+    private val scopeChanged: suspend (before: Settings, now: Settings) -> Unit = { _, _ -> },
     /** Notes that the learner chose to pause the cards of a region. */
     private val regionPaused: suspend () -> Unit = {},
     /** Notes that the learner chose fewer new cards a day. */
@@ -160,7 +166,7 @@ class SettingsViewModel(
             val before = settingsRepo.current()
             settingsRepo.update(transform)
             val now = settingsRepo.current()
-            if (now.startLevel != before.startLevel) levelChanged(before.startLevel, now.startLevel)
+            scopeChanged(before, now)
             if (!now.regionsToStudy.containsAll(before.regionsToStudy)) regionPaused()
             if (now.newPerDay < before.newPerDay) newLowered()
         }
@@ -312,23 +318,51 @@ class SettingsViewModel(
         }
     }
 
-    fun pickedImport(uri: String) {
+    fun pickedImport(uri: String) = ask(uri, null)
+
+    fun confirmPassword(uri: String, password: CharArray) {
+        _prompt.value = null
+        ask(uri, password)
+    }
+
+    /** Reads the backup, and asks about it once what is in it is known. One picked while a backup is still being written waits for that. */
+    private fun ask(uri: String, password: CharArray?) {
+        val read: suspend () -> Unit = {
+            var question: BackupPrompt? = null
+            try {
+                question = question(uri, password)
+                forgetPassword()
+                _prompt.value = question
+            } finally {
+                if (question !is BackupPrompt.ConfirmImport) password?.fill(' ')
+            }
+        }
         viewModelScope.launch {
-            // A file picked while a backup is still being written is asked about once that ends.
-            _busy.first { !it }
-            _prompt.value = try {
-                if (backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _message.value = SettingsMessage.BackupUnreadable
-                null
+            var started = false
+            try {
+                while (!started) {
+                    _busy.first { !it }
+                    started = runBusy(read)
+                }
+            } finally {
+                if (!started) password?.fill(' ')
             }
         }
     }
 
-    fun confirmPassword(uri: String, password: CharArray) {
-        _prompt.value = BackupPrompt.ConfirmImport(uri, password)
+    private suspend fun question(uri: String, password: CharArray?): BackupPrompt? = try {
+        // Reading it wipes the password it is given, and the restore needs it again.
+        if (password == null && backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, password, backups.look(uri, password?.copyOf()))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: BackupException.WrongPassword) {
+        BackupPrompt.ImportPassword(uri, wrong = true)
+    } catch (e: BackupException) {
+        _message.value = e.toMessage()
+        null
+    } catch (e: Exception) {
+        _message.value = SettingsMessage.BackupUnreadable
+        null
     }
 
     fun import(uri: String, password: CharArray?) = restoreFrom(RestoreSource.File(uri, password))
@@ -365,7 +399,7 @@ class SettingsViewModel(
                 if (source is RestoreSource.File) _prompt.value = BackupPrompt.ImportPassword(source.uri, wrong = true)
                 null
             } catch (e: BackupException) {
-                SettingsMessage.BackupUnsupported
+                e.toMessage()
             } catch (e: RestoreNotSavedException) {
                 SettingsMessage.RestoreNotSaved
             } catch (e: Exception) {
@@ -450,6 +484,12 @@ class SettingsViewModel(
 
 /** How long Settings waits to hear whether the card comes, while a busy database keeps it from answering. */
 internal const val OFFER_WAIT_MILLIS = 1_000L
+
+private fun BackupException.toMessage(): SettingsMessage = when (this) {
+    is BackupException.Newer -> SettingsMessage.BackupNewer
+    is BackupException.Damaged -> SettingsMessage.BackupDamaged
+    else -> SettingsMessage.BackupUnsupported
+}
 
 /** No after [OFFER_WAIT_MILLIS] without an answer. After a no there is no yes, which would move the list under a finger. */
 internal fun Flow<Boolean>.inTime(): Flow<Boolean> = flow {

@@ -401,6 +401,13 @@ abstract class MarkedApp : DefaultTask() {
 // when that one can't be used, and GTK 3, which shows the desktop's own dialogs for files. They run
 // without any of these.
 //
+// Debian writes its sections in small letters, and RPM's summary, which dnf lists beside the name, would only
+// say the name again.
+//
+// jpackage asks the computer that builds the .rpm which packages have the libraries that Java and Skia need, and
+// an Ubuntu knows no RPM package. So the .rpm asks for the libraries by their own names, as the .deb does by
+// its packages.
+//
 // The .rpm is packed with zstd as Fedora's own packages are, where Ubuntu's rpm would take gzip.
 //
 // jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
@@ -436,13 +443,17 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
             Changed("jpackage's $name", Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/$name")))
         }
         val entry = Changed(flatpakEntry.name, flatpakEntry.readText())
-        entry.change("\nExec=ouilearn\n", "\nExec=APPLICATION_LAUNCHER\n")
+        entry.change("\nExec=ouilearn %f\n", "\nExec=APPLICATION_LAUNCHER %f\n")
         entry.change("\nIcon=io.github.anotheropencontributor.ouilearn\n", "\nIcon=APPLICATION_ICON\n")
         val control = template("template.control")
         val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
         control.change(depends, "${depends}Recommends: libpulse0, speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
+        control.change("\nSection: APPLICATION_SECTION\n", "\nSection: education\n")
         val spec = template("template.spec")
-        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: libpulse-simple.so.0()(64bit)\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
+        spec.change("Summary: APPLICATION_SUMMARY\n", "Summary: APPLICATION_DESCRIPTION\n")
+        val needed = listOf("X11.so.6", "Xext.so.6", "Xi.so.6", "Xrandr.so.2", "Xrender.so.1", "Xtst.so.6", "GL.so.1", "asound.so.2", "fontconfig.so.1", "stdc++.so.6")
+        val requires = needed.joinToString("") { "Requires: lib$it()(64bit)\n" }
+        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\n${requires}Recommends: libpulse-simple.so.0()(64bit)\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
         spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
         spec.change("\n%define _build_id_links none\n", "\n%define _build_id_links none\n%define _binary_payload w19.zstdio\n")
         spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
@@ -459,6 +470,41 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Rpm || it.targetFormat == TargetFormat.Deb }.configureEach {
     inputs.files(linuxPackageFiles)
     freeArgs.addAll(linuxResources.map { listOf("--resource-dir", it.asFile.path) })
+}
+// Turned on in Settings, OuiLearn's place among what Windows starts at a login is a value it writes itself
+// (RunKeyEntry), which the installer knows nothing of. So jpackage's installer gets one more step, which deletes the
+// value when OuiLearn is removed, and not when a newer version replaces it.
+val msiResources = layout.buildDirectory.dir("msi-resources")
+val msiPackageFiles = tasks.register("msiPackageFiles") {
+    description = "Writes the .msi's main.wxs for jpackage."
+    enabled = windows
+    val javaHome = providers.systemProperty("java.home")
+    inputs.property("javaHome", javaHome)
+    inputs.property("javaVersion", providers.systemProperty("java.runtime.version"))
+    val folder = msiResources
+    outputs.dir(folder)
+    doLast {
+        val text = FileSystems.newFileSystem(URI.create("jrt:/"), mapOf("java.home" to javaHome.get())).use {
+            Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/main.wxs")).replace("\r\n", "\n")
+        }
+        val run = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion"
+        val delete = listOf("$run\\Run", "$run\\Explorer\\StartupApproved\\Run").joinToString(" &amp; ") { "reg.exe delete $it /v OuiLearn /f" }
+        val action = """    <CustomAction Id="ForgetLogin" Directory="TARGETDIR" ExeCommand="&quot;[%ComSpec]&quot; /d /c $delete" Return="ignore"/>"""
+        val step = """      <Custom Action="ForgetLogin" After="InstallFinalize">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>"""
+        val changed = listOf("    <UIRef Id=\"JpUI\"/>\n" to action, "      <RemoveExistingProducts Before=\"CostInitialize\"/>\n" to step).fold(text) { it, (line, added) ->
+            check(it.split(line).size == 2) { "jpackage's main.wxs (JDK ${System.getProperty("java.runtime.version")}) doesn't have this once:\n$line" }
+            it.replace(line, "$line$added\n")
+        }
+        File(folder.get().asFile, "main.wxs").writeText(changed)
+    }
+}
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Msi }.configureEach {
+    inputs.files(msiPackageFiles)
+    freeArgs.addAll(msiResources.map { listOf("--resource-dir", it.asFile.path) })
+}
+// Windows' list of apps links to the project from OuiLearn, and apt and dnf name its page.
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat in listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi) }.configureEach {
+    freeArgs.addAll("--about-url", "https://github.com/anotheropencontributor/OuiLearn")
 }
 
 // On Linux, Java would let its heap grow to a quarter of the computer's memory before it cleans up, and the
@@ -497,6 +543,8 @@ compose.desktop {
 
             linux {
                 packageName = "ouilearn"
+                // Debian wants an address here. This one takes no mail: faults are reported on the project's page.
+                debMaintainer = "308574512+anotheropencontributor@users.noreply.github.com"
                 iconFile.set(project.file("packaging/ouilearn.png"))
                 appCategory = "Education"
                 menuGroup = "Education"
@@ -505,9 +553,12 @@ compose.desktop {
                 rpmPackageVersion = appVersion.replace('-', '~')
                 rpmLicenseType = "GPL-3.0-only"
                 shortcut = true
+                // It has no icon, which jpackage's uninstall script would leave behind.
+                fileAssociation("application/x-ouilearn-backup", "ouilearn", "OuiLearn backup")
             }
             windows {
                 iconFile.set(project.file("packaging/ouilearn.ico"))
+                fileAssociation("application/x-ouilearn-backup", "ouilearn", "OuiLearn backup", project.file("packaging/ouilearn.ico"))
                 menuGroup = "OuiLearn"
                 perUserInstall = true
                 dirChooser = true
@@ -525,6 +576,53 @@ compose.desktop {
                 // The oldest macOS that the bundled Java and SQLite run on, and the first for Apple silicon.
                 minimumSystemVersion = "11.0"
                 appCategory = "public.app-category.education"
+                // The languages of the app, which System Settings offers for it under Language & Region. Then its
+                // backups, a double-click on which opens it, under the same name as in ios/App/Info.plist.
+                infoPlist {
+                    extraKeysRawXml = """
+                        <key>CFBundleLocalizations</key>
+                        <array>
+                          <string>en</string>
+                          <string>fr</string>
+                          <string>fr-CA</string>
+                        </array>
+                        <key>CFBundleDocumentTypes</key>
+                        <array>
+                          <dict>
+                            <key>CFBundleTypeName</key>
+                            <string>OuiLearn backup</string>
+                            <key>CFBundleTypeRole</key>
+                            <string>Viewer</string>
+                            <key>LSHandlerRank</key>
+                            <string>Owner</string>
+                            <key>LSItemContentTypes</key>
+                            <array>
+                              <string>app.ouilearn.backup</string>
+                            </array>
+                          </dict>
+                        </array>
+                        <key>UTExportedTypeDeclarations</key>
+                        <array>
+                          <dict>
+                            <key>UTTypeConformsTo</key>
+                            <array>
+                              <string>public.data</string>
+                            </array>
+                            <key>UTTypeDescription</key>
+                            <string>OuiLearn backup</string>
+                            <key>UTTypeIdentifier</key>
+                            <string>app.ouilearn.backup</string>
+                            <key>UTTypeTagSpecification</key>
+                            <dict>
+                              <key>public.filename-extension</key>
+                              <array>
+                                <string>ouilearn</string>
+                              </array>
+                            </dict>
+                          </dict>
+                        </array>
+                    """.trimIndent()
+                }
             }
         }
     }

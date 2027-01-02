@@ -204,6 +204,34 @@ class MessageOverButtonsTest {
         }
     }
 
+    /** In two columns the button stands in the middle of a tall window, with room for the message under it, and at the foot of a low one. */
+    @Test
+    fun itIsClearOfTheButtonOfSetupsLastPage() {
+        for (height in listOf(412, 900)) withDesktopApp({ it.copy(animations = false) }) { app ->
+            val voice = Mute()
+            val mute = object : AppServices by app.container {
+                override val speaker = voice
+            }
+            runDesktopComposeUiTest(width = 915, height = height) {
+                setContent { AppScreens(mute, launch = null, onLaunchHandled = {}) }
+                for (name in listOf("Continue", "Try a first card", "Show answer", "Good")) {
+                    val button = (hasText(name) or hasContentDescription(name, substring = true)) and hasClickAction()
+                    waitUntil(name, 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+                    onNode(button).performClick()
+                }
+                val go = hasText("Go to Today") and hasClickAction()
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(go).fetchSemanticsNodes().isNotEmpty() }
+                voice.say("oui", Settings())
+                val said = hasText("No French voice on this device", substring = true)
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                val button = onNode(go).fetchSemanticsNode().boundsInRoot
+                val message = onNode(said).fetchSemanticsNode().boundsInRoot
+                assertTrue(if (height == 412) message.bottom <= button.top else message.top >= button.bottom, "in $height the button is at $button and the message at $message")
+            }
+        }
+    }
+
     /** On a phone the page says how much its button takes, which is where a message comes in above it. */
     @Test
     fun theButtonUnderAMessageToShareCountsAsTheFoot() = withDesktopApp({ pastSetup(it).copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 10)))) }) { app ->

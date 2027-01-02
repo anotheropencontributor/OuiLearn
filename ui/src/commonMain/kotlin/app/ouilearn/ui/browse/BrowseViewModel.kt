@@ -134,9 +134,9 @@ data class BrowseFilter(
     val narrowed: Boolean
         get() = activeCount > 0 || kind != null || family != null
 
-    /** Whether cards are left out at all, by the level of the page too. */
+    /** Whether cards are left out at all, by the level of the page too. Conjugated verb forms only add to the list. */
     val leavesOut: Boolean
-        get() = narrowed || levels.isNotEmpty()
+        get() = (if (includeVerbForms) copy(includeVerbForms = false) else this).narrowed || levels.isNotEmpty()
 
     /** The families the cards listed can be told apart by. */
     val families: List<PhraseFamily>
@@ -234,6 +234,8 @@ data class BrowseResults(
     val families: Map<FamilyChoice, Int> = emptyMap(),
     /** A number typed in figures that has no card, in words. */
     val number: String? = null,
+    /** The words spelled nearly like what was typed, when nothing was found. */
+    val near: List<BrowseItem> = emptyList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)

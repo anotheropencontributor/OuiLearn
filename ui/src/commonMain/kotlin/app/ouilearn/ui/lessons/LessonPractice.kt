@@ -26,7 +26,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +61,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
@@ -74,9 +74,11 @@ import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
@@ -138,6 +140,8 @@ internal fun PractisePage(
 /** The Check button, among the positions of the words. */
 private const val CHECK = -1
 
+private const val GAP = "_____"
+
 @Composable
 internal fun ExerciseCard(
     exercise: Exercise,
@@ -170,7 +174,7 @@ internal fun ExerciseCard(
         result = r
         onAnswered(r != DrillResult.Wrong, given.ifBlank { null })
         haptics.answer(r != DrillResult.Wrong)
-        if (r != DrillResult.Wrong && settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
+        if (settings.autoplay != Autoplay.Never) onSpeak(exercise.sentence)
     }
 
     /** Checks the sentence that the tiles make. */
@@ -218,7 +222,7 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = comesBack.takeUnless { repeat }, rule = rule,
+                    r, exercise, picked, typedGap, streak.takeIf { settings.lessonRewards && it >= 2 }, comesBack = comesBack.takeUnless { repeat }, rule = rule,
                     aboutExtra = aboutExtra.takeIf { chosenIdx.any { tiles.getOrNull(it) == exercise.extra.firstOrNull() } }, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
@@ -231,11 +235,10 @@ internal fun ExerciseCard(
         ask = {
             val gap = exercise.type == ExerciseType.Gap
             val shown = when (exercise.type) {
-                ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, "_____"))
+                ExerciseType.Gap -> fr(exercise.fr.orEmpty().replace(Lessons.GAP, GAP))
                 ExerciseType.Reply -> fr(exercise.line.orEmpty())
                 ExerciseType.Build, ExerciseType.Translate -> en(exercise.en)
             }
-            val rewarded = settings.lessonRewards && streak >= 2
             val under = if (gap) exercise.en else if (exercise.type == ExerciseType.Reply) exercise.lineEn else null
             Ask(
                 line = stringResource(
@@ -251,19 +254,21 @@ internal fun ExerciseCard(
                     },
                 ),
                 asked = shown,
-                filled = if (gap) exercise.sentence else shown,
+                filled = if (gap) fr(exercise.sentence) else shown,
                 onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
-                tags = if (!repeat && !rewarded) null else {
-                    {
-                        if (repeat) Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-                        if (rewarded) StreakBadge(streak)
-                    }
+                tags = if (!repeat) null else {
+                    { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
                 },
                 under = under?.let { text ->
                     { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
                 },
             ) { style ->
-                if (gap || exercise.type == ExerciseType.Reply) FrenchText(shown, style, answered = result != null) else Text(shown, style = style)
+                when {
+                    gap && result != null -> FrenchText(filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer), style, answered = true)
+                    gap -> GapText(shown, GAP, style)
+                    exercise.type == ExerciseType.Reply -> FrenchText(shown, style, answered = result != null)
+                    else -> Text(shown, style = style)
+                }
             }
         },
     ) {
@@ -307,14 +312,14 @@ internal fun ExerciseCard(
                 if (result == null) {
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
                         OutlinedButton(onClick = { if (drag.held == null) change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
-                            Text(stringResource(Res.string.lesson_build_clear))
+                            Text(stringResource(Res.string.lesson_build_clear), textAlign = TextAlign.Center)
                         }
                         Button(
                             onClick = { check() },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
                             modifier = Modifier.heightIn(min = 52.dp).then(nextStop(CHECK)),
-                        ) { Text(stringResource(Res.string.study_check)) }
+                        ) { Text(stringResource(Res.string.study_check), textAlign = TextAlign.Center) }
                     }
                     // Under the buttons, so they stay in place when it comes.
                     val hint = when {
@@ -344,12 +349,10 @@ internal fun ExerciseCard(
 
 @Composable
 private fun StreakBadge(streak: Int) {
-    Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = MaterialTheme.shapes.small) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text(pluralStringResource(Res.plurals.lesson_streak, streak, streak), style = MaterialTheme.typography.labelMedium)
-        }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(pluralStringResource(Res.plurals.lesson_streak, streak, streak), style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -363,6 +366,7 @@ private fun Feedback(
     exercise: Exercise,
     picked: String?,
     typed: Boolean,
+    streak: Int?,
     comesBack: StringResource?,
     rule: RuleLink?,
     aboutExtra: String?,
@@ -388,14 +392,16 @@ private fun Feedback(
         onListen = { onSpeak(exercise.sentence) },
         links = listOfNotNull(overrule),
         rule = rule,
+        // Over the question, it would push the answers down as it comes in.
+        tags = streak?.takeIf { good }?.let { { StreakBadge(it) } },
         asked = !good && picked.isNullOrBlank(),
     ) {
         if (exercise.type != ExerciseType.Gap || result != DrillResult.Correct) {
             FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
-        exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
-        if (!good && aboutExtra != null) Text(aboutExtra, style = MaterialTheme.typography.bodyMedium)
+        exercise.why?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodyMedium) }
+        if (!good && aboutExtra != null) Text(quotesInFrench(aboutExtra), style = MaterialTheme.typography.bodyMedium)
         if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)

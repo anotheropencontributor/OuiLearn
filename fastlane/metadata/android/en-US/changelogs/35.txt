@@ -1,0 +1,9 @@
+The exercises on verbs, expressions, and common mistakes now read the right answer aloud, and typed answers are marked more fairly.
+
+More changes can be undone. With several routines, a new step says which one it goes to.
+
+Animations run more smoothly, and pages fit better with large text and on tablets.
+
+The widget and the reminders follow the language you choose in the app.
+
+Many more notes explain words that are easily mixed up, and many small faults are fixed.

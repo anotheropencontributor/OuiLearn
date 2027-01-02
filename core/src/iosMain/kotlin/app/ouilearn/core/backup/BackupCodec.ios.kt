@@ -122,10 +122,10 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
 
     private fun decrypt(bytes: ByteArray, password: CharArray): ByteArray {
         // A file cut short (an interrupted copy or download) can't even hold the header.
-        if (bytes.size < HEADER_BYTES + TAG_BITS / 8) throw BackupException.Unsupported("Damaged backup")
-        if (bytes[MAGIC.size] != ENCRYPTED_VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
+        if (bytes.size < HEADER_BYTES + TAG_BITS / 8) throw BackupException.Damaged()
+        if (bytes[MAGIC.size] != ENCRYPTED_VERSION) throw BackupException.Newer()
         val rounds = readInt(bytes, MAGIC.size + 1)
-        if (rounds !in BackupFile.ITERATIONS) throw BackupException.Unsupported("Damaged backup header")
+        if (rounds !in BackupFile.ITERATIONS) throw BackupException.Damaged()
         val salt = bytes.copyOfRange(MAGIC.size + 5, MAGIC.size + 5 + SALT_BYTES)
         val iv = bytes.copyOfRange(MAGIC.size + 5 + SALT_BYTES, HEADER_BYTES)
         val key = deriveKey(password, salt, rounds)
@@ -204,7 +204,7 @@ internal fun gzip(data: ByteArray): ByteArray = memScoped {
 internal fun gunzip(data: ByteArray, json: Boolean = false): ByteArray = memScoped {
     val stream = alloc<z_stream>()
     if (data.isEmpty() || inflateInit2_(stream.ptr, GZIP_WINDOW, ZLIB_VERSION, sizeOf<z_stream>().toInt()) != Z_OK) {
-        throw BackupException.Unsupported("Damaged backup")
+        throw BackupException.Damaged()
     }
     try {
         val parts = ArrayList<ByteArray>()
@@ -230,7 +230,7 @@ internal fun gunzip(data: ByteArray, json: Boolean = false): ByteArray = memScop
                     // Each call gets an empty buffer, so anything but OK or the end means the stream is
                     // damaged or ran out before its end.
                     if (result == Z_STREAM_END) break
-                    if (result != Z_OK) throw BackupException.Unsupported("Damaged backup")
+                    if (result != Z_OK) throw BackupException.Damaged()
                 }
             }
         }

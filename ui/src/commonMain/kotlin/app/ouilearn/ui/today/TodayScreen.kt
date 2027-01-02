@@ -70,6 +70,7 @@ import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.goesBeside
+import app.ouilearn.data.own
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.FirstWeeksRoute
@@ -101,7 +102,6 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.easesHeight
 import app.ouilearn.ui.components.entrance
-import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
@@ -117,7 +117,6 @@ import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.routine_kept_for_later
-import app.ouilearn.ui.res.routines_unnamed
 import app.ouilearn.ui.res.routines_week_off
 import app.ouilearn.ui.res.today_continue
 import app.ouilearn.ui.res.today_edit
@@ -129,6 +128,7 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
 import app.ouilearn.ui.routine.haveRoom
+import app.ouilearn.ui.routine.routineName
 import app.ouilearn.ui.routine.routineViewModel
 import app.ouilearn.ui.routine.startText
 import app.ouilearn.ui.sayDiscarded
@@ -167,6 +167,7 @@ internal fun TodayScreen(
     onOpen: (Any) -> Unit,
     onLearn: (LearnSection) -> Unit,
     onSettings: (SettingsFolder) -> Unit,
+    onLimits: () -> Unit,
     onRoutineStep: (RoutineStep) -> Unit,
     /** Whether the practice tiles can be moved. */
     tilesMoving: MutableState<Boolean>,
@@ -200,7 +201,7 @@ internal fun TodayScreen(
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         openWord = { onOpen(EntryRoute(it)) },
-        changeLimits = { onSettings(SettingsFolder.Study) },
+        changeLimits = onLimits,
         chooseWords = { onSettings(SettingsFolder.Content) },
         stopSpread = { back ->
             vm.offers.answerSpread(back.from, perDay = null)
@@ -348,23 +349,26 @@ internal fun TodayScreen(
                             val several = today.inUse.size > 1
                             // One offer at a time. The next comes once this one is answered.
                             val waiting = waitingStart(today, courses, studying.settings).takeIf { started == null }
+                            val inUse = today.inUse.map { it.routine }
                             val begins = notBegun(today, courses)
                             val resting = today.inUse.firstOrNull { it.isOff(today.today) }?.routine?.takeIf { several && routineNow != RoutineState.WeekOff }
                             val aside = when {
-                                begins != null -> startText(begins, today.today).let { if (several) fr(begins.name ?: stringResource(Res.string.routines_unnamed)) + " · " + it else it }
-                                resting != null -> stringResource(Res.string.routines_week_off, fr(resting.name ?: stringResource(Res.string.routines_unnamed)))
+                                begins != null -> startText(begins.second, today.today).let { if (several) routineName(begins.first, inUse) + " · " + it else it }
+                                resting != null -> stringResource(Res.string.routines_week_off, routineName(resting, inUse))
                                 else -> null
                             }
+                            val ended = endedRoutine(today, courses).takeIf { !several || started == null && waiting == null }
                             Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
                                 RoutinePanel(
                                     today.routine, routineNow, listed = stepsListed,
                                     width = if (three) third else if (columnsBelow || beside && stepsFirst) half else room,
-                                    RoutineActions(open = { onOpen(RoutineRoute()) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute()) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }, putAway = { routines.pause(it, notes, Res.string.routine_kept_for_later) }),
+                                    RoutineActions(open = { onOpen(RoutineRoute()) }, openStep = { step -> (if (three) chosen?.fitting?.get(step.kind)?.route else null)?.let(onOpen) ?: onRoutineStep(step) }, add = { onOpen(RoutineAddRoute(beside = inUse.own.beside)) }, useWeek = useWeek, notNow = { routines.notNow(it.kept.id, notes) }, putAway = { routines.pause(it, notes, Res.string.routine_kept_for_later) }),
                                     panel,
                                     several = several,
                                     started = started.takeIf { offered?.next !is Step.NewWeek },
                                     inUse = weekInUse(today.routine, courses),
-                                    ended = endedRoutine(today, courses).takeIf { !several || started == null && waiting == null },
+                                    ended = ended,
+                                    endedName = ended?.let { routineName(it, inUse) }.orEmpty(),
                                     aside = aside,
                                     waiting = waiting,
                                     inset = inset,
@@ -491,7 +495,7 @@ internal fun TodayScreen(
                             .fillMaxSize()
                             .verticalScroll(scroll)
                             .padding(horizontal = Spacing.l)
-                            .padding(top = Spacing.xs, bottom = bottom),
+                            .padding(top = if (low) Spacing.m else Spacing.xs, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         // On a phone what is left goes to the gaps. Anywhere else the tiles take it.
@@ -715,7 +719,10 @@ private fun SectionHeading(text: String, buttons: @Composable RowScope.() -> Uni
         under = 0.dp,
         // The last word ends where the panels do; the button around it reaches into the margin.
         reach = BUTTON_SIDE,
-    ) { GroupHeading(text) }
+    ) {
+        // Two lines of large text are taller than the button, and would touch the panels over and under them.
+        GroupHeading(text, Modifier.padding(vertical = if (largeText()) Spacing.s else 0.dp))
+    }
 }
 
 /** The heading of the practice tiles with its buttons, and the [tiles] under it. It has other words in the [first] days. */
@@ -877,7 +884,7 @@ private val SECTION_GAP = 12.dp
 private val COLUMN_GAP = 16.dp
 
 /** The room on each side of a text button's label. */
-private val BUTTON_SIDE = 12.dp
+private val BUTTON_SIDE = 16.dp
 
 /** How many slipping words stand under Done for today. */
 private const val SLIPPING_WITH_DONE = 3

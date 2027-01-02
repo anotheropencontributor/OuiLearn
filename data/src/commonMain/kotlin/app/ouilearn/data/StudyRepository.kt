@@ -25,6 +25,7 @@ import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
+import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -576,8 +577,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                         state = CardState.Review,
                         stability = maxOf(card.stability, MASTERED_STABILITY),
                         difficulty = if (card.state == CardState.New) 2.0 else card.difficulty,
-                        // Fuzzed like any interval, so words sorted together don't all come back on one day.
-                        due = fsrs.dueIn(fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card)), now),
+                        due = fsrs.dueIn(daysUntilKnownReturns(card, fsrs), now),
                         lastReview = now,
                         reps = card.reps,
                         lapses = card.lapses,
@@ -606,6 +606,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             }
         }
         db.cards().upsertAll(updated)
+    }
+
+    /**
+     * The days until a card marked as known comes back. Fuzz alone brings a level marked in one evening back
+     * within three weeks of half a year later, thousands of cards at once. So one that was never answered,
+     * whose interval is a guess anyway, can wait up to [MASTERED_SPREAD] times as long. Someone who asks for a low
+     * retention has an interval of years already, which is then the longest wait instead of being made longer.
+     */
+    private fun daysUntilKnownReturns(card: CardEntity, fsrs: Fsrs): Int {
+        val days = fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card))
+        if (card.reps > 0) return days
+        val soonest = minOf(days, MASTERED_STABILITY.roundToInt())
+        return Random(seed(card)).nextInt(soonest, maxOf(days, soonest * MASTERED_SPREAD) + 1)
     }
 
     /**
@@ -708,26 +721,33 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
-     * Moves the learner up to [to], in the levels they study as well: with it left out there, as after
-     * choosing only a few in Settings, no new word of it would come. A learner who is there already, or
+     * Moves the learner up to [to] ([Settings.withStartLevel]). A learner who is there already, or
      * further, stays where they are.
      */
     suspend fun moveUp(settings: SettingsRepository, to: Level) {
-        val from = settings.current().startLevel
-        if (to <= from) return
-        levelChanged(from, to)
-        settings.update { it.copy(startLevel = to, levels = it.levels + to) }
+        val before = settings.current()
+        if (to <= before.startLevel) return
+        scopeChanged(before, before.withStartLevel(to))
+        settings.update { it.withStartLevel(to) }
     }
 
     /** Keeps the learner at their level, so that [to] isn't offered again ([Offer.HigherLevel]). */
     suspend fun stay(settings: SettingsRepository, to: Level) = settings.update { it.copy(declinedOffers = it.declinedOffers + Offer.HigherLevel.key(to)) }
 
     /**
-     * To call when the learner's level goes from [from] to [to], by an offer or in Settings. Words they
-     * have started keep coming back in the other direction.
+     * To call when the learner's level or regions change, by an offer or in Settings. Words they have started
+     * keep coming back in the other direction when they move up, unless they don't study the word's region.
      */
-    suspend fun levelChanged(from: Level, to: Level) {
-        if (to > from) saver.save { db.cards().keepOtherDirections(from.name, to.name) }
+    suspend fun scopeChanged(before: Settings, now: Settings) {
+        val regions = now.regionsToStudy
+        val added = regions - before.regionsToStudy.toSet()
+        val removed = before.regionsToStudy - regions.toSet()
+        if (now.startLevel <= before.startLevel && added.isEmpty() && removed.isEmpty()) return
+        saver.save {
+            if (removed.isNotEmpty()) db.cards().releaseOtherDirections(regions.map { it.name })
+            if (now.startLevel > before.startLevel) db.cards().keepOtherDirections(before.startLevel.name, now.startLevel.name, regions.map { it.name })
+            if (added.isNotEmpty()) db.cards().keepOtherDirections(Level.A1.name, now.startLevel.name, added.map { it.name })
+        }
     }
 
     suspend fun reset(entryId: String) {
@@ -774,6 +794,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val SHAKY_STABILITY = 3.0
         const val SHAKY_SPREAD_DAYS = 3
         const val MASTERED_STABILITY = 180.0
+        const val MASTERED_SPREAD = 3
         const val PRACTICE_WORDS = 20
 
         /** For this long after an answer, its word would still be fresh in the other direction. */

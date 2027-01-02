@@ -27,7 +27,7 @@ fun Launch.Companion.from(intent: Intent?): Launch? {
         Launch.ACTION_STUDY -> Launch.Study
         Launch.ACTION_GENDER -> Launch.Gender
         Launch.ACTION_SEARCH -> Launch.Search
-        Intent.ACTION_PROCESS_TEXT -> Launch.lookUp(text(intent, Intent.EXTRA_PROCESS_TEXT))
+        Intent.ACTION_PROCESS_TEXT -> Launch.selected(text(intent, Intent.EXTRA_PROCESS_TEXT))
         Intent.ACTION_SEND -> Launch.shared(text(intent, Intent.EXTRA_TEXT))
         else -> if (asksForToday(intent)) Launch.Today else null
     }

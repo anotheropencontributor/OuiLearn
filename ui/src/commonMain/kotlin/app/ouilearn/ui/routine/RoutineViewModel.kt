@@ -20,6 +20,7 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
@@ -47,6 +48,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
+import app.ouilearn.ui.res.routine_carried_on
 import app.ouilearn.ui.res.routine_deleted
 import app.ouilearn.ui.res.routine_kept_for_later
 import app.ouilearn.ui.res.routine_paused
@@ -207,6 +209,13 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         }
     }
 
+    /** Takes [goal] out. Gives the way to put it back where it was. */
+    fun removeGoal(goal: LongGoal): () -> Unit {
+        var at = 0
+        routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }).also { at = r.goals.indexOfFirst { it.kind == goal.kind }.coerceAtLeast(0) } }
+        return { routine { r -> if (r.goals.size >= Routine.MAX_GOALS || r.goals.any { it.kind == goal.kind }) r else r.copy(goals = r.goals.take(at) + goal + r.goals.drop(at)) } }
+    }
+
     /** Takes [day] off the days of [step] or adds it. A step needs one, so the last stays. */
     fun toggleDay(step: RoutineStep, day: Int) = routine { r ->
         val item = r.items.firstOrNull { it.step == step } ?: return@routine r
@@ -255,9 +264,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
     }
 
     private suspend fun start(id: String, name: String?, week: CourseWeek, beside: Boolean): Back? {
-        val plan = week.toUse(name, id)
-        val again = plan.items.filter { it.again }.mapTo(HashSet()) { it.step }
-        val before = (if (beside) data.routines.useBeside(plan, again) else data.routines.use(plan, again)) ?: return null
+        val before = data.routines.useWeek(week.toUse(name, id), beside) ?: return null
         val back = data.routines.wayBack(before)
         val asked = data.courses.answerStart(id)
         return Back(back.fits) {
@@ -336,7 +343,11 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
             val before = data.settings.current()
             data.courses.rearrange(id, change)?.also { notes?.say(said(before), it.undo) }?.weeks
         }.await() ?: return null
-        withTimeoutOrNull(1_000) { courses.first { all -> all?.firstOrNull { it.id == id }?.course == done.course } }
+        withTimeoutOrNull(1_000) {
+            courses.first { all -> all?.firstOrNull { it.id == id }?.course == done.course }
+            val saved = data.settings.current().routinesInUse
+            own.first { it?.routinesInUse == saved }
+        }
         return done
     }
 
@@ -390,8 +401,14 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null,
         wayBack(data.routines.add(new, again))
     }
 
-    fun carryOn() {
-        data.scope.launch { data.routines.carryOn(done.value.orEmpty(), beside) }
+    /** Goes on without the lessons and texts that are done, with a line that can put them back. */
+    fun carryOn(notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.settings.current()
+            data.routines.carryOn(done.value.orEmpty(), beside)
+            val back = wayBack(before)
+            notes?.say(Res.string.routine_carried_on, back.fits, undo = back.undo)
+        }
     }
 
     /** What [text] holds, with its steps under their current IDs, and the texts that came with it. */

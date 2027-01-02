@@ -31,6 +31,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -44,6 +45,7 @@ import app.ouilearn.data.TenseAnswering
 import app.ouilearn.data.Trainer
 import app.ouilearn.data.WhichTensePractice
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.conjugation.ConjugationScreen
@@ -101,7 +103,7 @@ class WhichTensePagesTest : RoundTests() {
     private fun DesktopComposeUiTest.until(group: TenseGroup, stop: (TenseQuestion.InStory) -> Boolean) {
         val all = verbs(group)
         repeat(150) {
-            waitUntil(timeoutMillis = 60_000) { shows("Which tense fits the story?") || shows("These are all good French. Which one says this?") }
+            waitUntil(timeoutMillis = 60_000) { shows("Which tense fits the story?") || asksWhich() }
             val question = question(all)
             if (question != null && stop(question)) return
             if (onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()) press("Show answer") else pick(question?.answer?.form)
@@ -140,7 +142,7 @@ class WhichTensePagesTest : RoundTests() {
     @Test
     fun theReasonShowsOnAPhoneOnItsSide() = play({ Drill(TenseGroup.ImparfaitPasseCompose.id, endless = true) }, width = 640, height = 360) {
         val all = verbs(TenseGroup.ImparfaitPasseCompose)
-        waitUntil(timeoutMillis = 60_000) { question(all) != null || shows("These are all good French. Which one says this?") }
+        waitUntil(timeoutMillis = 60_000) { question(all) != null || asksWhich() }
         pick(question(all)?.answer?.form)
         waitUntil(timeoutMillis = 10_000) { shows("Next") }
         waitForIdle()
@@ -148,12 +150,25 @@ class WhichTensePagesTest : RoundTests() {
         assertTrue(reason > 60f, "$reason of the reason shows")
     }
 
+    /** Beside the sidebar there is no room for the answers next to the story, and its lines would be too long to follow. */
+    @Test
+    fun aStoryOnAnUprightTabletIsNoWiderThanOtherQuestions() = play({ InFrame { Drill(TenseGroup.ImparfaitPasseCompose.id, endless = true) } }, width = 800, height = 1280) {
+        waitUntil(timeoutMillis = 60_000) { shows("Check") || texts().size > 4 }
+        waitForIdle()
+        val widest = onAllNodes(hasClickAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes().maxOf { it.boundsInRoot.width }
+        assertTrue(widest <= 640f, "$widest")
+    }
+
+    @Composable
+    private fun InFrame(page: @Composable () -> Unit) =
+        CompositionLocalProvider(LocalWideLayout provides true) { CentredOverviewFrame(640.dp) { _, _ -> page() } }
+
     @Test
     fun aRoundWithAMiss() = play({ Drill(null) }) {
         val chosen = container.lastActivity.chosen
         container.lastActivity.choose(LastActivity(ActivityKind.WhichTense), 20_000)
         val all = verbs(TenseGroup.Si)
-        waitUntil(timeoutMillis = 60_000) { question(all) != null || shows("These are all good French. Which one says this?") }
+        waitUntil(timeoutMillis = 60_000) { question(all) != null || asksWhich() }
         var asked = 0
         // The round can open with a question that has no story.
         while (question(all) == null) {
@@ -198,7 +213,7 @@ class WhichTensePagesTest : RoundTests() {
         runBlocking { container.askedQuestions.add(Trainer.WhichTense, tenses.stories(TenseGroup.Si, Level.entries.toSet()).filter { it.which.isEmpty() }.map { it.id }) }
         play({ Drill("si") }) {
             for (number in 1..2) {
-                waitUntil("question $number", timeoutMillis = 60_000) { shows("These are all good French. Which one says this?") && texts().any { it.startsWith("$number of ") } }
+                waitUntil("question $number", timeoutMillis = 60_000) { asksWhich() && texts().any { it.startsWith("$number of ") } }
                 pick(null)
                 waitUntil("an answer to question $number", timeoutMillis = 10_000) { shows("Next") }
                 next()
@@ -236,6 +251,19 @@ class WhichTensePagesTest : RoundTests() {
             until(TenseGroup.Si) { question = it; it.choices.any { choice -> !it.accepts(choice) } }
             type(question.choices.first { !question.accepts(it) }.form)
             assertTrue(shows("Not quite"), "${texts()}")
+        }
+    }
+
+    /** The answer that starts the typing once turned its own question into a typed one when the phone was turned. */
+    @Test
+    fun aQuestionWithChoicesKeepsThem() {
+        container.whichTenseSetup.choose(WhichTensePractice(setOf(TenseGroup.ImparfaitPasseCompose), TenseAnswering.ChooseThenType))
+        play({ Drill("imparfait-passe-compose", endless = true) }) {
+            until(TenseGroup.ImparfaitPasseCompose) { true }
+            repeat(WhichTensePractice.TYPED_AFTER) { container.whichTenseSetup.answered(TenseGroup.ImparfaitPasseCompose, true) }
+            leaveAndComeBack()
+            waitUntil(timeoutMillis = 60_000) { shows("Which tense fits the story?") }
+            assertTrue(onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty(), "${texts()}")
         }
     }
 
@@ -314,4 +342,6 @@ class WhichTensePagesTest : RoundTests() {
             waitUntil("its questions", 30_000) { onAllNodes(hasText("1 of ", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
     }
+
+    private fun DesktopComposeUiTest.asksWhich() = shows("Both are good French. Which one says this?") || shows("These are all good French. Which one says this?")
 }

@@ -24,6 +24,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /**
@@ -47,17 +50,23 @@ val LocalPageFoot = staticCompositionLocalOf<PageFoot?> { null }
 /** For the page itself. */
 fun Modifier.hasFoot(foot: PageFoot): Modifier = onGloballyPositioned { foot.page = it }
 
-/** For the buttons that stay at the foot of the page, or for what stands first there with them. */
+/**
+ * For the buttons that stay at the foot of the page, or for what stands first there with them. Buttons that [float]
+ * stand higher up in a tall window, where a message has its room under them, and count only without that room.
+ */
 @Composable
-fun Modifier.pageFoot(): Modifier {
+fun Modifier.pageFoot(float: Boolean = false): Modifier {
     val foot = LocalPageFoot.current ?: return this
     val height = remember { mutableIntStateOf(0) }
     DisposableEffect(foot) {
         foot.heights += height
         onDispose { foot.heights -= height }
     }
+    // Three lines of a message, and the space in and around it.
+    val message = with(LocalDensity.current) { (60.sp.toDp() + 36.dp).roundToPx() }
     return onGloballyPositioned { buttons ->
         val page = foot.page?.takeIf { it.isAttached } ?: return@onGloballyPositioned
-        height.intValue = (page.size.height - page.localPositionOf(buttons).y).roundToInt().coerceAtLeast(0)
+        val taken = (page.size.height - page.localPositionOf(buttons).y).roundToInt().coerceAtLeast(0)
+        height.intValue = if (float && taken - buttons.size.height >= message) 0 else taken
     }
 }

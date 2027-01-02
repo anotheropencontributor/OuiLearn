@@ -589,7 +589,7 @@ private fun BoardTile(
     val shape = MaterialTheme.shapes.large
     Box(
         Modifier
-            .zIndex(if (lifted || lift > 0.01f) 1f else 0f)
+            .zIndex(if (lifted || motion.aloft) 1f else 0f)
             .onPlaced { motion.target = it.positionInParent().round() }
             .offset { motion.shift(held()?.round(), animate && moved(), scope) { to -> animateTo(to, spring) } }
             .graphicsLayer {

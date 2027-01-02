@@ -95,6 +95,18 @@ class ReminderScheduleTest {
         assertNull(ReminderSchedule.says(slot, settings, null, progress(due = 9), 0))
     }
 
+    /** With every card of the day answered before the goal, Today says that the day is done, and so does the widget. */
+    @Test
+    fun theGoalIsNotAskedForWithoutCardsToReachIt() {
+        val routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews, 25), RoutineItem(RoutineKind.LeOuLa, 15)))
+        val cards = routine.copy(items = routine.items.take(1))
+        fun says(routine: Routine, progress: TodayProgress) = ReminderSchedule.saysNow(Settings(routine = routine, dailyGoal = 25), today(routine, mapOf(RoutineStep(RoutineKind.Reviews) to 12)), progress)
+        assertNull(says(cards, progress(reviewed = 12)))
+        fun kinds(says: Says?) = (says as Says.RoutineLeft).items.map { it.item.kind }
+        assertEquals(listOf(RoutineKind.LeOuLa), kinds(says(routine, progress(reviewed = 12))))
+        for (ready in listOf(progress(reviewed = 12, due = 3), progress(reviewed = 12, fresh = 3))) assertEquals(listOf(RoutineKind.Reviews), kinds(says(cards, ready)))
+    }
+
     @Test
     fun aRestDayStaysQuietOrGoesByTheCards() {
         // Wednesday isn't one of the routine's days.

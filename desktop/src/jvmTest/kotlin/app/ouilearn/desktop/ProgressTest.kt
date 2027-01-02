@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -52,6 +53,7 @@ import java.nio.ByteBuffer
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -98,6 +100,40 @@ class ProgressTest {
             click("Back")
             click("Lessons and reading")
             waitFor("Stars and points")
+        }
+    }
+
+    /** They were marked when they got their cards, which a new learner was never there for. */
+    @Test
+    fun smallWordsAreExplainedOnlyToWhoeverHasSomeMarked() = withApp { app ->
+        val rule = "Small words such as"
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("What counts as known?")
+            waitFor("It counts straight away", substring = true)
+            assertFalse(shows(rule, substring = true))
+            runBlocking { app.container.study.setFlag("mot-je", Flag.Mastered, app.container.settings.current()) }
+            waitFor(rule, substring = true)
+        }
+    }
+
+    /** The dot in the day says it to the eye alone, and a screen reader already hears it. */
+    @Test
+    fun aDayOfTheCalendarSaysThatItsGoalWasReached() = withApp { app ->
+        learn(app)
+        meetTheGoal(app, 2)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("Calendar and reviews")
+            waitFor("Goal reached", substring = true)
+            val met = hasContentDescription("Goal reached", substring = true) and hasClickAction()
+            waitUntil("the two days", 30_000) { onAllNodes(met).fetchSemanticsNodes().size == 2 }
+            onAllNodes(met).onFirst().performClick()
+            waitFor("· Goal reached", substring = true)
+            onAllNodes(hasContentDescription("0 reviews", substring = true) and hasClickAction() and !met).onFirst().performClick()
+            waitUntil("no goal on that day", 30_000) { !shows("· Goal reached", substring = true) }
         }
     }
 

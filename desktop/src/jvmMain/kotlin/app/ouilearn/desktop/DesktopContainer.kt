@@ -30,6 +30,7 @@ import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.AppServices
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 /**
@@ -61,6 +62,13 @@ class DesktopContainer private constructor(
         data.resetEverything()
         // A reset clears the backup folder too, so the offer comes again after setup.
         backupOffer?.reset()
+        // Windows can take seconds to answer.
+        startsWithComputer?.let { start ->
+            scope.launch {
+                start.look()
+                if (start.on.value == true) start.choose(false)
+            }
+        }
     }
 
     override suspend fun autoBackupNow(): Boolean = autoBackups.run()
@@ -69,6 +77,8 @@ class DesktopContainer private constructor(
 
     // Windows deletes the Microsoft Store copy's progress when it is uninstalled.
     override val backupOffer = if (storeCopy) StoredBackupOffer(store(folder, "backup_offer")) else null
+
+    override val startsWithComputer = LoginStart.ofThisCopy()
 
     override val storeListing = if (storeCopy) MicrosoftStoreListing() else null
 

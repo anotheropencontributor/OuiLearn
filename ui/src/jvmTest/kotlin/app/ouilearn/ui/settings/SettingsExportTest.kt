@@ -64,7 +64,7 @@ class SettingsExportTest {
     private lateinit var folder: File
     private lateinit var vm: SettingsViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val folderBackup = CompletableDeferred<AutoBackupResult>()
+    private var folderBackup = CompletableDeferred<AutoBackupResult>()
 
     /** What becomes of an export once it is written: its place is picked before, but on iOS after. */
     private var handOver: suspend () -> HandedOver = { HandedOver.Saved }
@@ -174,10 +174,12 @@ class SettingsExportTest {
         withTimeout(30_000) { vm.message.first { it == SettingsMessage.BackupImported } }
         withTimeout(30_000) { vm.busy.first { !it } }
 
-        vm.export(File(folder, "slow.ouilearn").path)
-        assertTrue(vm.busy.value)
+        folderBackup = CompletableDeferred()
+        vm.backupNow()
         vm.resetEverything()
         vm.resetEverything()
+        assertEquals(0, resets)
+        folderBackup.complete(AutoBackupResult.Saved)
         withTimeout(30_000) { vm.resetDone.first { it } }
         delay(100)
         assertEquals(1, resets)
@@ -268,6 +270,7 @@ class SettingsExportTest {
 
         vm.pickedImport(file)
         assertEquals(BackupPrompt.ImportPassword(file), withTimeout(30_000) { vm.prompt.first { it != null } })
+        done()
         vm.import(file, "bonsoir".toCharArray())
         done()
         assertEquals(BackupPrompt.ImportPassword(file, wrong = true), vm.prompt.value)
@@ -276,6 +279,39 @@ class SettingsExportTest {
         done()
         assertEquals(SettingsMessage.BackupImported, vm.message.value)
         assertNull(vm.prompt.value)
+    }
+
+    /** A wrong password and a file that can't be restored are said before the question, not after the learner has agreed to it. */
+    @Test
+    fun aBackupIsReadBeforeTheQuestion() = runBlocking(Dispatchers.Main) {
+        suspend fun done() = withTimeout(30_000) { vm.busy.first { !it } }
+        val file = File(folder, "locked.ouilearn").path
+        vm.setExportPassword("bonjour".toCharArray())
+        vm.export(file, expectEncrypted = true)
+        done()
+        vm.messageShown()
+        val wrong = "bonsoir".toCharArray()
+        vm.confirmPassword(file, wrong)
+        assertEquals(BackupPrompt.ImportPassword(file, wrong = true), withTimeout(30_000) { vm.prompt.first { it != null } })
+        done()
+        assertEquals("       ", wrong.concatToString())
+        vm.confirmPassword(file, "bonjour".toCharArray())
+        val asked = withTimeout(30_000) { vm.prompt.first { it != null } } as BackupPrompt.ConfirmImport
+        assertEquals("bonjour", asked.password?.concatToString())
+        assertEquals(0 to 0, asked.look.words to asked.look.wordsHere)
+        vm.dismissPrompt()
+        assertEquals("       ", asked.password?.concatToString())
+
+        val whole = File(file).readBytes()
+        val said = mapOf("no backup" to SettingsMessage.BackupUnsupported, "" to SettingsMessage.BackupDamaged, """{"format":"ouilearn-backup","version":9}""" to SettingsMessage.BackupNewer)
+        for ((text, message) in said) {
+            vm.pickedImport(File(folder, "other.ouilearn").apply { writeText(text) }.path)
+            assertEquals(message, withTimeout(30_000) { vm.message.first { it != null } })
+            done()
+            assertNull(vm.prompt.value)
+            vm.messageShown()
+        }
+        assertTrue(whole.contentEquals(File(file).readBytes()))
     }
 
     /** The password was typed before the file was picked, and Android can close the app in between. */

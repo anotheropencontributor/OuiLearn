@@ -30,7 +30,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
@@ -51,6 +54,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -154,7 +158,11 @@ fun QuestionPage(
     ask: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val scroll = rememberScrollState()
+    NewUnderFinger(key, answered, typed)
+    // A long answer would go on over the next question.
+    val speaker = appContainer().speaker
+    DisposableEffect(speaker, key) { onDispose { speaker.stop() } }
+    val scroll = questionScroll(key)
     // They move from one layout to the other as they are, with what was typed, picked, or opened in them.
     val nowAsked by rememberUpdatedState(ask)
     val nowOffered by rememberUpdatedState(content)
@@ -181,7 +189,7 @@ fun QuestionPage(
         val keys = remember { KeysUnderFold() }
         val below = together && !keyboardFillsHalf(fold)
         FoldHalves(fold, swipes, first = {
-            HalfColumn(if (together) scroll else rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
+            HalfColumn(if (together) scroll else questionScroll(key), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
                 CompositionLocalProvider(LocalAloneInHalf provides !typed) { asked() }
                 if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
             }
@@ -195,7 +203,7 @@ fun QuestionPage(
                             CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor, LocalQuestionScroll provides scroll) { offered() }
                         }
                     } else if (!answered) {
-                        HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
+                        HalfColumn(questionScroll(key), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
                     }
                 }
                 if (answered) Box(Modifier.takesAtMost(if (together) 1f else FOLDED_FEEDBACK_SHARE).pageFoot()) { told() }
@@ -215,7 +223,7 @@ fun QuestionPage(
         val moved = remember(cursor, besideText) { AnswerCursor(cursor.comesBack || typing[0], cursor.onMove).also { cursor.comesBack = false } }
         if (besideText) {
             Row(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
-                val textScroll = rememberScrollState()
+                val textScroll = questionScroll(key)
                 ScrollCueBox(textScroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight()) {
                     Column(
                         Modifier.fillMaxSize().verticalScroll(textScroll).entrance(arrival, rise = 16.dp, inPlace = true).padding(QUESTION_PADDING),
@@ -256,12 +264,18 @@ fun QuestionPage(
             }
             return@BoxWithConstraints
         }
-        Column(Modifier.fillMaxSize().then(swipes).padding(top = over)) {
+        // A page with room for the text and its answers side by side is wider than the questions of other rounds. Without that room it keeps to their width.
+        val narrow = if (apart) Modifier.wrapContentWidth().widthIn(max = LocalCentredColumn.current) else Modifier
+        Column(Modifier.fillMaxSize().then(swipes).padding(top = over).then(narrow)) {
             question(Modifier.weight(1f, fill = !wide).fillMaxWidth())
             if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { told() }
         }
     }
 }
+
+/** A scroll position that starts at the top again with each question, which would otherwise open where the last one was left. */
+@Composable
+private fun questionScroll(key: Any?): ScrollState = rememberSaveable(key, saver = ScrollState.Saver) { ScrollState(0) }
 
 /** Limits what stands at the foot of a column to this [share] of the column's height. */
 private fun Modifier.takesAtMost(share: Float) = layout { measurable, room ->
@@ -275,6 +289,7 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
     val animate = LocalAnimations.current
     val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val margin = with(LocalDensity.current) { Spacing.m.roundToPx() }
+    val fade = with(LocalDensity.current) { FADE_ROOM.roundToPx() }
     var shown by rememberSaveable(key) { mutableStateOf(false) }
     LaunchedEffect(key, answered) {
         if (!answered || shown) return@LaunchedEffect
@@ -284,7 +299,8 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
         shown = true
         val target = when {
             low -> (span.first + span.last - scroll.viewportSize) / 2
-            span.last + margin > scroll.value + scroll.viewportSize -> span.last + margin - scroll.viewportSize
+            // Clear of the fade too, where there is more under it, but never so far that its top goes.
+            span.last + fade > scroll.value + scroll.viewportSize -> minOf(span.last + fade - scroll.viewportSize, span.first - margin)
             span.first - margin < scroll.value -> span.first - margin
             else -> return@LaunchedEffect
         }.coerceIn(0, scroll.maxValue)
@@ -299,12 +315,17 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: B
  */
 @Composable
 fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, french: Boolean = true, onClick: () -> Unit) {
-    AnswerButton(onClick, answered, right, wrong, (if (index == 0 && !answered) Modifier.arrowsStartHere() else Modifier).fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
+    AnswerButton(onClick, answered, right, wrong, (if (index == 0 && !answered) Modifier.arrowsStartHere() else Modifier).fillMaxWidth().heightIn(min = CHOICE_HEIGHT).rightAnswer(right), shape = CHOICE_SHAPE) {
         // The mark takes the key's place. The key does nothing any more, so the other choices lose theirs.
         if (right || wrong) AnswerMark(right) else if (keys && !answered) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
         WholeText(if (french) saidInFrench(text) else remember(text) { AnnotatedString(text) }, LocalTextStyle.current, Modifier.weight(1f))
     }
 }
+
+private val CHOICE_HEIGHT = 52.dp
+
+/** A pill on one line. Several lines keep its corners: those of a pill that tall would cut into the first and the last line. */
+private val CHOICE_SHAPE = RoundedCornerShape(CHOICE_HEIGHT / 2)
 
 /** Tells the [QuestionPage] around it where the right answer is. */
 @Composable
@@ -373,8 +394,10 @@ fun AnswerPanel(
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = margin).entrance(rememberArrival(), rise = 12.dp),
     ) {
         // The end margin is each part's own, so that the scroll bar stands in it and not over the words.
-        Column(Modifier.padding(start = Spacing.l, top = Spacing.l, bottom = Spacing.l)) {
-            Row(Modifier.padding(end = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+        val buttons = onListen != null || links.size > LINKS_SHOWN
+        // A button's icon is smaller than its room to touch, and the title lower than its own, which would look like a wider margin.
+        Column(Modifier.padding(start = Spacing.l, top = if (buttons) Spacing.xs else Spacing.s, bottom = Spacing.l)) {
+            Row(Modifier.padding(end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 VerdictTitle(good.takeUnless { asked }, if (asked) stringResource(Res.string.verdict_shown) else title, tags, Modifier.weight(1f).heightIn(min = 40.dp))
                 if (onListen != null) {
                     val listen = stringResource(Res.string.action_listen)
@@ -524,7 +547,7 @@ private fun MoreLinks(links: List<AnswerLink>) {
     val more = stringResource(Res.string.action_more)
     Box {
         Tip(more) { IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = more) } }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
             links.forEach { link ->
                 DropdownMenuItem(
                     text = { Text(link.label) },
@@ -548,7 +571,8 @@ private const val HEADWORD_LETTERS = 20
  * its [tags] and the mark of [LocalAside] over it, and under it the word or sentence, large, which [content] draws in the style it
  * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A word taken in
  * at a [glance] is larger where it has half of a folded page to itself, and what isn't is no larger than a
- * sentence. A sentence with a gap gives [filled], the same with its answer, so that both have their lines broken alike.
+ * sentence. A sentence with a gap gives [filled], the same with its answer, and [asked] stays the one with the gap once it is
+ * answered. Both then have the same size and lines, and what is under them stays where it is.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -587,9 +611,9 @@ fun Ask(
         if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val full = if (larger) usual.largerInHalf(asked, maxWidth) else usual
-            val style = full.keepingWhole(asked, maxWidth)
+            val style = full.keepingWhole(if (filled == asked) asked else "$asked $filled", maxWidth)
             if (onListen != null) WordAndSpeaker(asked, style, onListen, gap) { content(style) }
-            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled))) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled), other = filled)) { content(style) }
         }
         under?.invoke(this)
     }

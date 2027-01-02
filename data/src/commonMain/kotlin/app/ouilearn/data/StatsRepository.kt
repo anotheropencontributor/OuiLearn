@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
@@ -141,13 +142,14 @@ private data class Fresh(val alone: Int, val beside: Int, val anyLeft: Boolean)
 
 data class Overview(
     val daily: List<Pair<LocalDate, Int>>,
+    /** The reviews of today and the days after it, as they would be offered ([Forecast]). */
     val forecast: List<Int>,
     val minutesStudied: Long,
     val totalReviews: Int,
     val retention: Double?,
     val counts: Map<Maturity, Int>,
     val streak: Streak,
-    /** Reviews per day for the study calendar, for whole months: from the first day of the one [CALENDAR_MONTHS] months ago to today. */
+    /** Reviews per day for the study calendar, for whole months, back to the one of the first review or at least [CALENDAR_MONTHS] before this one. */
     val calendar: List<Pair<LocalDate, Int>> = emptyList(),
     /** The days in [calendar] on which the daily goal was met, as it stood then. */
     val goalDays: Set<LocalDate> = emptySet(),
@@ -156,12 +158,22 @@ data class Overview(
     val levels: List<LevelProgress> = emptyList(),
     /** Of [wordsKnown], those learned in the last [RECENT_DAYS][StatsRepository.RECENT_DAYS] study days, today included. */
     val learnedLately: Int = 0,
+    /** How many study days have a review, those before [calendar] included, and the first of them. */
+    val studyDays: Int = 0,
+    val firstDay: LocalDate? = null,
 ) {
+    /**
+     * How many days of [calendar]'s month [month] were studied. One whose goal was met counts without a review too:
+     * after a trip its reviews can fall on the day beside it, in the time zone the device is in now.
+     */
+    fun studiedIn(month: LocalDate): Int =
+        calendar.count { (day, reviews) -> day.year == month.year && day.month == month.month && (reviews > 0 || day in goalDays) }
+
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
 
-    /** Whether the learner is still finding their way, by the study days in [calendar]. */
-    val isNew: Boolean get() = calendar.count { it.second > 0 } < NEW_DAYS
+    /** Whether the learner is still finding their way. Someone back after half a year isn't, though their last months are empty. */
+    val isNew: Boolean get() = studyDays < NEW_DAYS
 
     private companion object {
         const val NEW_DAYS = 30
@@ -296,6 +308,9 @@ class StatsRepository(
         }
     }.distinctUntilChanged()
 
+    /** The study day's number, and the next one's as soon as it starts. */
+    fun day(): Flow<Long> = withDay { s, now -> flowOf(StudyDay(s.dayStartHour).dayNumber(now)) }.distinctUntilChanged()
+
     /** How many study days before today have a review. */
     fun daysStudiedBefore(): Flow<Int> = withDay { s, now ->
         val today = StudyDay(s.dayStartHour).date(now)
@@ -335,18 +350,16 @@ class StatsRepository(
         val scope = StudyScope(s)
         combine(
             observeGoalHistory(),
-            db.cards().observeUpcoming(scope, until = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY))),
+            combine(
+                db.cards().observeUpcoming(scope, last = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY)), until = day.end(now), dayStart = day.start(now)),
+                study.observeDue(s, now),
+            ) { cards, due -> Forecast.of(cards, due, Spread.mostReviews(s, due.spread), FORECAST_DAYS) { day.dayNumber(it) - day.dayNumber(now) } },
             db.cards().observeMaturity(StudyRepository.SETTLED_STABILITY),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),
-        ) { history, upcoming, cards, matureReviews, passes ->
+        ) { history, forecast, cards, matureReviews, passes ->
             val days = history.quarters
             val byDay = day.byDay(days).mapValues { it.value.count }
-            val forecast = IntArray(FORECAST_DAYS)
-            for (due in upcoming) {
-                val offset = (day.dayNumber(due) - day.dayNumber(today)).toInt().coerceAtLeast(0)
-                if (offset < FORECAST_DAYS) forecast[offset]++
-            }
             val met = history.met(day, s.dailyGoal)
             val calendar = calendar(byDay, today)
             Overview(
@@ -354,7 +367,7 @@ class StatsRepository(
                     val date = today.minus(back, DateTimeUnit.DAY)
                     date to (byDay[date.toEpochDays()] ?: 0)
                 },
-                forecast = forecast.toList(),
+                forecast = forecast,
                 minutesStudied = days.sumOf { it.millis } / 60_000,
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
@@ -363,6 +376,8 @@ class StatsRepository(
                 calendar = calendar,
                 goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
                 dailyGoal = s.dailyGoal.coerceAtLeast(1),
+                studyDays = byDay.size,
+                firstDay = byDay.keys.minOrNull()?.let { LocalDate.fromEpochDays(it) },
             )
         }.combine(db.reviews().observeHardWords(monthAgo, scope.regions, HARD_WORDS)) { overview, hard ->
             overview.copy(hardWords = hard)
@@ -415,9 +430,14 @@ class StatsRepository(
         return db.reviews().keptWords(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
     }
 
-    /** The calendar is read by the month, so it starts with a whole one: days left out of it would look missed. */
+    /**
+     * From the month of the first review, or from [CALENDAR_MONTHS] months ago for someone newer. A review from
+     * while the clock had lost its date doesn't take it back to before the app. The calendar is read by the
+     * month, so it starts with a whole one: days left out of it would look missed.
+     */
     private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {
-        val start = LocalDate(today.year, today.month, 1).minus(CALENDAR_MONTHS, DateTimeUnit.MONTH)
+        val first = byDay.keys.filter { it >= LookUps.CLOCK_LOST / 86_400_000L }.minOrNull()?.let { LocalDate.fromEpochDays(it) } ?: today
+        val start = minOf(LocalDate(first.year, first.month, 1), LocalDate(today.year, today.month, 1).minus(CALENDAR_MONTHS, DateTimeUnit.MONTH))
         return generateSequence(start) { it.plus(1, DateTimeUnit.DAY) }
             .takeWhile { it <= today }
             .map { it to (byDay[it.toEpochDays()] ?: 0) }

@@ -112,6 +112,14 @@ class BackupCodecTest {
     }
 
     @Test
+    fun aPlainBackupCutShortIsDamagedAndOtherJsonIsNoBackup() {
+        val whole = testResource("backups/2.3.0.ouilearn").let { if (it[0] == 0x1F.toByte()) java.util.zip.GZIPInputStream(it.inputStream()).readBytes() else it }
+        for (size in listOf(60, whole.size / 2, whole.size - 1)) assertFailsWith<BackupException.Damaged>("cut at $size") { codec.decode(whole.copyOf(size)) }
+        val other = assertFailsWith<BackupException.Unsupported> { codec.decode("{\"cards\":[1,2".toByteArray()) }
+        assertEquals("Not an OuiLearn backup", other.message)
+    }
+
+    @Test
     fun encryptedRoundTrip() {
         val bytes = codec.encode(backup, "correct horse".toCharArray())
         assertTrue(codec.isEncrypted(bytes))

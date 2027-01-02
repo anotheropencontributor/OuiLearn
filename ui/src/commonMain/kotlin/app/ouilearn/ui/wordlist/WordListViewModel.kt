@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.core.wordlist.ListItem
@@ -34,6 +35,7 @@ import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.data.AddedList
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.FormDraft
 import app.ouilearn.data.FormKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordPlace
@@ -161,7 +163,7 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             columns = pasted?.leftOut ?: 0
             turned = false
         }
-        typed = (pasted?.text ?: text).take(LONGEST)
+        typed = (pasted?.text ?: text).cut(LONGEST)
         fileProblem = null
     }
 
@@ -189,8 +191,8 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
                     write(read.text)
                     columns = read.leftOut
                     // The name of the file opened before goes with it, and one the learner wrote stays.
-                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
-                    fileName = called.substringBeforeLast('.').take(NoteLimits.TITLE)
+                    if (name.isBlank() || name == fileName) name = called.substringBeforeLast('.').cut(NoteLimits.TITLE)
+                    fileName = called.substringBeforeLast('.').cut(NoteLimits.TITLE)
                     if (before[0].isNotBlank() && before[0] != typed) {
                         val opened = Triple(typed, name, turned)
                         onReplaced(snapshotFlow { Triple(typed, name, turned) == opened }) {
@@ -207,6 +209,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
             }
         }
     }
+
+    /** The device has nothing to pick a file with. */
+    fun noPicker() { fileProblem = Res.string.list_file_failed }
 
     fun swap() { turned = !turned }
 
@@ -261,16 +266,18 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
     /** About how many days it takes to meet [words] new words, or null when the learner has new words turned off. */
     fun days(words: Int): Int? = settings?.let { daysFor(words, it) }
 
-    /** Adds what [check] gives and calls [then] once it is saved. A second press does nothing. */
-    fun add(check: ListCheck, title: String, then: (AddedList) -> Unit) {
+    /** Adds what [check] gives and calls [then] once it is saved, also with the draft to bring back if it is undone. A second press does nothing. */
+    fun add(check: ListCheck, title: String, then: (AddedList, FormDraft?) -> Unit) {
         if (saving) return
         saving = true
+        keeper.keep(unsaved)
+        val draft = keeper.draft
         viewModelScope.launch {
             try {
                 // It is saved whole also when the page closes meanwhile.
                 val called = plainLine(name).ifEmpty { title }
                 val cards = cards(check).all
-                then(keeper.saving { data.deck.lists.add(called, check.text.trim(), cards) })
+                then(keeper.saving { data.deck.lists.add(called, check.text.trim(), cards) }, draft)
             } catch (e: Throwable) {
                 saving = false
                 throw e

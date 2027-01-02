@@ -77,6 +77,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteLimits
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.wordlist.ListItem
 import app.ouilearn.core.wordlist.ListMatch
 import app.ouilearn.core.wordlist.ListProblem
@@ -98,6 +99,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
@@ -168,6 +170,7 @@ import app.ouilearn.ui.res.list_unused
 import app.ouilearn.ui.res.list_waiting
 import app.ouilearn.ui.res.list_yours
 import app.ouilearn.ui.routine.Quiet
+import app.ouilearn.ui.sayKept
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
@@ -191,8 +194,15 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val note = stringResource(Res.string.list_note)
     val add = { check: ListCheck ->
-        vm.add(check, note) { added ->
-            open?.say(Res.string.list_added) { data.lookUps.removeCards(data.deck.lists.undo(added)) }
+        vm.add(check, note) { added, draft ->
+            open?.say(Res.string.list_added) {
+                data.lookUps.removeCards(data.deck.lists.undo(added))
+                // Most often a line is to be put right, and the list would have to be written again.
+                if (draft != null) {
+                    vm.keeper.putBack(draft)
+                    open.sayKept(data.forms, draft)
+                }
+            }
             onDone(added.noteId)
         }
     }
@@ -269,12 +279,12 @@ private fun Fields(vm: WordListViewModel, lines: Int, onMessage: (Launch.Receive
         maxLines = lines + 4,
         modifier = Modifier.fillMaxWidth().focusRequester(field).tabLeavesField(),
     )
-    OutlinedTextField(vm.name, { vm.name = it.onOneLine().take(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
+    OutlinedTextField(vm.name, { vm.name = it.onOneLine().cut(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
     val open = LocalOpenNotes.current
     val files = rememberOpenDocument { file -> file?.let { vm.open(it) { fits, undo -> open?.say(Res.string.list_replaced, fits) { undo() } } } }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         // Any kind: a list exported by another program can have any type, and what can't be read is said.
-        IconButtonWithText(Icons.Outlined.FolderOpen, stringResource(Res.string.list_open)) { files.launch(listOf("*/*")) }
+        IconButtonWithText(Icons.Outlined.FolderOpen, stringResource(Res.string.list_open)) { if (!files.launch(listOf("*/*"))) vm.noPicker() }
         vm.fileProblem?.let { Text(stringResource(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
         if (vm.leftOut > 0) Quiet(pluralStringResource(Res.plurals.list_left_out, vm.leftOut, vm.leftOut))
     }
@@ -347,7 +357,7 @@ private fun LazyListScope.groups(vm: WordListViewModel, check: ListCheck) {
         item(key = "look") { GroupHeading(stringResource(Res.string.list_look, grouped(look.size)), Modifier.padding(bottom = Spacing.m)) }
         itemsIndexed(look, key = { i, _ -> "look$i" }) { i, item ->
             Panel(Modifier.fillMaxWidth().padding(bottom = if (i == look.lastIndex) Spacing.xl else Spacing.m)) {
-                Box(Modifier.padding(Spacing.l)) { LookAt(vm, check, item) }
+                Box(Modifier.padding(TitledMargins)) { LookAt(vm, check, item) }
             }
         }
     }
@@ -379,7 +389,7 @@ private fun LazyListScope.groups(vm: WordListViewModel, check: ListCheck) {
         item(key = "among") {
             Column(Modifier.padding(bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 GroupHeading(stringResource(Res.string.list_among, grouped(among.size)))
-                Quiet(stringResource(Res.string.list_among_line, among.map { fr(it.found.withArticle()) }.joinToString(", ")))
+                Quiet(pluralStringResource(Res.plurals.list_among_line, among.size, among.map { fr(it.found.withArticle()) }.joinToString(", ")))
             }
         }
     }
@@ -469,7 +479,7 @@ private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
             }
         }
         if (item.english.isEmpty() && (mine || match == ListMatch.None)) {
-            OutlinedTextField(answer.english, { vm.answer(item, answer.copy(english = it.onOneLine().take(WordList.SIDE))) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_english)) }, singleLine = true)
+            OutlinedTextField(answer.english, { vm.answer(item, answer.copy(english = it.onOneLine().cut(WordList.SIDE))) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_english)) }, singleLine = true)
         }
         if (card != null && card.id.isEmpty()) GenderChips(vm, item, card.en.joinToString("; "))
     }
@@ -483,7 +493,7 @@ private fun AnswerChip(text: String, chosen: Boolean, region: Region = Region.Al
         selected = chosen,
         onClick = onClick,
         label = {
-            Column(Modifier.padding(vertical = CHIP_PADDING), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(text)
                 if (under) RegionTag(region)
             }

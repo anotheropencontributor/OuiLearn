@@ -231,7 +231,7 @@ Take the students' names, marks, and email addresses out of the outline first, a
 
 ### 2. Paste it
 
-Copy the assistant's whole answer. In OuiLearn, open your routine and choose **Change**, then **Paste a routine**. You see the weeks before anything changes.
+Copy the assistant's whole answer. In OuiLearn, choose **Add** beside **Your routine** on Today, then **Paste a routine**. If you already have a routine, open it instead and choose **Change**, then **Paste a routine**. You see the weeks before anything changes.
 
 A computer is easiest for this, since it shows the message and the errors side by side.
 
@@ -430,7 +430,7 @@ Send the routine by email or on your school's platform. A routine for a term is 
 | --- | --- |
 | Routines and texts | 2.0.0 |
 | A list of words, or a routine with a holiday | 2.1.0 |
-| A routine with **Small words** or **Which tense?**, a text about culture, or the topics **Countries and nationalities** and **Places in France and Québec** | 2.3.0 |
+| A routine with **Small words** or **Which tense?**, a text about culture, or the topics **Countries and nationalities**, **Places in France and Québec**, and **Everyday words in Québec** | 2.3.0 |
 
 An earlier version keeps the rest of a routine and leaves out the steps, lessons, and texts it doesn't have. In a routine in weeks it names them as lines it can't use, and **Leave them out** goes on without them. The message says so itself when one of its steps needs a newer version.
 

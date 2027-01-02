@@ -279,11 +279,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     val valid = term.isNotBlank() && meanings.isNotEmpty()
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
-    val leave = rememberKeeping(keeper, ::fill, loaded) {
-        // On a new card, a level or a label alone is nothing to lose.
-        fields().takeIf { now -> if (original != null) now != saved else WRITTEN.any { now[it].orEmpty() != saved[it].orEmpty() } }
-            ?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) }
-    }
+    // On a new card, a level or a label alone is nothing to lose.
+    fun written() = fields().takeIf { now -> if (original != null) now != saved else WRITTEN.any { now[it].orEmpty() != saved[it].orEmpty() } }
+        ?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) }
+    val leave = rememberKeeping(keeper, ::fill, loaded, ::written)
     SideEffect { draftId = keeper.id }
     val handleClose: () -> Unit = {
         leave()
@@ -436,7 +435,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             val list: @Composable () -> Unit = {
                 if (onList != null && id == null && (!dirty || keeper.shown != null)) {
                     PageRow(Icons.Outlined.Checklist, stringResource(Res.string.list_make), {
-                        leave()
+                        // The draft waits for the next card. Discard over the list would read as being about the list.
+                        keeper.keep(written())
+                        keeper.leave()
                         onList()
                     }, detail = stringResource(Res.string.list_make_line))
                 }

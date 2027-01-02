@@ -423,6 +423,8 @@ final class OverlayWindow: UIWindow {
 #endif
         pages.onOverlayTouches = { [weak window] on in
             window?.touches = on.boolValue
+            // All windows are siblings, and VoiceOver would go on to the pages under the tour's card.
+            window?.accessibilityViewIsModal = on.boolValue
             controller.view.accessibilityElementsHidden = !on.boolValue
         }
         window.isHidden = false

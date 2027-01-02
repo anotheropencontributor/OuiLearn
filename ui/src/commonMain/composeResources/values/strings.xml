@@ -631,7 +631,7 @@
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
-    <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back every few months. “Not sure” (called Shaky before) brings it back within three days, then often until you remember it. “Ignored” keeps it out of study.</string>
+    <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back only after several months. “Not sure” (called Shaky before) brings it back within three days, then often until you remember it. “Ignored” keeps it out of study.</string>
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
     <string name="entry_reset_body">All of this word’s cards go back to new. Your review history stays in Progress.</string>
@@ -680,9 +680,9 @@
     <string name="notes_last_week">Last week</string>
     <string name="notes_earlier">Earlier</string>
     <string name="notes_take">Get notes from a backup</string>
-    <string name="notes_take_help">Adds the notes in a backup to yours and changes nothing else</string>
+    <string name="notes_take_help">Adds the notes in a backup, and the texts you added to Reading, to those on this device. Your progress stays as it is.</string>
     <string name="notes_take_title">Add these notes?</string>
-    <string name="notes_take_only">Only the notes come from this backup. Your progress stays as it is.</string>
+    <string name="notes_take_only">This adds the notes in the backup, and the texts you added to Reading, to those on this device. Your progress stays as it is.</string>
     <plurals name="notes_take_added">
         <item quantity="one">%1$d note to add</item>
         <item quantity="other">%1$d notes to add</item>
@@ -707,7 +707,7 @@
     <string name="notes_take_nothing">There are no notes to add from this backup</string>
     <string name="notes_taken">Notes added</string>
     <string name="notes_untaken">Your notes are as they were before</string>
-    <string name="keep_text_title">Keep this text in My notes?</string>
+    <string name="keep_text_title">Keep this text?</string>
     <string name="keep_text_confirm">Make a note</string>
     <string name="shared_file_kind">OuiLearn can read text and CSV files. This file is of another kind.</string>
     <string name="keep_text_too_long">This text is too long for a note. It has %1$s characters, and a note holds up to %2$s. Share a shorter part of it.</string>
@@ -734,7 +734,7 @@
     <string name="word_back_tomorrow">comes back tomorrow</string>
     <string name="word_back_on">comes back on %1$s</string>
     <string name="word_marks">Mark this word</string>
-    <string name="word_mark_known_help">Comes back every few months</string>
+    <string name="word_mark_known_help">Comes back after several months</string>
     <string name="word_mark_unsure_help">Comes back within three days, then often until you remember it</string>
     <string name="word_mark_none">No mark</string>
     <string name="word_mark_none_help">Your answers decide when it comes back</string>
@@ -791,6 +791,7 @@
     <string name="stats_reviews">Reviews</string>
     <string name="stats_reviews_all">Reviews in all</string>
     <string name="stats_minutes_all">Minutes in all</string>
+    <string name="stats_hours_all">Hours in all</string>
     <string name="stats_last_30">Last 30 days</string>
     <string name="stats_forecast">Next 14 days</string>
     <string name="stats_30_days_ago">30 days ago</string>
@@ -821,7 +822,8 @@
     </plurals>
     <string name="progress_rule">What counts as known?</string>
     <string name="progress_rule_answers">A word counts once your answers take one of its cards past its first steps.</string>
-    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”. Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
+    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”.</string>
+    <string name="progress_rule_small_words">Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
     <string name="progress_rule_forgotten">Forgetting it later doesn’t take it away. The word comes back for review.</string>
     <string name="progress_rule_not_yet">Words you have only just started or marked “Not sure” are being learned, and ignored words don’t count.</string>
     <string name="progress_slipping_help">Forgotten at least twice in the last 30 days</string>
@@ -957,6 +959,8 @@
     <string name="reminder_times_hint">Tap a time to change it, or add another</string>
     <string name="reminder_add">Add time</string>
     <string name="reminder_remove">Remove reminder</string>
+    <string name="reminder_removed">Reminder removed</string>
+    <string name="reminder_there">There’s already a reminder at this time</string>
     <string name="reminder_use_dial">Switch to clock dial</string>
     <string name="reminder_use_keyboard">Switch to text input</string>
     <string name="settings_appearance_preview">Card preview</string>
@@ -1024,7 +1028,7 @@
     <string name="deck_core">Expressions and idioms</string>
     <string name="deck_frequency">20,000 most frequent words</string>
     <string name="settings_review_mastered">Review cards marked “I know it”</string>
-    <string name="settings_review_mastered_help">They come back every few months</string>
+    <string name="settings_review_mastered_help">They come back after several months</string>
     <string name="settings_day_start">New day starts at</string>
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>
@@ -1036,6 +1040,7 @@
     <string name="settings_text_size">Card text size</string>
     <string name="settings_pronunciation">Audio and sound</string>
     <string name="settings_autoplay">Play automatically</string>
+    <string name="settings_autoplay_help">Exercises and lessons read the right answer aloud too, unless you choose “Never”.</string>
     <string name="autoplay_never">Never</string>
     <string name="autoplay_shown">When the French appears</string>
     <string name="autoplay_reveal">After showing the answer</string>
@@ -1082,6 +1087,9 @@
     <string name="settings_reminder_time">Reminder time</string>
     <string name="settings_update_reminder">Monthly update reminder</string>
     <string name="settings_update_reminder_help">Once a month, Today says how long ago OuiLearn was last updated, with a link to the latest version.</string>
+    <string name="settings_start_with_computer">Start with the computer</string>
+    <string name="settings_start_with_computer_help">When you log in, OuiLearn opens in the background, so your reminders can come.</string>
+    <string name="start_with_computer_refused">Your computer didn’t allow this. In its settings, look for OuiLearn among the apps that start when you log in.</string>
     <string name="settings_data">Backups and data</string>
     <string name="settings_about">Help and about</string>
     <string name="settings_general">General</string>
@@ -1092,9 +1100,9 @@
     <string name="settings_folder_motion">Animations and confetti</string>
 
     <string name="backup_export">Export backup</string>
-    <string name="backup_export_help">Progress, review history, notes, your own texts and cards, routines, and settings</string>
+    <string name="backup_export_help">Progress, review history, notes, the texts you added to Reading, your own cards, routines, and settings</string>
     <string name="backup_import">Restore backup</string>
-    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes</string>
+    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes and the texts you added to Reading</string>
     <string name="backup_encrypt">Protect with a password</string>
     <string name="backup_encrypt_help">AES-256 encryption. There is no way to recover a lost password.</string>
     <string name="backup_password">Password</string>
@@ -1102,10 +1110,12 @@
     <string name="backup_password_short">At least 8 characters</string>
     <string name="backup_password_mismatch">The passwords don’t match</string>
     <string name="backup_password_title">This backup is encrypted</string>
-    <string name="backup_wrong_password">Wrong password</string>
+    <string name="backup_wrong_password">Wrong password, or the file is damaged</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, review history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
+    <string name="backup_confirm_body">The backup will replace the progress, review history, own cards, routines, and settings on this device. Your existing notes, and the texts you added to Reading, are kept alongside those in the backup. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
+    <string name="restore_in_backup">In the backup</string>
+    <string name="restore_on_device">On this device</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
@@ -1116,7 +1126,7 @@
     </plurals>
     <string name="restore_copy_title">Go back to before a restore</string>
     <string name="restore_copy_last">Last copy: %1$s</string>
-    <string name="restore_copy_body">This brings back the progress, review history, own cards, routines, and settings of that time. Your notes and texts stay, and what you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
+    <string name="restore_copy_body">This brings back the progress, review history, own cards, routines, and settings of that time. Your existing notes, and the texts you added to Reading, are kept alongside those in the copy. What you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s word started</item>
         <item quantity="other">%1$s words started</item>
@@ -1130,9 +1140,11 @@
     <string name="restore_copy_failed_title">Restore without a copy?</string>
     <string name="restore_copy_failed_body">OuiLearn couldn’t save a copy of your current progress first, so nothing was changed. Your device may be out of space. If you restore without a copy, you can’t go back to what you have now.</string>
     <string name="restore_copy_failed_confirm">Restore without a copy</string>
-    <string name="backup_failed">Couldn’t write the file</string>
+    <string name="backup_failed">The file couldn’t be saved. Try another folder.</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
-    <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
+    <string name="backup_unsupported">That isn’t an OuiLearn backup</string>
+    <string name="backup_newer">This backup was made by a newer version of OuiLearn. Update the app on this device, then try again.</string>
+    <string name="backup_damaged">This backup is damaged or incomplete. Copy the file to this device again, or use another backup.</string>
     <string name="restore_not_saved">Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</string>
     <string name="anki_export">Export to Anki</string>
     <string name="anki_export_help">A text file Anki can import (File → Import)</string>
@@ -1210,7 +1222,6 @@
     <string name="selfcheck_b1">Tell someone about my weekend and give my opinion, even if I search for words</string>
     <string name="selfcheck_b2">Follow most of a film or the news, and argue a point with a native speaker</string>
     <string name="selfcheck_c1">Read novels and work in French; what I miss is mostly idioms and nuance</string>
-    <string name="selfcheck_c2">Understand practically everything, including slang and wordplay</string>
     <string name="selfcheck_step_prompt">Level %1$s (%2$d of %3$d) · Can you read and say something like this comfortably?</string>
     <string name="selfcheck_start_here">Start at this level</string>
     <string name="selfcheck_too_easy">Yes, next level</string>
@@ -1289,7 +1300,7 @@
     <string name="tour_today_title">Your daily plan</string>
     <string name="tour_today_body">Study puts your reviews and new cards in one session.\n\nAfter that come your routine, one lesson, text, or exercise to do next, and tiles for practice and your notes. Edit changes which tiles are there.</string>
     <string name="tour_grading_title">How to answer</string>
-    <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
+    <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time on each button shows when the card comes back.</string>
     <string name="tour_learn_title">Practice, lessons, and reading</string>
     <string name="tour_learn_body">Practice for genders, small words, verbs, and expressions. There are lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
@@ -1309,7 +1320,7 @@
     <string name="triage_learn">Learn it</string>
     <string name="triage_unsure">Not sure</string>
     <string name="triage_done_title">All sorted</string>
-    <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, and the ones you know come back every few months. The ones you asked not to see again don’t come back. Undo works even after you close this screen.</string>
+    <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, and the ones you know come back after several months. The ones you asked not to see again don’t come back. Undo works even after you close this screen.</string>
     <string name="triage_none_title">Nothing to sort at A1</string>
     <string name="triage_none_body">Easier words are the ones below your level, and A1 is the first level. If you move up, the words you haven’t met yet will be here to sort.</string>
     <string name="settings_start_level">Your level</string>
@@ -1502,7 +1513,7 @@
     <string name="triage_learn_help">First in your new cards</string>
     <string name="triage_unsure_help">Quick check in 1 to 3 days</string>
     <string name="triage_familiar">I know it</string>
-    <string name="triage_familiar_help">Back in a few months</string>
+    <string name="triage_familiar_help">Back in several months</string>
     <string name="triage_ignore">Don’t show again</string>
     <string name="triage_ignore_help">Keep it out of study</string>
     <string name="settings_mix_easier">Mix easier words into new cards</string>
@@ -1582,7 +1593,7 @@
         <item quantity="one">No automatic backup for %1$d day. Choose the folder again or back up now.</item>
         <item quantity="other">No automatic backup for %1$d days. Choose the folder again or back up now.</item>
     </plurals>
-    <string name="auto_backup_failed">Couldn’t save to that folder. Choose it again.</string>
+    <string name="auto_backup_failed">Couldn’t save to that folder. It may be full or gone. Choose it again, or choose another one.</string>
     <string name="backup_folder_lost">Automatic backups can’t reach their folder</string>
     <string name="auto_backup_kept">Nothing to back up yet. The backups already in this folder were left as they are.</string>
     <string name="store_backup_title">Keep a copy of your progress</string>
@@ -1593,7 +1604,7 @@
     <string name="reset_title">Reset OuiLearn</string>
     <string name="reset_summary">Erase all progress and settings, and start again from setup</string>
     <string name="reset_confirm_title">Erase everything?</string>
-    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, texts, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
+    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, the texts you added to Reading, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
     <string name="reset_copies">The copies saved before a restore are deleted too.</string>
     <string name="reset_backup_first">Export a backup first</string>
     <string name="reset_understand">I understand this can’t be undone</string>
@@ -1690,7 +1701,7 @@
     <string name="gender_verb_compound_exception">An exception: nouns that start with a verb, like le porte-monnaie, are masculine, but this one is feminine.</string>
     <string name="gender_double_question">Which gender gives this meaning?</string>
     <string name="gender_question">Masculine or feminine?</string>
-    <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
+    <string name="gender_double_hint">“%1$s” changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
     <string name="gender_elision_hint">Un or une shows its gender (%1$s). Le or la would become l’ and hide it.</string>
     <string name="gender_comes_back">This one comes back later.</string>
     <string name="review_show_more">Show %1$d more</string>
@@ -1731,7 +1742,7 @@
     <string name="words_qui_que_rule">Qui is the subject of the verb that follows|l’ami qui arrive\nQue is its object|le film que j’aime\nOù stands for a place or a time|la ville où j’habite\nDont stands for de and what it goes with|le film dont je parle</string>
     <string name="words_bon_bien">Bon or bien</string>
     <string name="words_bon_bien_help">Good, well, better: un bon film, il joue mieux</string>
-    <string name="words_bon_bien_rule">Bon describes a noun and agrees with it|un bon film, de bonnes idées\nBien says how, and goes with a verb|il joue bien\n“Better” is meilleur for bon|un meilleur film\n“Better” is mieux for bien|il joue mieux\nMauvais and mal differ in the same way|un mauvais film, il joue mal\nPire means “worse” or “the worst”|c’est pire</string>
+    <string name="words_bon_bien_rule">Bon describes a noun and agrees with it|un bon film, de bonnes idées\nBien says how, and goes with a verb|il joue bien\nAfter être, bien can also say what you think of something|c’est bien\n“Better” is meilleur for bon|un meilleur film\n“Better” is mieux for bien|il joue mieux\nMauvais and mal differ in the same way|un mauvais film, il joue mal\nPire means “worse” or “the worst”|c’est pire</string>
     <string name="words_tout">Tout, tous, toutes</string>
     <string name="words_tout_help">All, every, and everything: toute la nuit, tous les jours</string>
     <string name="words_tout_rule">It agrees with its noun|tout le gâteau, toute la nuit\nThe s of tous is silent before a noun|tous les jours\nYou say the s when tous stands alone|ils sont tous là\nEvery so often, with a number|toutes les deux heures\n“Any”, before a noun with no article|à tout moment\n“Everything” is tout on its own|j’ai tout compris\n“Very” is tout, except before a feminine word that starts with a consonant sound|tout étonnée, toute seule</string>
@@ -1740,7 +1751,7 @@
     <string name="words_dans_en_rule">When something will happen|dans une heure\nHow long it takes|en une heure\nFor how long, when it is still going on|depuis une heure\nFor how long, when it has an end|pendant une heure\nA length planned ahead|pour une semaine\nEn stands right before the noun|en ville, en train\nDans goes before an article or another small word|dans la rue, dans mon sac\nMonths, years, and seasons take en, except spring|en mai, en été, au printemps\nA region with a feminine name takes en|en Provence\nMountains and compass points take dans|dans les Alpes, dans le nord</string>
     <string name="words_lequel">Lequel</string>
     <string name="words_lequel_help">Which one: lequel, avec laquelle, auquel, duquel</string>
-    <string name="words_lequel_rule">It agrees with the noun it stands for|lequel, laquelle, lesquels, lesquelles\nÀ joins it|auquel, auxquels, auxquelles\nDe joins it|duquel, desquels, desquelles\nLaquelle stays apart|à laquelle, de laquelle\nAfter a preposition, a person can be qui too|l’ami avec qui je voyage\nAfter a phrase such as à côté de, it isn’t dont|la maison à côté de laquelle j’habite</string>
+    <string name="words_lequel_rule">It agrees with the noun it stands for|lequel, laquelle, lesquels, lesquelles\nÀ joins it|auquel, auxquels, auxquelles\nDe joins it|duquel, desquels, desquelles\nLaquelle stays apart|à laquelle, de laquelle\nAfter a preposition, a person can be qui too|l’ami avec qui je voyage\nAfter a phrase such as à côté de, use lequel, not dont|la maison à côté de laquelle j’habite</string>
     <string name="words_ce_qui">Ce qui or ce que</string>
     <string name="words_ce_qui_help">What, inside a sentence: dis-moi ce que tu veux</string>
     <string name="words_ce_qui_rule">Ce qui is the subject of the verb that follows|ce qui me plaît\nCe que is its object|ce que je veux\nCe dont goes with a verb that takes de|ce dont j’ai besoin</string>
@@ -1801,6 +1812,7 @@
     <string name="which_tense_round">About 10 questions</string>
     <string name="which_tense_question">Which tense fits the story?</string>
     <string name="which_tense_meaning">These are all good French. Which one says this?</string>
+    <string name="which_tense_meaning_two">Both are good French. Which one says this?</string>
     <string name="which_tense_wrong_form">The right tense, but not its form</string>
     <string name="which_tense_usual">“%1$s” is the usual answer. %2$s</string>
     <string name="which_tense_not_among">This question doesn’t ask about that tense: %1$s.</string>
@@ -1821,7 +1833,7 @@
     <string name="compare_tenses_timeline">Timeline of the story</string>
     <string name="compare_tenses_practise">Practise: Which tense?</string>
     <string name="info_which_tense_title">Which tense?</string>
-    <string name="info_which_tense_body">Short stories with their verbs left out. For each verb, you find the tense that fits: imparfait or passé composé, futur proche or futur simple, what goes after si, subjonctif or indicatif, and more. The groups that matter most at your level are ticked until you choose others. Conditionnel passé and subjonctif passé wait until you tick them.\n\nWhere two tenses are right, both count, and the answer says how the meaning changes. It also names the words of the story that point to a tense, such as « depuis ». Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. Questions about meaning are always a choice. **Change** has every choice.\n\nWhat you miss often comes up more often, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_which_tense_body">Short stories with their verbs left out. For each verb, you find the tense that fits: imparfait or passé composé, futur proche or futur simple, what goes after si, subjonctif or indicatif, and more. The groups that matter most at your level are ticked until you choose others. Conditionnel passé and subjonctif passé wait until you tick them.\n\nWhere two tenses are right, both count, and the answer says how the meaning changes. It also names the words of the story that point to a tense, such as « depuis ». Up to A2 you choose the form from a list. At B1 and B2 you type it once you do well in a group, and from C1 you type it from the start. Questions about meaning are always a choice. “Change” has every choice.\n\nWhat you miss often comes up more often, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_compare_tenses_body">One short story with a tense for each moment in it, set out on a timeline, then the tenses after si and the moods. Open a tense to see what it says, the words it often goes with, and your notes on it.\n\nThe tenses keep their French names, as in French courses.</string>
     <string name="places_how_many">How many questions</string>
     <string name="places_round">A round of 10</string>
@@ -1978,6 +1990,7 @@
     <string name="looked_up_keep_help">The words you open are listed under History in Browse and in the search. The history stays on this device and is never in a backup. If you choose not to keep it, it is deleted. If you choose one week, older words are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
+    <string name="search_near">Did you mean…</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>
     <string name="search_add_own">Add it as my own card</string>
     <string name="grammar_title">Grammar</string>
@@ -2009,7 +2022,8 @@
     <string name="widget_open">Open</string>
     <string name="widget_goal">Today: %1$d of %2$d</string>
     <string name="widget_preview_goal">Today: 12 of 30</string>
-    <string name="widget_breakdown">To review: %1$d · New cards: %2$d</string>
+    <string name="widget_to_review">To review: %1$s</string>
+    <string name="widget_new">New cards: %1$s</string>
 
     <!-- Progress: study calendar and hard words -->
     <string name="stats_calendar">Study calendar</string>
@@ -2121,6 +2135,7 @@
     <string name="pick_hide">Don’t show again</string>
     <string name="pick_empty">Nothing left to sort below your level.</string>
     <string name="pick_none_found">No word matches.</string>
+    <string name="lesson_resume">Continue from question %1$d</string>
     <plurals name="lesson_start">
         <item quantity="one">Practise (%1$d question)</item>
         <item quantity="other">Practise (%1$d questions)</item>
@@ -2223,13 +2238,13 @@
     <string name="info_reading_title">Reading</string>
     <string name="info_reading_body">Stories, poems, speeches, essays, and laws, from A1 to C2. The easier levels have retellings in simple French and everyday texts. Mostly from B2, you read the originals, along with texts in today’s French written for OuiLearn. At A1 and A2, the page starts with the text whose words you know best.\n\nTap a word for its meaning, or to add it to your new cards. “Listen” reads the text aloud, and the translation button shows the English under each paragraph. Reading remembers where you stopped.</string>
     <string name="info_easier_title">Easier words</string>
-    <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only every few months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
+    <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only after several months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
     <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practise it” opens the right exercise, such as Conjugation in the tenses it is about or a group of Small words.</string>
     <string name="info_gender_title">Le or la?</string>
     <string name="info_gender_body">Every French noun is masculine (le, un) or feminine (la, une). Here are the endings that tell you a noun’s gender, how reliable each one is, and the usual exceptions. Nouns you missed come back in the next rounds.</string>
     <string name="info_small_words_title">Small words</string>
-    <string name="info_small_words_body">Practise small words, one group at a time or several mixed: en and au, du and de, y and en, qui and que, and the order of the pronouns. Four groups that matter at your level are ticked until you choose others. Each answer comes with its reason, and one you miss comes back later in the round. Below B1 you pick the word from a list, and from B1 you type it. **Change** has both. Where more than one word is right, each counts.</string>
+    <string name="info_small_words_body">Practise small words, one group at a time or several mixed: en and au, du and de, y and en, qui and que, and the order of the pronouns. Four groups that matter at your level are ticked until you choose others. Each answer comes with its reason, and one you miss comes back later in the round. Below B1 you pick the word from a list, and from B1 you type it. “Change” has both. Where more than one word is right, each counts.</string>
     <string name="info_topics_title">Topics</string>
     <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons, common mistakes, and texts on it.</string>
     <string name="sayit_tab_reading">Reading</string>
@@ -2448,7 +2463,7 @@
     <string name="listen_no_voice_mac">No French voice on this device. Add one under “System voice”.</string>
     <string name="listen_no_voice_linux">No French voice on this device. Install eSpeak NG to add one.</string>
     <string name="listen_no_voice_help">Then come back here. Everything else works without it.</string>
-    <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
+    <string name="listen_busy">The sound is in use, maybe by a call.</string>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>
@@ -2468,7 +2483,7 @@
     <string name="conj_answer_card_help">Think of the answer, turn the card, and say whether you knew it</string>
     <string name="conj_verbs_title">Verbs</string>
     <string name="conj_common_verbs">More of the common verbs</string>
-    <string name="conj_common_verbs_help">One question in five uses one of the 50 most common verbs, such as être, avoir, aller, and faire, and the rest come from verbs up to B1. On by default up to B1.</string>
+    <string name="conj_common_verbs_help">One question in five uses one of the 50 most common verbs, such as être, avoir, aller, and faire, and the rest come from verbs at most one level above yours, and no higher than B1. On by default up to B1.</string>
     <string name="conj_tenses_title">Tenses</string>
     <string name="conj_tenses_help">Pick at least one. The questions mix the tenses you pick. Until you change them, they follow your level.</string>
     <string name="conj_tenses_for_level">Use the tenses recommended for %1$s</string>
@@ -2555,6 +2570,8 @@
     <string name="conj_look_up_none">No verb found</string>
     <!-- Routine (Progress) -->
     <string name="routine_title">Your routine</string>
+    <!-- One of several routines without a name: "Your routine 2" -->
+    <string name="routine_title_number">Your routine %1$d</string>
     <string name="routine_edit">Edit routine</string>
     <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
     <string name="routine_setup_title">Plan your practice</string>
@@ -2617,6 +2634,7 @@
     <string name="routine_finished">Every step is finished</string>
     <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
+    <string name="routine_goal_removed">Goal removed</string>
     <string name="routine_remove">Remove %1$s</string>
     <string name="routine_reminders">Reminders</string>
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>
@@ -2741,13 +2759,14 @@
     <string name="routine_named_done">You have finished every lesson and text in this routine.</string>
     <string name="routine_named_done_week">You have finished every lesson and text in this week.</string>
     <string name="routine_carry_on">Carry on with the rest</string>
+    <string name="routine_carried_on">Finished lessons and texts removed</string>
     <string name="routine_share">Share this routine</string>
     <string name="routine_share_body">Send it to someone, or to your other device.</string>
     <string name="routine_share_none">Add a step, and you can share your routine here.</string>
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
-    <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. Changing the text above doesn’t change the routine.</string>
+    <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, choose Add beside Your routine on Today, then Paste a routine. If you already have a routine, open it instead and choose Change, then Paste a routine. Changing the text above doesn’t change the routine.</string>
     <string name="routine_share_get">OuiLearn is a free app for learning French. How to install it: %1$s</string>
     <string name="routine_share_since">Some of these steps need OuiLearn %1$s or later. If yours is older, update it before you paste this.</string>
     <string name="routine_share_unnamed">A routine for OuiLearn</string>
@@ -2955,7 +2974,7 @@
     <string name="routine_week_again_text">Read it again if it’s already read</string>
     <string name="routine_week_first_none">It’s on the list from the start of the week. Choose a day if it should wait until then.</string>
     <string name="routine_week_cards">Everyone who uses this week keeps their own daily goal and number of new cards.</string>
-    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. You can change the lines below before you paste them.</string>
+    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, choose Add beside Your routine on Today, then Paste a routine. If you already have a routine, open it instead and choose Change, then Paste a routine. You can change the lines below before you paste them.</string>
     <string name="routine_check_again">Check again</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d line left out</item>
@@ -3087,10 +3106,11 @@
     <string name="link_rephrasing">Explains, specifies, or gives an example</string>
     <string name="link_topic">Brings in or changes the topic</string>
     <string name="link_choice">Offers a choice</string>
-    <string name="info_expressions_body">Practise the idioms and set phrases in your cards: what they mean and how to use them. An idiom’s meaning isn’t in its words (poser un lapin, to stand someone up). Change lets you pick one family, such as animals or feelings. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practises the forms they need. Change lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_expressions_body">Practise the idioms and set phrases in your cards: what they mean and how to use them. An idiom’s meaning isn’t in its words (poser un lapin, to stand someone up). “Change” lets you pick one family, such as animals or feelings. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practises the forms they need. “Change” lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what one means, which one fits, or what job it does. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="settings_types_help">Expressions include idioms. Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant).</string>
+    <string name="settings_keep_one">Keep at least one. With none, there would be no new cards.</string>
     <string name="phrase_blank" translatable="false">_____</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d phrase</item>
@@ -3122,7 +3142,7 @@
     <string name="desktop_already_open_mac">OuiLearn is already open. Look for its window, or click its icon in the Dock.</string>
     <string name="stats_tap_day_hint_click">Click a day for details</string>
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
-    <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
+    <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time on each button shows when the card comes back.</string>
     <string name="tour_learn_body_click">Practice for genders, small words, verbs, and expressions. There are lessons from A1 to C2, and texts to read at every level, from songs and fables to philosophy and law.\n\nClick any word to see what it means and add it to your cards.</string>
     <string name="tour_states_body_click">Search for words, lessons, grammar, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
@@ -3281,7 +3301,7 @@
     <string name="damaged_found">This can still be read:</string>
     <string name="damaged_nothing">OuiLearn found nothing in it that can still be read.</string>
     <string name="damaged_words">Words studied or marked</string>
-    <string name="damaged_notes">Your notes and texts</string>
+    <string name="damaged_notes">Your notes and the texts you added to Reading</string>
     <string name="damaged_last">Last one: %1$s</string>
     <string name="damaged_missing">%1$s missing</string>
     <string name="damaged_missing_more">%1$s missing, maybe more</string>
@@ -3338,7 +3358,10 @@
     <string name="list_new">New cards of your own · %1$s</string>
     <string name="list_new_unchecked">OuiLearn hasn’t checked the French on these.</string>
     <string name="list_among">Among your cards already · %1$s</string>
-    <string name="list_among_line">%1$s. Nothing changes for them.</string>
+    <plurals name="list_among_line">
+        <item quantity="one">%1$s. Nothing changes for it.</item>
+        <item quantity="other">%1$s. Nothing changes for them.</item>
+    </plurals>
     <string name="list_unused">Lines that give no card · %1$s</string>
     <string name="list_several">Several cards are spelled this way. Which do you want?</string>
     <string name="list_near">OuiLearn has no card written exactly this way. Did you mean this?</string>

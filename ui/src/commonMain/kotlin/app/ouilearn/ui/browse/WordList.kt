@@ -67,6 +67,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -85,6 +86,7 @@ import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -117,6 +119,7 @@ import app.ouilearn.ui.res.browse_result_count
 import app.ouilearn.ui.res.browse_search
 import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.lookup_title
+import app.ouilearn.ui.res.search_near
 import app.ouilearn.ui.res.today_practise
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
@@ -329,6 +332,7 @@ fun WordListScreen(
                         // changes with each letter, and rows still on their way from the last one couldn't be read.
                         val rowMotion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
                         app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
+                        OpenRowStaysInView(listState, selectedRow.takeIf { twoPane })
                         // A new search, filter or order starts at the top of its list, once that list is shown.
                         val scrolledFor = remember { arrayOf(filter) }
                         // Asked for before the list is laid out: it would keep to the row it was at first, and build the rows there for nothing.
@@ -413,16 +417,28 @@ fun WordListScreen(
                                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                                     Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                     val query = filter.query.trim()
+                                                    if (list.near.isNotEmpty()) Text(stringResource(Res.string.search_near), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                                                     if (filter.leavesOut) {
                                                         OutlinedButton(onClick = { vm.clearFilters(everyLevel = true) }, shapes = pressShapes()) {
                                                             Text(stringResource(Res.string.browse_clear_filters))
                                                         }
-                                                    } else if (query.isNotEmpty() && list.counts.of(ListPart.All) == 0) {
+                                                    } else if (query.isNotEmpty() && list.counts.of(ListPart.All) == 0 && list.near.isEmpty()) {
                                                         // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
                                                         OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
                                                             Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
                                                         }
                                                     }
+                                                }
+                                            }
+                                        }
+                                        if (items != null && items.isEmpty() && list.near.isNotEmpty()) {
+                                            items(list.near, key = { "near:${it.key}" }) { item ->
+                                                ListedRow(item, look, settings, open = twoPane && item.key == selectedRow, modifier = Modifier, onOpenGrammar = openGrammar, onOpen = openEntry)
+                                            }
+                                            item(key = "list:add") {
+                                                val query = filter.query.trim()
+                                                OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes(), modifier = Modifier.padding(16.dp)) {
+                                                    Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
                                                 }
                                             }
                                         }

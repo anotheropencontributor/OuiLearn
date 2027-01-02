@@ -317,7 +317,7 @@ class BackupFormatTest {
     @Test
     fun aBackupInANewerFormatIsRefused() {
         val future = bytes("0.4.0-alpha.ouilearn").decodeToString().replaceFirst("\"version\":1", "\"version\":3")
-        val error = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(future) }
+        val error = assertFailsWith<BackupException.Newer> { BackupFile.decodeJson(future) }
         assertEquals("Made by a newer version of OuiLearn", error.message)
 
         val incompatible = """{"format":"ouilearn-backup","version":3,"cards":"not-a-list"}"""
@@ -356,7 +356,7 @@ class BackupFormatTest {
         assertTrue(!codec.isEncrypted(bytes("1.0.1-gzipped.ouilearn")))
         assertEquals(read("1.0.1.ouilearn"), read("1.0.1-gzipped.ouilearn"))
         val cut = bytes("1.0.1-gzipped.ouilearn").let { it.copyOf(it.size / 2) }
-        assertFailsWith<BackupException.Unsupported> { codec.decode(cut) }
+        assertFailsWith<BackupException.Damaged> { codec.decode(cut) }
     }
 
     @Test

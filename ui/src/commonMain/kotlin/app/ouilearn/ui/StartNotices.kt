@@ -25,6 +25,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.notes.NoteMessage
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.rememberBackupFolderPicker
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -33,6 +34,7 @@ import app.ouilearn.ui.res.action_allow_notifications
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.backup_folder_lost
+import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.reminders_not_allowed
@@ -46,28 +48,34 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** Says [why] some French wasn't read aloud, unless someone stopped it. */
+internal fun OpenNotes.sayUnread(why: SpeechEnd, system: SystemSettings) {
+    val message = when (why) {
+        SpeechEnd.Finished, SpeechEnd.Stopped -> return
+        SpeechEnd.Busy -> return say(NoteMessage(Res.string.listen_busy))
+        SpeechEnd.Failed -> Res.string.listen_voice_failed
+        SpeechEnd.NoVoice -> system.noVoice
+    }
+    say(if (system.hasSpeechSettings) NoteMessage(message, Res.string.action_open_settings) { system.openSpeechSettings() } else NoteMessage(message))
+}
+
 /**
  * Says at the foot of the page what the device doesn't let the app do, with a button that puts it
  * right: read French aloud, or, after a move to a new device, back up and remind. [ready] is when
  * nothing else has a question for the learner.
  */
 @Composable
-internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes) {
+fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes) {
     val container = appContainer()
     val system = rememberSystemSettings()
     var voiceSaid by rememberSaveable { mutableStateOf(false) }
+    var busySaid by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(container) {
         container.speaker.unread.collect { why ->
-            if (voiceSaid) return@collect
-            voiceSaid = true
-            val message = if (why == SpeechEnd.Failed) Res.string.listen_voice_failed else system.noVoice
-            notes.say(
-                if (system.hasSpeechSettings) {
-                    NoteMessage(message, Res.string.action_open_settings) { system.openSpeechSettings() }
-                } else {
-                    NoteMessage(message)
-                },
-            )
+            val busy = why == SpeechEnd.Busy
+            if (if (busy) busySaid else voiceSaid) return@collect
+            if (busy) busySaid = true else voiceSaid = true
+            notes.sayUnread(why, system)
         }
     }
 

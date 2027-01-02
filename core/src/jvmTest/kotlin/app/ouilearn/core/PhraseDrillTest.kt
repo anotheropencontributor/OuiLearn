@@ -199,7 +199,7 @@ class PhraseDrillTest {
         }
         assertEquals(q.choices.toSet(), q.glosses.keys, "every choice can say what it is after the answer")
         val wrong = q.choices.filter { it !in q.right }
-        val byChoice = { c: String -> all.first { (if (q.exercise == PhraseExercise.Meaning) it.meaning else it.term) == c } }
+        val byChoice = { c: String -> all.first { (if (q.exercise == PhraseExercise.Meaning) it.asked else it.term) == c } }
         wrong.map(byChoice).forEach { other ->
             assertFalse(PhraseDrill.clashes(q.item, other), "${other.term} could also answer ${q.item.term}")
         }
@@ -328,6 +328,8 @@ class PhraseDrillTest {
             Triple(PhraseKind.Constructions, "ce n'est pas la peine de + infinitif", "rien ne sert de + infinitif"),
             Triple(PhraseKind.Expressions, "se faire des cheveux blancs", "se faire du souci"),
             Triple(PhraseKind.Expressions, "bon gré mal gré", "à contrecœur"),
+            Triple(PhraseKind.Expressions, "être sur son trente-et-un", "tiré à quatre épingles"),
+            Triple(PhraseKind.Expressions, "c'est bon", "c'est carré"),
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
             Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
             Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),
@@ -534,6 +536,8 @@ class PhraseDrillTest {
         // « Je suis arrivé il existe deux jours » is not French.
         assertFalse("il existe" in alsoRight(PhraseKind.Constructions, Region.France, "il-y-a", "Je suis arrivé il y a deux jours."))
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
+        // The card writes it « à propos (de) ».
+        assertEquals(setOf("à propos de"), alsoRight(PhraseKind.Constructions, Region.France, items(PhraseKind.Constructions, Region.France).first { it.term == "au sujet de" }.id, "Je vous appelle au sujet de l'appartement."))
         // A synonym with a tu and a vous form is two answers, where the sentence allows both.
         assertTrue(alsoRight(PhraseKind.Expressions, Region.France, "comment-ca-va", "Salut ! Comment ça va ?").containsAll(listOf("comment allez-vous ?", "comment vas-tu ?")))
         assertTrue("ne vous inquiétez pas" in alsoRight(PhraseKind.Expressions, Region.France, "ne-t-en-fais-pas", "Ne t'en fais pas, on va trouver une solution."))
@@ -551,6 +555,31 @@ class PhraseDrillTest {
         val sentence = "De toute façon, il est trop tard."
         assertEquals(setOf("de toutes façons", "en tout cas", "quoi qu'il en soit", "de toute manière"), alsoRight(PhraseKind.LinkingWords, Region.France, "de-toute-facon", sentence))
         assertTrue("anyway" in alsoRight(PhraseKind.LinkingWords, Region.Quebec, "de-toute-facon", sentence))
+    }
+
+    @Test
+    fun aQuestionDoesNotQuoteThePhraseItAsksFor() {
+        val all = items(PhraseKind.LinkingWords, Region.France)
+        val drill = PhraseDrill(all, PhraseExercise.entries.toSet())
+        val wholesale = all.first { it.term == "en gros" }
+        assertTrue("(acheter, vendre …)" in wholesale.asked, wholesale.asked)
+        assertTrue("(acheter, vendre en gros)" in wholesale.meaning)
+        val q = drill.question(wholesale, PhraseExercise.Meaning, Random(1))!!
+        assertTrue(q.choices.none { "en gros" in it })
+        assertEquals(PhraseResult.Correct, PhraseDrill.check(q, wholesale.asked))
+    }
+
+    /** Linking words of one family mostly do the same job, which once left « en effet » with a single wrong choice. */
+    @Test
+    fun aRoundOnAFamilyHasFourChoicesInEveryQuestion() {
+        for (region in listOf(Region.France, Region.Quebec)) for (kind in PhraseKind.entries) {
+            val all = items(kind, region)
+            for (family in PhraseFamily.entries.filter { f -> all.any { f in it.families } }) for (level in Level.entries) {
+                val drill = PhrasePool(all, setOf(level), family).drill(setOf(PhraseExercise.InFrench), typeGaps = false)
+                val short = drill.round(20, Random(1)).filter { it.choices.distinct().size != PhraseDrill.CHOICES }
+                assertEquals(emptyList(), short.map { it.item.term to it.choices }, "$family at $level")
+            }
+        }
     }
 
     @Test

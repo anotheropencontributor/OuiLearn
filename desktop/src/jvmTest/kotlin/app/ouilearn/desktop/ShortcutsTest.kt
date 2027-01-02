@@ -110,6 +110,25 @@ class ShortcutsTest {
         assertEquals(null, WindowKeys.digitAt(KeyEvent.VK_A, 24, command = false))
     }
 
+    /** The codes are those Java gives on Linux, with a US keyboard first in the system's list unless it says otherwise. */
+    @Test
+    fun aKeyOnLinuxGoesByTheKeyboardInUse() {
+        fun extended(char: Char) = KeyEvent.getExtendedKeyCodeForChar(char.code)
+        // French: A is at Q, Z at W, and the comma at M.
+        assertEquals(KeyEvent.VK_A, WindowKeys.linuxCode(KeyEvent.VK_Q, extended('a'), 24))
+        assertEquals(KeyEvent.VK_Z, WindowKeys.linuxCode(KeyEvent.VK_W, extended('z'), 25))
+        assertEquals(KeyEvent.VK_COMMA, WindowKeys.linuxCode(KeyEvent.VK_M, extended(','), 58))
+        // A letter without a code of its own isn't the shortcut of its place: é is at / on a Québec keyboard.
+        assertEquals(KeyEvent.VK_UNDEFINED, WindowKeys.linuxCode(KeyEvent.VK_SLASH, extended('é'), 61))
+        // The US keyboard after a French one, and then a Russian one, alone and after the US one.
+        assertEquals(KeyEvent.VK_Q, WindowKeys.linuxCode(KeyEvent.VK_A, extended('q'), 24))
+        assertEquals(KeyEvent.VK_C, WindowKeys.linuxCode(KeyEvent.VK_UNDEFINED, extended('с'), 54))
+        assertEquals(KeyEvent.VK_K, WindowKeys.linuxCode(KeyEvent.VK_K, extended('л'), 45))
+        // The number pad, and an event made by the app itself, are left alone.
+        assertEquals(KeyEvent.VK_NUMPAD1, WindowKeys.linuxCode(KeyEvent.VK_NUMPAD1, KeyEvent.VK_NUMPAD1, 87))
+        assertEquals(KeyEvent.VK_ESCAPE, WindowKeys.linuxCode(KeyEvent.VK_ESCAPE, KeyEvent.VK_UNDEFINED, 0))
+    }
+
     @Test
     fun everyKeyForALargerTextWorks() {
         val steps = mutableListOf<Int>()

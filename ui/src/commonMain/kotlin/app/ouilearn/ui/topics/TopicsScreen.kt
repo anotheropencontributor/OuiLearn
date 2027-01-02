@@ -59,6 +59,7 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollToTopOnReselect
@@ -197,6 +198,7 @@ private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: Mutab
     val list = rememberLazyListState(at.intValue)
     LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = it } }
     ScrollToTopOnReselect(list)
+    OpenRowStaysInView(list, open)
     val bars = ui.anyStarted
     TabPageList(
         state = list,

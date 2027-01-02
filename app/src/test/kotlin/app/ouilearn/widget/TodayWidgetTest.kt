@@ -12,6 +12,7 @@
 package app.ouilearn.widget
 
 import android.app.Application
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.compose.ui.graphics.toArgb
@@ -83,6 +84,18 @@ class TodayWidgetTest {
                 assertEquals("$width by $height at $scale", TodayWidget.fit(width, height, scale), launcher)
             }
         }
+    }
+
+    /** A screen reader says the number as it is drawn, in the size that has no room for a label too. */
+    @Test
+    fun largeNumbersAreGroupedWhereverTheyStand() {
+        val context = RuntimeEnvironment.getApplication()
+        val today = TodayProgress(reviewedToday = 1, dueNow = 1_234, newAvailable = 0, newToday = 0, streak = Streak(1, 1, false))
+        fun drawn(fit: Fit) = TodayWidget.views(context, Settings(), today, 0, fit).apply(context, FrameLayout(context))
+        assertEquals("1,234 left to study today", "${drawn(Fit.Tiny).findViewById<View>(android.R.id.background).contentDescription}")
+        val tall = drawn(Fit.Tall)
+        assertEquals("1,234", "${tall.findViewById<TextView>(R.id.widget_count).text}")
+        assertEquals("To review: 1,234\nNew cards: 0", "${tall.findViewById<TextView>(R.id.widget_breakdown).text}".replace('\u00A0', ' '))
     }
 
     private fun countColour(settings: Settings, night: Boolean): Int {

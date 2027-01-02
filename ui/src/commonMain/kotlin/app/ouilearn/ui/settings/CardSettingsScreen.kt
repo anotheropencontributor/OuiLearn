@@ -40,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.ui.components.BarTitle
@@ -96,7 +95,7 @@ fun CardSettingsScreen(onBack: () -> Unit) {
             marked = false
         }
         val mark by animateColorAsState(
-            if (marked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+            MaterialTheme.colorScheme.secondaryContainer.let { if (marked) it else it.copy(alpha = 0f) },
             if (LocalAnimations.current) MaterialTheme.motionScheme.slowEffectsSpec() else snap(),
             label = "marked setting",
         )

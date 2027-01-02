@@ -161,6 +161,14 @@ internal fun HoldsPageCorner() {
     }
 }
 
+/** Scrolls a list from beside it, as from inside it. */
+@Composable
+internal fun Modifier.scrolls(state: ScrollableState): Modifier = scrollable(
+    state,
+    Orientation.Vertical,
+    reverseDirection = ScrollableDefaults.reverseDirection(LocalLayoutDirection.current, Orientation.Vertical, reverseScrolling = false),
+)
+
 /**
  * The empty sides of a page beside its column: both scroll the page's main list, and the far one
  * holds its scrollbar. They lie under the page, so a panel in its corner keeps its own clicks.
@@ -171,11 +179,7 @@ internal fun BoxScope.PageSides(scroll: PageScroll) {
     val side = scroll.column.left
     if (side < 1f) return
     // The list itself is what a screen reader scrolls: the sides say nothing of their own.
-    val wheel = Modifier.clearAndSetSemantics {}.scrollable(
-        main.state,
-        Orientation.Vertical,
-        reverseDirection = ScrollableDefaults.reverseDirection(LocalLayoutDirection.current, Orientation.Vertical, reverseScrolling = false),
-    )
+    val wheel = Modifier.clearAndSetSemantics {}.scrolls(main.state)
     with(LocalDensity.current) {
         Box(Modifier.align(Alignment.TopStart).fillMaxHeight().width(side.toDp()).then(wheel))
         Box(Modifier.align(Alignment.TopEnd).fillMaxHeight().width(side.toDp()).then(wheel)) {

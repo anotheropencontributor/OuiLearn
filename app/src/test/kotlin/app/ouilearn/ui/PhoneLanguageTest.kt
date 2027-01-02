@@ -24,6 +24,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
@@ -39,6 +40,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowLocaleManager
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
@@ -122,6 +126,26 @@ class PhoneLanguageTest {
         Locale.setDefault(Locale.US)
         AppLanguage.wrap(RuntimeEnvironment.getApplication())
         assertEquals("fr-CA", Locale.getDefault().toLanguageTag())
+    }
+
+    /**
+     * Once French is picked in the app, the system's resources put it before the phone's own languages. The
+     * meanings of someone in Britain then came in American spelling from the next start on.
+     */
+    @Test
+    @Config(sdk = [33, 36], shadows = [BritishPhone::class])
+    fun theEnglishSpellingFollowsThePhoneAndNotTheLanguagePicked() {
+        for (picked in listOf("fr", "fr-rCA")) {
+            wrapped(picked)
+            assertEquals(picked, EnglishVariant.UK, EnglishChoice.system())
+        }
+    }
+
+    /** A phone in British English, whatever language its apps are in. */
+    @Implements(value = LocaleManager::class, minSdk = 33)
+    class BritishPhone : ShadowLocaleManager() {
+        @Implementation
+        override fun getSystemLocales(): LocaleList = LocaleList.forLanguageTags("en-GB")
     }
 
     private fun pick(tag: String) {

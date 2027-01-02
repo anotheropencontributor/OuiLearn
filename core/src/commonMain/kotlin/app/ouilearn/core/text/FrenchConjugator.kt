@@ -307,7 +307,7 @@ object FrenchConjugator {
      * The other correct ways to write the line for [person] in [tense], each written like the line's
      * own form (« me paye », « assois-toi »): the second spelling of verbs in -ayer, the second
      * conjugation of asseoir, « je puis », « voulez » for « veuillez », « il cherra » for « il choira »,
-     * and « il a dissout », as the 1990 reform writes the participle to match « dissoute ».
+     * « il éclot » for « il éclôt », and « il a dissout », as the 1990 reform writes the participle to match « dissoute ».
      */
     fun alternatives(infinitive: String, tense: VerbTense, person: Int): List<String> {
         val table = conjugate(infinitive) ?: return emptyList()
@@ -324,6 +324,8 @@ object FrenchConjugator {
         if (base == "pouvoir" && tense == VerbTense.Present && person == 0) out += form.replace("peux", "puis")
         // « ne m'en veux pas », « ne m'en voulez pas » (TLFi).
         if (base == "vouloir" && tense == VerbTense.Imperatif) VOULOIR_IMPERATIVE.getOrNull(person)?.let { out += it }
+        // « il éclot », as the 1990 reform and the Académie write it.
+        if (base == "éclore" && tense == VerbTense.Present) out += form.replace("éclôt", "éclot")
         if (table.pastParticiple.endsWith("ous") && !table.reflexive && form.endsWith(" " + table.pastParticiple)) {
             out += form.dropLast(1) + "t"
         }

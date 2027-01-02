@@ -40,12 +40,14 @@ import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import app.ouilearn.ui.study.Finished
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,7 +55,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
 enum class LessonStage { Learn, Practise, Finished }
 
@@ -66,6 +67,8 @@ data class LessonUi(
     val stage: LessonStage = LessonStage.Learn,
     val exercises: List<Exercise> = emptyList(),
     val round: Round = Round(0),
+    /** Whether [round] was left for the lesson's text before its end, and waits there. */
+    val waits: Boolean = false,
     /** How the round of the lesson went, while the learner goes over what they missed in it. Null in the lesson's own rounds. */
     val whole: LessonScore? = null,
     val roundId: Int = 0,
@@ -214,7 +217,7 @@ class LessonViewModel(
         answeredAt = -1
         _state.update {
             it.copy(
-                stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END), whole = whole,
+                stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END), waits = false, whole = whole,
                 roundId = it.roundId + 1, roundSeed = seed, streak = 0, newBest = false, earned = 0, given = emptyMap(), joined = emptyList(),
             )
         }
@@ -232,7 +235,7 @@ class LessonViewModel(
     fun saved(): List<String> {
         kept?.let { return it }
         val s = _state.value
-        if (s.stage == LessonStage.Learn) return emptyList()
+        if (s.stage == LessonStage.Learn && !s.waits) return emptyList()
         val r = s.round
         return listOf(
             listOf(s.stage.name, s.roundSeed, more, s.roundId, s.streak, s.newBest, r.index, r.right, answeredAt, s.earned).joinToString(","),
@@ -267,7 +270,7 @@ class LessonViewModel(
         answeredAt = int(8)
         _state.update { s ->
             s.copy(
-                stage = LessonStage.valueOf(state[0]), exercises = exercises, roundSeed = int(1), roundId = int(3), streak = int(4),
+                stage = LessonStage.valueOf(state[0]), waits = state[0] == LessonStage.Learn.name, exercises = exercises, roundSeed = int(1), roundId = int(3), streak = int(4),
                 newBest = state.getOrNull(5).toBoolean(),
                 earned = int(9),
                 round = Round(exercises.size, Round.AT_THE_END, order, int(6), int(7), numbers(saved[2]), numbers(saved[3])),
@@ -304,7 +307,7 @@ class LessonViewModel(
 
     fun next(fromIndex: Int) {
         val s = _state.value
-        if (s.stage != LessonStage.Practise || s.round.index != fromIndex) return
+        if (s.stage != LessonStage.Practise || s.round.index != fromIndex || answeredAt != fromIndex) return
         if (!s.round.isLast) {
             _state.update { it.copy(round = it.round.next()) }
             return
@@ -348,26 +351,35 @@ class LessonViewModel(
         }
     }
 
-    fun review() = _state.update { it.copy(stage = LessonStage.Learn) }
+    /** Opens the lesson's text. A round with an answer in it that isn't at its end waits for [resume]. */
+    fun review() = _state.update {
+        val waits = it.stage == LessonStage.Practise && answeredAt >= 0
+        it.copy(stage = LessonStage.Learn, waits = waits, round = if (waits && answeredAt == it.round.index && !it.round.isLast) it.round.next() else it.round)
+    }
+
+    /** Goes on with the round that waits. */
+    fun resume() {
+        if (!_state.value.waits) return
+        stopConversation()
+        _state.update { it.copy(stage = LessonStage.Practise, waits = false) }
+        // The last question was answered already.
+        next(_state.value.round.index)
+    }
 
     private var conversation: Job? = null
+
+    /** How the conversation ended, each time it did. */
+    val conversationEnds = Channel<SpeechEnd>(Channel.CONFLATED)
 
     /** Reads the dialogue aloud line by line, or stops it if it is already playing. */
     fun playConversation() {
         val lines = _state.value.lesson?.dialogue.orEmpty()
         if (stopConversation()) return
-        // Asking for a line that is already being read would stop it instead.
-        speaker.stop()
         conversation = viewModelScope.launch {
             try {
-                for ((i, line) in lines.withIndex()) {
-                    _state.update { it.copy(playingLine = i) }
-                    speaker.speak(line.fr, _state.value.settings)
-                    // Without a voice nothing starts: stop rather than run through the lines silently.
-                    withTimeoutOrNull(SPEECH_START_MS) { speaker.speaking.first { it != null } } ?: break
-                    speaker.speaking.first { it == null }
-                    delay(LINE_PAUSE_MS)
-                }
+                // As one text, which a call or headphones pulled out bring to an end.
+                val end = speaker.read(lines.map { Speaker.speakable(it.fr) }, _state.value.settings) { i -> _state.update { it.copy(playingLine = i) } }
+                conversationEnds.send(end)
             } finally {
                 _state.update { it.copy(playingLine = null) }
             }
@@ -420,8 +432,6 @@ class LessonViewModel(
 
 /** How many texts [LessonViewModel.saved] writes. */
 private const val SAVED_PARTS = 8
-private const val SPEECH_START_MS = 3_000L
-private const val LINE_PAUSE_MS = 400L
 
 /** How long a lesson's page waits for its words before it shows the rest without them. */
 private const val WAIT_FOR_WORDS_MS = 2_000L

@@ -16,10 +16,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
@@ -37,7 +41,9 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LanguageSettings
 import app.ouilearn.ui.appLanguageLabel
+import app.ouilearn.ui.components.ReminderChanges
 import app.ouilearn.ui.components.ReminderTimesRow
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.pointerWording
@@ -47,6 +53,7 @@ import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.englishChoiceLabel
 import app.ouilearn.ui.lookedup.LookUpsKeptRow
 import app.ouilearn.ui.platform.NotificationPermission
+import app.ouilearn.ui.platform.StartWithComputer
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
 import app.ouilearn.ui.platform.nowMillis
@@ -68,6 +75,7 @@ import app.ouilearn.ui.res.settings_answer_mode
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_autoplay
+import app.ouilearn.ui.res.settings_autoplay_help
 import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_day_start
 import app.ouilearn.ui.res.settings_decks
@@ -116,6 +124,8 @@ import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
 import app.ouilearn.ui.res.settings_reminder_time
+import app.ouilearn.ui.res.settings_start_with_computer
+import app.ouilearn.ui.res.settings_start_with_computer_help
 import app.ouilearn.ui.res.settings_update_reminder
 import app.ouilearn.ui.res.settings_update_reminder_help
 import app.ouilearn.ui.res.settings_reminders
@@ -175,6 +185,7 @@ import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.voice_computer
 import app.ouilearn.ui.res.voice_siwis
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /** Language, English spelling, region, gestures and reminders. */
@@ -187,6 +198,7 @@ internal fun GeneralFolder(
     notificationPermission: NotificationPermission,
     systemSettings: SystemSettings,
     editingReminderIndexState: MutableState<Int?>,
+    reminders: ReminderChanges,
     englishState: MutableState<EnglishChoice>,
     languageState: MutableState<AppLanguage>,
 ) {
@@ -271,15 +283,12 @@ internal fun GeneralFolder(
         ReminderTimesRow(
             times = s.reminderTimes,
             onEdit = { editingReminderIndex = it },
-            onRemove = { idx ->
-                vm.update { cur ->
-                    cur.withReminderTimes(cur.reminderTimes.filterIndexed { i, _ -> i != idx })
-                }
-            },
+            onRemove = { reminders.remove(s.reminderTimes[it]) },
             onAdd = { editingReminderIndex = -1 },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
         )
     }
+    appContainer().startsWithComputer?.let { StartWithComputerRow(it) { vm.showMessage(SettingsMessage.StartRefused) } }
     if (installedFrom()?.updatedByHand == true) {
         SwitchRow(
             stringResource(Res.string.settings_update_reminder),
@@ -290,11 +299,39 @@ internal fun GeneralFolder(
     }
 }
 
+/** Asked again each time the learner comes back to the page, since the computer's own settings can change it too. */
+@Composable
+fun StartWithComputerRow(start: StartWithComputer, onRefused: () -> Unit) {
+    val on by start.on.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    // The computer can take seconds, or ask a question of its own first.
+    var asked by remember { mutableStateOf<Boolean?>(null) }
+    LifecycleResumeEffect(start) {
+        val look = scope.launch { start.look() }
+        onPauseOrDispose { look.cancel() }
+    }
+    SwitchRow(
+        stringResource(Res.string.settings_start_with_computer),
+        asked ?: on ?: return,
+        { wanted ->
+            if (asked == null) {
+                asked = wanted
+                scope.launch {
+                    if (!start.choose(wanted)) onRefused()
+                    asked = null
+                }
+            }
+        },
+        stringResource(Res.string.settings_start_with_computer_help),
+    )
+}
+
 /** How reviews and new cards are asked. */
 @Composable
 internal fun StudyFolder(
     s: Settings,
     vm: SettingsViewModel,
+    limits: Modifier = Modifier,
 ) {
     ChoiceRow(
         stringResource(Res.string.settings_directions),
@@ -357,7 +394,7 @@ internal fun StudyFolder(
         { v -> vm.update { it.copy(studyDayIntervals = v) } },
         stringResource(Res.string.settings_study_days_help),
     )
-    SectionHeader(stringResource(Res.string.settings_limits))
+    SectionHeader(stringResource(Res.string.settings_limits), limits)
     SliderRow(stringResource(Res.string.settings_new_per_day), s.newPerDay.toFloat(), 0f..60f, 59, { "${it.roundToInt()}" }) { v ->
         vm.update { it.withNewPerDay(v.roundToInt()) }
     }
@@ -408,7 +445,7 @@ internal fun ContentFolder(
         s.startLevel,
         Level.entries,
         { "${it.name} · ${levelTitle(it)}" },
-    ) { l -> vm.update { it.copy(startLevel = l) } }
+    ) { l -> vm.update { it.withStartLevel(l) } }
     ActionRow(
         stringResource(Res.string.selfcheck_title),
         stringResource(Res.string.settings_level_check_summary),
@@ -578,6 +615,7 @@ internal fun PronunciationFolder(
         s.autoplay,
         Autoplay.entries,
         { autoplayLabel(it) },
+        help = stringResource(Res.string.settings_autoplay_help),
     ) { a -> vm.update { it.copy(autoplay = a) } }
     if (offersComputerVoice) {
         ChoiceRow(

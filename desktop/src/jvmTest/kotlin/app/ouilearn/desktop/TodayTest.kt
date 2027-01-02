@@ -31,6 +31,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performKeyInput
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -298,6 +300,19 @@ class TodayTest {
         saved("Notes", "Mistakes", "Topics")
     }
 
+    /** The word, and not the edge of its button, ends where the tiles do. */
+    @Test
+    fun editEndsWhereTheTilesDo() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender")) }) { app ->
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Edit")
+            waitForIdle()
+            val word = onAllNodes(hasText("Edit") and !hasClickAction(), useUnmergedTree = true).onFirst().fetchSemanticsNode().boundsInRoot
+            val tiles = listOf("Conjugation", "Le or la?").maxOf { onAllNodes(hasText(it) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.right }
+            assertEquals(tiles, word.right, 1f)
+        }
+    }
+
     /** A wide window keeps the page Settings was left on, and the link goes to its folder all the same. */
     @Test
     fun theLinkToTheLimitsOpensTheirFolder() = withApp({ it.copy(firstDays = false, maxReviewsPerDay = 1) }) { app ->
@@ -317,6 +332,27 @@ class TodayTest {
             click("Change this")
             waitFor("New cards per day")
             assertFalse(shows("AI disclosure"))
+        }
+        // On a phone the limits are further down than the page shows, also when the folder was left at its top.
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            click("Back")
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            click("Back")
+            click("Study")
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("New cards per day")).onFirst().isDisplayed() }
+            // The folder is still open from there, scrolled to its limits.
+            click("Today")
+            click("Change this")
+            waitUntil(timeoutMillis = 30_000) { shows("New cards per day") }
+            waitForIdle()
+            assertTrue(onAllNodes(hasText("New cards per day")).onFirst().isDisplayed())
         }
     }
 
@@ -1169,6 +1205,19 @@ class TodayTest {
             click("Reading")
             waitFor("You already know ${known.known} words in it, so it comes next.")
             assertTrue(shows("Next at your level") && shows(title))
+        }
+    }
+
+    /** The form of an everyday text has the word already, where a story's doesn't. */
+    @Test
+    fun nextForYouCallsATextATextOnce() = withApp({ it.copy(startLevel = Level.A2, firstDays = false) }) { app ->
+        val everyday = runBlocking { app.container.content.reading().texts.first { it.form == ReadingForm.Everyday && it.culture == null && it.level == Level.A2 } }
+        app.container.lastActivity.choose(LastActivity(ActivityKind.Reading, everyday.id), studyDay(app))
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor(everyday.title)
+            assertTrue(shows("A2 everyday text", substring = true))
+            assertFalse(shows("Text · A2", substring = true))
         }
     }
 

@@ -130,6 +130,9 @@ jobs:
           sudo apt-get install -y ./desktop/build/compose/binaries/main/deb/*.deb pulseaudio pulseaudio-utils
           grep -qx 'java-options=-Douilearn.package=deb' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .deb doesn't name itself"; exit 1; }
           desktop/packaging/check-start.sh /opt/ouilearn/bin/OuiLearn
+          # A double-click on a backup goes by these two.
+          grep -q 'application/x-ouilearn-backup:\*\.ouilearn' /usr/share/mime/globs2 || { echo "::error::The .deb doesn't name the kind of a backup"; exit 1; }
+          grep -q '^application/x-ouilearn-backup=ouilearn-OuiLearn.desktop' /usr/share/applications/mimeinfo.cache || { echo "::error::The .deb doesn't open backups"; exit 1; }
           pulseaudio -n --daemonize=yes --exit-idle-time=-1 --load="module-null-sink sink_name=test" --load=module-native-protocol-unix
           parec -d test.monitor --format=s16le --rate=22050 --channels=1 > voice.raw & recorder=$!
           sleep 1
@@ -149,6 +152,35 @@ jobs:
         if: failure()
         shell: bash
         run: find desktop/build/compose/logs -name '*.txt' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \; || true
+
+      - name: Install the .msi, check it opens backups, and uninstall it with what it starts at a login
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $msi = (Get-Item desktop/build/compose/binaries/main/msi/*.msi).FullName
+          function Invoke-Msi($verb) {
+            $done = Start-Process msiexec.exe -ArgumentList $verb, "`"$msi`"", '/qn', '/norestart' -Wait -PassThru
+            if ($done.ExitCode) { throw "msiexec $verb ended with $($done.ExitCode)" }
+          }
+          function Get-Opener {
+            $kind = (Get-Item 'Registry::HKEY_CLASSES_ROOT\.ouilearn' -ErrorAction SilentlyContinue)?.GetValue('')
+            if ($kind) { (Get-Item "Registry::HKEY_CLASSES_ROOT\$kind\shell\open\command" -ErrorAction SilentlyContinue)?.GetValue('') }
+          }
+          Invoke-Msi '/i'
+          $opener = Get-Opener
+          if ($opener -notlike '*OuiLearn.exe*"%1"*') { throw "A double-click on a backup runs: $opener" }
+          # As the switch in Settings writes them (RunKeyEntry).
+          $current = 'HKCU:\Software\Microsoft\Windows\CurrentVersion'
+          $keys = "$current\Run", "$current\Explorer\StartupApproved\Run"
+          foreach ($key in $keys) {
+            if (-not (Test-Path $key)) { New-Item -Force $key | Out-Null }
+            New-ItemProperty $key -Name OuiLearn -Value 'test' | Out-Null
+          }
+          Invoke-Msi '/x'
+          foreach ($key in $keys) {
+            if ((Get-Item $key).GetValue('OuiLearn')) { throw "Uninstalling left OuiLearn in $key" }
+          }
+          if (Get-Opener) { throw "Uninstalling left the kind of a backup: $(Get-Opener)" }
 
       # The Microsoft Store package, before the portable zip changes the app folder's launcher. Gradle
       # lays out the folder with AppxManifest.xml and the tiles; the Windows SDK's MakePri indexes the
@@ -174,8 +206,22 @@ jobs:
           Copy-Item -Recurse "$layout/Assets" $tiles
           & "$tools\makepri.exe" createconfig /cf desktop/build/msix/priconfig.xml /dq en /pv 10.0.0 /o
           if ($LASTEXITCODE) { throw "makepri createconfig failed" }
+          # MakePri would put the tiles for screens at 200% in an index of their own, for a package of their
+          # own, and Windows reads only resources.pri from this one.
+          $config = Resolve-Path desktop/build/msix/priconfig.xml
+          [xml]$index = Get-Content $config -Raw
+          $split = $index.SelectSingleNode('/resources/packaging')
+          if ($split) { [void]$split.ParentNode.RemoveChild($split) }
+          $index.Save($config.Path)
           & "$tools\makepri.exe" new /pr $tiles /cf desktop/build/msix/priconfig.xml /mn "$layout/AppxManifest.xml" /of "$layout/resources.pri" /o
           if ($LASTEXITCODE) { throw "makepri new failed" }
+          $indexes = @(Get-ChildItem $layout -Filter *.pri | ForEach-Object Name)
+          if ("$indexes" -ne 'resources.pri') { throw "Windows reads only resources.pri, and MakePri made $indexes" }
+          # The names are in there with two bytes a letter.
+          $indexed = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes("$layout/resources.pri")).Replace("`0", '')
+          foreach ($tile in Get-ChildItem "$layout/Assets" -Filter *.png) {
+            if (-not $indexed.Contains($tile.Name)) { throw "$($tile.Name) isn't in resources.pri" }
+          }
 
           $out = 'desktop/build/compose/binaries/main/msix'
           New-Item -ItemType Directory -Force $out | Out-Null
@@ -358,6 +404,7 @@ jobs:
           cp -R "$work/dmg/OuiLearn.app" "$work"
           # macOS may still be looking through the new disk, which then can't be ejected. The app is copied by now.
           hdiutil detach "$work/dmg" || hdiutil detach -force "$work/dmg" || true
+          [ "$(plutil -extract CFBundleDocumentTypes.0.LSItemContentTypes.0 raw "$work/OuiLearn.app/Contents/Info.plist")" = app.ouilearn.backup ] || { echo "::error::The Mac app doesn't open backups"; exit 1; }
           # Java notes each class it loads, and Skiko each frame it draws.
           export JAVA_TOOL_OPTIONS="-Douilearn.data=$work/data -Xlog:class+load:file=$work/classes.txt -Dskiko.fps.enabled=true -Dskiko.fps.longFrames.show=true -Dskiko.fps.longFrames.millis=0.1"
           "$work/OuiLearn.app/Contents/MacOS/OuiLearn" > "$work/app.log" 2>&1 & app=$!
@@ -422,6 +469,12 @@ jobs:
       - name: Build the bundle
         run: |
           id=io.github.anotheropencontributor.ouilearn
+          # Flatpak and the software centres read the version from here. AppStream, like Debian, sorts what
+          # follows a tilde before the release itself.
+          version=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          case "$version" in *-*) kind=development ;; *) kind=stable ;; esac
+          release="<release version=\"${version/-/\~}\" date=\"$(git log -1 --format=%cs)\" type=\"$kind\"/>"
+          sed -i "s|^</component>\$|  <releases>$release</releases>\n&|" "desktop/packaging/flatpak/$id.metainfo.xml"
           flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build "desktop/packaging/flatpak/$id.yml"
           # Without sound, the French voice exits with 4 once it has made speech. Any other answer says that
           # it can't run in the Flatpak, which then falls back on eSpeak NG without a word.
@@ -432,6 +485,7 @@ jobs:
           flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" bash -s /app/bin/ouilearn < desktop/packaging/check-start.sh
           # With the runtime's repository named in the bundle, installing it also works on a system
           # that hasn't added Flathub yet.
+          grep -qF "$release" "flatpak-build/files/share/metainfo/$id.metainfo.xml" || { echo "::error::The Flatpak doesn't name its version"; exit 1; }
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

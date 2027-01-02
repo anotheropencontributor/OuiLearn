@@ -128,20 +128,21 @@ fun AnswerButton(
     val scheme = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     // Plain is the page's own colour made clear, so the blend never passes through grey.
-    val container by animateColorAsState(
-        if (right) scheme.secondaryContainer else scheme.background.copy(alpha = 0f),
-        spec,
-        label = "answer container",
-    )
-    val ink by animateColorAsState(
+    val plain = scheme.background.copy(alpha = 0f)
+    val blend = if (answered) spec else snap()
+    val blendedContainer by animateColorAsState(if (right) scheme.secondaryContainer else plain, blend, label = "answer container")
+    val blendedInk by animateColorAsState(
         when {
             right -> scheme.onSecondaryContainer
             answered -> scheme.onSurface
             else -> scheme.primary
         },
-        spec,
+        blend,
         label = "answer content",
     )
+    // The next question can take this same button, and the colour of the last answer must not fade out on it.
+    val container = if (answered) blendedContainer else plain
+    val ink = if (answered) blendedInk else scheme.primary
     val contrast = LocalHighContrast.current
     val dashed = contrast && wrong
     OutlinedButton(
@@ -160,6 +161,9 @@ fun AnswerButton(
         content = content,
     )
 }
+
+/** The margins of an answer in French with a smaller line under it. Its large letters have more room over them than the small ones have under them. */
+fun twoLineAnswer(sides: Dp) = PaddingValues(start = sides, top = 5.dp, end = sides, bottom = 11.dp)
 
 /** The thick outline of an answer with **Higher contrast** on. */
 private val ANSWER_OUTLINE = 3.dp

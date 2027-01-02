@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.near
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
@@ -79,6 +80,17 @@ class MistakesTest {
             }
         }
         categories.forEach { c -> assertTrue(data.mistakes.any { it.category == c }, "category $c is empty") }
+    }
+
+    @Test
+    fun onlyAQuestionInItsOwnWordsGoesWithoutALine() {
+        val bare = data.mistakes.flatMap { it.drills }.filter { it.isChoice && !it.saysInFrench && Lessons.GAP !in it.prompt && !it.answerInEnglish }
+        assertTrue(bare.isNotEmpty())
+        assertEquals(emptyList(), bare.map { it.prompt }.filterNot { it.endsWith("?") })
+        val said = data.mistakes.first { it.id == "places" }.drills.filter { it.isChoice }
+        assertTrue(said.any { it.prompt == "in Japan" && it.saysInFrench })
+        // Typed ones are all English to say in French.
+        assertEquals(emptyList(), data.mistakes.flatMap { it.drills }.filter { !it.isChoice && !it.saysInFrench && Lessons.GAP !in it.prompt }.map { it.prompt })
     }
 
     /** A word's page leads to the mistakes about it, so an id with no card would hide one without a sign. */

@@ -32,9 +32,9 @@
         <item quantity="other">%1$d cartes en apprentissage reviennent dans quelques minutes.</item>
     </plurals>
     <plurals name="triage_progress">
-        <item quantity="one">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
-        <item quantity="many">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
-        <item quantity="other">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="one">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="many">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
+        <item quantity="other">Triés : %1$d · connus : %2$d · à apprendre : %3$d</item>
     </plurals>
     <plurals name="celebrate_streak">
         <item quantity="one">%1$d jour d’affilée</item>
@@ -614,7 +614,7 @@
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
-    <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) fait revenir la carte à quelques mois d’intervalle. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce que vous la reteniez. « Ignorée » la retire des révisions.</string>
+    <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) ne fait revenir la carte qu’après plusieurs mois. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce que vous la reteniez. « Ignorée » la retire des révisions.</string>
     <string name="entry_reset">Réinitialiser la progression</string>
     <string name="entry_reset_title">Réinitialiser cette carte ?</string>
     <string name="entry_reset_body">Toutes les cartes de ce mot redeviennent nouvelles. L’historique de vos révisions reste dans Progrès.</string>
@@ -663,9 +663,9 @@
     <string name="notes_last_week">La semaine dernière</string>
     <string name="notes_earlier">Plus anciennes</string>
     <string name="notes_take">Récupérer les notes d’une sauvegarde</string>
-    <string name="notes_take_help">Ajoute les notes d’une sauvegarde aux vôtres sans rien changer d’autre</string>
+    <string name="notes_take_help">Ajoute les notes d’une sauvegarde, et les textes que vous aviez ajoutés dans Lecture, à ceux de cet appareil. Votre progression reste telle quelle.</string>
     <string name="notes_take_title">Ajouter ces notes ?</string>
-    <string name="notes_take_only">Seules les notes viennent de cette sauvegarde. Votre progression reste telle quelle.</string>
+    <string name="notes_take_only">Les notes de la sauvegarde, et les textes que vous aviez ajoutés dans Lecture, s’ajoutent à ceux de cet appareil. Votre progression reste telle quelle.</string>
     <plurals name="notes_take_added">
         <item quantity="one">%1$d note à ajouter</item>
         <item quantity="many">%1$d notes à ajouter</item>
@@ -695,7 +695,7 @@
     <string name="notes_take_nothing">Il n’y a aucune note à ajouter depuis cette sauvegarde</string>
     <string name="notes_taken">Notes ajoutées</string>
     <string name="notes_untaken">Vos notes sont de nouveau comme avant</string>
-    <string name="keep_text_title">Garder ce texte dans Mes notes ?</string>
+    <string name="keep_text_title">Garder ce texte ?</string>
     <string name="keep_text_confirm">Créer une note</string>
     <string name="shared_file_kind">OuiLearn peut lire les fichiers texte et CSV. Ce fichier est d’un autre type.</string>
     <string name="keep_text_too_long">Ce texte est trop long pour une note. Il compte %1$s caractères, et une note en contient jusqu’à %2$s. Partagez-en une partie plus courte.</string>
@@ -723,7 +723,7 @@
     <string name="word_back_tomorrow">revient demain</string>
     <string name="word_back_on">revient le %1$s</string>
     <string name="word_marks">Marquer ce mot</string>
-    <string name="word_mark_known_help">Revient à quelques mois d’intervalle</string>
+    <string name="word_mark_known_help">Revient après plusieurs mois</string>
     <string name="word_mark_unsure_help">Revient d’ici trois jours, puis souvent jusqu’à ce que vous le reteniez</string>
     <string name="word_mark_none">Aucune marque</string>
     <string name="word_mark_none_help">Vos réponses décident du moment où il revient</string>
@@ -782,6 +782,7 @@
     <string name="stats_reviews">Révisions</string>
     <string name="stats_reviews_all">Révisions au total</string>
     <string name="stats_minutes_all">Minutes au total</string>
+    <string name="stats_hours_all">Heures au total</string>
     <string name="stats_last_30">30 derniers jours</string>
     <string name="stats_forecast">14 prochains jours</string>
     <string name="stats_30_days_ago">Il y a 30 jours</string>
@@ -816,7 +817,8 @@
     </plurals>
     <string name="progress_rule">Quand un mot est-il connu ?</string>
     <string name="progress_rule_answers">Un mot compte dès que vos réponses font passer une de ses cartes au-delà des premières étapes.</string>
-    <string name="progress_rule_mark">Il compte tout de suite quand vous le marquez « Je connais ». Les petits mots, comme « je » et « avec », ont été marqués pour vous si vous aviez dépassé le niveau A1 quand ils ont eu leur carte.</string>
+    <string name="progress_rule_mark">Il compte tout de suite quand vous le marquez « Je connais ».</string>
+    <string name="progress_rule_small_words">Les petits mots, comme « je » et « avec », ont été marqués pour vous si vous aviez dépassé le niveau A1 quand ils ont eu leur carte.</string>
     <string name="progress_rule_forgotten">Si vous l’oubliez plus tard, il compte toujours. Il revient en révision.</string>
     <string name="progress_rule_not_yet">Les mots tout juste commencés ou marqués « À vérifier » sont en cours d’apprentissage, et les mots ignorés ne comptent pas.</string>
     <string name="progress_slipping_help">Oubliés au moins deux fois ces 30 derniers jours</string>
@@ -970,6 +972,8 @@
     <string name="reminder_times_hint">Touchez une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="reminder_add">Ajouter une heure</string>
     <string name="reminder_remove">Supprimer le rappel</string>
+    <string name="reminder_removed">Rappel supprimé</string>
+    <string name="reminder_there">Il y a déjà un rappel à cette heure</string>
     <string name="reminder_use_dial">Passer au cadran</string>
     <string name="reminder_use_keyboard">Passer à la saisie clavier</string>
     <string name="settings_appearance_preview">Aperçu d’une carte</string>
@@ -1038,7 +1042,7 @@
     <string name="deck_core">Expressions et tournures</string>
     <string name="deck_frequency">Les 20\u00a0000 mots les plus fréquents</string>
     <string name="settings_review_mastered">Revoir les cartes marquées « Je connais »</string>
-    <string name="settings_review_mastered_help">Elles reviennent à quelques mois d’intervalle</string>
+    <string name="settings_review_mastered_help">Elles reviennent après plusieurs mois</string>
     <string name="settings_day_start">La journée commence à</string>
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>
@@ -1050,6 +1054,7 @@
     <string name="settings_text_size">Taille du texte des cartes</string>
     <string name="settings_pronunciation">Audio et son</string>
     <string name="settings_autoplay">Lecture automatique</string>
+    <string name="settings_autoplay_help">Les exercices et les leçons lisent aussi la bonne réponse à voix haute, sauf si vous choisissez « Jamais ».</string>
     <string name="autoplay_never">Jamais</string>
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>
@@ -1092,6 +1097,9 @@
     <string name="settings_reminder_time">Heure du rappel</string>
     <string name="settings_update_reminder">Rappel mensuel de mise à jour</string>
     <string name="settings_update_reminder_help">Une fois par mois, Aujourd’hui indique depuis combien de temps OuiLearn n’a pas été mis à jour, avec un lien vers la dernière version.</string>
+    <string name="settings_start_with_computer">Démarrer avec l’ordinateur</string>
+    <string name="settings_start_with_computer_help">Quand vous ouvrez votre session, OuiLearn démarre en arrière-plan pour que vos rappels puissent arriver.</string>
+    <string name="start_with_computer_refused">Votre ordinateur ne l’a pas permis. Dans ses réglages, cherchez OuiLearn parmi les applications qui s’ouvrent au démarrage.</string>
     <string name="settings_data">Sauvegardes et données</string>
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>
@@ -1102,9 +1110,9 @@
     <string name="settings_folder_motion">Mouvements et confettis</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
-    <string name="backup_export_help">Progression, historique des révisions, notes, vos propres textes et cartes, routines et réglages</string>
+    <string name="backup_export_help">Progression, historique des révisions, notes, textes que vous avez ajoutés dans Lecture, vos propres cartes, routines et réglages</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
-    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes</string>
+    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes et les textes que vous avez ajoutés dans Lecture</string>
     <string name="backup_encrypt">Protéger par un mot de passe</string>
     <string name="backup_encrypt_help">Chiffrement AES-256. Un mot de passe perdu ne peut pas être récupéré.</string>
     <string name="backup_password">Mot de passe</string>
@@ -1112,10 +1120,12 @@
     <string name="backup_password_short">Au moins 8 caractères</string>
     <string name="backup_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="backup_password_title">Cette sauvegarde est chiffrée</string>
-    <string name="backup_wrong_password">Mot de passe incorrect</string>
+    <string name="backup_wrong_password">Mot de passe incorrect, ou fichier endommagé</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, l’historique de vos révisions, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
+    <string name="backup_confirm_body">La sauvegarde remplacera la progression, l’historique des révisions, vos propres cartes, les routines et les réglages sur cet appareil. Vos notes actuelles et les textes que vous avez ajoutés dans Lecture seront conservés, en plus de ceux de la sauvegarde. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
+    <string name="restore_in_backup">Dans la sauvegarde</string>
+    <string name="restore_on_device">Sur cet appareil</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
@@ -1127,7 +1137,7 @@
     </plurals>
     <string name="restore_copy_title">Revenir à la progression d’avant une restauration</string>
     <string name="restore_copy_last">Dernière copie : %1$s</string>
-    <string name="restore_copy_body">Vous retrouverez la progression, l’historique de vos révisions, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes et vos textes restent, et une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
+    <string name="restore_copy_body">Vous retrouverez la progression, l’historique de vos révisions, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes actuelles et les textes que vous avez ajoutés dans Lecture seront conservés, en plus de ceux de la copie. Une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s mot commencé</item>
         <item quantity="many">%1$s mots commencés</item>
@@ -1143,9 +1153,11 @@
     <string name="restore_copy_failed_title">Restaurer sans copie ?</string>
     <string name="restore_copy_failed_body">OuiLearn n’a pas pu enregistrer de copie de votre progression actuelle. Rien n’a donc été modifié. Votre appareil manque peut-être d’espace. Si vous restaurez sans copie, vous ne pourrez pas revenir à ce que vous avez maintenant.</string>
     <string name="restore_copy_failed_confirm">Restaurer sans copie</string>
-    <string name="backup_failed">Impossible d’écrire le fichier</string>
+    <string name="backup_failed">Impossible d’enregistrer le fichier. Essayez un autre dossier.</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
-    <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
+    <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn</string>
+    <string name="backup_newer">Cette sauvegarde vient d’une version plus récente de OuiLearn. Mettez l’application à jour sur cet appareil, puis réessayez.</string>
+    <string name="backup_damaged">Cette sauvegarde est endommagée ou incomplète. Copiez de nouveau le fichier sur cet appareil, ou utilisez une autre sauvegarde.</string>
     <string name="restore_not_saved">Impossible de restaurer la sauvegarde. Rien n’a été modifié. Votre appareil manque peut-être d’espace.</string>
     <string name="anki_export">Exporter vers Anki</string>
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
@@ -1213,7 +1225,6 @@
     <string name="selfcheck_b1">Raconter mon week-end et donner mon avis, même en cherchant mes mots</string>
     <string name="selfcheck_b2">Comprendre l’essentiel d’un film ou des infos, et défendre un point de vue face à un francophone</string>
     <string name="selfcheck_c1">Lire des romans et travailler en français ; il me manque surtout des expressions et des nuances</string>
-    <string name="selfcheck_c2">Comprendre pratiquement tout, argot et jeux de mots compris</string>
     <string name="selfcheck_step_prompt">Niveau %1$s (%2$d sur %3$d) · Pouvez-vous lire et dire ce genre de phrase à l’aise ?</string>
     <string name="selfcheck_start_here">Commencer à ce niveau</string>
     <string name="selfcheck_too_easy">Oui, niveau suivant</string>
@@ -1292,7 +1303,7 @@
     <string name="tour_today_title">Votre programme du jour</string>
     <string name="tour_today_body">Étudier réunit vos révisions et vos nouvelles cartes en une séance.\n\nViennent ensuite votre routine et une leçon, un texte ou un exercice à faire, puis des tuiles pour les exercices et vos notes. Modifier permet de choisir ces tuiles.</string>
     <string name="tour_grading_title">Comment répondre</string>
-    <string name="tour_grading_body">Retrouvez la réponse, touchez Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
+    <string name="tour_grading_body">Retrouvez la réponse, touchez Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sur chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_title">Exercices, leçons et lecture</string>
     <string name="tour_learn_body">Des exercices sur le genre, les petits mots, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
@@ -1313,7 +1324,7 @@
     <string name="triage_learn">À apprendre</string>
     <string name="triage_unsure">À vérifier</string>
     <string name="triage_done_title">Tout est trié</string>
-    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez reviennent à quelques mois d’intervalle. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
+    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez reviennent après plusieurs mois. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
     <string name="triage_none_title">Rien à trier au niveau A1</string>
     <string name="triage_none_body">Les mots plus faciles sont ceux qui se trouvent sous votre niveau, et A1 est le premier. Si vous passez au niveau suivant, vous pourrez trier ici les mots que vous n’avez pas encore vus.</string>
     <string name="settings_start_level">Votre niveau</string>
@@ -1430,9 +1441,9 @@
     </plurals>
     <string name="topics_put_in_focus">Choisir ce thème</string>
     <plurals name="topics_started_of">
-        <item quantity="one">%1$s sur %2$s commencé</item>
-        <item quantity="many">%1$s sur %2$s commencés</item>
-        <item quantity="other">%1$s sur %2$s commencés</item>
+        <item quantity="one">%1$s/%2$s commencé</item>
+        <item quantity="many">%1$s/%2$s commencés</item>
+        <item quantity="other">%1$s/%2$s commencés</item>
     </plurals>
     <string name="topics_in_focus_first">Choisi, passe en premier</string>
     <string name="topics_in_focus_mixed">Choisi, mêlé au reste</string>
@@ -1518,7 +1529,7 @@
     <string name="triage_learn_help">En tête des nouvelles cartes</string>
     <string name="triage_unsure_help">Le revoir dans 1 à 3 jours</string>
     <string name="triage_familiar">Je connais</string>
-    <string name="triage_familiar_help">Le revoir dans quelques mois</string>
+    <string name="triage_familiar_help">Le revoir dans plusieurs mois</string>
     <string name="triage_ignore">Ne plus afficher</string>
     <string name="triage_ignore_help">Le retirer des révisions</string>
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
@@ -1575,7 +1586,7 @@
     <string name="settings_folder_pronunciation">Lecture à voix haute, accent, vitesse et effets sonores</string>
     <string name="settings_folder_appearance">Thème, couleurs, taille du texte, polices et onglets</string>
     <string name="settings_folder_data">Sauvegarde, restauration, notes, export vers Anki et réinitialisation</string>
-    <string name="settings_folder_about">Nouveautés, avis, visite guidée, ce qui a changé de place, licences et crédits</string>
+    <string name="settings_folder_about">Nouveautés, avis, visite guidée, ce qui a changé de place, licences et remerciements</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d carte est encore à revoir aujourd’hui. Elle revient dans %2$s.</item>
         <item quantity="many">%1$d cartes sont encore à revoir aujourd’hui. La prochaine revient dans %2$s.</item>
@@ -1605,7 +1616,7 @@
         <item quantity="many">Aucune sauvegarde automatique depuis %1$d jours. Choisissez de nouveau le dossier ou sauvegardez maintenant.</item>
         <item quantity="other">Aucune sauvegarde automatique depuis %1$d jours. Choisissez de nouveau le dossier ou sauvegardez maintenant.</item>
     </plurals>
-    <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
+    <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Il est peut-être plein ou introuvable. Choisissez-le de nouveau, ou choisissez-en un autre.</string>
     <string name="backup_folder_lost">Les sauvegardes automatiques n’ont plus accès à leur dossier</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
@@ -1616,7 +1627,7 @@
     <string name="reset_title">Réinitialiser OuiLearn</string>
     <string name="reset_summary">Effacer toute la progression et les réglages, et recommencer depuis la configuration</string>
     <string name="reset_confirm_title">Tout effacer ?</string>
-    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, vos textes, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
+    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, les textes que vous avez ajoutés dans Lecture, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
     <string name="reset_copies">Les copies enregistrées avant une restauration sont supprimées aussi.</string>
     <string name="reset_backup_first">Exporter d’abord une sauvegarde</string>
     <string name="reset_understand">Je comprends que c’est irréversible</string>
@@ -1716,7 +1727,7 @@
     <string name="gender_verb_compound_exception">Une exception : les noms qui commencent par un verbe, comme le porte-monnaie, sont masculins, mais celui-ci est féminin.</string>
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
     <string name="gender_question">Masculin ou féminin ?</string>
-    <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
+    <string name="gender_double_hint">« %1$s » change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
     <string name="gender_elision_hint">Un ou une montre son genre (%1$s). Le ou la deviendrait l’ et le cacherait.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
     <string name="review_show_more">En voir %1$d de plus</string>
@@ -1757,7 +1768,7 @@
     <string name="words_qui_que_rule">Qui est le sujet du verbe qui suit|l’ami qui arrive\nQue est son complément|le film que j’aime\nOù remplace un lieu ou un moment|la ville où j’habite\nDont remplace de et ce qui l’accompagne|le film dont je parle</string>
     <string name="words_bon_bien">Bon ou bien</string>
     <string name="words_bon_bien_help">Un bon film, il joue bien, il joue mieux</string>
-    <string name="words_bon_bien_rule">Bon qualifie un nom et s’accorde avec lui|un bon film, de bonnes idées\nBien dit comment et accompagne un verbe|il joue bien\nMeilleur remplace « plus bon »|un meilleur film\nMieux remplace « plus bien »|il joue mieux\nMauvais et mal se distinguent de la même façon|un mauvais film, il joue mal\nPire veut dire « plus mauvais »|c’est pire</string>
+    <string name="words_bon_bien_rule">Bon qualifie un nom et s’accorde avec lui|un bon film, de bonnes idées\nBien dit comment et accompagne un verbe|il joue bien\nAprès être, bien sert aussi à donner son avis|c’est bien\nMeilleur remplace « plus bon »|un meilleur film\nMieux remplace « plus bien »|il joue mieux\nMauvais et mal se distinguent de la même façon|un mauvais film, il joue mal\nPire veut dire « plus mauvais »|c’est pire</string>
     <string name="words_tout">Tout, tous, toutes</string>
     <string name="words_tout_help">Toute la nuit, tous les jours, ils sont tous là</string>
     <string name="words_tout_rule">Il s’accorde avec son nom|tout le gâteau, toute la nuit\nLe s de tous est muet devant un nom|tous les jours\nLe s se prononce quand tous est employé seul|ils sont tous là\nÀ intervalles réguliers, avec un nombre|toutes les deux heures\nAu sens de « n’importe quel », devant un nom sans article|à tout moment\nEmployé seul, tout désigne l’ensemble des choses|j’ai tout compris\nAu sens de « très », il ne change que devant un mot féminin qui commence par un son de consonne|tout étonnée, toute seule</string>
@@ -1827,6 +1838,7 @@
     <string name="which_tense_round">Environ 10 questions</string>
     <string name="which_tense_question">Quel temps convient à l’histoire ?</string>
     <string name="which_tense_meaning">Ces phrases sont toutes correctes. Laquelle veut dire ceci ?</string>
+    <string name="which_tense_meaning_two">Ces deux phrases sont correctes. Laquelle veut dire ceci ?</string>
     <string name="which_tense_wrong_form">Le bon temps, mais pas la bonne forme</string>
     <string name="which_tense_usual">La réponse la plus courante est « %1$s ». %2$s</string>
     <string name="which_tense_not_among">Cette question ne porte pas sur ce temps : %1$s.</string>
@@ -1847,7 +1859,7 @@
     <string name="compare_tenses_timeline">Ligne du temps de l’histoire</string>
     <string name="compare_tenses_practise">S’entraîner : Quel temps choisir ?</string>
     <string name="info_which_tense_title">Quel temps choisir ?</string>
-    <string name="info_which_tense_body">De petites histoires dont il manque les verbes. Pour chacun, vous trouvez le temps qui convient : imparfait ou passé composé, futur proche ou futur simple, ce qui suit si, subjonctif ou indicatif, et d’autres encore. Les groupes les plus importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Le conditionnel passé et le subjonctif passé attendent que vous les cochiez.\n\nQuand deux temps conviennent, les deux comptent, et la réponse dit ce qui change dans le sens. Elle montre aussi les mots de l’histoire qui annoncent un temps, comme « depuis ». Jusqu’au A2, vous choisissez la forme dans une liste. Au B1 et au B2, vous la tapez quand vous réussissez bien dans un groupe ; à partir du C1, vous la tapez dès le début. Pour les questions sur le sens, vous choisissez toujours. **Modifier** permet de tout régler.\n\nCe que vous manquez souvent revient plus souvent, et rien ici ne change vos révisions. Vingt bonnes réponses au premier essai donnent une étoile.</string>
+    <string name="info_which_tense_body">De petites histoires dont il manque les verbes. Pour chacun, vous trouvez le temps qui convient : imparfait ou passé composé, futur proche ou futur simple, ce qui suit si, subjonctif ou indicatif, et d’autres encore. Les groupes les plus importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Le conditionnel passé et le subjonctif passé attendent que vous les cochiez.\n\nQuand deux temps conviennent, les deux comptent, et la réponse dit ce qui change dans le sens. Elle montre aussi les mots de l’histoire qui annoncent un temps, comme « depuis ». Jusqu’au A2, vous choisissez la forme dans une liste. Au B1 et au B2, vous la tapez quand vous réussissez bien dans un groupe ; à partir du C1, vous la tapez dès le début. Pour les questions sur le sens, vous choisissez toujours. « Modifier » permet de tout régler.\n\nCe que vous manquez souvent revient plus souvent, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_compare_tenses_body">Une petite histoire avec un temps pour chaque moment, placés sur une ligne du temps, puis les temps après si et les modes. Ouvrez un temps pour voir ce qu’il dit, les mots qui l’accompagnent souvent et vos notes.</string>
     <string name="places_how_many">Combien de questions ?</string>
     <string name="places_round">Une série de 10</string>
@@ -1932,9 +1944,9 @@
     <string name="practice_from_lesson">De la leçon « %1$s »</string>
     <string name="practice_from_routine">De votre routine</string>
     <plurals name="practice_count_answers">
-        <item quantity="one">%1$d juste jusqu’ici</item>
-        <item quantity="many">%1$d justes jusqu’ici</item>
-        <item quantity="other">%1$d justes jusqu’ici</item>
+        <item quantity="one">%1$d bonne réponse jusqu’ici</item>
+        <item quantity="many">%1$d bonnes réponses jusqu’ici</item>
+        <item quantity="other">%1$d bonnes réponses jusqu’ici</item>
     </plurals>
     <plurals name="practice_count_rounds">
         <item quantity="one">%1$d série jusqu’ici</item>
@@ -2009,6 +2021,7 @@
     <string name="looked_up_keep_help">Les mots que vous ouvrez figurent sous Historique dans Parcourir et dans la recherche. L’historique reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas le garder, il est supprimé. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
+    <string name="search_near">Vouliez-vous dire…</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>
     <string name="search_add_own">Créer ma carte</string>
     <string name="grammar_title">Grammaire</string>
@@ -2041,7 +2054,8 @@
     <string name="widget_open">Ouvrir</string>
     <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
     <string name="widget_preview_goal">Aujourd’hui : 12 sur 30</string>
-    <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
+    <string name="widget_to_review">À revoir : %1$s</string>
+    <string name="widget_new">Nouvelles cartes : %1$s</string>
 
     <!-- Progress: study calendar and hard words -->
     <string name="stats_calendar">Calendrier d’étude</string>
@@ -2159,6 +2173,7 @@
     <string name="pick_hide">Ne plus afficher</string>
     <string name="pick_empty">Plus rien à trier sous votre niveau.</string>
     <string name="pick_none_found">Aucun mot ne correspond.</string>
+    <string name="lesson_resume">Reprendre à la question %1$d</string>
     <plurals name="lesson_start">
         <item quantity="one">S’entraîner (%1$d question)</item>
         <item quantity="many">S’entraîner (%1$d questions)</item>
@@ -2237,7 +2252,7 @@
         <item quantity="other">%1$d sur %2$d dans vos cartes</item>
     </plurals>
     <string name="word_added">C’est fait. Il passe en tête de vos nouvelles cartes.</string>
-    <string name="word_form_in_text">Dans le texte : « %1$s » · forme de</string>
+    <string name="word_form_in_text">Dans le texte : « %1$s » · forme du mot</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
     <string name="explicit_meaning">Explicite\u00a0: %1$s</string>
@@ -2275,13 +2290,13 @@
     <string name="info_reading_title">Lecture</string>
     <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien. Surtout à partir du B2, vous lisez les originaux, ainsi que des textes en français d’aujourd’hui écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez le mieux les mots.\n\nTouchez un mot pour voir son sens ou l’ajouter à vos nouvelles cartes. « Écouter » lit le texte à voix haute, et le bouton de traduction affiche l’anglais sous chaque paragraphe. Lecture retient où vous en êtes.</string>
     <string name="info_easier_title">Mots plus faciles</string>
-    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’à quelques mois d’intervalle, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
+    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’après plusieurs mois, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre l’exercice qui convient, comme la conjugaison aux temps concernés ou un groupe des petits mots.</string>
     <string name="info_gender_title">Le ou la ?</string>
     <string name="info_gender_body">Chaque nom est masculin (le, un) ou féminin (la, une). Voici les terminaisons qui indiquent le genre d’un nom, leur fiabilité et les exceptions courantes. Les noms que vous avez ratés reviennent dans les séries suivantes.</string>
     <string name="info_small_words_title">Petits mots</string>
-    <string name="info_small_words_body">Travaillez les petits mots, un groupe à la fois ou plusieurs mélangés : en et au, du et de, y et en, qui et que, et l’ordre des pronoms. Quatre groupes importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Chaque réponse est expliquée, et une question manquée revient plus tard dans la série. Avant le B1, vous choisissez le mot dans une liste ; à partir du B1, vous le tapez. **Modifier** permet de changer les deux. Quand plusieurs mots conviennent, chacun compte.</string>
+    <string name="info_small_words_body">Travaillez les petits mots, un groupe à la fois ou plusieurs mélangés : en et au, du et de, y et en, qui et que, et l’ordre des pronoms. Quatre groupes importants à votre niveau sont cochés jusqu’à ce que vous en choisissiez d’autres. Chaque réponse est expliquée, et une question manquée revient plus tard dans la série. Avant le B1, vous choisissez le mot dans une liste ; à partir du B1, vous le tapez. « Modifier » permet de changer les deux. Quand plusieurs mots conviennent, chacun compte.</string>
     <string name="info_topics_title">Thèmes</string>
     <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Sa page donne aussi les leçons, les erreurs fréquentes et les textes sur ce thème.</string>
     <string name="sayit_tab_reading">Lecture</string>
@@ -2510,7 +2525,7 @@
     <string name="listen_no_voice_mac">Aucune voix française sur cet appareil. Ajoutez-en une sous « Voix système ».</string>
     <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez eSpeak NG pour en ajouter une.</string>
     <string name="listen_no_voice_help">Revenez ensuite ici. Tout le reste fonctionne sans elle.</string>
-    <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
+    <string name="listen_busy">Le son est déjà utilisé, peut-être par un appel.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
     <string name="conj_mode_conjugate">Conjuguer</string>
@@ -2530,7 +2545,7 @@
     <string name="conj_answer_card_help">Pensez à la réponse, retournez la carte et dites si vous la saviez</string>
     <string name="conj_verbs_title">Verbes</string>
     <string name="conj_common_verbs">Davantage de verbes courants</string>
-    <string name="conj_common_verbs_help">Une question sur cinq porte sur l’un des 50 verbes les plus courants, comme être, avoir, aller et faire, et les autres sur des verbes jusqu’au niveau B1. Activé par défaut jusqu’au B1.</string>
+    <string name="conj_common_verbs_help">Une question sur cinq porte sur l’un des 50 verbes les plus courants, comme être, avoir, aller et faire, et les autres sur des verbes situés au plus un niveau au-dessus du vôtre, sans dépasser le B1. Activé par défaut jusqu’au B1.</string>
     <string name="conj_tenses_title">Temps</string>
     <string name="conj_tenses_help">Choisissez-en au moins un. Les questions mélangent les temps choisis. Tant que vous n’y touchez pas, ils suivent votre niveau.</string>
     <string name="conj_tenses_for_level">Reprendre les temps recommandés pour le niveau %1$s</string>
@@ -2616,6 +2631,7 @@
     <string name="conj_look_up_none">Aucun verbe trouvé</string>
     <!-- Routine (Progrès) -->
     <string name="routine_title">Votre routine</string>
+    <string name="routine_title_number">Votre routine %1$d</string>
     <string name="routine_edit">Modifier la routine</string>
     <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
@@ -2682,6 +2698,7 @@
     <string name="routine_finished">Toutes les étapes sont terminées</string>
     <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>
+    <string name="routine_goal_removed">Objectif retiré</string>
     <string name="routine_remove">Retirer «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminders">Rappels</string>
     <string name="routine_remind_routine_days">Seulement les jours de routine, avec ce qui reste</string>
@@ -2815,13 +2832,14 @@
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
     <string name="routine_named_done_week">Vous avez terminé les leçons et les textes de cette semaine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
+    <string name="routine_carried_on">Leçons et textes terminés retirés</string>
     <string name="routine_share">Partager cette routine</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
     <string name="routine_share_none">Ajoutez une étape, et vous pourrez partager votre routine ici.</string>
     <string name="routine_share_copy">Copier le message</string>
     <string name="routine_share_copied">Message copié</string>
     <string name="routine_share_privacy">Il ne contient que ce que vous voyez ici, jamais vos progrès, vos objectifs ni vos notes.</string>
-    <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
+    <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, choisissez Ajouter à côté de Votre routine dans Aujourd’hui, puis Coller une routine. Si vous avez déjà une routine, ouvrez-la et choisissez Changer, puis Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
     <string name="routine_share_get">OuiLearn est une application gratuite pour apprendre le français. Pour l’installer\u00a0: %1$s</string>
     <string name="routine_share_since">Certaines de ces étapes nécessitent OuiLearn %1$s ou une version plus récente. Si la vôtre est plus ancienne, mettez-la à jour avant de coller ce message.</string>
     <string name="routine_share_unnamed">Une routine pour OuiLearn</string>
@@ -2953,9 +2971,9 @@
         <item quantity="other">%1$d semaines à partir du %2$s</item>
     </plurals>
     <plurals name="routine_weeks_count">
-        <item quantity="one">%1$d semaine</item>
-        <item quantity="many">%1$d semaines</item>
-        <item quantity="other">%1$d semaines</item>
+        <item quantity="one">%1$d semaine</item>
+        <item quantity="many">%1$d semaines</item>
+        <item quantity="other">%1$d semaines</item>
     </plurals>
     <string name="routine_starts">Commence le %1$s</string>
     <string name="routine_starts_today">Commence aujourd’hui</string>
@@ -3036,7 +3054,7 @@
     <string name="routine_week_again_text">Le relire s’il est déjà lu</string>
     <string name="routine_week_first_none">L’étape est sur la liste dès le début de la semaine. Choisissez un jour si elle doit attendre jusque-là.</string>
     <string name="routine_week_cards">Chaque personne qui utilise cette semaine garde son propre objectif quotidien et son nombre de nouvelles cartes.</string>
-    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
+    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, choisissez Ajouter à côté de Votre routine dans Aujourd’hui, puis Coller une routine. Si vous avez déjà une routine, ouvrez-la et choisissez Changer, puis Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
     <string name="routine_check_again">Vérifier de nouveau</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d ligne laissée de côté</item>
@@ -3112,7 +3130,7 @@
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_help_mixed">Choisissez-en au moins un. Tant que vous n’y touchez pas, vous travaillez votre niveau, avec parfois une expression plus facile ou plus difficile.</string>
-    <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
+    <string name="phrase_levels_for">Reprendre les niveaux recommandés pour le %1$s</string>
     <string name="phrase_loading">Chargement…</string>
     <string name="phrase_not_enough">Ces choix ne donnent pas assez de questions pour une série. Ajoutez un niveau ou un autre type de question.</string>
     <string name="phrase_round_title">Série</string>
@@ -3175,10 +3193,11 @@
     <string name="link_rephrasing">Précise, reformule ou donne un exemple</string>
     <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
-    <string name="info_expressions_body">Travaillez les expressions de vos cartes : leur sens et leur emploi. Le sens d’une expression idiomatique n’est pas dans ses mots (poser un lapin, ne pas venir au rendez-vous). Modifier permet de choisir une seule famille, comme les animaux ou les émotions. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
-    <string name="info_constructions_body">Les constructions sont des structures à compléter, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes demandées. Modifier permet de choisir une seule famille, comme la comparaison. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_expressions_body">Travaillez les expressions de vos cartes : leur sens et leur emploi. Le sens d’une expression idiomatique n’est pas dans ses mots (poser un lapin, ne pas venir au rendez-vous). « Modifier » permet de choisir une seule famille, comme les animaux ou les émotions. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures à compléter, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes demandées. « Modifier » permet de choisir une seule famille, comme la comparaison. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce qu’un mot veut dire, lequel convient ou à quoi il sert. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures à compléter (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
+    <string name="settings_keep_one">Gardez-en au moins un, sinon il n’y aura plus de nouvelles cartes.</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d carte</item>
         <item quantity="many">%1$d cartes</item>
@@ -3210,7 +3229,7 @@
     <string name="desktop_already_open_mac">OuiLearn est déjà ouvert. Cherchez sa fenêtre, ou cliquez sur son icône dans le Dock.</string>
     <string name="stats_tap_day_hint_click">Cliquez sur un jour pour les détails</string>
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
-    <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
+    <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sur chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_body_click">Des exercices sur le genre, les petits mots, les verbes et les expressions, des leçons de A1 à C2 et des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_body_click">Cherchez un mot, une leçon, un point de grammaire ou un texte, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
@@ -3371,7 +3390,7 @@
     <string name="damaged_found">Voici ce qui est encore lisible :</string>
     <string name="damaged_nothing">OuiLearn n’y a plus rien trouvé de lisible.</string>
     <string name="damaged_words">Mots étudiés ou marqués</string>
-    <string name="damaged_notes">Vos notes et vos textes</string>
+    <string name="damaged_notes">Vos notes et les textes que vous avez ajoutés dans Lecture</string>
     <string name="damaged_last">Dernière : %1$s</string>
     <string name="damaged_missing">Il en manque %1$s</string>
     <string name="damaged_missing_more">Il en manque %1$s, peut-être plus</string>
@@ -3428,7 +3447,11 @@
     <string name="list_new">Vos nouvelles cartes · %1$s</string>
     <string name="list_new_unchecked">OuiLearn n’a pas vérifié le français de ces cartes.</string>
     <string name="list_among">Déjà parmi vos cartes · %1$s</string>
-    <string name="list_among_line">%1$s. Rien ne change pour ces mots.</string>
+    <plurals name="list_among_line">
+        <item quantity="one">%1$s. Rien ne change pour ce mot.</item>
+        <item quantity="many">%1$s. Rien ne change pour ces mots.</item>
+        <item quantity="other">%1$s. Rien ne change pour ces mots.</item>
+    </plurals>
     <string name="list_unused">Lignes qui ne donnent aucune carte · %1$s</string>
     <string name="list_several">Plusieurs cartes s’écrivent ainsi. Laquelle voulez-vous ?</string>
     <string name="list_near">OuiLearn n’a pas de carte écrite exactement ainsi. Vouliez-vous dire ceci ?</string>

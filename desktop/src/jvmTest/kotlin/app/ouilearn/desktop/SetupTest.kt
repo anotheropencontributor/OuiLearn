@@ -28,6 +28,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
@@ -247,6 +248,31 @@ class SetupTest {
         }
     }
 
+    /** The settings were lost and the progress wasn't: there is no first card to have, and no tour to take. */
+    @Test
+    fun someoneWithProgressIsAskedForTheSettingsAlone() = withApp { app ->
+        runBlocking { learn(app, 1) }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Your cards and progress are still here. Only your settings need choosing again.")
+            click("Continue")
+            click("I can get by")
+            assertFalse(shows("Try a first card"))
+            click("Continue")
+            waitFor("How much a day?")
+            assertFalse(shows("That’s your first card"))
+            assertEquals(1, onAllNodes(hasText("How much a day?")).fetchSemanticsNodes().size)
+            click("Light")
+            click("Go to Today")
+            waitFor("Something else")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"))
+            val saved = settings(app)
+            assertEquals(listOf(true, Level.B1, 8, 15), listOf(saved.onboarded, saved.startLevel, saved.newPerDay, saved.dailyGoal))
+            assertEquals(1, reviews(app))
+        }
+    }
+
     @Test
     fun whatIsSaidOnTheFirstPageStaysInPlaceToo() = withApp { app ->
         val file = File(Files.createTempDirectory("backup").toFile(), "notes.txt").apply { writeText("bonjour") }
@@ -258,8 +284,7 @@ class SetupTest {
                 waitFor("What you shared will open once setup is done.")
                 waitFor("Your cards and progress are still here. Only your settings need choosing again.")
                 click("I have a backup")
-                click("Replace")
-                waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
+                waitFor("That isn’t an OuiLearn backup")
                 staysInPlace("$width")
             }
         }
@@ -419,6 +444,28 @@ class SetupTest {
         }
     }
 
+    /** C2 has no row of its own, so a press on the one it shares with C1 confirms it. */
+    @Test
+    fun aPressOnTheSuggestedLevelKeepsC2() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("Not sure? Check with a few words")
+            for (page in 1..3) {
+                waitFor("Page $page of 3, from easy to hard")
+                val words = onAllNodes(isToggleable())
+                repeat(words.fetchSemanticsNodes().size) { words[it].performSemanticsAction(SemanticsActions.OnClick) }
+                click("Next")
+            }
+            waitFor("Your answers suggest C2. You can still pick another level.")
+            click("I’m fluent")
+            assertTrue(shows("Your answers suggest C2. You can still pick another level."))
+            click("Skip")
+            waitFor("Something else")
+            assertEquals(Level.C2, settings(app).startLevel)
+        }
+    }
+
     @Test
     fun aBackupFromTheFirstPageSkipsTheRest() = withApp { app ->
         val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
@@ -482,6 +529,12 @@ class SetupTest {
             waitForIdle()
             assertTrue(shows("That’s your first card"))
             assertEquals("/mine.ouilearn", opened.file, "Settings asks about it, as it would replace the first word")
+            click("Go to Today")
+            waitFor("Skip the tour")
+            assertEquals("/mine.ouilearn", opened.file)
+            click("Skip the tour")
+            waitFor("Couldn’t read that file")
+            assertEquals(null, opened.file)
         }
     }
 
@@ -491,7 +544,7 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("I have a backup")
-            waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
+            waitFor("That isn’t an OuiLearn backup")
             assertFalse(settings(app).onboarded)
             click("Continue")
             waitFor("How much French do you know?")

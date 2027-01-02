@@ -142,8 +142,11 @@ class Listening(
             val speed = chosen.textSpeed
             readingAt = speed
             val texts = text.paragraphs.drop(from.paragraph).take(if (single) 1 else Int.MAX_VALUE).mapIndexed { n, it -> if (n == 0) it.drop(from.char) else it }
-            val end = speaker.read(texts, chosen.copy(speechRate = speed)) { n ->
-                if (n > 0) {
+            // A paragraph without words is passed over.
+            val said = texts.indices.filter { texts[it].isNotBlank() }
+            val end = speaker.read(said.map(texts::get), chosen.copy(speechRate = speed)) { i ->
+                val n = said[i]
+                if (i > 0) {
                     heard = true
                     learnPace()
                 }
@@ -216,6 +219,9 @@ class Listening(
         }
         return HeardPlace(now.at, on.start.char + into)
     }
+
+    /** How far into its paragraph the voice is, from 0 to 1. */
+    fun along(): Float = place().let { it.char.toFloat() / text.paragraphs.getOrNull(it.paragraph).orEmpty().length.coerceAtLeast(1) }.coerceIn(0f, 1f)
 
     private fun word(on: Spoken): Int? {
         speaker.lastSaid.value?.takeIf { it.text == on.text }?.let {

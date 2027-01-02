@@ -594,7 +594,7 @@ object CourseForm {
     private val SPACES = Regex("\\s+")
 
     /** What lists have before each line, with the sign that Word uses, and the marks of a heading. */
-    private val BULLET = Regex("^(?:[•·▪◦‣\\uF0B7\\uF0A7]\\s*|(?:[-*–—§o]|#{1,6}|\\d{1,2}[.)])\\s+)")
+    private val BULLET = Regex("^(?:[•·▪◦‣\\uF0B7\\uF0A7]\\s*|(?:[-*–—§o]|#{1,6}|\\d{1,3}[.)])\\s+)")
 
     /** An empty line, or the one under the first of a table. */
     private val RULE = Regex("[\\s|:*_=`\\\\–—-]*")

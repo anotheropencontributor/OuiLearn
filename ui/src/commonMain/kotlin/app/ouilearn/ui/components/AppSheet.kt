@@ -32,6 +32,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.currentCompositionLocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.launch
 
 /** A sheet the platform shows, until [dismiss] or until the learner swipes it away. */
 interface NativeSheet {
@@ -71,6 +73,9 @@ internal fun keepsTyped(typed: Boolean) = DialogProperties(dismissOnClickOutside
 
 /** What a sheet is headed by, for [SheetTitle]; null in a window, which has it in its own bar. */
 internal val LocalSheetHeading = compositionLocalOf<(@Composable () -> Unit)?> { null }
+
+/** For a choice that closes the [AppSheet] it is made in: makes the change, once, and then closes as the sheet's own ways out do. */
+internal val LocalCloseSheet = staticCompositionLocalOf<(change: () -> Unit) -> Unit> { { it() } }
 
 /**
  * The heading of an [AppSheet], where its content starts. In a window it draws nothing: the heading
@@ -127,8 +132,25 @@ fun AppSheet(
         } else {
             rememberBottomSheetState(initialValue = SheetValue.Hidden)
         }
+        val scope = rememberCoroutineScope()
+        val away by rememberUpdatedState(onDismissRequest)
+        val choose = remember(state, scope) {
+            var closing = false
+            val close = { change: () -> Unit ->
+                if (!closing) {
+                    closing = true
+                    change()
+                    scope.launch { state.hide() }.invokeOnCompletion {
+                        closing = false
+                        // A finger can catch it on its way down and keep it open.
+                        if (!state.isVisible) away()
+                    }
+                }
+            }
+            close
+        }
         ModalBottomSheet(onDismissRequest = onDismissRequest, modifier = Modifier.arrowsMove(), sheetState = state, containerColor = containerColor) {
-            CompositionLocalProvider(LocalFold provides null, LocalSheetHeading provides heading) { DisableSelection { content() } }
+            CompositionLocalProvider(LocalFold provides null, LocalSheetHeading provides heading, LocalCloseSheet provides choose) { DisableSelection { content() } }
         }
         return
     }
@@ -141,7 +163,7 @@ fun AppSheet(
     DisposableEffect(native, fullHeight) {
         val sheet = native.present(fullHeight, { dismiss() }) {
             CompositionLocalProvider(locals) {
-                CompositionLocalProvider(LocalFold provides null, LocalSheetHeading provides top.value) {
+                CompositionLocalProvider(LocalFold provides null, LocalSheetHeading provides top.value, LocalCloseSheet provides { change -> change(); dismiss() }) {
                     Surface(color = color, modifier = Modifier.fillMaxSize()) {
                         // Room at the top for the platform's grabber and close button.
                         Column(Modifier.arrowsMove().padding(top = 48.dp)) { DisableSelection { body.value(this) } }

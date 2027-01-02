@@ -79,7 +79,7 @@ class WordListPagesTest {
             waitFor("To look at · 4")
             waitFor("Cards OuiLearn has · 2")
             waitFor("New cards of your own · 2")
-            waitFor("un billet. Nothing changes for them.")
+            waitFor("un billet. Nothing changes for it.")
             waitFor("Lines that give no card · 1")
             // The two cards the decks have, the two new ones, and the guichet, which has OuiLearn's card unless the learner says otherwise.
             waitFor("Add 5 cards")
@@ -108,6 +108,18 @@ class WordListPagesTest {
             waitFor { app.container.lookUps.current.value?.map { it.word } == listOf("lx-billet-noun") }
             waitFor("Add a card")
             assertEquals(WordPlace.Among, runBlocking { app.container.deck.lists.places(listOf("lx-billet-noun")) }.values.single())
+            // The list waits with its answers, to be put right and added again.
+            waitFor("Draft kept")
+            openList()
+            waitFor("Not saved yet")
+            onNode(hasSetTextAction() and hasText(LIST, substring = true)).assertExists()
+            click("Check the list")
+            waitFor("Add 7 cards")
+            waitFor("They come before other new words.")
+            click("Add 7 cards")
+            waitFor("List added")
+            assertEquals(3, app.own.size)
+            waitFor { runBlocking { app.container.forms.waiting.first() }.isEmpty() }
         }
     }
 
@@ -136,7 +148,7 @@ class WordListPagesTest {
     fun aListSharedFromAnotherAppCanBecomeCards() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.shared("une valise\tsuitcase\nla gare\tstation"), onLaunchHandled = {}) }
-            waitFor("Keep this text in My notes?")
+            waitFor("Keep this text?")
             click("Make cards")
             waitFor("Cards OuiLearn has · 2")
             // The second step goes back to the first, and says so.

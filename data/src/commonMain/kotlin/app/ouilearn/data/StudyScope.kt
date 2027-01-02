@@ -24,6 +24,7 @@ import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.StartedCount
+import app.ouilearn.data.db.Upcoming
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -67,8 +68,8 @@ fun CardDao.observeLearningDue(scope: StudyScope, until: Long, dayStart: Long): 
 fun CardDao.observeDueWordCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
     observeDueWordCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
-fun CardDao.observeUpcoming(scope: StudyScope, until: Long): Flow<List<Long>> =
-    observeUpcoming(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeUpcoming(scope: StudyScope, last: Long, until: Long, dayStart: Long): Flow<List<Upcoming>> =
+    observeUpcoming(last, until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
 /**
  * New cards, the ones asked for first. [directions] can narrow the learner's own, and [sentences] leave the sentences out.
@@ -168,13 +169,15 @@ suspend fun CardDao.practiceKnown(scope: StudyScope, direction: Direction, justS
 /**
  * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
  * rarest words ([Triage.inTurn]). Someone who knows those knows « bonjour » too.
+ *
+ * With [asNewCards] they are only of the card types studied, like any new card. Sorting goes through every type.
  */
-suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> {
+suspend fun CardDao.untriaged(scope: StudyScope, limit: Int, asNewCards: Boolean = false): List<String> {
     val found = mutableListOf<String>()
     for (level in Level.entries.map { it.name }.filter { it < scope.startLevel }.sortedDescending()) {
         if (found.size >= limit) break
         val words = easierWords(level, scope.decks, scope.topics, scope.regions, scope.region)
-        Triage.inTurn(words).filter { it.untouched }.mapTo(found) { it.id }
+        Triage.inTurn(words).filter { it.untouched && (!asNewCards || it.type in scope.types) }.mapTo(found) { it.id }
     }
     return found.take(limit)
 }

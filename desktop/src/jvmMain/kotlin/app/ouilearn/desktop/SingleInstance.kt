@@ -17,11 +17,15 @@ import java.nio.channels.FileChannel
 import java.nio.channels.FileLock
 import java.nio.channels.OverlappingFileLockException
 import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.nio.file.attribute.PosixFilePermissions
 
 /** The drive can't lock files, as some network drives can't. Nothing would then keep two copies apart. */
 class NoLocksException(cause: IOException) : IOException(cause)
+
+/** What OuiLearn, started again, asks of the copy that already runs: to show its window, and to open [backup] if it was started with one. */
+class ShowRequest(val backup: String?)
 
 /**
  * Keeps a second copy of the app from opening the same data: two would each write the database and
@@ -70,11 +74,15 @@ object SingleInstance {
 
     /**
      * Asks the copy that holds the lock to show its window, which may be hidden in the tray, and
-     * says whether it did within [waitMillis].
+     * says whether it did within [waitMillis]. It opens [backup] too, if there is one. That copy may itself
+     * still be starting, and a backup is given longer then, since it would be forgotten.
      */
-    fun askToShow(folder: File, waitMillis: Long = 3_000): Boolean {
+    fun askToShow(folder: File, backup: String? = null, waitMillis: Long = if (backup == null) 3_000 else 10_000): Boolean {
         val request = showRequest(folder)
-        request.writeText("")
+        // Moved into place whole, since the other copy can look at any moment.
+        val written = File.createTempFile(".show", null, folder)
+        written.writeText(backup.orEmpty())
+        Files.move(written.toPath(), request.toPath(), StandardCopyOption.REPLACE_EXISTING)
         val until = System.nanoTime() + waitMillis * 1_000_000
         while (System.nanoTime() < until) {
             if (!request.exists()) return true
@@ -85,7 +93,16 @@ object SingleInstance {
     }
 
     /** Takes a request from [askToShow], if one came. */
-    fun showRequested(folder: File): Boolean = showRequest(folder).let { it.exists() && it.delete() }
+    fun showRequested(folder: File): ShowRequest? {
+        val request = showRequest(folder)
+        if (!request.exists()) return null
+        val backup = try {
+            request.readText().ifEmpty { null }
+        } catch (_: IOException) {
+            null
+        }
+        return if (request.delete()) ShowRequest(backup) else null
+    }
 
     private fun showRequest(folder: File) = File(folder, ".show")
 }

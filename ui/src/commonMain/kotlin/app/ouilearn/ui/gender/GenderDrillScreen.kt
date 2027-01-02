@@ -14,7 +14,6 @@ package app.ouilearn.ui.gender
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -37,9 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -63,6 +60,7 @@ import app.ouilearn.data.GenderPractice
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -77,6 +75,7 @@ import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.PageScaffold
@@ -98,11 +97,14 @@ import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.missedHeading
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
+import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.twoLineAnswer
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -396,7 +398,7 @@ private fun EndingsFlashcardScreen(
             if (current == null) {
                 EndSound(s)
                 val missed = turns.missed.map { rules[it] }.map { rule ->
-                    ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
+                    ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { inOneLine(it, rule.gender) })
                 }
                 EndRound(
                     turns.right, turns.size, allRight = missed.isEmpty(),
@@ -458,6 +460,9 @@ private fun EndingsFlashcardScreen(
     }
 }
 
+/** A noun among others or in a sentence, where no line ends between its article and it. */
+internal fun inOneLine(term: String, gender: NounGender) = GenderTrainer.withArticle(term, gender).replaceFirst(' ', '\u00A0')
+
 /** What an ending says about a noun's gender, with its examples and exceptions. */
 @Composable
 private fun RuleReason(rule: EndingRule) {
@@ -473,11 +478,12 @@ private fun RuleReason(rule: EndingRule) {
         ),
         style = MaterialTheme.typography.bodyMedium,
     )
-    FrenchText(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-    rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
+    FrenchHeading(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current))
+    rule.note?.let { Text(quotesInFrench(fr(if (frenchUi()) it.fr else it.en)), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
+        val exceptions = rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }
         Text(
-            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
+            saidInFrench(stringResource(Res.string.gender_exceptions, exceptions), exceptions),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -502,13 +508,13 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
                     answered = picked != null,
                     right = right,
                     wrong = wrong,
-                    contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
-                    modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
+                    contentPadding = twoLineAnswer(CHOICE_PADDING),
+                    modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right),
                 ) {
                     // The tick or the cross takes the key's place, which does nothing once answered.
                     if (right || wrong) AnswerMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
                     Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
+                        Text(saidInFrench(labels[index]), style = labelStyle, textAlign = TextAlign.Center)
                         Text(names[index], style = nameStyle)
                     }
                 }
@@ -580,10 +586,11 @@ private fun Question(
             Ask(
                 line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
                 asked = question.term,
-                under = if (question.meaning.isBlank()) null else {
+                tags = if (cameBack) { { AgainTag() } } else null,
+                under = if (question.asked.isBlank()) null else {
                     {
                         CentredLine(
-                            en(question.meaning),
+                            en(question.asked),
                             if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
                             if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -626,7 +633,7 @@ private fun Feedback(
         Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
         // h is left out: before an aspirated h (le héros) the article stays whole.
         if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {
-            Text(stringResource(Res.string.gender_elision_hint, GenderTrainer.withArticle(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.gender_elision_hint, inOneLine(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
         }
         if (!right && !cameBack) Text(stringResource(Res.string.gender_comes_back), style = MaterialTheme.typography.bodySmall)
     }
@@ -643,7 +650,7 @@ private fun reason(file: GenderFile, question: GenderQuestion, french: Boolean):
         val masculine = if (french) d.masculine.fr else d.masculine.en
         val feminine = if (french) d.feminine.fr else d.feminine.en
         val text = stringResource(Res.string.gender_double_hint, d.term, masculine, feminine)
-        val (lead, meaning) = if (question.gender == NounGender.Masculine) "Le ${d.term}" to masculine else "La ${d.term}" to feminine
+        val (lead, meaning) = if (question.gender == NounGender.Masculine) "Le\u00A0${d.term}" to masculine else "La\u00A0${d.term}" to feminine
         return boldPart(text, lead, meaning)
     }
     return AnnotatedString(ruleReason(file, question, french))

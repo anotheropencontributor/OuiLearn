@@ -32,7 +32,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -77,7 +76,6 @@ import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageRow
-import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SetupPage
@@ -89,11 +87,15 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.studyToday
@@ -136,6 +138,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.AddToDay
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.stringResource
 
 /** How many contrasts the card names. A longer list would be read by nobody. */
@@ -174,21 +177,22 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
     val leave = { if (changing) changing = false else onBack() }
 
     ComeInWith(ready = settings != null && tenses != null)
-    TrainerColumn(starts = !changing) {
-        PageScaffold(
+    TrainerColumn(starts = !changing, still = true) {
+        TrainerScaffold(
+            changing,
             topBar = {
                 BackBar(stringResource(Res.string.which_tense_title), leave) {
                     RewardsButton()
                     InfoButton(FeatureInfo.WhichTense)
                 }
             },
-        ) { padding ->
-            val s = settings ?: return@PageScaffold
-            if (changing) {
+        ) { padding, isChanging ->
+            val s = settings ?: return@TrainerScaffold
+            if (isChanging) {
                 CentredColumn(padding) {
                     SetupPage(ready = true, onStart = startChosen) { Setup(practice, s.startLevel) { setup.choose(it) } }
                 }
-                return@PageScaffold
+                return@TrainerScaffold
             }
             TrainerPage(
                 padding,
@@ -228,6 +232,7 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                         stringResource(Res.string.compare_tenses_title),
                         { onOpenLink(AppLink(LinkKind.CompareTenses, "", "")) },
                         detail = stringResource(Res.string.compare_tenses_line),
+                        frenchDetail = true,
                     )
                 },
                 worth = { layout ->
@@ -286,7 +291,8 @@ private fun ColumnScope.Setup(practice: WhichTensePractice, level: Level, onChoo
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    // The words of these buttons stand level with the headings, not the edges of their room to touch.
+    FlowRow(Modifier.bleed(Spacing.m), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (groups.size < TenseGroup.entries.size) {
             TextButton(onClick = { onChoose(practice.copy(groups = TenseGroup.entries.toSet())) }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.words_all))
@@ -335,7 +341,7 @@ private fun SentencePanel(tenses: WhichTense, question: TenseQuestion.InStory, s
         pin = { PinButton(sentence, why, NotePage(NoteLinkKind.Tense, question.group.id)) },
     ) {
         Text(tenseNameWithHint(question.answer.tense).replaceFirstChar(Char::uppercase), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(why, style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(why), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -347,7 +353,7 @@ private fun ColumnScope.HowItWorks(tenses: WhichTense, onOpenLink: (AppLink) -> 
     GroupHeading(stringResource(Res.string.which_tense_how))
     TenseGroup.entries.forEach { group ->
         var open by rememberSaveable { mutableStateOf(false) }
-        FoldRow(null, stringResource(group.title), open, { open = !open }, detail = fr(group.example.first)) {
+        FoldRow(null, stringResource(group.title), open, { open = !open }, detail = fr(group.example.first), frenchDetail = true) {
             HowOneWorks(group, tenses, pages[group].orEmpty(), onOpenLink, onOpenNote)
         }
     }
@@ -360,7 +366,7 @@ private fun HowOneWorks(group: TenseGroup, tenses: WhichTense, links: List<AppLi
     answers.forEach { question ->
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FrenchText(inItsSentence(question), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-            Text(whyOf(tenses, question), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(quotesInFrench(whyOf(tenses, question)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     LinkChips(listOf(AppLink(LinkKind.CompareTenses, "", stringResource(Res.string.compare_tenses_title), asWritten = true)) + links, onOpenLink)
@@ -400,15 +406,16 @@ internal fun GroupSheet(group: TenseGroup, tenses: WhichTense, onDismiss: () -> 
 /** The grammar points, the lessons, and the common mistakes on each contrast. */
 @Composable
 private fun pagesOn(tenses: WhichTense): Map<TenseGroup, List<AppLink>> {
-    val content = appContainer().content
     val french = frenchUi()
-    val rules by produceState(emptyMap<TenseGroup, List<GrammarPoint>>(), tenses) {
-        val all = content.grammarPoints()
-        value = TenseGroup.entries.associateWith { group -> tenses.points(group).mapNotNull { all.point(it) } }
+    val rules = keptWithPage("tense-rules", emptyMap<TenseGroup, List<GrammarPoint>>()) { data ->
+        flow {
+            val all = data.content.grammarPoints()
+            emit(TenseGroup.entries.associateWith { group -> tenses.points(group).mapNotNull { all.point(it) } })
+        }
     }
     val points = rules.mapValues { (_, those) -> those.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) } }
-    val lessons by produceState(emptyList<Lesson>()) { value = content.lessons().lessons.filter { it.practice.tenseGroups.isNotEmpty() } }
-    val mistakes by produceState(emptyList<Mistake>()) { value = content.mistakes().mistakes.filter { it.practice.tenseGroups.isNotEmpty() } }
+    val lessons = keptWithPage("tense-lessons", emptyList<Lesson>()) { data -> flow { emit(data.content.lessons().lessons.filter { it.practice.tenseGroups.isNotEmpty() }) } }
+    val mistakes = keptWithPage("tense-mistakes", emptyList<Mistake>()) { data -> flow { emit(data.content.mistakes().mistakes.filter { it.practice.tenseGroups.isNotEmpty() }) } }
     val slips = mistakes.map { it.practice.tenseGroups to AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }
     return remember(points, lessons, slips, french) {
         val taught = lessons.map { it.practice.tenseGroups to AppLink(LinkKind.Lesson, it.id, it.title(french)) }

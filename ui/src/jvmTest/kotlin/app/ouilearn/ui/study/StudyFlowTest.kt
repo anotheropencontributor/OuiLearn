@@ -24,6 +24,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
@@ -39,10 +40,12 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.StudyDirections
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.appClock
+import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -249,6 +252,33 @@ class StudyFlowTest {
             vm.onTyped("marcher")
             vm.check()
             assertEquals(verdict, vm.settled { it.revealed }.answer?.verdict)
+        }
+    }
+
+    /** « Sale » for « salé » is right but for its accent, and the learner sees that it means "dirty". */
+    @Test
+    fun aMissingAccentThatMakesAnotherWordSaysWhatItMeans() = runBlocking(Dispatchers.Main) {
+        fun word(id: String, term: String, en: String) = Entry(id = id, type = EntryType.Word, level = Level.A1, term = term, en = listOf(en), pos = "adjectif")
+        val words = listOf(word("salty", "salé", "salty"), word("dirty", "sale", "dirty"), word("hurt", "blessé", "injured"), word("hurting", "blesser", "to injure"))
+        DeckInstaller(db).install(Deck(id = "core", version = 2, name = "Core", license = "CC BY-SA 4.0", entries = words))
+        val assets = object : AssetLoader {
+            override fun read(path: String) =
+                if (path in listOf(ContentRepository.DIFFERENCES_ASSET, ContentRepository.GRAMMAR_ASSET)) NoAssets.read(path) else """{"format":1,"forms":{"blesse":["hurting"]}}"""
+        }
+        deck = DeckRepository(db, settings, ContentRepository(assets))
+        settings.update { it.copy(answerMode = AnswerMode.Type, newPerDay = 0) }
+        for ((id, typed, means) in listOf(Triple("salty", "sale", listOf("dirty")), Triple("hurt", "blesse", null))) {
+            val asked = db.cards().forEntry(id).first { it.direction == Direction.Production }
+            db.cards().upsert(asked.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+            val vm = open()
+            assertEquals(id, vm.state.value.card?.entryId)
+            vm.onTyped(typed)
+            vm.check()
+            val shown = vm.settled { it.revealed }
+            assertEquals(Verdict.CorrectWithAccentSlip, shown.answer?.verdict)
+            assertEquals(means, shown.typedWord?.meanings)
+            vm.grade(Rating.Good)
+            vm.settled { it.card == null }
         }
     }
 
@@ -804,6 +834,38 @@ class StudyFlowTest {
         assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
     }
 
+    /** Settings can be opened with the session left on its tab. */
+    @Test
+    fun aSettingChangedMeanwhileCountsForTheSessionLeftOpen() = runBlocking(Dispatchers.Main) {
+        fun old(word: String, direction: Direction) = CardEntity(
+            entryId = word, direction = direction, state = CardState.Review, stability = 30.0, difficulty = 5.0,
+            due = nowMillis() - 1.days.inWholeMilliseconds, lastReview = nowMillis() - 30.days.inWholeMilliseconds, reps = 5, introducedAt = nowMillis() - 90.days.inWholeMilliseconds,
+        )
+        settings.update { it.copy(newPerDay = 0) }
+        db.cards().upsertAll(listOf("w1", "w2").map { old(it, Direction.Recognition) } + listOf("w3", "w4").map { old(it, Direction.Production) })
+        val vm = open()
+        val first = vm.state.value
+        assertEquals(4, first.remaining)
+
+        settings.update { it.copy(desiredRetention = 0.8f) }
+        val later = vm.settled { it.settings.desiredRetention == 0.8f && it.intervals != first.intervals }
+        assertTrue(later.intervals.getValue(Rating.Good) > first.intervals.getValue(Rating.Good))
+        assertEquals("the card stays", first.cardToken, later.cardToken)
+
+        val kept = first.card!!.direction
+        val off = if (kept == Direction.Recognition) StudyDirections.FrenchToEnglish else StudyDirections.EnglishToFrench
+        settings.update { it.copy(directions = off) }
+        vm.settled { it.remaining == 2 }
+        assertEquals(kept, vm.answer().card?.direction)
+        assertTrue(vm.answer().finished)
+
+        // Turned back on, its cards are the day's again.
+        settings.update { it.copy(directions = StudyDirections.Both) }
+        vm.settled { it.settings.directions == StudyDirections.Both }
+        vm.more()
+        assertEquals(2, vm.settled { it.card != null }.remaining)
+    }
+
     /** The first check of a session reads large files. Someone who goes back to flipping meanwhile has the card as it was. */
     @Test
     fun anAnswerIsNotCheckedOnceTypingIsOff() = runBlocking(Dispatchers.Main) {
@@ -824,6 +886,51 @@ class StudyFlowTest {
         session.onTyped("mot")
         session.check()
         assertNotNull(session.settled { it.revealed }.answer)
+    }
+
+    @Test
+    fun theAnswerIsNotReadOverTheNextCard() = runBlocking(Dispatchers.Main) {
+        val voice = Talking()
+        settings.update { it.copy(autoplay = Autoplay.Never) }
+        val vm = viewModel(speaker = voice)
+        vm.onScreen(true)
+        vm.settled { !it.loading }
+        vm.reveal()
+        vm.speak("mot")
+        assertEquals("mot", voice.speaking.value)
+        vm.answer()
+        assertNull(voice.speaking.value)
+    }
+
+    /** The page over the session may be reading a text when the next card comes. */
+    @Test
+    fun aCardThatComesWhileThePageIsAwayLeavesTheVoiceAlone() = runBlocking(Dispatchers.Main) {
+        val voice = Talking()
+        val vm = viewModel(speaker = voice)
+        vm.onScreen(true)
+        val first = vm.settled { !it.loading }
+        vm.onScreen(false)
+        voice.speak("un texte", settings.current())
+        StudyRepository(db).mark(first.card!!.entryId, Flag.Mastered, settings.current())
+        vm.settled { it.entry != null && it.entry != first.entry }
+        assertEquals("un texte", voice.speaking.value)
+    }
+
+    /** A voice that goes on until it is stopped. */
+    private class Talking : Quiet() {
+        override val speaking = MutableStateFlow<String?>(null)
+
+        override fun say(text: String, settings: Settings) { speaking.value = text }
+
+        override fun stop() { speaking.value = null }
+    }
+
+    /** A letter typed after **Check** would stand under the verdict on the answer without it. */
+    @Test
+    fun theAnswerShownIsTheOneThatWasChecked() = runBlocking(Dispatchers.Main) {
+        val checked = checkAnd { onTyped("mots bleus") }.settled { it.revealed }
+        assertEquals("mot", checked.typed)
+        assertNotNull(checked.answer)
     }
 
     /** Opens a session, checks what is typed, does [then] before the check is through, and waits for its end. */

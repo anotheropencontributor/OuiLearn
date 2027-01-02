@@ -85,42 +85,47 @@ actual fun rememberSystemSettings(): SystemSettings = remember {
     }
 }
 
+/**
+ * What iOS last said about reminders. It answers only asynchronously, so the answer is read as a screen
+ * that asks opens and each time the learner comes back to it, and kept here for all of them.
+ */
+private object Notifications {
+    var allowed by mutableStateOf(false)
+    var known by mutableStateOf(false)
+    var asked by mutableStateOf(true)
+}
+
 @Composable
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission {
     val result by rememberUpdatedState(onResult)
-    // iOS answers whether reminders are allowed only asynchronously, so the answer is read as the
-    // screen opens and each time the learner comes back to it, and kept.
-    var allowed by remember { mutableStateOf(false) }
-    var known by remember { mutableStateOf(false) }
-    var asked by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
         UNUserNotificationCenter.currentNotificationCenter().getNotificationSettingsWithCompletionHandler { settings ->
             val status = settings?.authorizationStatus
             val ok = status == UNAuthorizationStatusAuthorized || status == UNAuthorizationStatusProvisional ||
                 status == UNAuthorizationStatusEphemeral
             dispatch_async(dispatch_get_main_queue()) {
-                allowed = ok
-                known = true
-                asked = status != UNAuthorizationStatusNotDetermined
+                Notifications.allowed = ok
+                Notifications.known = true
+                Notifications.asked = status != UNAuthorizationStatusNotDetermined
             }
         }
         onPauseOrDispose { }
     }
     return remember {
         object : NotificationPermission {
-            override fun needsAsking(): Boolean = !allowed
+            override fun needsAsking(): Boolean = !Notifications.allowed
 
-            override fun isOff(): Boolean = known && !allowed
+            override fun isOff(): Boolean = Notifications.known && !Notifications.allowed
 
-            override fun neverAsked(): Boolean = !asked
+            override fun neverAsked(): Boolean = !Notifications.asked
 
             override fun ask() {
                 UNUserNotificationCenter.currentNotificationCenter().requestAuthorizationWithOptions(
                     UNAuthorizationOptionAlert or UNAuthorizationOptionSound,
                 ) { granted, _ ->
                     dispatch_async(dispatch_get_main_queue()) {
-                        allowed = granted
-                        asked = true
+                        Notifications.allowed = granted
+                        Notifications.asked = true
                         result(granted)
                     }
                 }

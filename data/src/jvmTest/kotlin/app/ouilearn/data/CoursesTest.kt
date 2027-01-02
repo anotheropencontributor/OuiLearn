@@ -206,6 +206,49 @@ class CoursesTest {
         assertEquals(1, routine().items.size)
     }
 
+    /** The class corrects another step of the week, and a student who has redone the lesson isn't sent back to it. */
+    @Test
+    fun aLessonDoneOnceMoreIsNotAskedForAgainByACorrectedWeek() = runBlocking {
+        val redo = lesson.copy(again = true)
+        val asked = sent.with(sent.week(1)!!.copy(items = listOf(gender, redo)))
+        val id = courses.keep(asked).id
+        suspend fun again() = routine().items.single { it.kind == RoutineKind.NamedLesson }.again
+        routines.useWeek(asked.week(1)!!.toUse(asked.name, id), beside = false)
+        assertTrue(again())
+        settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { it.copy(again = false) })) }
+        for (items in listOf(listOf(gender.copy(target = 15), redo), listOf(gender, redo.copy(days = setOf(4))))) {
+            val corrected = asked.with(asked.week(1)!!.copy(items = items))
+            courses.replace(id, corrected)
+            assertFalse(again())
+            routines.useWeek(corrected.week(1)!!.toUse(corrected.name, id), beside = false)
+            assertFalse(again())
+        }
+        // Only now does the teacher ask for it once more, or the course is taught again.
+        courses.replace(id, sent)
+        courses.replace(id, asked)
+        assertTrue(again())
+        settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { it.copy(again = false) })) }
+        courses.replace(id, asked.startingOn(monday + 364))
+        assertTrue(again())
+    }
+
+    /** Undo after a corrected week arrived brings back neither a step the student had taken out nor a lesson they had redone. */
+    @Test
+    fun undoOfACorrectedWeekLeavesTheRoutineAsItWas() = runBlocking {
+        val asked = sent.with(sent.week(1)!!.copy(items = listOf(gender, lesson.copy(again = true))))
+        val id = courses.keep(asked).id
+        use(id, 1)
+        for (change in listOf<(Routine) -> Routine>({ r -> r.copy(items = r.items.map { it.copy(again = false) }) }, { r -> r.copy(items = r.items.drop(1)) })) {
+            settings.update { it.copy(routine = change(it.routine)) }
+            val before = settings.current().routinesInUse
+            val kept = courses.keep(asked.with(asked.week(1)!!.copy(items = listOf(RoutineItem(RoutineKind.Expressions, 5, days = weekdays)))), onto = id)
+            assertEquals(listOf(RoutineKind.Expressions), routine().items.map { it.kind })
+            kept.undo()
+            assertEquals(asked, courses.get(id))
+            assertEquals(before, settings.current().routinesInUse)
+        }
+    }
+
     /** A step that was too much for the learner doesn't come back because another of the week changed. */
     @Test
     fun aStepTheLearnerTookOutStaysOut() = runBlocking {
@@ -253,6 +296,11 @@ class CoursesTest {
         courses.rename(id, " Winter ")
         assertEquals("Winter", courses.get(id)!!.name)
         assertEquals("Winter", routine().name)
+        // Up to 2.3.1 a week in use could be given a name of its own.
+        settings.update { it.copy(routine = it.routine.copy(name = "Mondays")) }
+        courses.rename(id, "Spring")
+        assertEquals("Spring", courses.get(id)!!.name)
+        assertEquals("Spring", routine().name)
     }
 
     @Test

@@ -120,6 +120,7 @@ import app.ouilearn.ui.res.progress_rule_answers
 import app.ouilearn.ui.res.progress_rule_forgotten
 import app.ouilearn.ui.res.progress_rule_mark
 import app.ouilearn.ui.res.progress_rule_not_yet
+import app.ouilearn.ui.res.progress_rule_small_words
 import app.ouilearn.ui.res.progress_share
 import app.ouilearn.ui.res.progress_slipping_help
 import app.ouilearn.ui.res.progress_small_words
@@ -199,7 +200,8 @@ internal fun KnownPanel(
                 },
                 note = {
                     val lines = listOf(marked to Res.plurals.progress_marked, smallWords to Res.plurals.progress_small_words).filter { it.first > 0 }
-                    if (lines.isNotEmpty()) Column {
+                    // As far apart as the two lines of one that wraps.
+                    if (lines.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         for ((counted, line) in lines) Text(fr(pluralStringResource(line, counted, grouped(counted))), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
@@ -227,7 +229,14 @@ internal fun KnownPanel(
             TextLink(stringResource(Res.string.progress_rule), showRule) { showRule = !showRule }
             Unfold(showRule) {
                 Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    listOf(Res.string.progress_rule_answers, Res.string.progress_rule_mark, Res.string.progress_rule_forgotten, Res.string.progress_rule_not_yet).forEach {
+                    listOfNotNull(
+                        Res.string.progress_rule_answers,
+                        Res.string.progress_rule_mark,
+                        // Nobody who started after the small words had cards needs to hear of it.
+                        Res.string.progress_rule_small_words.takeIf { smallWords > 0 },
+                        Res.string.progress_rule_forgotten,
+                        Res.string.progress_rule_not_yet,
+                    ).forEach {
                         Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -400,7 +409,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
 internal fun WeekPanel(o: Overview, modifier: Modifier = Modifier) {
     val today = o.daily.lastOrNull()?.first ?: return
     val reviews = remember(o.daily) { o.daily.toMap() }
-    val first = remember(o.calendar) { o.firstStudied() }
+    val first = o.firstDay
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Beside(
@@ -433,9 +442,6 @@ internal enum class DayMark { Done, Started, Open, Missed, Rest }
 
 /** A day in a [WeekRow], and what a screen reader says for it. A day of rest can be [begun] too. */
 internal class WeekDay(val mark: DayMark, val spoken: String, val begun: Boolean = mark == DayMark.Started)
-
-/** The first day with reviews in the calendar. The days before it were never the learner's to miss. */
-internal fun Overview.firstStudied(): LocalDate? = calendar.firstOrNull { (_, reviews) -> reviews > 0 }?.first
 
 /**
  * The seven days of the week of [today], from the first day of the learner's week, each under its name

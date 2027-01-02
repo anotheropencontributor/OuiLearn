@@ -37,13 +37,21 @@ The Microsoft Store copy keeps its progress apart from an installed `.msi` copy.
 
 Only one copy of OuiLearn opens the folder at a time. Opening the app a second time brings the open window to the front, or back from the tray if it is there.
 
+### Opening a backup
+
+A double-click on a `.ouilearn` file opens OuiLearn, and **Settings** asks before restoring it, as for a file picked there. In setup, before the first card, there is nothing to replace, so setup goes on from the backup at once. On setup's last pages and during the tour the file waits until they are done (`OpenedBackup`). A file that is no backup, or that has a password, is dealt with as if it had been picked in Settings.
+
+The system starts OuiLearn with the file's path. If a copy is open already, the second one hands the path over in the `.show` file by which it asks for the window (`SingleInstance.askToShow`), and ends. macOS hands over the file as an event instead (`Main.kt`). While a start problem is on screen, the file waits for the data to open. If the learner chooses a backup there, that one is asked about and the other is dropped.
+
+Each package tells its system of the file type, and takes it away again when it is uninstalled. The portable Windows versions change nothing on the computer, so there a backup opens by **Open with**.
+
 ## What is different from the phone
 
 The list of features is the same. This section covers what a computer adds or does its own way. The home-screen widget, launcher shortcuts, the choice of app icon, wallpaper colours, and vibration are only on phones.
 
 ### The window
 
-The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It gets no smaller than 500 × 480, or half the width of a small screen, so it fits beside another window. Java gives Windows that size in the screen's own dots, so on a scaled screen the window can be made smaller there, and OuiLearn widens it again to a phone's 360. In a window narrower than 600 the tabs move to the bottom, as on a phone. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
+The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. One that would hang off its screen, after a change of scale for instance, is moved onto it. It gets no smaller than 500 × 480, or half the width of a small screen, so it fits beside another window. Java gives Windows that size in the screen's own dots, so on a scaled screen the window can be made smaller there, and OuiLearn widens it again to a phone's 360. In a window narrower than 600 the tabs move to the bottom, as on a phone. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
 
 The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
 
@@ -105,12 +113,12 @@ In a list with a page beside it, the up and down arrows go from row to row. Ente
 
 The scrolling keys move the list that has the focus or was clicked last, or else the page's main list. The keys for studying, answering, and searching are those of a keyboard on Android ([Keyboard](FEATURES.md#keyboard)). The menus, the keys, and the shortcut list all come from one table, `AppShortcuts` in `ui/components/ShortcutTable.kt`.
 
-Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad, and so do Ctrl 1 to Ctrl 5 with Num Lock on. With it off, the keypad sends the arrows, Home, and End.
+Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux Java names every key by the first keyboard in the system's list, so the keys there go by the keyboard in use instead, and the number row by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad, and so do Ctrl 1 to Ctrl 5 with Num Lock on. With it off, the keypad sends the arrows, Home, and End.
 
 ### The mouse
 
 - Icon buttons show their name when the mouse rests on them.
-- Right-clicking a word in Browse, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
+- Right-clicking a word in Browse, among the search results, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
 - Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too, and on Today the menu that moves a practice tile. A word in a sentence built from tiles has the same menu.
 - Long lists and pages have a scrollbar to drag. On a page that keeps to a column, the scrollbar is at the window's edge, and the wheel also works over the empty space at the sides.
 - The French on a word's page, in a lesson, and in a text in Reading can be selected and copied. A click on a word still opens its meaning. A right-click on a paragraph or an example has **Copy the French**, which copies all of it.
@@ -139,6 +147,24 @@ On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KD
 Reminders come as desktop notifications at the times set in Settings, while OuiLearn is open in a window or in the tray. Settings says so under the switch. A reminder the computer slept through comes when it wakes, unless the study day it was for is over by then. If the computer's clock was set ahead and then set right, the next reminder is worked out again. On Linux a new reminder closes the last one, and opening the window closes it too. It isn't sent as a replacement, since KDE Plasma shows no pop-up for a notification that replaces an expired one.
 
 On Linux and Windows, clicking a notification opens OuiLearn (on Linux through the desktop's notification service over D-Bus). On macOS the notification comes from Script Editor, and a click opens Script Editor instead, since only a signed app can send its own.
+
+### Starting with the computer
+
+**Start with the computer** is in **Settings > General**, under the reminders, and is off until the learner turns it on. At each login the computer then starts OuiLearn with `--background`, and it opens without its window: in the tray, or in the Dock on a Mac. A Linux desktop without a tray, or a learner who has turned the icon off, gets the window minimised. If OuiLearn is open already, nothing happens. A problem that keeps the data from opening still shows its window.
+
+The choice is kept by the computer and not by OuiLearn (`LoginStart.kt`), so its own settings can change it too, and Settings asks how it stands each time it shows the switch. Backups leave it out, and Reset turns it off.
+
+| Package | What starts it | When OuiLearn is uninstalled |
+| --- | --- | --- |
+| `.deb`, `.rpm` | `~/.config/autostart/ouilearn.desktop` | The file stays, as the folder with the progress does. Desktops pass over it, because the program it names (`TryExec`) is gone |
+| Flatpak | A file there that the desktop portal writes (`BackgroundPortal.kt`). A desktop whose portal can't do that has no switch | The file stays, and its command fails |
+| `.msi` | The value `OuiLearn` in the registry's `Run` key for the account | The uninstaller deletes it (`msiPackageFiles` in `desktop/build.gradle.kts`). An update keeps it |
+| Microsoft Store | The startup task in the package's manifest | Windows removes it. If the learner turned it off in Windows' own settings, only they can turn it on again, and there |
+| `.dmg` | `~/Library/LaunchAgents/io.github.anotheropencontributor.ouilearn.plist` | It deletes itself at the next login |
+
+The portable Windows versions have no switch. They may be on a stick that isn't there at the next login, and nothing would clear the entry once the folder is deleted. A Mac app opened from its disk image has none either, nor one that macOS runs from a temporary copy because it was never moved out of Downloads.
+
+On Windows and a Mac the entry has the path of the app, so a copy that was moved puts the new one in the next time it is opened.
 
 ### Speech
 
@@ -199,11 +225,13 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `AppMenus.kt`, `AppMenuBar.kt` | What is in the menus, and the bar that Linux and Windows show them in |
+| `AppContextMenu.kt` | The menu of a right-click, drawn like those of the bar |
 | `DesktopWindow.kt` | The window with its tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
 | `MicrosoftStoreListing.kt` | Opens OuiLearn in the Microsoft Store for a review, in the Store copy only |
+| `LoginStart.kt`, `BackgroundPortal.kt` | Opens OuiLearn at a login, in the way of each system |
 | `StoredBackupOffer.kt` | Whether the Microsoft Store copy has made its one-time offer of daily backups (`BackupOfferDialog` in `ui`) |
 
 ### Packages
@@ -214,7 +242,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
 - the portable Windows zip with a voice, which is that zip with the `french-voice` folder and its own mark added
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
-- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
+- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on. The workflow adds the version and the date of the commit to its AppStream file, where Flatpak and the software centres read them
 
 The desktop tests run beside the packages, on the runtime they bundle, in the **Tests** jobs: two for each system, with half of the test classes each. Packages can therefore be on a run whose tests failed. A release can't be saved from such a run.
 
@@ -233,11 +261,15 @@ The launcher of each package names it in the `ouilearn.package` property, for Ab
 | Portable Windows zip with a voice | `portable-voice` | The same, when it adds the voice |
 | Microsoft Store | `msix` | `msixLayout` |
 
+A backup's file type is `application/x-ouilearn-backup` on Linux and Windows, and `app.ouilearn.backup` on a Mac, as on iOS. jpackage writes it into the `.deb`, the `.rpm`, and the `.msi` (`fileAssociation` in `desktop/build.gradle.kts`), which also has the Mac's. The Flatpak has it in a `.mime.xml` file, and the Microsoft Store package in its manifest.
+
+The Mac app lists its languages in its `Info.plist` (`CFBundleLocalizations`, in `desktop/build.gradle.kts`). System Settings reads them there to offer OuiLearn a language of its own.
+
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd, gives it the app's description as its summary, and has it require the system's libraries that Java and Skia load, which jpackage can't work out on Ubuntu. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
 On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`).
 

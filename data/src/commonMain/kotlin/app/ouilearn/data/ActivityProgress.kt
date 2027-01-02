@@ -483,9 +483,9 @@ class ActivityProgress(
         val goalDays = backup?.goalDays
         val restDays = backup?.restDays
         val days = current.copy(
-            goalDays = goalDays?.toSet().orEmpty(),
+            goalDays = goalDays.orEmpty().inCalendar(),
             goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null && it >= 0 } ?: Long.MIN_VALUE,
-            restDays = restDays?.toSet().orEmpty(),
+            restDays = restDays.orEmpty().inCalendar(),
             restChecked = backup?.restDaysThrough?.takeIf { restDays != null && it >= 0 } ?: Long.MIN_VALUE,
             cardsSplit = backup?.cardsSplit == true,
             asksRaised = backup?.asksRaised == true,
@@ -509,7 +509,7 @@ class ActivityProgress(
                     smallWordsRight = backup.smallWordsRight.coerceAtLeast(0),
                     whichTenseRight = backup.whichTenseRight.coerceAtLeast(0),
                 ),
-                routineDays = backup.routineDays.toSet(),
+                routineDays = backup.routineDays.inCalendar(),
             ),
         )
     }
@@ -699,3 +699,6 @@ class ActivityProgress(
         }
     }
 }
+
+/** These epoch days from a backup, without those that a damaged file has put outside any calendar: the pages that show dates would stop on them. */
+private fun List<Long>.inCalendar(): Set<Long> = filterTo(LinkedHashSet()) { it in 0L..99_999L }

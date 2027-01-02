@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-ouilearn-backup">
+    <comment>OuiLearn backup</comment>
+    <comment xml:lang="fr">Sauvegarde OuiLearn</comment>
+    <icon name="io.github.anotheropencontributor.ouilearn"/>
+    <glob pattern="*.ouilearn"/>
+  </mime-type>
+</mime-info>

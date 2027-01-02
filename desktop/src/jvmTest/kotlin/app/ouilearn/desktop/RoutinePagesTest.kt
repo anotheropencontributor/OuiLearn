@@ -43,7 +43,9 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.ItemStatus
+import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
@@ -53,6 +55,7 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.routine.RoutineViewModel
 import app.ouilearn.ui.routine.reminderItem
@@ -123,6 +126,93 @@ class RoutinePagesTest {
             click("Undo")
             waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif"), app.routine.items.last())
+        }
+    }
+
+    @Test
+    fun aGoalTakenOutComesBackWithItsNumber() = withApp { app ->
+        val goals = listOf(LongGoal(GoalKind.WordsKnown, 700), LongGoal(GoalKind.Lessons, 30))
+        runBlocking { app.container.settings.update { s -> s.copy(routine = s.routine.copy(goals = goals)) } }
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Long-term goals")
+            click("Remove Words known")
+            waitFor("Goal removed")
+            waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals.drop(1) }
+            click("Undo")
+            waitFor { runBlocking { app.container.settings.current() }.routine.goals == goals }
+        }
+    }
+
+    @Test
+    fun finishedLessonsComeBackAfterCarryingOn() = withApp { app ->
+        val lesson = runBlocking { app.container.content.lessons().lessons.first().id }
+        val items = listOf(RoutineItem(RoutineKind.NamedLesson, of = lesson), RoutineItem(RoutineKind.Mistakes, 1))
+        runBlocking {
+            app.container.lessonProgress.mark(lesson, true)
+            app.container.settings.update { s -> s.copy(routine = s.routine.copy(items = items)) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Carry on with the rest")
+            waitFor("Finished lessons and texts removed")
+            waitFor { app.routine.items.map { it.kind } == listOf(RoutineKind.Mistakes) }
+            click("Undo")
+            waitFor { app.routine.items.map { it.step } == items.map { it.step } }
+        }
+    }
+
+    /** On the routine's page and in Settings. A time changed to one that is there already would lose one of the two. */
+    @Test
+    fun aReminderTakenOutComesBackAndNoneIsLostToAnother() = withApp { app ->
+        fun times() = runBlocking { app.container.settings.current() }.reminderTimes
+        runBlocking { app.container.settings.update { it.copy(remindersEnabled = true).withReminderTimes(listOf(8 * 60, 9 * 60)) } }
+        for (path in listOf("Routine", "General")) runDesktopComposeUiTest(width = 412, height = 2400) {
+            var eight = ""
+            var nine = ""
+            setContent {
+                eight = formatReminderTime(8 * 60)
+                nine = formatReminderTime(9 * 60)
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Settings")
+            click(path)
+            if (path == "Routine") click("Reminder at $eight, $nine")
+            click("Remove reminder $eight")
+            waitFor("Reminder removed")
+            waitFor { times() == listOf(9 * 60) }
+            click("Undo")
+            waitFor { times() == listOf(8 * 60, 9 * 60) }
+            click(eight)
+            click("Switch to text input")
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("09")
+            click("Save")
+            waitFor("There’s already a reminder at this time")
+            assertEquals(listOf(8 * 60, 9 * 60), times())
+        }
+    }
+
+    /** A name typed with a straight apostrophe looks the same on every page, and is kept as it was typed. */
+    @Test
+    fun aNameHasItsApostropheOnEveryPage() = withApp { app ->
+        val name = "L'autre club"
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(Routine(name = name, items = listOf(RoutineItem(RoutineKind.Mistakes, 1))))), onLaunchHandled = {}) }
+            waitFor("L’autre club")
+            click("Use this routine")
+            waitFor { runBlocking { app.container.settings.current() }.routine.name == name }
+            waitFor("L’autre club")
+            click("Common mistakes")
+            waitFor("A step in “L’autre club”")
+            click("Back")
+            click("Change")
+            waitFor("L’autre club")
+            waitFor("My routines")
+            assertTrue(!shows(name))
         }
     }
 
@@ -569,6 +659,23 @@ class RoutinePagesTest {
             click("More options")
             click("Rename")
             waitFor("Name of the routine")
+        }
+    }
+
+    /** The teacher sends the routine with a step more, and the lesson the learner chose to do again is still to do. */
+    @Test
+    fun aNewerVersionStillAsksForTheLessonToDoAgain() = withApp { app ->
+        app.container.lessonProgress.record("a2-train", LessonScore(10, 10))
+        // It was done on another day.
+        app.container.activityProgress.forgetToday(setOf(trip.items.last().step))
+        app.uses(trip.copy(items = trip.items.map { if (it.kind.named) it.copy(again = true) else it }))
+        val newer = trip.copy(items = trip.items + RoutineItem(RoutineKind.LeOuLa, 15))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(newer)), onLaunchHandled = {}) }
+            waitFor("Do it again")
+            click("Use this routine")
+            waitFor { app.routine.items.size == newer.items.size }
+            assertTrue(app.routine.items.single { it.kind.named }.again)
         }
     }
 

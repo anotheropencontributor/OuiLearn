@@ -47,6 +47,25 @@ internal class WordPairs(private val db: OuiDatabase) {
         startedToday: Set<String> = emptySet(),
     ): List<CardEntity> = pairsApart(cards, met.ids, met.links + links(cards.map { it.entryId }), asked, starting, startedToday)
 
+    /**
+     * [cards] as [apart] has them, and with a word behind its opposite too: « ci-dessous » waits when « ci-dessus » comes
+     * before it. Easier words come by their rarity, which puts such a pair side by side.
+     */
+    suspend fun apartWithOpposites(cards: List<CardEntity>, met: MetWords): List<CardEntity> {
+        val ids = cards.map { it.entryId }
+        val links = met.links + links(ids)
+        val opposites = opposites(met.ids + ids)
+        return pairsApart(cards, met.ids, (links.keys + opposites.keys).associateWith { links[it].orEmpty() + opposites[it].orEmpty() })
+    }
+
+    /** The words among [ids] that each of them names as its opposite. A card gives an opposite by its spelling alone. */
+    private suspend fun opposites(ids: Set<String>): Map<String, Set<String>> = withContext(Dispatchers.Default) {
+        val rows = ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
+        val byTerm = rows.groupBy({ it.term }, { it.id })
+        rows.filter { OPPOSITES in it.json }
+            .associate { row -> row.id to DeckParser.decodeEntry(row.json).antonyms.flatMapTo(HashSet()) { byTerm[it.term].orEmpty() } }
+    }
+
     private suspend fun links(ids: Collection<String>): Map<String, Set<String>> = withContext(Dispatchers.Default) {
         ids.distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
             .filter { LINK in it.json }
@@ -58,6 +77,9 @@ internal class WordPairs(private val db: OuiDatabase) {
 
         /** In the stored entry of a word that names another word's card. */
         const val LINK = "\"card\":\""
+
+        /** In the stored entry of a word that has an opposite. */
+        const val OPPOSITES = "\"antonyms\":"
     }
 }
 

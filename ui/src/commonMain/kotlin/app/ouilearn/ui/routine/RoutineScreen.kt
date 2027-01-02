@@ -121,6 +121,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SideSteps
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TitledMargins
@@ -134,6 +135,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -177,7 +179,6 @@ import app.ouilearn.ui.res.routine_rename
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_steps
-import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_started
@@ -230,47 +231,50 @@ private fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, at: OpenStep) 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
         val under = !beside && LocalWideLayout.current && maxHeight > maxWidth
-        val step = at.step?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
-        if (at.picking && step != null) {
-            PageColumn(ReadableWidth) { ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace) }
-            return@BoxWithConstraints
-        }
-        ClosesSide(open = step != null) { at.key = null }
-        PageColumn(if (beside) WIDEST else ReadableWidth) {
-            val snackbar = remember { SnackbarHostState() }
-            PageScaffold(
-                topBar = {
-                    BackBar(stringResource(Res.string.routine_screen_title), onBack) {
-                        if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
-                            val share = stringResource(Res.string.routine_share)
-                            BarButton(share, "square.and.arrow.up", onClick = { open.share(shown) }) {
-                                Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+        val opened = at.step?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
+        val choosing = at.picking && opened != null
+        SideSteps(if (choosing) 1 else 0, choosing to opened, "routine") { _, (picking, step) ->
+            if (picking && step != null) {
+                PageColumn(ReadableWidth) { ReplaceStepPage(step, vm, onBack = { at.picking = false }, at::replace) }
+                return@SideSteps
+            }
+            ClosesSide(open = step != null) { at.key = null }
+            PageColumn(if (beside) WIDEST else ReadableWidth) {
+                val snackbar = remember { SnackbarHostState() }
+                PageScaffold(
+                    topBar = {
+                        BackBar(stringResource(Res.string.routine_screen_title), onBack) {
+                            if ((if (beside) step != null else !under) && settings?.routine?.items?.isNotEmpty() == true) {
+                                val share = stringResource(Res.string.routine_share)
+                                BarButton(share, "square.and.arrow.up", onClick = { open.share(shown) }) {
+                                    Tip(share) { IconButton(onClick = { open.share(shown) }) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+                                }
+                            }
+                            settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) { at.key = null } }
+                        }
+                    },
+                    snackbarHost = { MessageHost(snackbar) },
+                ) { padding ->
+                    val s = settings ?: return@PageScaffold
+                    val shares = s.routine.items.isNotEmpty()
+                    val sides = rememberFoldColumns(0.dp)
+                    Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
+                        Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
+                            RoutineBody(s, vm, if (beside) open.copy(step = { pressed, _ -> at.key = pressed.key }) else open, panels = beside, shown = step, onChoose = {
+                                at.number = it
+                                at.called = null
+                                at.asks = null
+                                at.key = null
+                            }) {
+                                if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
                             }
                         }
-                        settings?.let { RoutineMenu(it, vm, open.paste, several = own?.besideRoutines.orEmpty().isNotEmpty()) { at.key = null } }
-                    }
-                },
-                snackbarHost = { MessageHost(snackbar) },
-            ) { padding ->
-                val s = settings ?: return@PageScaffold
-                val shares = s.routine.items.isNotEmpty()
-                val sides = rememberFoldColumns(0.dp)
-                Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
-                    Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
-                        RoutineBody(s, vm, if (beside) open.copy(step = { opened, _ -> at.key = opened.key }) else open, panels = beside, shown = step, onChoose = {
-                            at.number = it
-                            at.called = null
-                            at.asks = null
-                            at.key = null
-                        }) {
-                            if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
-                        }
-                    }
-                    if (beside) {
-                        // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
-                        Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
-                            if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
-                            else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                        if (beside) {
+                            // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
+                            Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
+                                if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
+                                else key(step.key) { StepPanel(s, step, vm, open.named, onPick = { at.picking = true }, onClose = { at.key = null }) }
+                            }
                         }
                     }
                 }
@@ -348,9 +352,8 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     val own by vm.own.collectAsStateWithLifecycle()
     val inUse = own?.routinesInUse.orEmpty()
     val several = inUse.size > 1
-    val others = inUse.filter { it.beside != vm.beside }
     Column {
-        InUse(s, several, open.all)
+        InUse(s, routineName(s.routine, inUse), several, open.all)
         if (several) RoutineChips(inUse, vm.beside, onChoose)
         // The steps' names and whether they are done come with the page, rather than changing under the eyes.
         val finished = done ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
@@ -376,8 +379,8 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
                     val first = today?.let { item.waitsFor(it.today, routine.course != null) }?.takeUnless { isDone }
                     StepLine(
                         item.kind.stepIcon,
-                        stepName(item.step, names.mapValues { it.value.title }).title,
-                        listOfNotNull(stepDetail(item, names, mine = true, done = isDone), alsoIn(item.step, others)).joinToString(" · "),
+                        stepName(item.step, names.mapValues { it.value.title }).shown(),
+                        listOfNotNull(stepDetail(item, names, mine = true, done = isDone), alsoIn(item.step, inUse, vm.beside)).joinToString(" · "),
                         Modifier.clip(MaterialTheme.shapes.medium)
                             .background(if (item.step == shown) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
                             .clickable(presses, LocalIndication.current, role = Role.Button) { open.step(item.step, vm.beside) }
@@ -414,14 +417,11 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
 /** The routines in use, to choose which one the page shows. With touch they are one row that a finger moves, so that five take no more room than two. In large text, and with a mouse, they take the lines they need. */
 @Composable
 private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> Unit) {
-    val own = stringResource(Res.string.routine_title)
-    val names = inUse.map { it.name?.let { name -> fr(name) } ?: own }
+    val names = inUse.map { routineName(it, inUse) }
     val wide = LocalWideLayout.current
     val within = Modifier.padding(top = Spacing.m)
     val chip = @Composable { at: Int, modifier: Modifier, lines: Int ->
-        // Two lines would touch the edges of the chip.
-        val over = if (lines > 1) 4.dp else 0.dp
-        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], Modifier.padding(vertical = over), maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide, over = over)
+        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide)
     }
     if (wide || largeText()) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
     else if (pointsWithMouse()) ChipRows(within) { names.indices.forEach { chip(it, Modifier.widthIn(max = CHIP_WIDEST), 1) } }
@@ -443,13 +443,13 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
 /** A longer name is cut short. The panel over the chips has all of it. */
 private val CHIP_WIDEST = 220.dp
 
-/** Which [others] in use ask for [step] too, so that it is clear why a step is done already. */
+/** Which of the routines [inUse] besides the one [shown] ask for [step] too, so that it is clear why a step is done already. */
 @Composable
-private fun alsoIn(step: RoutineStep, others: List<Routine>): String? {
+private fun alsoIn(step: RoutineStep, inUse: List<Routine>, shown: Int?): String? {
     // Every routine has the same daily goal, so it says nothing about flashcards.
     if (step.kind.linked) return null
-    val own = stringResource(Res.string.routines_also_own)
-    val names = others.filter { it.items.any { item -> item.step == step } }.map { it.name?.let { name -> fr(name) } ?: own }
+    val own = stringResource(Res.string.routines_also_own).takeIf { inUse.count { it.name == null } == 1 }
+    val names = inUse.filter { it.beside != shown && it.items.any { item -> item.step == step } }.map { one -> own.takeIf { one.name == null } ?: routineName(one, inUse) }
     if (names.isEmpty()) return null
     val said = when (names.size) {
         1 -> names.single()
@@ -475,9 +475,9 @@ internal fun AddRow(label: String, onAdd: () -> Unit) {
     }
 }
 
-/** The name of the routine in use, and **Change**, which leads to the others. With [several], it heads their names, and has the whole name of the one shown. */
+/** The [name] of the routine in use, and **Change**, which leads to the others. With [several], it heads their names, and has the whole name of the one shown. */
 @Composable
-private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
+private fun InUse(s: Settings, name: String, several: Boolean, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val saved = s.savedRoutines.size
     InUsePanel {
@@ -487,14 +487,16 @@ private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
                     Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
                 }
             },
+            modifier = Modifier.padding(end = CHANGE_SIDE),
             gap = 0.dp,
+            reach = CHANGE_SIDE,
+            lower = IN_USE_MARGINS.middleDrop,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                val name = s.routine.name ?: stringResource(Res.string.routine_title)
                 Text(if (several) stringResource(Res.string.routines_active) else name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 // The page is about the one in use, so only one that is turned off says so.
                 val line = listOfNotNull(
-                    if (several) fr(name) else null,
+                    if (several) name else null,
                     s.routine.week?.let { stringResource(Res.string.routine_week, it) },
                     if (s.routine.enabled) null else stringResource(Res.string.routine_off),
                     if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
@@ -504,6 +506,11 @@ private fun InUse(s: Settings, several: Boolean, onChange: () -> Unit) {
         }
     }
 }
+
+/** The room at each side of the word **Change**, which stands level with the words of the panel when it is under them. */
+private val CHANGE_SIDE = 12.dp
+
+internal val IN_USE_MARGINS = PaddingValues(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp)
 
 /** The blue panel of the routine in use. */
 @Composable
@@ -515,7 +522,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
         colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer),
         border = panelOutline(),
     ) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, content = content)
+        Row(Modifier.padding(IN_USE_MARGINS), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }
 
@@ -523,6 +530,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
 @Composable
 private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, several: Boolean, onPause: () -> Unit) {
     val notes = LocalOpenNotes.current
+    val courses by vm.courses.collectAsStateWithLifecycle()
     var naming by rememberSaveable { mutableStateOf(false) }
     MoreButton(
         listOfNotNull(
@@ -535,16 +543,18 @@ private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit, 
         ),
     )
     if (naming) {
+        // A week has the name of its whole routine, which the next one brings along.
+        val kept = courses?.firstOrNull { it.id == s.routine.course }
         RenameDialog(s.routine.name.orEmpty(), onDismiss = { naming = false }) { name ->
             naming = false
-            vm.routine { it.copy(name = name) }
+            if (kept != null) vm.renameCourse(kept.id, name) else vm.routine { it.copy(name = name) }
         }
     }
 }
 
 @Composable
 private fun changeToText(saved: Routine): String =
-    saved.name?.let { stringResource(Res.string.routine_change_to, it) } ?: stringResource(Res.string.routine_change_to_unnamed)
+    saved.name?.let { stringResource(Res.string.routine_change_to, fr(it)) } ?: stringResource(Res.string.routine_change_to_unnamed)
 
 @Composable
 internal fun RenameDialog(
@@ -631,7 +641,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
                 PanelButtons(equal = true) {
                     if (after != null) UseNextWeek(s, week.kept, after, vm)
                     if (next != null) PaleButton(changeToText(next)) { vm.use(next, emptySet(), notes, at = at) }
-                    if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }
+                    if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn(notes) }
                 }
             }
         }

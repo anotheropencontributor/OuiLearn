@@ -43,4 +43,8 @@ The listing's category is Education, the app is free, and the contact address is
 
 The published GitHub release carries `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` with its `.sha256`. That bundle goes to the Play track with `changelogs/<versionCode>.txt` as its release notes in each language. Play does not read the `fastlane` folder, so store text or graphics that changed are pasted into the listing by hand.
 
+The bundle keeps both languages together (`bundle` in `app/build.gradle.kts`). Google Play would otherwise send a phone only the words of its own languages, and the widget and the reminders would miss the one picked in the app.
+
+The bundle also carries the list of the libraries in the app (`dependenciesInfo`), so the Play Console can warn about a version with a known fault. The APK has no such list, since only Google could read it there.
+
 `versionCode` must keep going up, and Play refuses a bundle whose `versionCode` it has already seen, so a release that fails review needs a new version.

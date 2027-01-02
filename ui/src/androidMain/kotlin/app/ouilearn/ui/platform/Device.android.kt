@@ -70,11 +70,13 @@ actual fun rememberSystemSettings(): SystemSettings {
     }
 }
 
-/** Opens [intent]'s screen; false when the device has none. */
+/** Opens [intent]'s screen; false when the device has none, or keeps it to itself. */
 private fun start(context: Context, intent: Intent): Boolean = try {
     context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     true
 } catch (_: ActivityNotFoundException) {
+    false
+} catch (_: SecurityException) {
     false
 }
 

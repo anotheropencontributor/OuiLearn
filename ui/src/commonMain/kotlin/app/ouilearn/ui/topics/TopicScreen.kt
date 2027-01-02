@@ -370,11 +370,12 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
     val french = frenchUi()
     val focused = ui.topic.id in ui.settings.topics
     Panel(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        // The title shares its line with a button, whose room to touch is higher than the title.
+        Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = if (titled) 6.dp else Spacing.l, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column {
                 if (titled) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr(ui.topic.title(french)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                        WholeText(fr(ui.topic.title(french)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
                         ReportTopic(ui.topic)
                     }
                 }

@@ -140,8 +140,8 @@ internal class EnglishForms(entry: Entry) {
             Regex("\\bany ?body\\b") to "anyone",
             Regex("\\bsomebody\\b") to "someone",
             Regex("\\bnobody\\b") to "no one",
-            Regex("\\bsth\\b") to "something",
-            Regex("\\bsb\\b") to "someone",
+            Regex("\\b(?:sth|smth)\\b") to "something",
+            Regex("\\b(?:sb|smb)\\b") to "someone",
             Regex("\\btee ?shirt") to "t shirt",
             Regex("^to not\\b") to "not to",
             // "As red as a beetroot", or "red as a beetroot".

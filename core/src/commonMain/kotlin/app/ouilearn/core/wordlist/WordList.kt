@@ -12,6 +12,7 @@
 package app.ouilearn.core.wordlist
 
 import app.ouilearn.core.text.PastedError
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.unquoted
 import app.ouilearn.core.text.withLineEnds
@@ -92,8 +93,8 @@ class WordList private constructor(
                 if (others.isEmpty() && mark == null && headed && isHeading(line) && (lines.isEmpty() || raw[i - 1].isBlank())) continue
                 val long = listOfNotNull(first, others.firstOrNull())
                 when {
-                    first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.NoFrench)
-                    long.any { it.length > SIDE } -> errors += PastedError(i + 1, plainLine(line).take(SHOWN), ListProblem.TooLong(long.maxOf { it.length }, SIDE))
+                    first.none { it.isLetterOrDigit() } -> errors += PastedError(i + 1, plainLine(line).cut(SHOWN), ListProblem.NoFrench)
+                    long.any { it.length > SIDE } -> errors += PastedError(i + 1, plainLine(line).cut(SHOWN), ListProblem.TooLong(long.maxOf { it.length }, SIDE))
                     else -> {
                         lines += ListLine(i + 1, first, others.firstOrNull(), mark)
                         leftOut = maxOf(leftOut, others.size - 1)
@@ -148,7 +149,7 @@ class WordList private constructor(
                 return if (number) cells.drop(1) else cells
             }
             val text = plain(line)
-            val at = STRONG.mapNotNull { text.at(it) }.minByOrNull { it.first } ?: WEAK.mapNotNull { text.at(it) }.minByOrNull { it.first } ?: (if (commas) text.at(",") else null) ?: return listOf(text)
+            val at = STRONG.mapNotNull { text.at(it) }.minByOrNull { it.first } ?: WEAK.mapNotNull { text.at(it) }.minByOrNull { it.first } ?: (if (commas) text.at(",") else null) ?: text.tight() ?: return line.trim().split(GAP).map { plain(it) }
             val first = text.take(at.first).trim()
             val rest = text.drop(at.first + at.second).trim()
             // « école - n.f. - school »
@@ -158,6 +159,9 @@ class WordList private constructor(
         }
 
         private fun String.at(separator: String): Pair<Int, Int>? = indexOf(separator).takeIf { it >= 0 }?.let { it to separator.length }
+
+        /** « le chat—cat », as Word makes of two hyphens, and « le chat|cat ». At the start of a line it is a bullet or someone speaking. */
+        private fun String.tight(): Pair<Int, Int>? = (1 until length - 1).firstOrNull { (this[it] == '—' || this[it] == '|') && this[it - 1] != ' ' && this[it + 1] != ' ' }?.let { it to 1 }
 
         /**
          * [line] without what stands before its words: the number or the bullet of a list, after which Word
@@ -187,10 +191,15 @@ class WordList private constructor(
         private val KINDS = setOf("noun", "verb", "adjective", "adverb", "masculine", "feminine")
         private const val SHOWN = 300
         private const val LIKELY = 100
-        private val STRONG = listOf("=>", "=", "→", "⇒", "->")
-        private val WEAK = listOf(";", " - ", " – ", " — ", " | ", ": ", " :")
 
-        /** The last four are Word's own, in the letters of its symbol fonts, and « o » is its second level. */
-        private val BULLET = Regex("^(?:(?:\\d{1,3}[.)]|[a-zA-Z]\\)|[-–—•*·▪◦‣✓●○■□➢➤❖⁃☐\uF0B7\uF0A7\uF0D8\uF076])[ \\t]+|o\\t[ \\t]*)")
+        /** An arrow typed in Word becomes one of its symbol font: the two before the last. */
+        private val STRONG = listOf("==>", "-->", "=>", "=", "→", "⇒", "➔", "➜", "⟶", "\uF0E0", "\uF0E8", "->")
+        private val WEAK = listOf(";", " - ", " – ", " — ", " − ", " ‒ ", " ― ", " | ", ": ", " :")
+
+        /** Two columns kept apart with spaces alone. */
+        private val GAP = Regex(" {3,}")
+
+        /** The last ones are Word's own, in the letters of its symbol fonts, and « o » is its second level. A box to tick can follow: « - [x] ». */
+        private val BULLET = Regex("^(?:(?:\\d{1,3}[.)-]|\\(\\d{1,3}\\)|[a-zA-Z]\\)|\\[[ xX]]|[-–—•*·∙▪▫▸►◦‣✓✔✅☑●○■□➢➤❖⁃☐★\uF020-\uF0FF])[ \\t]+(?:\\[[ xX]] )?|o\\t[ \\t]*)")
     }
 }

@@ -12,6 +12,9 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -52,6 +55,8 @@ class BackUpBeforeRestoreTest {
             setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, Launch.Page(4), onLaunchHandled = {}) } }
             fun waitFor(text: String) = waitUntil(text, 30_000) { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
             waitFor("Replace progress on this device?")
+            onNode(hasText("In the backup") and hasText("0 words started", substring = true)).assertExists()
+            onNode(hasText("On this device") and hasText("0 words started")).assertExists()
             onNode(hasText("Export a backup first") and hasClickAction()).performClick()
             waitFor("Protect with a password")
             onNodeWithText("Choose file").assertExists()
@@ -63,6 +68,38 @@ class BackUpBeforeRestoreTest {
             assertEquals("newer", runBlocking { notes.all() }.single().text)
         }
         backup.parentFile.deleteRecursively()
+    }
+
+    /** A double-click on a file while a session is open, and then on another before the first is answered. */
+    @Test
+    fun aBackupOpenedDuringASessionIsAskedAboutOnce() = withDesktopApp { app ->
+        val notes = app.container.data.database.notes()
+        val folder = Files.createTempDirectory("ouilearn-backup").toFile()
+        val (first, second) = listOf("first", "second").map { name ->
+            runBlocking {
+                notes.upsert(listOf(NoteEntity("lx-chat-noun", name, 1700)))
+                File(folder, "$name.ouilearn").also { app.container.backups.export(it.path, null) }
+            }
+        }
+        runBlocking { notes.upsert(listOf(NoteEntity("lx-chat-noun", "here", 1600))) }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            var launch by mutableStateOf<Launch?>(Launch.Study)
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, launch, onLaunchHandled = { launch = null }) } }
+            fun shows(text: String) = onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+            waitUntil("the session", 30_000) { shows("Show answer") }
+            for (file in listOf(first, second)) {
+                app.openedBackup.file = file.path
+                launch = Launch.Page(4)
+                waitUntil("the question", 30_000) { app.openedBackup.file == null && shows("Replace progress on this device?") }
+                waitForIdle()
+            }
+            assertEquals("here", runBlocking { notes.all() }.single().text)
+            onNodeWithText("Cancel").performClick()
+            waitForIdle()
+            onNodeWithText("Replace progress on this device?").assertDoesNotExist()
+            assertEquals("here", runBlocking { notes.all() }.single().text)
+        }
+        folder.deleteRecursively()
     }
 
     /** From a restore back to what was there before it, by the row that comes with the first copy. */

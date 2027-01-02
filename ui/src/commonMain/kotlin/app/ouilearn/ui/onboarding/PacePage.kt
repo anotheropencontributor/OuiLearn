@@ -53,7 +53,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import org.jetbrains.compose.resources.stringResource
 
-/** The last page: when the word comes back, how much to do a day, and a reminder. */
+/** The last page: when the [word] comes back, how much to do a day, and a reminder. There is no word for someone whose progress was here already. */
 @Composable
 internal fun PacePage(
     word: String,
@@ -67,17 +67,21 @@ internal fun PacePage(
 ) {
     SetupColumns(
         about = {
-            SetupHeading(stringResource(Res.string.setup_done))
-            // The word starts the sentence.
-            val name = word.replaceFirstChar { it.uppercase() }
-            SetupLine(
-                if (back < 1.hours) stringResource(Res.string.setup_done_soon, name)
-                else stringResource(Res.string.setup_done_later, name, spokenInterval(back)),
-            )
+            if (word.isEmpty()) {
+                SetupHeading(stringResource(Res.string.setup_pace))
+            } else {
+                SetupHeading(stringResource(Res.string.setup_done))
+                // The word starts the sentence.
+                val name = word.replaceFirstChar { it.uppercase() }
+                SetupLine(
+                    if (back < 1.hours) stringResource(Res.string.setup_done_soon, name)
+                    else stringResource(Res.string.setup_done_later, name, spokenInterval(back)),
+                )
+            }
         },
         foot = { MainButton(stringResource(Res.string.setup_go), enabled = true, onContinue) },
     ) {
-        SetupLabel(stringResource(Res.string.setup_pace))
+        if (word.isNotEmpty()) SetupLabel(stringResource(Res.string.setup_pace))
         SetupOptions(Pace.entries, pace, enabled = true, onPace) {
             when (it) {
                 Pace.Light -> stringResource(Res.string.pace_light) to stringResource(Res.string.pace_light_summary)

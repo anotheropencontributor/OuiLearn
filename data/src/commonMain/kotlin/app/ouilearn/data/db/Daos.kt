@@ -359,6 +359,10 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE state != 'New' OR flag != 'None' OR priority != 0")
     suspend fun touched(): List<CardEntity>
 
+    /** How many words were started, counted as for a backup (`BackupCard.isStarted`). */
+    @Query("SELECT COUNT(DISTINCT entryId) FROM cards WHERE state != 'New' OR flag = 'Mastered'")
+    suspend fun started(): Int
+
     @Query("SELECT * FROM cards WHERE entryId = :entryId")
     fun observeForEntry(entryId: String): Flow<List<CardEntity>>
 
@@ -532,7 +536,7 @@ interface CardDao {
      */
     @Query(
         """
-        SELECT e.id AS id, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
+        SELECT e.id AS id, e.type AS type, e.region NOT IN ('All', :region) AS elsewhere, e.deck = 'core' AS phrase,
             (SELECT MIN(t.topic) FROM entry_topics t WHERE t.entryId = e.id) AS topic,
             NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0)) AS untouched
         FROM entries e
@@ -579,17 +583,28 @@ interface CardDao {
     /**
      * Puts the other directions of words already started, from level [from] up to but not at [to],
      * first among new cards. The queue otherwise leaves cards below the learner's level for last, so
-     * moving up from [from] to [to] would strand them.
+     * moving up from [from] to [to] would strand them. Only words of [regions] do, as the priority would
+     * bring the others back into the reviews too.
      */
     @Query(
         """
         UPDATE cards SET priority = 1 WHERE state = 'New' AND flag = 'None' AND priority = 0 AND direction = 'Production'
-            AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to)
+            AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to AND region IN (:regions))
             AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition'
                 AND (s.introducedAt IS NOT NULL OR s.reps > 0) AND s.flag != 'Ignored')
         """
     )
-    suspend fun keepOtherDirections(from: String, to: String)
+    suspend fun keepOtherDirections(from: String, to: String, regions: List<String>)
+
+    /** Takes back what [keepOtherDirections] did for words of none of [regions]. Nobody asked for those, so they wait with the rest of their region. */
+    @Query(
+        """
+        UPDATE cards SET priority = 0 WHERE priority = $LISTED AND direction = 'Production'
+            AND entryId IN (SELECT id FROM entries WHERE region NOT IN (:regions))
+            AND entryId IN (SELECT entryId FROM cards WHERE direction = 'Recognition' AND priority = 0)
+        """
+    )
+    suspend fun releaseOtherDirections(regions: List<String>)
 
     @Query("UPDATE cards SET flag = :flag WHERE entryId = :entryId")
     suspend fun setFlag(entryId: String, flag: Flag)
@@ -952,15 +967,17 @@ interface CardDao {
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
     fun observeIntroducedSince(since: Long, until: Long): Flow<Int>
 
+    /** The cards due before [last], soonest first, and whether each has to wait for another day because of its word ([Upcoming.busy]). */
     @Query(
         """
-        SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
+        SELECT c.entryId, c.due, EXISTS ($SIBLING_BUSY) AS busy FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state != 'New' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
-            AND c.due < :until
-        """
+            AND c.due < :last
+        ORDER BY c.due
+        """,
     )
-    fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+    fun observeUpcoming(last: Long, until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Upcoming>>
 
     /**
      * How many cards there are of each kind, by state, mark, and whether they are [settled] or more

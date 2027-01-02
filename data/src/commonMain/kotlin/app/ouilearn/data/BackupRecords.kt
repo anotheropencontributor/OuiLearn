@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupCard
 import app.ouilearn.core.backup.BackupReview
 import app.ouilearn.core.srs.CardState
@@ -37,6 +38,9 @@ internal fun CardEntity.toBackup() = BackupCard(
     introducedAt = introducedAt,
     priority = priority,
 )
+
+/** How many words a learner with this backup had started. */
+internal val Backup.wordsStarted: Int get() = cards.filter { it.isStarted }.distinctBy { it.entryId }.size
 
 /** Whether the card has been answered or sorted, as the counts of words started go by. */
 internal val BackupCard.isStarted: Boolean get() = state != CardState.New.name || flag == Flag.Mastered.name

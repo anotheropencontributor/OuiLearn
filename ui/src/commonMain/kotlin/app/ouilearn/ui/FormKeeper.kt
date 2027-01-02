@@ -170,6 +170,9 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
         fill(draft.fields)
     }
 
+    /** The draft as it is now, or null while there is nothing to keep. */
+    val draft: FormDraft? get() = page.draft
+
     fun leave(): FormDraft? = page.leave()
 
     /** Runs [save], which saves what is on the page. The draft goes with it, also when the page closed meanwhile. */

@@ -1244,6 +1244,7 @@ lx-ascendance-noun	Elle est fière de son ascendance bretonne.	She's proud of he
 lx-ascendant-adj	Le planeur suit un courant ascendant.	The glider is following a rising current.
 lx-ascenseur-noun	L'ascenseur est en panne.	The lift is out of order.
 lx-ascension-noun	L'ascension de la montagne prend deux jours.	The ascent of the mountain takes two days.
+lx-ascension-noun	Le jeudi de l'Ascension est férié en France.	Ascension Day is a public holiday in France.
 lx-asexue-adj	Certaines plantes ont une reproduction asexuée.	Some plants have asexual reproduction.
 lx-ashram-noun	Elle a passé un mois dans un ashram.	She spent a month in an ashram.
 lx-asiatique-adj	Ma cousine est asiatique.	My cousin is Asian.
@@ -2020,6 +2021,7 @@ lx-benefique-adj	Un peu de repos te serait bénéfique.	A little rest would be b
 lx-benet-noun	Ce grand benêt croit tout ce qu'on lui dit.	That big simpleton believes everything he's told.
 lx-benevolat-noun	Je fais du bénévolat le samedi matin.	I do voluntary work on Saturday mornings.
 lx-benevole-adj	Elle fait du travail bénévole à l'hôpital.	She does voluntary work at the hospital.
+lx-benevole-adj	Le festival cherche encore des bénévoles.	The festival is still looking for volunteers.
 lx-benevolement-adv	Elle aide bénévolement à la bibliothèque.	She helps at the library voluntarily.
 lx-bengali-noun	Elle parle le bengali avec sa mère.	She speaks Bengali with her mother.
 lx-benin-adj	Heureusement, la tumeur est bénigne.	Fortunately, the tumour is benign.
@@ -2829,6 +2831,7 @@ lx-cadrage-noun	Le cadrage de cette photo est parfait.	The framing of this photo
 lx-cadran-noun	Le cadran de ma montre est fissuré.	The face of my watch is cracked.
 lx-cadran-noun	Mon cadran n'a pas sonné ce matin.	My alarm clock didn't go off this morning.	qc
 lx-cadre-noun	Mon père est cadre dans une banque.	My father is an executive at a bank.
+lx-cadre-noun	Ce concert a lieu dans le cadre du festival.	This concert is part of the festival.
 lx-cadrer-verb	Elle cadre toujours ses photos avec soin.	She always frames her photos carefully.
 lx-cadreur-noun	Le cadreur suit l'actrice dans l'escalier.	The camera operator follows the actress up the stairs.
 lx-caduc-adj	Cette loi caduque n'est plus appliquée.	This obsolete law is no longer applied.
@@ -3480,6 +3483,7 @@ lx-chat-noun	Le chat dort sur le canapé.	The cat is sleeping on the sofa.
 lx-chataigne-noun	On ramasse des châtaignes en automne.	We gather chestnuts in autumn.
 lx-chatain-adj	Elle a les cheveux châtains.	She has chestnut brown hair.
 lx-chateau-noun	Nous avons visité un vieux château.	We visited an old castle.
+lx-chateau-noun	Le château de Versailles est immense.	The Palace of Versailles is huge.
 lx-chatelain-noun	La châtelaine ouvre son parc aux visiteurs.	The owner of the château opens her grounds to visitors.
 lx-chatier-verb	Le roi fit châtier les traîtres.	The king had the traitors punished.
 lx-chatiment-noun	Dans ce conte, le voleur reçoit un châtiment terrible.	In this tale, the thief receives a terrible punishment.
@@ -3795,6 +3799,7 @@ lx-clap-noun	L'assistant ferme le clap devant la caméra.	The assistant shuts th
 lx-clapet-noun	Le clapet de la pompe est bloqué.	The valve in the pump is stuck.
 lx-clapotis-noun	Le clapotis de l'eau nous berçait.	The lapping of the water was lulling us to sleep.
 lx-claque-noun	Il m'a donné une grande claque dans le dos.	He gave me a big slap on the back.
+lx-claque-noun	Mets tes claques, il pleut à verse.	Put your overshoes on, it's pouring.	qc
 lx-claquement-noun	Un claquement sec me réveilla.	A sharp bang woke me.
 lx-claquer-verb	Ne claque pas la porte !	Don't slam the door!
 lx-claquette-noun	Elle prend des cours de claquettes.	She takes tap dancing lessons.
@@ -4224,7 +4229,7 @@ lx-con-adj	C'est trop con, on a raté le début du film.	It's so stupid, we miss
 lx-con-noun	Arrête de faire le con et aide-moi !	Stop acting like an idiot and help me!
 lx-conceder-verb	Je te concède que c'était une erreur.	I concede that it was a mistake.
 lx-concentration-noun	Le bruit m'a fait perdre ma concentration.	The noise made me lose my concentration.
-lx-concentre-noun	Ajoutez une cuillère de concentré de tomate.	Add a spoonful of tomato purée.
+lx-concentre-noun	Ajoutez une cuillère de concentré de tomate.	Add a spoonful of tomato purée (tomato paste).
 lx-concentre-noun	Ce livre est un concentré d'humour.	This book is a concentrated dose of humour.
 lx-concentrer-verb	Je n'arrive pas à me concentrer avec ce bruit.	I can't concentrate with this noise.
 lx-concept-noun	Ce concept est difficile à expliquer.	This concept is hard to explain.
@@ -9628,6 +9633,7 @@ lx-grouiller-verb	La place grouille de touristes.	The square is crawling with to
 lx-grouiller-verb	Grouille-toi, on est en retard !	Get a move on, we're late!
 lx-grouillot-noun	J'en ai assez d'être le grouillot du bureau !	I'm sick of being the office dogsbody!
 lx-groupe-noun	Un groupe de touristes attend le bus.	A group of tourists is waiting for the bus.
+lx-groupe-noun	Elle chante dans un groupe.	She sings in a band.
 lx-groupement-noun	Un groupement d'agriculteurs a ouvert ce magasin.	A group of farmers opened this shop.
 lx-grouper-verb	On a groupé les élèves par niveau.	We grouped the pupils by level.
 lx-groupie-noun	Des groupies attendent le chanteur à la sortie.	Groupies are waiting for the singer at the exit.
@@ -9727,7 +9733,7 @@ lx-habituer-verb	Je me suis habitué au froid.	I've got used to the cold.
 lx-habituer-verb	Il faut habituer le chat à son panier.	You have to get the cat used to its basket.
 lx-hache-noun	Il coupe son bois à la hache.	He chops his wood with an axe.
 lx-hacher-verb	Hachez finement l'oignon.	Finely chop the onion.
-lx-hacher-verb	Il faut 500 grammes de bœuf haché.	You need 500 grams of minced beef.
+lx-hacher-verb	Il faut 500 grammes de bœuf haché.	You need 500 grams of minced beef (ground beef).
 lx-hachette-noun	Il fend le petit bois avec une hachette.	He splits the kindling with a hatchet.
 lx-hachis-noun	Ce soir, on mange du hachis de bœuf.	Tonight we're having minced beef.
 lx-hachoir-noun	Passez la viande au hachoir.	Put the meat through the mincer.
@@ -11916,6 +11922,7 @@ lx-loubard-noun	Une bande de loubards traînait devant le bar.	A gang of hooliga
 lx-louche-adj	Cette offre me paraît un peu louche.	This offer seems a bit shady to me.
 lx-loucher-verb	Ma cousine louche un peu quand elle est fatiguée.	My cousin squints a little when she's tired.
 lx-louer-verb	Nous louons un appartement près du parc.	We rent a flat near the park.
+lx-louer-verb	Ils louent une chambre à des étudiants.	They rent out a room to students.
 lx-loueur-noun	Le loueur a vérifié l'état de la voiture.	The rental company checked the condition of the car.
 lx-loufoque-adj	C'est une comédie loufoque qui se passe dans un zoo.	It's a zany comedy set in a zoo.
 lx-loukoum-noun	On nous a offert des loukoums à la rose.	We were offered rose-flavoured Turkish delight.
@@ -13802,6 +13809,7 @@ lx-opposant-noun	Les opposants au projet ont manifesté.	Opponents of the projec
 lx-oppose-adj	Ils sont partis dans des directions opposées.	They went off in opposite directions.
 lx-opposer-verb	Mes parents s'opposent à ce voyage.	My parents are opposed to this trip.
 lx-opposition-noun	Leur projet rencontre une forte opposition.	Their project is meeting strong opposition.
+lx-opposition-noun	On m'a volé ma carte, j'ai fait opposition tout de suite.	My card was stolen, so I had it blocked right away.
 lx-oppressant-adj	L'atmosphère au bureau est devenue oppressante.	The atmosphere at the office has become oppressive.
 lx-oppresser-verb	Cette chaleur m'oppresse, ouvrons une fenêtre.	This heat is suffocating me, let's open a window.
 lx-oppresseur-noun	Le peuple s'est révolté contre ses oppresseurs.	The people rebelled against their oppressors.
@@ -14156,7 +14164,8 @@ lx-paralyser-verb	La neige a paralysé la circulation.	The snow paralysed the tr
 lx-paralysie-noun	La maladie peut causer une paralysie du visage.	The disease can cause paralysis of the face.
 lx-paralytique-adj	Un vieil homme paralytique vivait au rez-de-chaussée.	An old paralytic man lived on the ground floor.
 lx-paramedical-adj	Le personnel paramédical est en grève.	The paramedical staff are on strike.
-lx-parametre-noun	Il faut modifier les paramètres du programme.	The program's parameters need to be changed.
+lx-parametre-noun	Il y a trop de paramètres à prendre en compte.	There are too many parameters to take into account.
+lx-parametre-noun	Il faut modifier les paramètres du programme.	The program's settings need to be changed.
 lx-paramilitaire-adj	Un groupe paramilitaire contrôle la région.	A paramilitary group controls the region.
 lx-parano-adj	Tu deviens parano !	You're getting paranoid!
 lx-paranoia-noun	Vérifier la porte dix fois, c'est de la paranoïa.	Checking the door ten times is paranoia.
@@ -15950,7 +15959,7 @@ lx-public-adj	C'est un jardin public.	It's a public garden.
 lx-public-noun	Le public a beaucoup ri.	The audience laughed a lot.
 lx-public-noun	Le jardin est ouvert au public.	The garden is open to the public.
 lx-publication-noun	La publication de son livre est prévue en mai.	The publication of her book is planned for May.
-lx-publiciste-noun	Ce slogan est l'idée d'une publiciste.	This slogan was thought up by an advertising executive.
+lx-publiciste-noun	Cette publiciste enseigne le droit constitutionnel.	This specialist in public law teaches constitutional law.
 lx-publicitaire-adj	La campagne publicitaire commence lundi.	The advertising campaign starts on Monday.
 lx-publicite-noun	Il y a trop de publicité à la télé.	There's too much advertising on TV.
 lx-publier-verb	Elle va publier son premier roman.	She's going to publish her first novel.

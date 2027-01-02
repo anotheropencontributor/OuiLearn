@@ -39,7 +39,10 @@ sealed interface ListFile {
         }
 
         /** The text of a file with these [bytes], or null when it holds something else. */
-        fun textOf(bytes: ByteArray): String? = if (isOtherKind(bytes)) null else withLineEnds(decode(bytes)).takeIf { '\u0000' !in it }
+        fun textOf(bytes: ByteArray): String? = if (isOtherKind(bytes)) null else withLineEnds(decode(bytes)).takeIf { '\u0000' !in it && !isMarkup(it) }
+
+        /** Whether [text] is a page for a browser, which Excel and Google Sheets save too, or the one WordPad and TextEdit write with their own marks. */
+        private fun isMarkup(text: String): Boolean = text.take(200).trimStart('\uFEFF', '\n', ' ', '\t').let { start -> MARKUP.any { start.startsWith(it, ignoreCase = true) } }
 
         /** Whether [text] was exported by a program, with marks of its own that a learner doesn't write. */
         fun isTable(text: String): Boolean {
@@ -116,7 +119,7 @@ sealed interface ListFile {
         /** Zip (Excel, Numbers, Anki), the older Office files, PDF, and SQLite. */
         private fun isOtherKind(bytes: ByteArray): Boolean = OTHER_KINDS.any { start -> bytes.size >= start.size && start.indices.all { bytes[it] == start[it] } }
 
-        /** Excel on Windows saves a list in the letters of Windows, or in UTF-16 as "Unicode text". */
+        /** Excel saves a list in the letters of Windows or, on a Mac, in those of the first Macs, or in UTF-16 as "Unicode text". */
         private fun decode(bytes: ByteArray): String {
             fun starts(vararg start: Int) = bytes.size >= start.size && start.indices.all { bytes[it] == start[it].toByte() }
             return when {
@@ -126,10 +129,25 @@ sealed interface ListFile {
                 else -> try {
                     bytes.decodeToString(throwOnInvalidSequence = true)
                 } catch (_: CharacterCodingException) {
-                    buildString(bytes.size) { for (b in bytes) append(windows(b.toInt() and 0xFF)) }
+                    oneLetterBroken(bytes) ?: if (isMac(bytes)) inLetters(bytes, ::mac) else inLetters(bytes, ::windows)
                 }
             }
         }
+
+        private fun inLetters(bytes: ByteArray, letter: (Int) -> Char): String = buildString(bytes.size) { for (b in bytes) append(letter(b.toInt() and 0xFF)) }
+
+        /** UTF-8 that was damaged in a few places, or null. Accents in other letters hardly ever look like UTF-8. */
+        private fun oneLetterBroken(bytes: ByteArray): String? = bytes.decodeToString().takeIf { text ->
+            text.count { it in 'À'..'ſ' || it in '\u2010'..'\u20AC' } > text.count { it == '\uFFFD' }
+        }
+
+        /** Whether the accents are where a Mac has them. In the letters of Windows, hardly anything is there. */
+        private fun isMac(bytes: ByteArray): Boolean {
+            fun count(letters: String, code: (Char) -> Int) = letters.map(code).toSet().let { codes -> bytes.count { (it.toInt() and 0xFF) in codes } }
+            return count(FRENCH_ON_MAC) { MAC.indexOf(it) + 0x80 } > count("àâçèéêëîïôùû") { it.code }
+        }
+
+        private fun mac(code: Int): Char = if (code >= 0x80) MAC[code - 0x80] else code.toChar()
 
         private fun utf16(bytes: ByteArray, high: Int): String = buildString(bytes.size / 2) {
             for (i in 2 until bytes.size - 1 step 2) append((((bytes[i + high].toInt() and 0xFF) shl 8) or (bytes[i + 1 - high].toInt() and 0xFF)).toChar())
@@ -149,7 +167,7 @@ sealed interface ListFile {
 
         /** The one that most rows have. Excel in French writes a semicolon where Excel in English writes a comma. */
         private fun separatorOf(text: String): Char =
-            listOf('\t', ';', ',').maxBy { c -> rows(text, c).count { it.size > 1 } }
+            listOf('\t', ';', ',', '|').maxBy { c -> rows(text, c).count { it.size > 1 } }
 
         /** [text] in rows of cells. A cell in quotation marks can hold the [separator], line ends, and marks written twice. */
         private fun rows(text: String, separator: Char): List<List<String>> {
@@ -216,6 +234,14 @@ sealed interface ListFile {
         private val OTHER_KINDS = listOf(
             byteArrayOf(0x50, 0x4B, 0x03, 0x04), byteArrayOf(0xD0.toByte(), 0xCF.toByte(), 0x11, 0xE0.toByte()), "%PDF".encodeToByteArray(), "SQLite format".encodeToByteArray(),
         )
+
+        private val MARKUP = listOf("{\\rtf", "<!doctype html", "<html")
+
+        /** The upper half of Mac OS Roman. */
+        private const val MAC = "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»…\u00A0ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄€‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔ\uF8FFÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇ"
+
+        /** Without those that stand where Windows has its quotation marks, its bullet, and ™. */
+        private const val FRENCH_ON_MAC = "àâçéèêùû’"
 
         /** What Windows-1252 has where Latin-1 has none: 0x80 to 0x9F. */
         private const val WINDOWS = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ"

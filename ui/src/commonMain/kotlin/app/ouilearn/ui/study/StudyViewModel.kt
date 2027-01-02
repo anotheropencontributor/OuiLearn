@@ -252,7 +252,33 @@ class StudyViewModel(
             if (settings.answerMode == AnswerMode.Type) deck.answers.prepare()
         }
         viewModelScope.launch {
-            settingsRepo.settings.collect { s -> _state.update { it.copy(settings = s) } }
+            settingsRepo.settings.collect { s ->
+                _state.update { it.copy(settings = s) }
+                follow(s)
+            }
+        }
+    }
+
+    /**
+     * Brings a session left open in step with [settings] changed since. The cards still to come that they leave out
+     * go, such as those of a direction turned off, and come with the day's cards again if it is turned back on. The
+     * one on screen stays, since it's already shown, and its buttons say when it would be back now.
+     */
+    private fun follow(settings: Settings) {
+        if (_state.value.loading || practice || topic != null) return
+        val left = cards.removeAll { card ->
+            direction == null && card.direction !in settings.studyDirections ||
+                entries[card.entryId]?.let { settings.excludes(it.region.name, card.priority) } == true ||
+                card.flag == Flag.Mastered && !settings.reviewMastered ||
+                !settings.mixEasierWords && card.entryId in easierIds && card.state == CardState.New
+        }
+        val card = _state.value.card
+        if (card != null) {
+            _state.update {
+                it.copy(intervals = repo.preview(card, settings).mapValues { (_, v) -> v.interval }, remaining = cards.left + 1, newLeft = cards.newLeft)
+            }
+        } else if (left && _state.value.waitingUntil != null) {
+            showNext()
         }
     }
 
@@ -389,11 +415,8 @@ class StudyViewModel(
      */
     fun setMixEasier(on: Boolean) {
         _state.update { it.copy(settings = it.settings.copy(mixEasierWords = on)) }
+        follow(_state.value.settings)
         viewModelScope.launch { settingsRepo.update { it.copy(mixEasierWords = on) } }
-        if (!on) {
-            cards.removeNew(easierIds)
-            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1, newLeft = cards.newLeft) }
-        }
     }
 
     fun check() {
@@ -426,13 +449,20 @@ class StudyViewModel(
                 Direction.Recognition -> checker.checkEnglish(s.typed, entry, deck.answers.opposites(entry))
             }
             val another = when (result.verdict) {
-                Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
+                Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
-            val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
+            val typedWord = if (another) {
+                deck.answers.typedWord(s.typed, entry)
+                    // « Sale » for « salé » misses only an accent, and is a word with a meaning of its own. « Blesse » for « blessé » is no news.
+                    ?.takeIf { result.verdict != Verdict.CorrectWithAccentSlip || AnswerChecker.normalize(it.term, accents = true) == AnswerChecker.bareWord(s.typed) }
+            } else {
+                null
+            }
             // The card can change, or its answer be shown, while the first check reads its files.
             if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
-            _state.update { it.copy(answer = result, typedWord = typedWord) }
+            // What was typed meanwhile wasn't checked, and would stand under the verdict on another answer.
+            _state.update { it.copy(answer = result, typed = s.typed, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
             reveal()
         }
@@ -669,7 +699,11 @@ class StudyViewModel(
             )
         }
         cameUnseen = !onScreen
-        if (onScreen) speakQuestion()
+        if (onScreen) {
+            // The last card's answer would go on over this one. Away from the page, the voice is another page's.
+            speaker.stop()
+            speakQuestion()
+        }
         watch(card)
     }
 

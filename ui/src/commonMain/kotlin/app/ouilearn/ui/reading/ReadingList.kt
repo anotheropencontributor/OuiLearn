@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -123,6 +124,7 @@ import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
@@ -131,6 +133,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -519,7 +522,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, known: Know
                 style = MaterialTheme.typography.labelLarge,
             )
             Column {
-                Text(
+                WholeText(
                     saidInFrench(fr(text.title)),
                     style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                     modifier = Modifier.semantics { heading() },
@@ -583,6 +586,8 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
                 layout(row.width, (row.height - over - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, -over) }
             },
             under = 0.dp,
+            // A second line of the heading would stand on the text under it.
+            oneLine = true,
             reach = Spacing.s,
         ) { GroupHeading(stringResource(Res.string.own_texts)) }
         if (none) Text(stringResource(Res.string.own_none), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -711,13 +716,13 @@ private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosit
                 }
             }
             if (read) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.reading_read), tint = colors.primary)
+                Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.reading_read), tint = colors.primary, modifier = Modifier.offset(y = TitledMargins.middleDrop))
             } else if (position != null) {
                 val where = placeIn(text, position)
                 val (at, of) = steps(text, position)
                 CircularProgressIndicator(
                     progress = { at.toFloat() / of },
-                    modifier = Modifier.size(28.dp).semantics { contentDescription = where },
+                    modifier = Modifier.offset(y = TitledMargins.middleDrop).size(28.dp).semantics { contentDescription = where },
                     strokeWidth = 3.dp,
                 )
             }

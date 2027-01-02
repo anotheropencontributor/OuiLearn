@@ -67,6 +67,7 @@ import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
@@ -195,7 +196,7 @@ fun PracticeList(onSearch: () -> Unit, onOpen: (Any) -> Unit, onOpenLink: (AppLi
                     val hear = listOf(listening) + texts.map { it.toHear(onOpen) }
                     // With the page that compares the tenses, every row of this group is full too.
                     val compare = SearchPlace.CompareTenses.look
-                    val rules = grammar + Tile(compare.icon, stringResource(compare.title), stringResource(Res.string.compare_tenses_line)) { onOpen(compare.opens) }
+                    val rules = grammar + Tile(compare.icon, stringResource(compare.title), stringResource(Res.string.compare_tenses_line), french = true) { onOpen(compare.opens) }
                     val all = rules + phrases + hear
                     Group(Res.string.grammar_title, rules, alike = all, row = row)
                     Group(Res.string.practice_phrases, phrases, alike = all, row = row)
@@ -286,7 +287,7 @@ private fun NextPractice(planned: Step?, lesson: Lesson?, onOpen: (Any) -> Unit,
     val say = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.practice_next), style = MaterialTheme.typography.labelLarge)
-            Text(
+            WholeText(
                 title,
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },

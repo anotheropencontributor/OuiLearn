@@ -145,7 +145,7 @@ du-de	B2	La plupart ___ logements sont vides en hiver.	des		most	la plupart	Most
 du-de	B2	Bien ___ années ont passé depuis.	des		most	bien	A good many years have gone by since.
 du-de	B2	Il fait preuve ___ patience avec eux.	de		full_of	faire preuve de	He shows patience with them.
 du-de	B2	L'équipe manque ___ moyens.	de		full_of	manquer de	The team lacks resources.
-du-de	B2	Sa réponse était pleine ___ ironie.	d'		full_of_vowel	plein de	The answer was full of irony.
+du-de	B2	Sa réponse était pleine ___ ironie.	d'		full_of_vowel	plein de	His answer was full of irony.
 du-de	B2	Le dossier est dépourvu ___ intérêt.	d'		full_of_vowel	dépourvu de	The file is of no interest at all.
 du-de	B2	La salle était bondée ___ touristes.	de		full_of	bondé de	The room was packed with tourists.
 du-de	B2	Un certain nombre ___ erreurs subsistent.	d'		amount_vowel	un certain nombre	A certain number of errors remain.
@@ -163,13 +163,13 @@ du-de	C1	Le texte soulève ___ graves questions.	de; des		adjective	graves quest
 du-de	C1	Elle a agi avec beaucoup ___ doigté.	de		amount	beaucoup	She acted with great tact.
 du-de	C1	Bon nombre ___ élus s'y opposent.	d'		amount_vowel	bon nombre	A good number of elected members are against it.
 du-de	C1	Il n'a guère ___ scrupules.	de		negative	guère	He has few scruples.
-du-de	C1	Son discours est exempt ___ ambiguïté.	d'		full_of_vowel	exempt de	The speech is free of ambiguity.
+du-de	C1	Son discours est exempt ___ ambiguïté.	d'		full_of_vowel	exempt de	His speech is free of ambiguity.
 du-de	C1	Le récit est empreint ___ nostalgie.	de		full_of	empreint de	The story is steeped in nostalgia.
 du-de	C1	Il y a là ___ mauvaise foi.	de la		feminine	foi	There's bad faith in that.
 du-de	C1	Ce n'est pas ___ indifférence, c'est de la pudeur.	de l'		it_is_not	indifférence	It isn't indifference, it's reserve.
 du-de	C1	Une telle décision exige ___ sang-froid.	du		masculine	sang-froid	Such a decision calls for a cool head.
 du-de	C1	Quantité ___ témoins l'ont confirmé.	de		amount	quantité	Any number of witnesses have confirmed it.
-du-de	C1	Ses arguments ne manquent pas ___ pertinence.	de		full_of	manquer de	The arguments aren't without relevance.
+du-de	C1	Ses arguments ne manquent pas ___ pertinence.	de		full_of	manquer de	His arguments aren't without relevance.
 
 me-te-se	A1	Je ___ lève à huit heures.	me		subject	je	I get up at eight.
 me-te-se	A1	Je ___ couche tard le samedi.	me		subject	je	I go to bed late on Saturdays.
@@ -783,7 +783,7 @@ y-en	A2	Combien de langues parles-tu ? J'___ parle deux.	en		number	langues	“H
 y-en	A2	Tu as un vélo ? Oui, j'___ ai un.	en		number	un vélo	“Do you have a bike?” “Yes, I have one.”
 y-en	A2	Je n'ai pas assez de chaises. Il m'___ faut six.	en		number	chaises	I don't have enough chairs. I need six.
 y-en	A2	Vous avez des chambres ? Oui, il ___ reste une.	en		number	chambres	“Do you have any rooms?” “Yes, there's one left.”
-y-en	A2	J'aime ces biscuits. J'___ ai mangé trop.	en		number	biscuits	I like these biscuits. I've eaten too many.
+y-en	A2	J'aime ces biscuits. J'___ ai trop mangé.	en		number	biscuits	I like these biscuits. I've eaten too many.
 y-en	A2	Elle sort du bureau ? Oui, elle ___ sort maintenant.	en		from	du bureau	“Is she coming out of the office?” “Yes, she's coming out now.”
 y-en	A2	Tu reviens de la plage ? Oui, j'___ reviens.	en		from	de la plage	“Are you coming back from the beach?” “Yes, I am.”
 y-en	B1	Tu penses à ton avenir ? Oui, j'___ pense souvent.	y		verb_a	penser	“Do you think about your future?” “Yes, I often think about it.”
@@ -1559,7 +1559,7 @@ bon-bien	B2	J'ai fait de mon ___.	mieux		set	faire de son mieux	I did my best.
 bon-bien	B2	Faute de ___, nous dormirons dans la voiture.	mieux		set	faute de mieux	For want of anything better, we'll sleep in the car.
 bon-bien	B2	Elle va ___, mais elle doit encore se reposer.	mieux		better	aller	She's better, but she still needs to rest.
 bon-bien	B2	Les conséquences seraient ___ encore.	pires		worse_p	conséquences	The consequences would be even worse.
-bon-bien	B2	Dans le ___ des cas, on prendra un taxi.	pire		worse_s	cas	If the worst comes to the worst, we'll take a taxi.
+bon-bien	B2	Dans le ___ des cas, on prendra un taxi.	pire		worse_set	dans le pire des cas	If the worst comes to the worst, we'll take a taxi.
 bon-bien	B2	Ce texte est ___ traduit.	mal		badly	traduire	This text is badly translated.
 bon-bien	B2	Il a pris de ___ habitudes.	mauvaises		bad_fp	habitudes	He has got into bad habits.
 bon-bien	B2	Ce choix est ___ pour l'environnement.	mauvais		bad_m	choix	This choice is bad for the environment.

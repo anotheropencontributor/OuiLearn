@@ -235,6 +235,28 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** The name is that of all its weeks, so the next one doesn't bring the old name back. */
+    @Test
+    fun aWeekIsRenamedWithItsWholeRoutine() = withApp { app ->
+        app.uses(club)
+        app.usesWeek(evening(app), 1)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Evenings")
+            waitFor("Linking words")
+            click("More options")
+            click("Rename")
+            onNode(hasSetTextAction()).performTextReplacement("Night class")
+            click("Save")
+            waitFor { app.settings.besideRoutines.last().name == "Night class" }
+            waitFor { runBlocking { app.container.courses.all() }.single().course.name == "Night class" }
+            click("Use week 2")
+            waitFor { app.settings.besideRoutines.last().let { it.week == 2 && it.name == "Night class" } }
+        }
+    }
+
     /** The routine page has a way back to fewer, and My routines says why there can't be a new one. */
     @Test
     fun oneIsPausedFromItsOwnPage() = withApp { app ->
@@ -375,6 +397,76 @@ class SeveralRoutinesTest {
             waitFor("Your routine")
             click("Undo")
             waitFor { app.settings.besideRoutines.map { it.week } == listOf(2) }
+        }
+    }
+
+    /** With flashcards alone in all of them, **Add** leads to the learner's own, also when a class comes first. */
+    @Test
+    fun aStepAddedFromTodayGoesToTheLearnersOwnRoutine() = withApp { app ->
+        val cards = listOf(RoutineItem(RoutineKind.Reviews))
+        runBlocking { app.container.settings.update { it.copy(routine = Routine(items = cards)) } }
+        app.usesWeek(Course("Evenings", listOf(CourseWeek(1, null, null, listOf(RoutineItem(RoutineKind.NewWords))))), 1)
+        runBlocking { app.container.routines.putFirst(1) }
+        assertEquals(listOf("Evenings", null), app.settings.routinesInUse.map { it.name })
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a step")
+            click("Le or la?")
+            waitFor("A step in your routine")
+            click("Save")
+            waitFor { app.settings.besideRoutines.single().items.any { it.kind == RoutineKind.LeOuLa } }
+            assertEquals(1, app.settings.routine.items.size)
+        }
+    }
+
+    /** Two without a name have numbers on every page, and the one left alone has none. */
+    @Test
+    fun routinesWithoutANameAreNumbered() = withApp { app ->
+        app.uses(club.copy(name = null))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor { texts().any { "Your routine 1" in it } && texts().any { "Your routine 2" in it } }
+            click("Settings")
+            click("Routine")
+            waitFor { texts().any { "also in Your routine 2" in it } }
+            click("Your routine\u00A02")
+            waitFor("Small words")
+            click("Add a step")
+            waitFor("Linking words")
+            waitForIdle()
+            // The line is there from the first frames, or the page would move down as it slides in.
+            mainClock.autoAdvance = false
+            inFront(hasText("Linking words") and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            repeat(3) { mainClock.advanceTimeByFrame() }
+            onNode(hasText("A step in “Your routine\u00A02”")).assertExists()
+            mainClock.autoAdvance = true
+            click("Back")
+            click("Close")
+            click("Change")
+            click("More for Your routine\u00A02")
+            click("Pause")
+            waitFor { app.settings.besideRoutines.isEmpty() }
+            waitFor("Your routine")
+            assertTrue(texts().none { "Your routine 1" in it }, "${texts()}")
+        }
+    }
+
+    /** The page would stand for the first routine then, and **Save** would put the step into none. */
+    @Test
+    fun theStepPageOfARoutineTakenOutOfUseCloses() = withApp { app ->
+        app.uses(club)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Club")
+            waitFor("Small words")
+            click("Add a step")
+            click("Linking words")
+            waitFor("A step in “Club”")
+            runBlocking { app.container.routines.pause(1) }
+            waitFor { !shows("Save") && shows("Expressions and idioms") }
+            assertEquals(own.items, app.settings.routine.items)
         }
     }
 

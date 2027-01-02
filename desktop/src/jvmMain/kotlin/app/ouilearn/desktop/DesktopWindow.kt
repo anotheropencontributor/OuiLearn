@@ -103,6 +103,7 @@ import java.awt.Rectangle
 import java.awt.Taskbar
 import java.awt.Toolkit
 import java.awt.Window as AwtWindow
+import java.awt.desktop.AppReopenedListener
 import java.awt.event.AWTEventListener
 import java.awt.event.KeyEvent
 import java.awt.event.MouseEvent
@@ -117,9 +118,14 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skiko.SkiaLayer
@@ -143,17 +149,26 @@ private const val UNTIL_DRAWN = 1000L
 /** How long to wait between looks for a Linux desktop's tray, which may still be starting itself. */
 private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L, 64_000L)
 
+/** How long a login waits for the tray before the window goes to the taskbar instead. */
+private const val TRAY_WAIT_MS = 40_000L
+
 /**
  * OuiLearn's window: the shared screens under the system's own title bar, with a menu bar and the
  * window's size and place kept between runs. On Linux and Windows a tray icon (on unless turned
  * off) keeps the app and its reminders running while the window is minimised, and also while it is
- * closed if the learner chooses that; otherwise closing the window quits.
+ * closed if the learner chooses that; otherwise closing the window quits. [asked] is the backup that
+ * OuiLearn was opened with, whenever one comes. Opened [quietly], as at a login, it stays in the tray, or minimised
+ * where there is none. A Mac then has it in the Dock.
  */
 @Composable
-fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
-    // A backup chosen in place of a damaged database is asked about in Settings.
-    var pending by remember { mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null) }
-    var visible by remember { mutableStateOf(true) }
+fun ApplicationScope.OuiLearnWindow(app: DesktopApp, asked: MutableStateFlow<String?>, quietly: Boolean = false) {
+    // A backup is asked about in Settings. One chosen in place of a damaged database goes before the one the app was opened with.
+    var pending by remember {
+        val file = asked.getAndUpdate { null }
+        if (app.openedBackup.file == null) app.openedBackup.file = file
+        mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null)
+    }
+    var visible by remember { mutableStateOf(!quietly || pending != null) }
     // Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
     // older kind of tray, so the kind OuiLearn's own icon uses is looked for as well. An app that opens as
     // the learner logs in can be there before the panel, and without the icon it couldn't stay for its reminders.
@@ -167,6 +182,9 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             if (trayAvailable) break
             trayAvailable = withContext(Dispatchers.IO) { StatusNotifierTray.hostRuns() }
         }
+    }
+    LaunchedEffect(Unit) {
+        if (!quietly) app.container.startsWithComputer?.follow()
     }
     var closeToTray by remember { mutableStateOf(app.closeToTray) }
     var raise by remember { mutableStateOf(0) }
@@ -190,6 +208,16 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     fun open(launch: Launch) {
         show()
         pending = launch
+    }
+
+    // Without an icon in the tray nothing else would show that OuiLearn runs, or bring its window.
+    LaunchedEffect(Unit) {
+        if (visible || mac) return@LaunchedEffect
+        if (trayWanted && withTimeoutOrNull(TRAY_WAIT_MS) { snapshotFlow { trayOn }.first { it } } != null) return@LaunchedEffect
+        if (!visible) {
+            state.isMinimized = true
+            visible = true
+        }
     }
 
     // How the window was when it went to the tray, until it is back.
@@ -245,8 +273,20 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     // OuiLearn opened a second time asks this copy to show itself, from the tray if it is there.
     LaunchedEffect(Unit) {
         while (true) {
-            if (withContext(Dispatchers.IO) { SingleInstance.showRequested(app.folder) }) show()
+            val request = withContext(Dispatchers.IO) { SingleInstance.showRequested(app.folder) }
+            if (request != null) {
+                show()
+                request.backup?.let { asked.value = it }
+            }
             delay(500)
+        }
+    }
+
+    LaunchedEffect(asked) {
+        asked.filterNotNull().collect { file ->
+            asked.value = null
+            app.openedBackup.file = file
+            open(Launch.Page(SETTINGS_TAB))
         }
     }
 
@@ -255,6 +295,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     LaunchedEffect(Unit) {
         if (!Desktop.isDesktopSupported()) return@LaunchedEffect
         val desktop = Desktop.getDesktop()
+        // A click in the Dock, for a window that a login has left closed.
+        if (desktop.isSupported(Desktop.Action.APP_EVENT_REOPENED)) desktop.addAppEventListener(AppReopenedListener { if (!visible) show() })
         if (desktop.isSupported(Desktop.Action.APP_ABOUT)) desktop.setAboutHandler { open(Launch.About) }
         if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(SETTINGS_TAB)) }
         if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
@@ -307,7 +349,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             WindowIcon()
             LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
             LaunchedEffect(visible, raise) {
-                if (!visible) return@LaunchedEffect
+                if (!visible || state.isMinimized) return@LaunchedEffect
                 window.toFront()
                 val was = hidden ?: return@LaunchedEffect
                 // Minimised and hidden at once, a window on Linux can come back still minimised, or smaller
@@ -364,6 +406,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 }
             }
             LaunchedEffect(state) {
+                // Opened quietly, it has no frame or place to go by until the learner has it in front of them.
+                snapshotFlow { visible && !state.isMinimized }.first { it }
                 val opened = OpenedWindow(place).takeIf { linux }
                 snapshotFlow { Triple(state.placement, state.position, state.size) }.collectLatest {
                     delay(500)
@@ -526,14 +570,16 @@ private fun WindowState.widened(): Boolean {
     return true
 }
 
-/** Shown where the app would be while there is a [StartProblem], until [onOpened]. */
+/** Shown where the app would be while there is a [StartProblem], until [onOpened]. A backup that is [asked] for waits for the app. */
 @Composable
-fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+fun ApplicationScope.StartProblemWindow(start: DesktopStart, asked: MutableStateFlow<String?>, onOpened: (DesktopApp) -> Unit) {
     val prefs = remember { FileKeyValueStore(File(start.folder, "desktop.json").path) }
     var raise by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
-            if (withContext(Dispatchers.IO) { SingleInstance.showRequested(start.folder) }) raise++
+            val request = withContext(Dispatchers.IO) { SingleInstance.showRequested(start.folder) }
+            if (request != null) raise++
+            request?.backup?.let { asked.value = it }
             delay(500)
         }
     }
@@ -565,9 +611,9 @@ fun ApplicationScope.AlreadyOpenWindow() {
     ) {
         WindowIcon()
         AtFullScale {
-            MaterialTheme(colorScheme = plainColours()) {
+            AppLook(Settings()) {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
                         Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
                         Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
                     }

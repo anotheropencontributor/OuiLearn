@@ -131,7 +131,7 @@ Décompressez le fichier où vous voulez, par exemple sur une clé USB, et ouvre
 
 #### Mettre à jour
 
-Téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
+Téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation. L’installateur ne retient pas le dossier que vous aviez choisi : indiquez-le de nouveau.
 
 #### Où se trouve votre progression
 
@@ -195,6 +195,8 @@ Votre progression se trouve dans `~/.var/app/io.github.anotheropencontributor.ou
 
 #### Désinstaller
 
+Si vous utilisez **Démarrer avec l’ordinateur**, désactivez-le d’abord dans **Réglages**, **Général**.
+
 `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` retire l’application et garde votre progression ; ajoutez `--delete-data` pour effacer aussi votre progression.
 
 ### Paquets Debian, Ubuntu et Fedora
@@ -222,7 +224,7 @@ Votre progression se trouve dans `~/.local/share/ouilearn`.
 
 #### Désinstaller
 
-`sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
+`sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus. Si **Démarrer avec l’ordinateur** était activé, le fichier `~/.config/autostart/ouilearn.desktop` reste aussi. Il ne fait rien sans OuiLearn, et vous pouvez le supprimer.
 
 ## Transférer votre progression
 
@@ -231,6 +233,8 @@ Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transport
 1. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**.
 2. Copiez le fichier sur le nouvel appareil.
 3. Si vous venez d’y installer OuiLearn, choisissez **J’ai une sauvegarde** sur sa première page. Sinon, choisissez **Réglages**, **Sauvegardes et données**, **Restaurer une sauvegarde**.
+
+Sur un ordinateur, vous pouvez aussi double-cliquer sur le fichier. OuiLearn demande alors confirmation avant de remplacer quoi que ce soit. Avec une version portable, faites un clic droit sur le fichier, choisissez **Ouvrir avec**, puis `OuiLearn.exe`.
 
 Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes que la sauvegarde ne contient pas. OuiLearn enregistre d’abord une copie de ce qui est remplacé, et **Revenir à la progression d’avant une restauration**, dans **Sauvegardes et données**, permet de la retrouver. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
 

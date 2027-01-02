@@ -108,6 +108,8 @@ class AnswerFormsTest {
     fun aVerbForANounIsAlmostRight() {
         card("sommeil", "sleep", type = EntryType.Word, gender = Gender.Masculine).run { takes("sleep", "a sleep", "the sleep"); nearly("to sleep") }
         card("boire", "to drink", type = EntryType.Word, pos = "verbe").run { takes("to drink", "drink"); nearly("a drink") }
+        // The card gives the verb as well, in a meaning that comes after the noun's.
+        card("patin", "skate", "(faire du patin) to skate", type = EntryType.Word, gender = Gender.Masculine).takes("skate", "to skate")
     }
 
     @Test

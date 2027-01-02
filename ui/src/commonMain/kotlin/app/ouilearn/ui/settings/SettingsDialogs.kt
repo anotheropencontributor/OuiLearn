@@ -43,14 +43,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.BackupLook
 import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.LocalNativeAlerts
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
@@ -75,7 +80,11 @@ import app.ouilearn.ui.res.reset_confirm_body
 import app.ouilearn.ui.res.reset_confirm_title
 import app.ouilearn.ui.res.reset_copies
 import app.ouilearn.ui.res.reset_understand
+import app.ouilearn.ui.res.restore_copy_words
+import app.ouilearn.ui.res.restore_in_backup
+import app.ouilearn.ui.res.restore_on_device
 import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -147,7 +156,7 @@ internal fun ResetDialog(copies: Boolean, onDismiss: () -> Unit, onBackUpFirst: 
                     Text(stringResource(Res.string.reset_confirm_body))
                     if (copies) Text(stringResource(Res.string.reset_copies))
                     OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.reset_backup_first))
+                        Text(stringResource(Res.string.reset_backup_first), textAlign = TextAlign.Center)
                     }
                     Row(
                         Modifier
@@ -210,16 +219,23 @@ private val PasswordKeys = KeyboardOptions(autoCorrectEnabled = false, keyboardT
 private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }
 
 /**
- * Asks before a backup takes the place of the progress here, and offers to back that up first where
- * [onBackUpFirst] can. The file to restore is then picked again.
+ * Asks before a backup takes the place of the progress here, with what [look] found in both, and offers to
+ * back that up first where [onBackUpFirst] can. The file to restore is then picked again.
  */
 @Composable
-internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackUpFirst: (() -> Unit)? = null) {
+internal fun ConfirmRestore(look: BackupLook, onConfirm: () -> Unit, onCancel: () -> Unit, onBackUpFirst: (() -> Unit)? = null) {
     val title = stringResource(Res.string.backup_confirm_title)
     val body = stringResource(Res.string.backup_confirm_body)
     val replace = stringResource(Res.string.backup_replace)
     val cancel = stringResource(Res.string.action_cancel)
-    if (onBackUpFirst == null) return ConfirmDialog(title, body, replace, cancel, onConfirm, onCancel, destructive = true)
+    val both = listOf(
+        stringResource(Res.string.restore_in_backup) to listOfNotNull(wordsStarted(look.words), look.madeAt?.let { dateTimeLabel(it) }).joinToString("\n"),
+        stringResource(Res.string.restore_on_device) to wordsStarted(look.wordsHere),
+    )
+    if (onBackUpFirst == null && LocalNativeAlerts.current != null) {
+        val text = both.joinToString("\n\n", postfix = "\n\n") { (where, what) -> "$where\n$what" } + body
+        return ConfirmDialog(title, text, replace, cancel, onConfirm, onCancel, destructive = true)
+    }
     AlertDialog(
         modifier = Modifier.arrowsMove(),
         onDismissRequest = onCancel,
@@ -228,9 +244,15 @@ internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackU
             val cueScroll = rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for ((where, what) in both) {
+                        Column(Modifier.semantics(mergeDescendants = true) {}) {
+                            Text(where, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                            Text(what)
+                        }
+                    }
                     Text(body)
-                    OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.reset_backup_first))
+                    if (onBackUpFirst != null) OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.reset_backup_first), textAlign = TextAlign.Center)
                     }
                 }
             }
@@ -239,3 +261,6 @@ internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackU
         dismissButton = { TextButton(onClick = onCancel) { Text(cancel) } },
     )
 }
+
+@Composable
+private fun wordsStarted(words: Int) = pluralStringResource(Res.plurals.restore_copy_words, words, grouped(words))

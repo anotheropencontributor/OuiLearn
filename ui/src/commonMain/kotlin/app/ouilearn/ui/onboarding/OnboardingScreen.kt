@@ -92,6 +92,8 @@ private enum class Page { Welcome, Level, Check, Word, Pace }
  * Nothing is saved before the word is answered, so closing the app earlier starts setup again. The answer
  * saves the choices with it, and from then on the app is set up: what the last page changes is saved as it
  * is changed. **Skip** saves what was chosen so far.
+ *
+ * With progress here from before, only the settings are asked for, and the level leads to the last page.
  */
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
@@ -133,6 +135,10 @@ fun OnboardingScreen(onDone: () -> Unit) {
         setReminder(granted)
     }
 
+    val progress by vm.progress.collectAsStateWithLifecycle()
+    // Someone whose settings were lost has had a first card, and the tour.
+    val returning = progress == true
+
     // The page can still be tapped while it slides away. Skip would then save over a backup just restored.
     var leaving by remember { mutableStateOf(false) }
     fun finish() {
@@ -144,12 +150,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
         if (leaving || saving) return
         leaving = true
         scope.launch {
-            container.settings.update { it.setUp(level, region) }
+            container.settings.update { it.setUp(level, region, returning) }
             onDone()
         }
     }
     val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
-    val progress by vm.progress.collectAsStateWithLifecycle()
     val restore = rememberRestore(progress, onRestored = { finish() })
     val enabled = !leaving && !saving && !restore.busy
 
@@ -175,7 +180,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
         if (!enabled) return
         when (page) {
             Page.Welcome -> page = Page.Level
-            Page.Level -> page = Page.Word
+            Page.Level -> if (returning) vm.save(level, region) { page = Page.Pace } else page = Page.Word
             Page.Check -> {
                 val asked = check.take(checkPage + 1).flatten().map { it.word }
                 val settled = VocabularyCheck.settled(asked, known.toSet())
@@ -270,6 +275,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             level = level,
                             suggested = suggested,
                             enabled = enabled,
+                            returning = returning,
                             onLevel = {
                                 level = it
                                 suggested = null

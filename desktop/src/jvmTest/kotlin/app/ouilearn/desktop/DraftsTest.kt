@@ -36,6 +36,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
@@ -289,10 +290,10 @@ class DraftsTest {
         }
     }
 
-    /** The page for a list opens in the place of the form, and has nothing to do with its draft. */
+    /** The page for a list opens in the place of the form. **Discard** over it would read as being about the list. */
     @Test
-    fun theMessageStaysOverAnotherPage() {
-        run {
+    fun theListOpensWithoutAWordAboutTheCard() {
+        run { app ->
             click("Add a card")
             write("French", "chat")
             click("Cancel")
@@ -301,7 +302,13 @@ class DraftsTest {
             waitUntil("nothing more to say", 30_000) { !shows("Draft kept") }
             click("Make cards from a list")
             waitFor("Your list")
-            waitFor("Draft kept")
+            assertFalse(shows("Draft kept"))
+            assertTrue(app.container.forms.saveNow() && "chat" in File(app.folder, "form_drafts.json").readText())
+        }
+        run {
+            click("Add a card")
+            waitFor("Not saved yet")
+            onNode(hasSetTextAction() and hasText("chat")).assertExists()
         }
     }
 

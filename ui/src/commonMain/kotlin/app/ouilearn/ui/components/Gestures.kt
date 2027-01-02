@@ -14,18 +14,19 @@ package app.ouilearn.ui.components
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import app.ouilearn.ui.theme.effectsSpring
 import app.ouilearn.ui.theme.screenSpring
 import androidx.compose.ui.composed
@@ -152,7 +153,9 @@ fun sideStepOut(forward: Boolean, speed: Float): ExitTransition =
     slideOutHorizontally(screenSpring(speed, IntOffset.VisibilityThreshold)) { (if (forward) -it else it) / 10 } +
         fadeOut(effectsSpring(speed, fast = true))
 
-fun sideStep(forward: Boolean, speed: Float): ContentTransform = sideStepIn(forward, speed) togetherWith sideStepOut(forward, speed)
+/** Where the two differ in size, as the cards of the tour do, that changes along with them. */
+fun sideStep(forward: Boolean, speed: Float): ContentTransform =
+    ContentTransform(sideStepIn(forward, speed), sideStepOut(forward, speed), sizeTransform = SizeTransform { _, _ -> screenSpring(speed, IntSize.VisibilityThreshold) })
 
 /** Each time two fingers are this much further apart, or closer, the text is one size bigger or smaller. */
 private const val PINCH_RATIO = 1.1f

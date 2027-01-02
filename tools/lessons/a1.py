@@ -79,7 +79,7 @@ _LESSONS = [
             gap("J'habite ___ Canada.", "I live in Canada.", ["au", "en", "à"], "au",
                 "Le Canada is masculine, so « à + le » becomes « au ». « En » is for feminine countries and for masculine ones starting with a vowel (en Iran), « à » for cities."),
             gap("Il habite ___ Paris.", "He lives in Paris.", ["à", "en", "au"], "à",
-                "Cities take « à »: à Paris, à Québec. « En » and « au » are for countries."),
+                "Cities take « à »: « à Paris », « à Lyon ». « En » and « au » are for countries. « À Québec » is in the city, and « au Québec » in the province."),
             reply("Comment vous appelez-vous ?", "What's your name?",
                   ["Je m'appelle Julie.", "J'ai vingt ans.", "J'habite à Nice, en France."], "Je m'appelle Julie.",
                   "My name is Julie.",
@@ -176,7 +176,7 @@ _LESSONS = [
         [
             ("Deux cafés et une baguette, s'il vous plaît.", "Two coffees and a baguette, please."),
             ("J'ai vingt et un ans.", "I'm twenty-one.", "French gives an age with « avoir », to have: « j'ai… ans »."),
-            ("Il y a trente-deux élèves dans la classe.", "There are thirty-two pupils in the class."),
+            ("Il y a trente-deux élèves dans la classe.", "There are thirty-two pupils in the class.", "« Il y a » is both 'there is' and 'there are'."),
             ("Le bus arrive dans dix minutes.", "The bus comes in ten minutes."),
             ("J'habite au numéro quarante-cinq.", "I live at number forty-five."),
             ("Soixante secondes, ça fait une minute.", "Sixty seconds make a minute."),
@@ -311,7 +311,7 @@ _LESSONS = [
                   why="« Frère » is masculine: « un frère ». « Une » would go with « sœur »."),
             build("Mes parents habitent à Bordeaux.", "My parents live in Bordeaux.", extra=["mon"],
                   why="« Parents » is plural, so it takes « mes ». « Mon » is for one person or thing."),
-            translate("My son is six.", "Mon fils a six ans.", accept=["Mon fils a 6 ans."],
+            translate("My son is six.", "Mon fils a six ans.", accept=["Mon fils a 6 ans.", "Mon garçon a six ans.", "Mon garçon a 6 ans."],
                       why="Age takes « avoir », and « ans » can't be left out."),
         ],
     ),
@@ -323,7 +323,7 @@ _LESSONS = [
         "». English once counted in twenties too: 'four score and seven' is 87, like « quatre-vingt-sept ». "
         "Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: 3,50 € is « trois euros "
         "cinquante ».",
-        "combien coûter euro trois dix-huit cinquante soixante-dix quatre-vingts quatre-vingt-dix #cent-hundred",
+        "combien coûter euro trois dix-huit cinquante soixante-dix quatre-vingts quatre-vingt-dix #cent-hundred #mille-thousand",
         [
             ("C'est combien ?", "How much is it?"),
             ("Ça coûte trois euros cinquante.", "It costs three euros fifty."),
@@ -706,7 +706,7 @@ _LESSONS = [
         ],
         [
             gap("Nous ___ voyager au Maroc.", "We're going to travel to Morocco.", ["allons", "avons", "sommes"], "allons",
-                "The futur proche is « aller » + infinitive: nous allons voyager. « Avons » and « sommes » go before a participle, for the past."),
+                "The futur proche is « aller » + infinitive: nous allons voyager. « Avons » (have) and « sommes » (are) can't go before an infinitive."),
             gap("Je ne vais ___ sortir ce soir.", "I'm not going to go out tonight.", ["pas", "rien", "non"], "pas",
                 "« Ne… pas » goes around « vais ». « Rien » is 'nothing', and « non » can't make a verb negative."),
             gap("Il ___ pleuvoir cet après-midi.", "It's going to rain this afternoon.", ["va", "fait", "vient"], "va",
@@ -718,11 +718,12 @@ _LESSONS = [
             build("Qu'est-ce que tu vas faire ce soir ?", "What are you going to do tonight?", extra=["va"],
                   why="After « tu vas », the second verb is an infinitive: « faire ». « Va » goes with « il », « elle », or « on »."),
             build("On va acheter une maison.", "We're going to buy a house.", extra=["acheté"],
-                  why="« Aller » + infinitive: « on va acheter ». « Acheté », the participle, sounds the same but goes with « avoir »."),
+                  why="« Aller » + infinitive: « on va acheter ». « Acheté » sounds the same, but it is for the past: « on a acheté »."),
             translate("I'm going to start a new job.", "Je vais commencer un nouveau travail.", accept=["Je vais commencer un nouvel emploi.",
                                                                                                         "Je vais commencer un nouveau boulot.",
                                                                                                         "Je vais commencer un nouveau job.",
-                                                                                                        "Je vais commencer une nouvelle job."],
+                                                                                                        "Je vais commencer une nouvelle job.",
+                                                                                                        "Je vais commencer un nouveau poste."],
                       why="« Je vais » + infinitive. « Nouveau » goes before the noun and becomes « nouvel » before a masculine noun that starts with a vowel or a silent h: « un nouvel "
                           "emploi »."),
         ],
@@ -852,7 +853,7 @@ _LESSONS = [
             build("Je t'attends devant le cinéma.", "I'll wait for you outside the cinema.", extra=["te"],
                   why="« Attendre » is 'to wait for', so « pour » isn't needed. « Te » loses its e before a vowel or a silent h: « je t'attends »."),
             translate("I finish at noon.", "Je finis à midi.",
-                      accept=["Je termine à midi."],
+                      accept=["Je termine à midi.", "Je finis à 12 h.", "Je termine à 12 h."],
                       why="Noon is « midi », with no « heures » after it, and 'at' is « à »."),
         ],
         more=[
@@ -986,7 +987,7 @@ LESSONS = extend(_LESSONS, {
                         ("cinquante-neuf", "fifty-nine"),
                     ]),
             section("Final consonants that change", "Des consonnes finales qui changent",
-                    "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h. "
+                    "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel or a silent h (the h of most words, such as « heure » and « hôtel »). "
                     "« Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel or a silent h, and from 21 to 29.",
                     [
                         ("six cafés", "six coffees", "The x is silent."),
@@ -1015,6 +1016,16 @@ LESSONS = extend(_LESSONS, {
                         ("quatre-vingt-deux", "eighty-two"),
                         ("quatre-vingt-dix-neuf", "ninety-nine"),
                     ]),
+            section("Hundreds and thousands", "Les centaines et les milliers",
+                    "100 is « cent » and 1,000 is « mille », with no « un » in front. « Cent » takes an -s from 200 up when no other number follows: « deux "
+                    "cents », but « deux cent dix ». « Mille » never changes: « deux mille ».",
+                    [
+                        ("L'hôtel coûte cent vingt euros.", "The hotel costs a hundred and twenty euros."),
+                        ("Il y a trois cents places.", "There are three hundred seats."),
+                        ("Ça fait deux cent cinquante euros.", "That comes to two hundred and fifty euros."),
+                        ("Cet ordinateur coûte mille euros.", "This computer costs a thousand euros."),
+                        ("deux mille vingt-six", "two thousand and twenty-six", "Years are said the same way."),
+                    ]),
             section("Phone numbers", "Les numéros de téléphone",
                     "French phone numbers are read in pairs: 06 12 45 78 90 is « zéro six, douze, quarante-cinq, soixante-dix-huit, quatre-vingt-dix ». "
                     "In Québec, phone numbers are usually read digit by digit, like in English.",
@@ -1030,6 +1041,8 @@ LESSONS = extend(_LESSONS, {
                 "75 is 60 + 15: « soixante-quinze ». « Soixante-cinq » is 65, and « quatre-vingt-quinze » is 95."),
             gap("Il a ___ ans.", "He's eighty.", ["quatre-vingts", "quatre-vingt", "huitante"], "quatre-vingts",
                 "80 takes an -s when no other number follows. « Huitante » is only used in parts of Switzerland."),
+            gap("Le billet coûte ___ euros.", "The ticket costs two hundred euros.", ["deux cents", "deux cent", "deux mille"], "deux cents",
+                "« Cent » takes an -s here because no other number follows. It has none in « deux cent dix ». « Deux mille » is 2,000."),
             translate("What's your number?", "Quel est ton numéro ?",
                 accept=["Quel est votre numéro ?", "C'est quoi ton numéro ?", "C'est quoi votre numéro ?",
                         "Quel est ton numéro de téléphone ?", "Quel est votre numéro de téléphone ?",
@@ -1082,7 +1095,7 @@ LESSONS = extend(_LESSONS, {
                         ("Je l'aime bien, ton frère.", "I like your brother.", "« L' » is 'him' here, and « ton frère » says who you mean."),
                     ]),
             section("Liking to do things", "Aimer faire quelque chose",
-                    "After « aimer », « adorer », « préférer », and « détester », a second verb stays in the infinitive, with nothing in between: « "
+                    "After « aimer », « adorer », « préférer », and « détester », a second verb stays in the infinitive (the form in the dictionary, like « nager », to swim), with nothing in between: « "
                     "j'aime nager », « je déteste attendre ».",
                     [
                         ("J'adore voyager.", "I love travelling."),
@@ -1160,7 +1173,7 @@ LESSONS = extend(_LESSONS, {
                   "When something happens takes « à ». « Il est » gives the time now, and « dans dix-neuf heures » is nineteen hours from now."),
             translate("It's ten to four.", "Il est quatre heures moins dix.",
                       accept=["Il est trois heures cinquante.", "Il est quinze heures cinquante.", "Il est 3 h 50.", "Il est 15 h 50.",
-                              "Il est 4 heures moins 10.", "Il est 4 h moins 10.", "Il est 3 heures 50.", "Il est 15 heures 50."],
+                              "Il est 4 heures moins 10.", "Il est 4 h moins 10.", "Il est 4 heures moins dix.", "Il est 4 h moins dix.", "Il est 3 heures 50.", "Il est 15 heures 50."],
                       why="Before the hour, take the minutes away from the next hour: « quatre heures moins dix »."),
         ],
     ),
@@ -1253,7 +1266,10 @@ LESSONS = extend(_LESSONS, {
                                                                                               "Il est en face de la poste.",
                                                                                               "Elle est en face de la poste.",
                                                                                               "Il est en face du bureau de poste.",
-                                                                                              "Elle est en face du bureau de poste."],
+                                                                                              "Elle est en face du bureau de poste.",
+                                                                                              "Ça se trouve en face de la poste.",
+                                                                                              "Il se trouve en face de la poste.",
+                                                                                              "Elle se trouve en face de la poste."],
                       why="« En face de » is 'opposite'. « De » stays as it is before « la »: « de la poste », but « du café »."),
         ],
     ),

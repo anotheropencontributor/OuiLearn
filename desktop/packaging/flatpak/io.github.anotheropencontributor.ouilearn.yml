@@ -62,6 +62,7 @@ modules:
       - ln -s /app/lib/ouilearn/bin/OuiLearn /app/bin/ouilearn
       - install -Dm644 io.github.anotheropencontributor.ouilearn.desktop -t /app/share/applications
       - install -Dm644 io.github.anotheropencontributor.ouilearn.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 io.github.anotheropencontributor.ouilearn.mime.xml /app/share/mime/packages/io.github.anotheropencontributor.ouilearn.xml
       - install -Dm644 ouilearn.png /app/share/icons/hicolor/512x512/apps/io.github.anotheropencontributor.ouilearn.png
       - install -Dm644 OuiLearn/lib/app/resources/LICENSE OuiLearn/lib/app/resources/NOTICE.md -t /app/share/licenses/io.github.anotheropencontributor.ouilearn
     sources:
@@ -74,5 +75,7 @@ modules:
         path: io.github.anotheropencontributor.ouilearn.desktop
       - type: file
         path: io.github.anotheropencontributor.ouilearn.metainfo.xml
+      - type: file
+        path: io.github.anotheropencontributor.ouilearn.mime.xml
       - type: file
         path: ../ouilearn.png

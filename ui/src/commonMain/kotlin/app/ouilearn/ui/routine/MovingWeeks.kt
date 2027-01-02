@@ -11,6 +11,8 @@
 
 package app.ouilearn.ui.routine
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -52,7 +54,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
@@ -286,6 +288,8 @@ internal fun MovingWeeks(course: Course, today: Long, inUse: Int?, scroll: Scrol
             key(id) {
                 val motion = remember { TileMotion() }
                 val lifted = order.held == id
+                // On its way to its place it still lies over the other rows, whose text must not show through.
+                val up = lifted || motion.aloft
                 var menu by remember { mutableStateOf(false) }
                 val presses = remember { MutableInteractionSource() }
                 fun by(places: Int): (() -> Unit)? = if (now.moving(week.number, places) == null) null else ({
@@ -300,7 +304,7 @@ internal fun MovingWeeks(course: Course, today: Long, inUse: Int?, scroll: Scrol
                 )
                 Box(
                     Modifier
-                        .zIndex(if (lifted) 1f else 0f)
+                        .zIndex(if (up) 1f else 0f)
                         .onPlaced {
                             motion.target = it.positionInParent().round()
                             order.placed(id, motion.target.y, it.size.height)
@@ -308,9 +312,14 @@ internal fun MovingWeeks(course: Course, today: Long, inUse: Int?, scroll: Scrol
                         }
                         .offset { motion.shift(if (lifted) IntOffset(0, order.top()) else null, animate && order.isMoving, scope) { to -> animateTo(to, spring) } },
                 ) {
-                    val row = if (lifted) Modifier.shadow(6.dp, MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    else Modifier.clip(MaterialTheme.shapes.medium).background(if (week.number == beside) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                    if (i > 0 && !lifted) PlaceDivider()
+                    // Taken up it is there at once, over whatever it passes. Back in its place it lies down gently.
+                    val settling by animateFloatAsState(if (up) 1f else 0f, if (up) snap() else MaterialTheme.motionScheme.defaultEffectsSpec(), label = "settling")
+                    val height = if (up) 1f else settling
+                    val high = MaterialTheme.colorScheme.surfaceContainerHigh
+                    val ground = lerp(if (week.number == beside) MaterialTheme.colorScheme.secondaryContainer else high.copy(alpha = 0f), high, height)
+                    val shape = MaterialTheme.shapes.medium
+                    val row = Modifier.shadow(6.dp * height, shape, clip = false).clip(shape).background(ground)
+                    if (i > 0 && !up) PlaceDivider()
                     WeekRow(
                         week,
                         weekDetail(week),

@@ -37,6 +37,7 @@ import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Mixed
 import app.ouilearn.core.practice.Round
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AlsoRight
@@ -52,6 +53,7 @@ import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
@@ -73,6 +75,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.harder
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepResult
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -202,6 +205,8 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
                         if (correct) settings?.let { container.sounds.play(Sound.Correct, it) }
                     },
                     onOverruled = { turns = turns.overrule() },
+                    onSpeak = { text -> settings?.let { container.speaker.speak(text, it) } },
+                    autoplay = settings?.autoplay.let { it != null && it != Autoplay.Never },
                     onNext = {
                         if (turns.index != index) return@DrillCard
                         // A mistake the learner makes brings its right sentences into the new cards, unless it is from the level above.
@@ -233,6 +238,8 @@ internal fun DrillCard(
     rule: RuleLink,
     onAnswered: (correct: Boolean, given: String?) -> Unit,
     onOverruled: () -> Unit,
+    onSpeak: (String) -> Unit,
+    autoplay: Boolean,
     onNext: () -> Unit,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
@@ -249,6 +256,8 @@ internal fun DrillCard(
         result = r
         onAnswered(r != DrillResult.Wrong, given.ifBlank { null })
         feedback.answer(r != DrillResult.Wrong)
+        // Spoken only after answering, because it gives the answer away.
+        if (autoplay) spokenAnswer(drill)?.let(onSpeak)
     }
 
     AnswerKeys(
@@ -263,7 +272,7 @@ internal fun DrillCard(
         onNext = onNext,
         feedback = {
             result?.let { r ->
-                Feedback(r, drill, mistake, picked, show, comesBack = !repeat, rule, onNext) {
+                Feedback(r, drill, mistake, picked, show, comesBack = !repeat, rule, onListen = spokenAnswer(drill)?.let { { onSpeak(it) } }, onNext) {
                     result = DrillResult.Correct
                     onOverruled()
                 }
@@ -271,23 +280,34 @@ internal fun DrillCard(
         },
         typed = !drill.isChoice,
         ask = {
-            val prompt = show(drill.prompt)
+            // "My brother is 30. → Mon frère ___ 30 ans." is French to fill in, with what it means under it.
+            val french = drill.prompt.substringAfter(ARROW)
+            val meaning = drill.en ?: drill.prompt.takeIf { ARROW in it }?.substringBefore(ARROW)?.trim()
+            val prompt = show(french)
+            val gap = Lessons.GAP in french
             Ask(
                 line = when {
-                    !drill.isChoice -> stringResource(Res.string.lesson_translate_prompt)
-                    Lessons.GAP in drill.prompt -> stringResource(Res.string.lesson_gap_prompt)
+                    gap -> stringResource(Res.string.lesson_gap_prompt)
+                    !drill.isChoice || drill.saysInFrench -> stringResource(Res.string.lesson_translate_prompt)
                     else -> null
                 },
                 asked = prompt,
+                filled = if (gap) show(Lessons.fill(french, drill.answer)) else prompt,
                 // Not for a question such as "Which is correct?".
-                glance = drill.prompt.contains(Lessons.GAP) || !drill.isChoice,
+                glance = gap || !drill.isChoice,
                 tags = if (!repeat) null else {
                     { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
                 },
-                under = drill.en?.let { text ->
+                under = meaning?.let { text ->
                     { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
                 },
-            ) { style -> Text(prompt, style = style) }
+            ) { style ->
+                when {
+                    !gap -> Text(prompt, style = style)
+                    result == null -> GapText(prompt, Lessons.GAP, style)
+                    else -> FrenchText(filledIn(french, Lessons.GAP, drill.answer, show), style, answered = true)
+                }
+            }
         },
     ) {
         if (drill.isChoice) {
@@ -315,6 +335,7 @@ private fun Feedback(
     show: @Composable (String) -> String,
     comesBack: Boolean,
     rule: RuleLink,
+    onListen: (() -> Unit)?,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
 ) {
@@ -330,6 +351,7 @@ private fun Feedback(
                 DrillResult.Wrong -> Res.string.mistakes_incorrect
             },
         ),
+        onListen = onListen,
         links = listOfNotNull(overrule),
         rule = rule.takeIf { result == DrillResult.Wrong },
         asked = result == DrillResult.Wrong && picked.isNullOrBlank(),
@@ -338,7 +360,7 @@ private fun Feedback(
         val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
         if (drill.answerInEnglish) Text(en(drill.answer), style = style) else FrenchText(wholeAnswer(drill, show), style, answered = true)
         // Every bundled drill explains itself; the mistake's summary covers any that doesn't.
-        Text(show(drill.why ?: mistake.summary), style = MaterialTheme.typography.bodyMedium)
+        Text(quotesInFrench(show(drill.why ?: mistake.summary)), style = MaterialTheme.typography.bodyMedium)
         if (!drill.isChoice) AlsoRight(drill.accept.map { show(it) })
         if (result == DrillResult.Wrong && !drill.isChoice && !picked.isNullOrBlank()) {
             Text(stringResource(Res.string.mistakes_you_answered, show(picked)), style = MaterialTheme.typography.bodySmall)
@@ -350,8 +372,18 @@ private fun Feedback(
 /** The French half of "My brother is 30. → Mon frère ___ 30 ans." with its gap filled in, or the whole answer. */
 @Composable
 private fun wholeAnswer(drill: Drill, show: @Composable (String) -> String): AnnotatedString {
-    val french = drill.prompt.substringAfter("→ ")
+    val french = drill.prompt.substringAfter(ARROW)
     return if (Lessons.GAP in french) filledIn(french, Lessons.GAP, drill.answer, show) else AnnotatedString(show(drill.answer))
+}
+
+/** What is read aloud once [drill] is answered: French, and more than a punctuation mark. */
+private fun spokenAnswer(drill: Drill): String? {
+    val french = drill.prompt.substringAfter(ARROW)
+    return when {
+        drill.answerInEnglish -> null
+        Lessons.GAP in french -> Lessons.fill(french, drill.answer)
+        else -> drill.answer.takeIf { it.any(Char::isLetter) }
+    }
 }
 
 /** A missed drill for the end page. One that asks what a French sentence means shows that sentence, not the English that was right. */
@@ -360,14 +392,13 @@ internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putR
     val show: @Composable (String) -> String = { if (mistake.verbatim) it else fr(it) }
     val why = show(drill.why ?: mistake.summary)
     val asked = if (drill.answerInEnglish) QUOTED.find(drill.prompt)?.groupValues?.get(1) else null
-    val whole = drill.prompt.substringAfter("→ ")
     return MissedSentence(
         french = when {
             drill.answerInEnglish -> AnnotatedString(show(asked ?: drill.prompt))
-            Lessons.GAP in whole -> wholeAnswer(drill, show)
+            Lessons.GAP in drill.prompt -> wholeAnswer(drill, show)
             else -> AnnotatedString(show(drill.answer), answerStyle())
         },
-        spoken = if (drill.answerInEnglish) asked else if (Lessons.GAP in whole) Lessons.fill(whole, drill.answer) else drill.answer,
+        spoken = if (drill.answerInEnglish) asked else spokenAnswer(drill),
         reason = if (drill.answerInEnglish) en(drill.answer) + "\n" + why else why,
         answered = given?.let { show(it) },
         putRight = putRight,
@@ -375,6 +406,9 @@ internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putR
         onRule = onRule,
     )
 }
+
+/** Between the English of a prompt and the French that says the same. */
+private const val ARROW = "→ "
 
 private val QUOTED = Regex("«\\s*(.+?)\\s*»")
 

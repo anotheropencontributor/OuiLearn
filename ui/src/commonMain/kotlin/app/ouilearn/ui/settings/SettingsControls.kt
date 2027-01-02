@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -72,9 +73,11 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -87,10 +90,12 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.search.SettingsSearch
 import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsMove
@@ -106,6 +111,7 @@ import app.ouilearn.ui.res.action_allow_notifications
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.reminder_permission_denied
+import app.ouilearn.ui.res.settings_keep_one
 import app.ouilearn.ui.res.settings_reminder_help
 import app.ouilearn.ui.res.settings_reminder_help_ahead
 import app.ouilearn.ui.res.settings_reminder_help_open
@@ -157,13 +163,13 @@ private val RowColors: ListItemColors
     @Composable get() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable
-fun SectionHeader(text: String) {
+fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     if (LocalSettingsFilter.current != null) return
     Text(
         text,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier
+        modifier = modifier
             .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 4.dp)
             .semantics { heading() },
     )
@@ -253,6 +259,8 @@ fun <T> ChoiceRow(
         colors = RowColors,
         supportingContent = { Text(current) },
         trailingContent = trailing,
+        // An arrow stands in the middle of its row, as in every list, and not at the top of a long one.
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.clickable(role = Role.Button) { open = true },
     )
     if (open) {
@@ -335,10 +343,11 @@ fun SliderRow(
     if (!visible(title, summary)) return
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         val shown = format(local)
-        Row {
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            Text(shown, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
-        }
+        EndOrUnder(
+            end = { Text(shown, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) },
+            gap = Spacing.s,
+            alignment = Alignment.Top,
+        ) { Text(title, style = MaterialTheme.typography.bodyLarge) }
         summary?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
         }
@@ -369,6 +378,7 @@ fun <T> ChipsRow(
 ) {
     val allLabels = all.map { label(it) }.joinToString(" ")
     if (!visible(title, allLabels + " " + help.orEmpty())) return
+    var refused by remember(selected) { mutableStateOf(false) }
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         help?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -379,26 +389,40 @@ fun <T> ChipsRow(
                     selected = on,
                     onClick = {
                         val next = if (on) selected - item else selected + item
-                        if (next.isNotEmpty()) onChange(next)
+                        if (next.isNotEmpty()) onChange(next) else refused = true
                     },
                     label = { Text(label(item)) },
                     tick = true,
                 )
             }
         }
+        KeepOne(refused)
     }
+}
+
+/** Why the last one chosen stays, once the learner has tried to take it off. */
+@Composable
+private fun ColumnScope.KeepOne(shown: Boolean) = Unfold(shown) {
+    Text(
+        stringResource(Res.string.settings_keep_one),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
 }
 
 /** The levels to choose among, any number but none, in equal shares of the line. */
 @Composable
 fun LevelsRow(title: String, selected: Set<Level>, onChange: (Set<Level>) -> Unit) {
     if (!visible(title, Level.entries.joinToString(" ") { it.name })) return
+    var refused by remember(selected) { mutableStateOf(false) }
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         LevelFilter(selected, onToggle = { level ->
             val next = if (level in selected) selected - level else selected + level
-            if (next.isNotEmpty()) onChange(next)
+            if (next.isNotEmpty()) onChange(next) else refused = true
         })
+        KeepOne(refused)
     }
 }
 

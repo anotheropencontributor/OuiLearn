@@ -127,6 +127,16 @@ class AnswerCheckerTest {
         assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("s'eprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict)
         assertEquals(Verdict.Close, checker.checkFrench("tomber amoureu", inLove, Region.France).verdict)
         assertEquals(Verdict.Wrong, checker.checkFrench("aimer", inLove, Region.France).verdict)
+        // Two letters the other way round are one slip, in a short word too, unless that makes another word.
+        val breast = oasis.copy(id = "sein", term = "sein", en = listOf("breast"), gender = Gender.Masculine)
+        assertEquals(Verdict.Close, checker.checkFrench("oaiss", oasis, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkEnglish("raeson", oasis.copy(en = listOf("reason"))).verdict)
+        for (typed in listOf("modernisaiton", "modernizaiton")) assertEquals(Verdict.Close, checker.checkEnglish(typed, oasis.copy(en = listOf("modernisation"))).verdict, typed)
+        assertEquals(Verdict.Wrong, checker.checkFrench("osaiss", oasis, Region.France).verdict)
+        assertEquals(Verdict.Wrong, AnswerChecker(formsOf = { if (it == "sien") listOf("sien") else emptyList() }).checkFrench("sien", breast, Region.France).verdict)
+        // The words are right and only the hyphens are missing, however many there are.
+        val saint = oasis.copy(id = "saint", term = "Saint-Vincent-et-les-Grenadines", gender = null)
+        assertEquals(Verdict.Close, checker.checkFrench("Saint Vincent et les Grenadines", saint, Region.France).verdict)
         val strict = AnswerChecker(strictAccents = true)
         assertEquals(Verdict.Wrong, strict.checkFrench("s'eprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict)
         assertEquals(Verdict.Wrong, strict.checkFrench("cafe", inLove.copy(term = "café"), Region.France).verdict)
@@ -278,6 +288,10 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, verdict("tomber amoureux de qqn", "tomber amoureux (de qqn)"))
         assertEquals(Verdict.Correct, verdict("avoir le coup de foudre pour", "avoir le coup de foudre (pour qqn / qqch)"))
         assertEquals(Verdict.Correct, verdict("avoir qqch sur le bout de la langue", "avoir (qqch) sur le bout de la langue"))
+        for (short in listOf("avoir qch sur le bout de la langue", "avoir qqch. sur le bout de la langue", "avoir qch. sur le bout de la langue")) {
+            assertEquals(Verdict.Correct, verdict(short, "avoir (qqch) sur le bout de la langue"), short)
+        }
+        assertEquals(Verdict.Correct, verdict("avoir le coup de foudre pour qn", "avoir le coup de foudre (pour qqn / qqch)"))
         // Either word of a choice, but not both and not the second alone.
         assertEquals(Verdict.Correct, verdict("non seulement… mais encore", "non seulement… mais (aussi / encore)…"))
         assertEquals(Verdict.Correct, verdict("non seulement mais", "non seulement… mais (aussi / encore)…"))
@@ -560,11 +574,22 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, verdict("merci, beaucoup", "merci beaucoup"))
         assertEquals(Verdict.Correct, verdict("« tomber amoureux »", "tomber amoureux"))
         assertEquals(Verdict.Correct, verdict("\"tomber amoureux\"", "tomber amoureux"))
+        // A phone's keyboard types these for « », in a sentence too.
+        val said = oasis.copy(id = "s", type = EntryType.Sentence, term = "Il a dit : « Viens ! »", gender = null)
+        for (typed in listOf("Il a dit : “Viens !”", "Il a dit : „Viens !“")) assertEquals(Verdict.Correct, checker.checkFrench(typed, said, Region.France).verdict, typed)
         assertEquals(Verdict.Close, verdict("ça va bien mercy", "ça va bien, merci"))
         assertEquals(Verdict.Wrong, verdict("ça va bien", "ça va bien, merci"))
         // A number keeps its point.
         val article = oasis.copy(id = "tp-49-3", term = "49.3", gender = Gender.Masculine)
         assertEquals(Verdict.Correct, checker.checkFrench("le 49.3", article, Region.France).verdict)
+    }
+
+    @Test
+    fun formsTypedWithAnOrAreRightWhenEachOneIs() {
+        val friend = oasis.copy(id = "ami", term = "ami", feminine = listOf("amie"), gender = Gender.Masculine)
+        for (typed in listOf("ami ou amie", "un ami ou une amie")) assertEquals(Verdict.Correct, checker.checkFrench(typed, friend, Region.France).verdict, typed)
+        assertEquals(Verdict.Wrong, checker.checkFrench("ami ou chat", friend, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("tôt ou tar", inLove.copy(term = "tôt ou tard"), Region.France).verdict)
     }
 
     @Test
@@ -613,13 +638,13 @@ class AnswerCheckerTest {
     @Test
     fun otherKeyboardsApostrophesAreApostrophes() {
         val man = oasis.copy(id = "lx-homme-noun", term = "homme", gender = Gender.Masculine)
-        for (mark in listOf("'", "’", "‘", "ʼ", "′", "`", "´")) {
+        for (mark in listOf("'", "’", "‘", "‛", "ʼ", "ˈ", "′", "`", "´", "＇")) {
             assertEquals(Verdict.Correct, checker.checkFrench("l${mark}homme", man, Region.France).verdict, mark)
             assertEquals(Verdict.Correct, checker.checkFrench("s${mark}éprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict, mark)
         }
         assertEquals(Verdict.Correct, checker.checkFrench("l´ homme", man, Region.France).verdict)
         val oclock = inLove.copy(en = listOf("it's five o'clock"))
-        for (mark in listOf("'", "’", "‘", "ʼ", "′", "`", "´")) {
+        for (mark in listOf("'", "’", "‘", "‛", "ʼ", "ˈ", "′", "`", "´", "＇")) {
             assertEquals(Verdict.Correct, checker.checkEnglish("it${mark}s five o${mark}clock", oclock).verdict, mark)
         }
     }
@@ -849,6 +874,11 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, english("to clear (a table, a desk), to tidy", "to clear (a table, a desk)", "to tidy"))
         assertEquals(Verdict.Correct, english("house,", "house", "home"))
         assertEquals(Verdict.Close, english("house, houme", "house", "home"))
+        assertEquals(Verdict.Correct, english("a house or home", "house", "home"))
+        assertEquals(Verdict.Close, english("house or houme", "house", "home"))
+        assertEquals(Verdict.Wrong, english("house or garden", "house", "home"))
+        assertEquals(Verdict.Correct, english("lulled, dulled", "dulled, lulled"))
+        assertEquals(Verdict.Correct, english("attached, fond of, attached to", "attached to, fond of", "attached"))
         assertEquals(Verdict.Wrong, english("house, garden", "house", "home"))
         assertEquals(Verdict.Wrong, english("1, 2", "one"))
         assertEquals(Verdict.Wrong, english("house home", "house", "home"))
@@ -989,7 +1019,9 @@ class AnswerCheckerTest {
     fun onesStandsForMyYourHis() {
         assertEquals(Verdict.Correct, english("to break your back", "to break one's back"))
         assertEquals(Verdict.Correct, english("to break one's back", "to break one's back"))
+        assertEquals(Verdict.Correct, english("salt & pepper", "salt and pepper"))
         assertEquals(Verdict.Correct, english("to enjoy yourself", "to enjoy oneself"))
+        assertEquals(Verdict.Correct, english("to enjoy themself", "to enjoy oneself"))
         assertEquals(Verdict.Wrong, english("my", "their"))
         assertEquals(Verdict.Wrong, english("his", "her"))
     }
@@ -999,6 +1031,7 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, english("to wrap", "to wrap someone or something"))
         assertEquals(Verdict.Correct, english("to wrap something", "to wrap someone or something"))
         assertEquals(Verdict.Correct, english("to tell somebody", "to tell someone"))
+        for (short in listOf("to tell sb. sth.", "to tell sb sth", "to tell smb smth")) assertEquals(Verdict.Correct, english(short, "to tell someone something"))
         assertEquals(Verdict.Correct, english("to put off", "to put someone off"))
         assertEquals(Verdict.Correct, english("someone", "someone"))
         assertEquals(Verdict.Wrong, english("to hurt feelings", "to hurt someone's feelings"))

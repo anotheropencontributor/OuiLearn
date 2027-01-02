@@ -12,6 +12,7 @@
 package app.ouilearn.core.phrases
 
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
@@ -105,6 +106,7 @@ object PhraseItems {
             id = entry.id,
             term = term,
             meanings = entry.en,
+            asked = CardPrompt.meanings(entry, PhraseItem.SHOWN).joinToString("; "),
             level = entry.level,
             functions = functions,
             examples = examples,

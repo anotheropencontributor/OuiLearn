@@ -74,6 +74,7 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.MoreButton
+import app.ouilearn.ui.components.OpenRowStaysInView
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
@@ -84,9 +85,11 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.nowMillis
@@ -272,7 +275,12 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
 @Composable
 private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, open: String?, onOpen: (NoteLine) -> Unit) {
     val list = rememberLazyListState()
+    OpenRowStaysInView(list, open)
     val search = remember(query) { NoteSearch(query).takeUnless { it.isEmpty } }
+    // The list keeps still while a search is typed, and as it is cleared.
+    val last = remember { arrayOf(query) }
+    val motion = rememberRowMotion().takeIf { query.isEmpty() && last[0].isEmpty() }
+    SideEffect { last[0] = query }
     val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
     val firstDay = weekStart()
     val groups = if (grouped) lines.groupBy { weekOf(it.changed, day, firstDay) } else emptyMap()
@@ -282,12 +290,12 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
         verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
     ) {
         if (!grouped) {
-            items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
+            items(lines, key = { it.id }) { NoteCard(it, search, moving(motion), yellow = true) { onOpen(it) } }
             return@TabPageList
         }
         for ((week, notes) in groups) {
-            item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
-            items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
+            item(key = "week-$week") { GroupHeading(stringResource(week.label), moving(motion).padding(top = Spacing.s, bottom = Spacing.xs)) }
+            items(notes, key = { it.id }) { NoteCard(it, search, moving(motion), yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
         }
     }
 }
@@ -308,14 +316,14 @@ private fun weekOf(time: Long, day: StudyDay, firstDay: DayOfWeek): Week {
 
 /** One note in the list, with the line that [search] found in it. Beside the open note, only its own line is [yellow]. */
 @Composable
-private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
+private fun NoteCard(line: NoteLine, search: NoteSearch?, modifier: Modifier, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
     Surface(
         onClick = pressInList(chosen == true, onClick),
         color = if (yellow) LocalAccents.current.note else Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.large,
         border = panelOutline().takeIf { yellow },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
             role = Role.Button
             if (chosen != null) selected = chosen
         },
@@ -326,7 +334,9 @@ private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chose
 
 @Composable
 private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
-    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    // A title has more room over its letters than the text under it has below.
+    val lift = if (line.title.isBlank()) 0.dp else 2.dp
+    Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m - lift, bottom = Spacing.m + lift), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         val start = search?.line(line.text) ?: noteStart(line.text, between = "\n")
         val title = line.title.ifBlank { start }
         EndOrUnder(

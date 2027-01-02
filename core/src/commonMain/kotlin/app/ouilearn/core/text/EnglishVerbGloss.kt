@@ -163,6 +163,23 @@ object EnglishVerbGloss {
         "wring" to Irr("wrings", "wrung", "wrung"),
         "quit" to Irr("quits", "quit", "quit", "quitting"),
         "slit" to Irr("slits", "slit", "slit", "slitting"),
+        "arise" to Irr("arises", "arose", "arisen", "arising"),
+        "breastfeed" to Irr("breastfeeds", "breastfed", "breastfed"),
+        "broadcast" to Irr("broadcasts", "broadcast", "broadcast"),
+        "fling" to Irr("flings", "flung", "flung"),
+        "force-feed" to Irr("force-feeds", "force-fed", "force-fed"),
+        "foresee" to Irr("foresees", "foresaw", "foreseen"),
+        "offset" to Irr("offsets", "offset", "offset", "offsetting"),
+        "rid" to Irr("rids", "rid", "rid", "ridding"),
+        "saw" to Irr("saws", "sawed", "sawn"),
+        "shear" to Irr("shears", "sheared", "shorn"),
+        "shed" to Irr("sheds", "shed", "shed", "shedding"),
+        "shit" to Irr("shits", "shat", "shat", "shitting"),
+        "shoe" to Irr("shoes", "shod", "shod"),
+        "slay" to Irr("slays", "slew", "slain"),
+        "string" to Irr("strings", "strung", "strung"),
+        "strive" to Irr("strives", "strove", "striven", "striving"),
+        "swell" to Irr("swells", "swelled", "swollen"),
         "can" to Irr("can", "could", "been able to"),
     )
 
@@ -200,6 +217,17 @@ object EnglishVerbGloss {
         "zigzag" to "zigzagged", "bivouac" to "bivouacked", "frolic" to "frolicked",
         "acquit" to "acquitted", "dispel" to "dispelled", "instil" to "instilled", "overlap" to "overlapped",
         "retransmit" to "retransmitted", "unjam" to "unjammed",
+        "abhor" to "abhorred", "kidnap" to "kidnapped", "outstrip" to "outstripped", "overstep" to "overstepped",
+        "program" to "programmed", "recur" to "recurred", "refit" to "refitted", "reprogram" to "reprogrammed",
+        "unknot" to "unknotted", "unwrap" to "unwrapped", "unzip" to "unzipped", "waterlog" to "waterlogged",
+        "gun" to "gunned", "tin" to "tinned",
+        // British spelling, as the cards have it: American English writes « enroll », and « labeled » is made from « labelled ».
+        "annul" to "annulled", "appal" to "appalled", "channel" to "channelled", "disembowel" to "disembowelled",
+        "distil" to "distilled", "enrol" to "enrolled", "enthral" to "enthralled", "equal" to "equalled", "fuel" to "fuelled",
+        "gambol" to "gambolled", "label" to "labelled", "level" to "levelled", "libel" to "libelled", "marvel" to "marvelled",
+        "model" to "modelled", "pedal" to "pedalled", "quarrel" to "quarrelled", "refuel" to "refuelled", "remodel" to "remodelled",
+        "revel" to "revelled", "rival" to "rivalled", "shovel" to "shovelled", "shrivel" to "shrivelled", "signal" to "signalled",
+        "spiral" to "spiralled", "swivel" to "swivelled", "total" to "totalled", "unravel" to "unravelled", "worship" to "worshipped",
     )
 
     private val SUBJECTS = listOf("I", "you", "he / she / one", "we", "you", "they")
@@ -222,6 +250,7 @@ object EnglishVerbGloss {
         variant: EnglishVariant = EnglishVariant.UK,
     ): String? {
         val raw = cleanGloss(gloss) ?: return null
+        adverbFirst(raw)?.let { (adverb, rest) -> return translate("to $rest", tense, personIndex, impersonal, variant)?.let { withAdverb(it, adverb) } }
         // "To lie (say something untrue)" is regular: lied, not lay or lain.
         val untruth = gloss.orEmpty().contains("untrue", ignoreCase = true)
         val parts = raw.split(' ', limit = 2)
@@ -293,7 +322,7 @@ object EnglishVerbGloss {
 
         val base = verb + tail
         val s3 = thirdPerson(verb) + tail
-        val past = (if (untruth && verb == "lie") "lied" else pastTense(verb)) + tail
+        val past = (if (untruth && verb == "lie") "lied" else spelled(pastTense(verb), variant)) + tail
         val pp = (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
 
         if (tense == VerbTense.Imperatif) {
@@ -352,6 +381,7 @@ object EnglishVerbGloss {
      */
     fun otherForm(gloss: String?, form: VerbForm, variant: EnglishVariant = EnglishVariant.UK): String? {
         val raw = cleanGloss(gloss) ?: return null
+        adverbFirst(raw)?.let { (adverb, rest) -> return otherForm("to $rest", form, variant)?.let { withAdverb(it, adverb) } }
         val parts = raw.split(' ', limit = 2)
         val verb = parts[0].lowercase()
         if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' }) return null
@@ -360,7 +390,7 @@ object EnglishVerbGloss {
         val (ing, pp) = when (verb) {
             "can" -> "being able to$tail" to "been able to$tail"
             "must" -> "having to$tail" to "had to$tail"
-            else -> ingForm(verb) + tail to (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
+            else -> spelled(ingForm(verb), variant) + tail to (if (untruth && verb == "lie") "lied" else pastParticiple(verb, variant)) + tail
         }
         return when (form) {
             VerbForm.InfinitifPasse -> "to have $pp"
@@ -379,6 +409,13 @@ object EnglishVerbGloss {
      */
     fun alsoAccepted(gloss: String?, tense: VerbTense, personIndex: Int, impersonal: Boolean = false): List<String> {
         val raw = cleanGloss(gloss) ?: return emptyList()
+        adverbFirst(raw)?.let { (adverb, rest) ->
+            val subject = if (impersonal) "it" else SUBJECTS[personIndex.coerceIn(0, 5)]
+            val shown = translate("to $rest", tense, personIndex, impersonal).orEmpty().removePrefix("(that) ").removePrefix("$subject ").split(" / ")
+            val others = alsoAccepted("to $rest", tense, personIndex, impersonal)
+            // « j'ai failli tomber » is "I nearly fell" as much as "I almost fell".
+            return others.map { withAdverb(it, adverb) } + (LEADING_ADVERBS - adverb).flatMap { other -> (shown + others).map { withAdverb(it, other) } }
+        }
         val parts = raw.split(' ', limit = 2)
         val verb = parts[0].lowercase()
         if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' } || verb == "can" || verb == "must") return emptyList()
@@ -407,6 +444,17 @@ object EnglishVerbGloss {
             else -> emptyList()
         }
     }
+
+    /** "almost" and "do something" for "to almost do something", or null: the verb to conjugate is the one after it. */
+    private fun adverbFirst(raw: String): Pair<String, String>? =
+        raw.split(' ', limit = 2).takeIf { it.size == 2 && it[0].lowercase() in LEADING_ADVERBS }?.let { it[0].lowercase() to it[1] }
+
+    /** "I almost did something / have almost done something": the adverb goes after the subject and the first auxiliary. */
+    private fun withAdverb(line: String, adverb: String): String = BEFORE_ADVERB.replace(line) { "${it.value}$adverb " }
+
+    private val LEADING_ADVERBS = setOf("almost", "nearly")
+    private val BEFORE_ADVERB =
+        Regex("""(?:^|(?<! he| she) / (?!she |one ))(?:\(that\) )?(?:let’s )?(?:(?:he / she / one|I|you|we|they|it) )?(?:(?:to have|having|while|used to|(?:am|is|are) going to|will|would|had|has|have|am|is|are|was|were|just) )?""")
 
     private fun ingForm(verb: String): String {
         lookupIrregular(verb)?.ing?.let { return it }
@@ -531,8 +579,12 @@ object EnglishVerbGloss {
     private fun pastParticiple(verb: String, variant: EnglishVariant): String {
         if (verb == "get" && variant != EnglishVariant.UK) return "gotten"
         lookupIrregular(verb)?.let { return it.pp }
-        return regularPast(verb)
+        return spelled(regularPast(verb), variant)
     }
+
+    /** « labelled » is « labeled » in American English. */
+    private fun spelled(form: String, variant: EnglishVariant): String =
+        if (variant == EnglishVariant.UK) form else EnglishSpelling.convert(form, variant)
 
     private fun regularPast(verb: String): String {
         DOUBLE_PAST[verb]?.let { return it }

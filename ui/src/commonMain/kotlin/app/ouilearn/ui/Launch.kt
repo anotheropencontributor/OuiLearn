@@ -13,6 +13,7 @@ package app.ouilearn.ui
 
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.text.cut
 import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.data.SharedKind
 import app.ouilearn.data.WaitingText
@@ -41,7 +42,7 @@ sealed interface Launch {
 
     data object About : Launch
 
-    /** Text shared from another app that is too long to look up, for a note. */
+    /** Text shared from another app that is too long to look up, for a note or for Reading. */
     data class Keep(val text: String) : Launch
 
     /** A [message] shared from another app with a routine or a text for Reading in it. */
@@ -78,7 +79,10 @@ sealed interface Launch {
             SharedKind.LookUp -> LookUp(shared.text)
         }
 
-        /** What to open for [text] selected or shared in another app: a search for it, or an empty one. */
+        /** What to open for [text] selected in another app: it is looked up, unless it is too long to search for. */
+        fun selected(text: CharSequence?): Launch = if ((text?.length ?: 0) > MAX_LOOKUP) shared(text) else lookUp(text)
+
+        /** What to open for [text] from another app: a search for it, or an empty one. */
         fun lookUp(text: CharSequence?): Launch {
             received(text)?.let { return it }
             val cleaned = clean(text?.toString().orEmpty())
@@ -87,18 +91,22 @@ sealed interface Launch {
 
         /**
          * What to open for [text] shared from another app: a short line is looked up, and anything longer
-         * can be kept as a note. A routine or a text for Reading in it opens as one. An app that shares a text often puts its address under it, which goes.
+         * can be kept as a note or a text to read. A routine or a text for Reading in it opens as one. An app that shares a text often puts its address under it, which goes.
          */
         fun shared(text: CharSequence?): Launch {
             received(text)?.let { return it }
             val whole = text?.toString().orEmpty().replace("\r\n", "\n").replace('\r', '\n').trim()
-            val kept = if (isLink(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
+            val kept = if (isLink(whole.substringAfterLast('\n').trim())) unquoted(whole.substringBeforeLast('\n', "").trim()) else whole
             return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
         }
 
         /** [text] as a message, when it has a routine or a text for Reading in it. */
         fun received(text: CharSequence?): Received? =
             text?.toString()?.takeIf { RoutineCode.isIn(it) || OwnTextForm.isIn(it) }?.let(::Received)
+
+        /** A browser puts what was selected between straight quotes, over the address. */
+        private fun unquoted(text: String): String =
+            if (text.length > 2 && text.first() == '"' && text.last() == '"' && text.count { it == '"' } == 2) text.substring(1, text.length - 1).trim() else text
 
         private fun isLink(line: String): Boolean =
             line.none { it.isWhitespace() } && line.indexOf("://", startIndex = 1) in 1 until line.length - 3
@@ -113,7 +121,7 @@ sealed interface Launch {
             if ("://" in line) return ""
             val trimmed = line.replace(Regex("\\s+"), " ")
                 .trim { it.isWhitespace() || it in "\"'«»“”‘’„.,;:!?()[]{}…*_–—-" }
-            return trimmed.take(MAX_LOOKUP).trim()
+            return trimmed.cut(MAX_LOOKUP).trim()
         }
     }
 }

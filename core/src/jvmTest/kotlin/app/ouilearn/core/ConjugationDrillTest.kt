@@ -225,6 +225,15 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun aVerbWithAlmostInItsMeaningIsConjugatedAfterIt() {
+        val almost = question("faillir", "to almost do something", VerbTense.PasseCompose, 0, inEnglish = true)
+        for (right in listOf("I almost did something", "I have almost done something", "I nearly did something", "I've nearly done something")) {
+            assertEquals(ConjugationResult.Correct, check(almost, right), right)
+        }
+        assertEquals(ConjugationResult.Wrong, check(almost, "I did something"))
+    }
+
+    @Test
     fun drillAsksOnlyTheChosenTensesAndSkipsVerbsItCannotDo() {
         val verbs = listOf(
             ConjugationVerb("a", "parler", "to speak"),
@@ -325,12 +334,39 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun commonVerbsGoNoFurtherThanALevelAboveTheLearners() {
+        assertEquals(listOf(Level.A2, Level.B1, Level.B1, Level.B1), listOf(Level.A1, Level.A2, Level.B1, Level.C1).map(ConjugationDrill::commonUpTo))
+        // The top 50 are asked whatever their level.
+        val levels = List(50) { Level.B1 } + List(50) { Level.A2 } + List(50) { Level.B1 }
+        val verbs = levels.mapIndexed { i, level -> ConjugationVerb("v$i", "parler", "to speak", level) }
+        val drill = ConjugationDrill(verbs, setOf(VerbTense.Present), ConjugationMode.Conjugate, commonVerbsFirst = true, upTo = ConjugationDrill.commonUpTo(Level.A1))
+        val random = Random(6)
+        repeat(200) { i ->
+            val index = drill.next(random)!!.verbId.removePrefix("v").toInt()
+            assertEquals(if (i % ConjugationDrill.COMMON_EVERY == 0) Level.B1 else Level.A2, levels[index], "question $i: v$index")
+        }
+    }
+
+    @Test
+    fun bothSpellingsOfEclotCount() {
+        val q = question("éclore", "to hatch", VerbTense.Present, 2)
+        assertEquals(ConjugationResult.Correct, check(q, "éclôt"))
+        assertEquals(ConjugationResult.Correct, check(q, "éclot"))
+    }
+
+    @Test
     fun britishAndAmericanPastFormsAreBothAccepted() {
         val q = question("brûler", "to burn", VerbTense.PasseCompose, 0, inEnglish = true)
         assertEquals("I burned / have burned", q.english)
         assertEquals(ConjugationResult.Correct, check(q, "I burned"))
         assertEquals(ConjugationResult.Correct, check(q, "I burnt"))
         assertEquals(ConjugationResult.Correct, check(q, "I have burnt"))
+        val swell = question("gonfler", "to swell", VerbTense.PasseCompose, 0, inEnglish = true)
+        assertEquals("I swelled / have swollen", swell.english)
+        assertEquals(ConjugationResult.Correct, check(swell, "I have swelled"))
+        val label = question("étiqueter", "to label", VerbTense.PasseCompose, 0, inEnglish = true)
+        assertEquals("I labelled / have labelled", label.english)
+        assertEquals(ConjugationResult.Correct, check(label, "I labeled"))
     }
 
     @Test
@@ -482,6 +518,10 @@ class ConjugationDrillTest {
         for (typed in listOf("he raises", "she lifts", "he is lifting", "one notices", "it comes under")) {
             assertEquals(ConjugationResult.Correct, check(q, typed), typed)
         }
+        for (typed in listOf("he/she raises", "he or she raises", "he / she / one raises")) {
+            assertEquals(ConjugationResult.Correct, check(q, typed), typed)
+            assertFalse(ConjugationDrill.isOtherForm(q, typed), typed)
+        }
         assertFalse(ConjugationDrill.isOtherForm(q, "he raises"))
         assertTrue(ConjugationDrill.isOtherForm(q, "he lifts"))
         assertEquals(ConjugationResult.Wrong, check(q, "he lift"))
@@ -508,6 +548,8 @@ class ConjugationDrillTest {
             assertEquals(ConjugationResult.Correct, check(stop, typed), typed)
         }
         assertTrue(ConjugationDrill.isOtherForm(stop, "j'ai cessé"))
+        assertFalse(ConjugationDrill.isOtherForm(stop, "j’ ai arrêté"))
+        assertEquals(ConjugationSlip.OtherTense(VerbTense.Present), ConjugationDrill.diagnose(stop, "j’ arrête"))
         assertEquals(ConjugationResult.Wrong, check(stop, "je cesse"))
         assertEquals(null, ConjugationDrill.diagnose(stop, "j'ai cessé"))
         assertEquals(ConjugationSlip.OtherTense(VerbTense.Present), ConjugationDrill.diagnose(stop, "j'arrête"))
@@ -593,6 +635,7 @@ class ConjugationDrillTest {
         for (typed in listOf("il est apparu", "elle est apparue", "il a apparu", "elle a apparu")) {
             assertEquals(ConjugationResult.Correct, check(apparaitre, typed), typed)
         }
+        assertEquals(ConjugationResult.Correct, check(apparaitre, "il/elle est apparu"))
         assertEquals(ConjugationResult.Wrong, check(apparaitre, "elle a apparue"))
         assertEquals(null, ConjugationDrill.diagnose(apparaitre, "il a apparu"))
         assertTrue(ConjugationDrill.isOtherForm(apparaitre, "il a apparu"))

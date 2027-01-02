@@ -788,7 +788,7 @@ class StudyRepositoryTest {
     fun wordsComingBackAfterMovingUpGoBetweenTheNewOnes() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         (1..20).forEach { startYesterday("w$it") }
-        repo.levelChanged(Level.A2, Level.B1)
+        repo.scopeChanged(settings, settings.withStartLevel(Level.B1))
         val b1 = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = false)
         val (met, unmet) = Direction.Production to Direction.Recognition
         assertEquals(listOf(met, unmet, met, unmet, met, unmet), repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }.map { it.direction })
@@ -800,14 +800,60 @@ class StudyRepositoryTest {
     fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
-        repo.levelChanged(Level.A2, Level.B1)
+        repo.scopeChanged(settings, settings.withStartLevel(Level.B1))
         val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.A2, Level.B1), mixEasierWords = false)
         val queue = repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }
         assertEquals("w1" to Direction.Production, queue.first().let { it.entryId to it.direction })
         assertTrue("the rest are the new level's words", queue.drop(1).all { it.entryId.startsWith("b") })
 
-        repo.levelChanged(Level.B1, Level.A2)
+        repo.scopeChanged(b1, b1.withStartLevel(Level.A2))
         assertEquals("moving down changes nothing", 0, card("w2", Direction.Production).priority)
+    }
+
+    /** Nobody asked for the card that moving up puts first, so it goes by the learner's region like any other. */
+    @Test
+    fun aRegionTurnedOffTakesTheOtherDirectionsOfItsWordsToo() = runBlocking {
+        val ville = Entry(id = "q1", type = EntryType.Word, level = Level.A2, term = "dépanneur", en = listOf("convenience store"), region = Region.Quebec)
+        val asked = ville.copy(id = "q2", term = "tuque", en = listOf("winter hat"))
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(ville, asked)))
+        startYesterday("q1")
+        startYesterday("w1")
+        repo.prioritise("q2")
+        startYesterday("q2")
+        val both = settings.copy(studyOtherRegion = true, newPerDay = 20, mixEasierWords = false)
+        val b1 = both.withStartLevel(Level.B1)
+        val one = b1.copy(studyOtherRegion = false)
+        suspend fun first(settings: Settings) = repo.buildQueue(settings, now = noon + day).filter { it.priority > 0 }.map { it.entryId }.toSet()
+
+        repo.scopeChanged(both, b1)
+        assertEquals(setOf("q1", "q2", "w1"), first(b1))
+        repo.scopeChanged(b1, one)
+        assertEquals(setOf("q2", "w1"), first(one))
+        assertEquals(0, card("q1", Direction.Production).priority)
+        repo.scopeChanged(one, b1)
+        assertEquals(setOf("q1", "q2", "w1"), first(b1))
+
+        // Moving up with the region off leaves its words alone.
+        repo.unprioritise("q1")
+        repo.scopeChanged(both.copy(studyOtherRegion = false), one)
+        assertEquals(0, card("q1", Direction.Production).priority)
+    }
+
+    @Test
+    fun easierWordsAreOfTheCardTypesStudied() = runBlocking {
+        installFrequency(listOf(EntryType.Word, EntryType.Expression).flatMap { type -> (1..10).map { Entry(id = "$type$it", type = type, level = Level.B1, term = "$type$it", en = listOf("$it")) } } + words("c", Level.B2, 20))
+        val words = settings.copy(startLevel = Level.B2, newPerDay = 20, mixEasierWords = true, types = setOf(EntryType.Word))
+        val easier = repo.buildSession(words, now = noon).easier
+        assertTrue("$easier", easier.isNotEmpty() && easier.none { it.startsWith("Expression") })
+        assertEquals(emptySet<String>(), repo.buildSession(words.copy(types = setOf(EntryType.Construction)), now = noon).easier)
+        assertTrue("sorting goes through every type", repo.untriaged(words, limit = 20).any { it.startsWith("Expression") })
+    }
+
+    @Test
+    fun aLevelLeftOutIsStudiedOnceItIsTheLearners() {
+        val few = settings.copy(startLevel = Level.A2, levels = setOf(Level.A2))
+        assertEquals(setOf(Level.A2, Level.B1), few.withStartLevel(Level.B1).levels)
+        assertEquals(setOf(Level.A2), few.withStartLevel(Level.A2).levels)
     }
 
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
@@ -1043,6 +1089,38 @@ class StudyRepositoryTest {
         assertEquals(Flag.None, after.flag)
         val (kept, _) = repo.grade(card("w1", Direction.Production), Rating.Good, settings, 1_000)
         assertEquals(Flag.Mastered, kept.flag)
+    }
+
+    /** A level marked as known in one evening would fill every day of three weeks, half a year later. */
+    @Test
+    fun wordsMarkedKnownTogetherComeBackApart() = runBlocking {
+        installFrequency((1..600).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A1, term = "connu$it", en = listOf("known $it")) })
+        makeReview("k1", Direction.Recognition, noon - day)
+        repo.setFlagAll((1..600).map { "k$it" }, Flag.Mastered, settings, now = noon)
+
+        val waits = (2..600).flatMap { db.cards().forEntry("k$it") }.map { (it.due - noon) / day }
+        assertTrue("${waits.min()} to ${waits.max()} days", waits.min() >= 150 && waits.max() in 420..620)
+        val busiest = waits.groupingBy { it / 30 }.eachCount().values.max()
+        assertTrue("$busiest of ${waits.size} in thirty days", busiest < waits.size / 6)
+
+        val answered = (card("k1", Direction.Recognition).due - noon) / day
+        assertTrue("an answered card keeps its interval: $answered", answered in 150..220)
+    }
+
+    /** At 80% a word marked as known has an interval of 600 days already, and at 70% one of over four years. */
+    @Test
+    fun aLowRetentionDoesNotSendKnownWordsYearsAway() = runBlocking {
+        installFrequency((1..900).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A1, term = "connu$it", en = listOf("known $it")) })
+        suspend fun waits(retention: Float, words: IntRange): List<Long> {
+            repo.setFlagAll(words.map { "k$it" }, Flag.Mastered, settings.copy(desiredRetention = retention), now = noon)
+            return words.flatMap { db.cards().forEntry("k$it") }.map { (it.due - noon) / day }
+        }
+        val fewer = waits(0.8f, 1..300)
+        assertTrue("80%: ${fewer.min()} to ${fewer.max()} days", fewer.min() in 175..220 && fewer.max() in 540..660)
+        val fewest = waits(0.7f, 301..600)
+        assertTrue("70%: ${fewest.min()} to ${fewest.max()} days", fewest.min() in 175..260 && fewest.max() in 1_200..1_850)
+        val more = waits(0.95f, 601..900)
+        assertTrue("95%: ${more.min()} to ${more.max()} days", more.min() in 60..85 && more.max() in 180..240)
     }
 
     @Test

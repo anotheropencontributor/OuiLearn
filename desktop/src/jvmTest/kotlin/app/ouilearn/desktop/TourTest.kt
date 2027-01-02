@@ -17,21 +17,30 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
+import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.tutorial.TutorialDialog
 import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 
 /** The tabs the tour opens behind its card. */
 @OptIn(ExperimentalTestApi::class)
@@ -50,6 +59,20 @@ class TourTest {
         onNode(hasContentDescription("Skip the tour")).performClick()
         mainClock.advanceTimeBy(1_000)
         assertEquals(listOf(0, 0, 1, 0), opened)
+    }
+
+    /** The text scrolls where a small phone with large text has no room for it, and the buttons under it stay whole. */
+    @Test
+    fun theButtonsStayOnASmallPhoneWithLargeText() = runDesktopComposeUiTest(width = 320, height = 480) {
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { TutorialDialog(onDone = {}) } }
+        repeat(2) {
+            for (button in listOf(hasText("Next"), hasContentDescription("Skip the tour"))) {
+                val at = onNode(button).fetchSemanticsNode().boundsInRoot
+                assertTrue(at.height >= 48f && at.bottom <= 480f, "a button is at $at")
+            }
+            onNode(hasText("Next")).performClick()
+            waitForIdle()
+        }
     }
 
     /** Whatever moment the tour ends in, the one a tab opens in too, it ends on Today. */
@@ -168,6 +191,46 @@ class TourTest {
             mainClock.autoAdvance = true
             onNode(hasText("Next")).performClick()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("2 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** Settings would take it while the tour is about to open another tab, and the question would be gone with it. */
+    @Test
+    fun aBackupThatOpensTheAppIsAskedAboutAfterTheTour() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false) }) { app ->
+        val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
+        runBlocking { app.container.backups.export(backup.path, null) }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            val opened = OpenedBackup().apply { file = backup.path }
+            var launch by mutableStateOf<Launch?>(Launch.Page(4))
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch, onLaunchHandled = { launch = null }) } }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isNotEmpty() && launch == null }
+            waitForIdle()
+            assertEquals(backup.path, opened.file)
+            onNode(hasContentDescription("Skip the tour")).performClick()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Replace progress on this device?")).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** On a phone on its side the longest text left no room for the buttons under it. */
+    @Test
+    fun theButtonsShowInALowWindow() {
+        val tab = Rect(0f, 20f, 200f, 76f)
+        for (beside in listOf(false, true)) {
+            runDesktopComposeUiTest(width = 915, height = 412) {
+                setContent {
+                    OuiLearnTheme(Settings()) {
+                        CompositionLocalProvider(LocalWideLayout provides true) { TutorialDialog(onDone = {}, tabAt = { tab.takeIf { beside } }) }
+                    }
+                }
+                repeat(TOUR - 1) { page ->
+                    waitForIdle()
+                    val next = onNode(hasText("Next")).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+                    assertTrue(next.height >= 48f && next.bottom <= 412f - 16f, "page ${page + 1}, beside its tab: $beside, $next")
+                    val top = onNode(hasText("${page + 1} of $TOUR")).fetchSemanticsNode().boundsInRoot.top
+                    assertTrue(top >= 16f, "page ${page + 1}, beside its tab: $beside, $top")
+                    onNode(hasText("Next")).performClick()
+                }
+            }
         }
     }
 

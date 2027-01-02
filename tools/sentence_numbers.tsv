@@ -22,6 +22,11 @@ ls-a1-time-il-est-huit-heures-et-demie	Il est 20 h 30.
 ls-a1-time-il-est-midi-moins-le-quart	Il est midi moins quart.
 ls-a1-time-il-est-midi-moins-le-quart	Il est onze heures quarante-cinq.
 ls-a1-time-il-est-midi-moins-le-quart	Il est 11 h 45.
+ls-a1-time-le-film-commence-a-vingt-heures	Le film commence à 20 h.
+ls-a1-time-le-film-commence-a-vingt-heures	Le film commence à 20 heures.
+ls-a1-time-le-film-commence-a-vingt-heures	Le film commence à huit heures du soir.
+ls-a1-time-le-film-commence-a-vingt-heures	Le film commence à 8 h du soir.
+ls-a1-time-le-film-commence-a-vingt-heures	Le film commence à 8 heures du soir.
 ls-a2-clothes-je-fais-du-40	Je fais du quarante.
 ls-a2-routine-je-me-reveille-a-six-heures	Je me réveille à six heures trente.
 ls-a2-routine-je-me-reveille-a-six-heures	Je me réveille à 6 h 30.
@@ -53,5 +58,6 @@ mk-no-am-pm-je-me-leve-a-sept-heures	Je me lève à 7 heures du matin.
 mk-no-am-pm-je-me-leve-a-sept-heures	Je me lève à 7 h.
 mk-no-am-pm-le-film-commence-a-20-h	Le film commence à vingt heures.
 mk-no-am-pm-le-film-commence-a-20-h	Le film commence à 20 heures.
+mk-no-am-pm-le-film-commence-a-20-h	Le film commence à huit heures du soir.
 mk-partir-quitter-je-quitte-la-maison-a-8	Je quitte la maison à huit heures.
 mk-partir-quitter-je-quitte-la-maison-a-8	Je quitte la maison à 8 h.

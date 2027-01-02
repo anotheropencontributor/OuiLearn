@@ -53,6 +53,7 @@ import app.ouilearn.ui.CompareTensesRoute
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.GenderRoute
+import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.ReadingRoute
@@ -66,6 +67,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
@@ -79,6 +81,7 @@ import app.ouilearn.ui.res.compare_tenses_title
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.grammar_word_tag
 import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.note_kind_mistake
@@ -131,7 +134,7 @@ fun rememberPageNames(pages: List<NotePage>): List<PageName>? {
 @Composable
 fun rememberPageName(page: NotePage?): PageName? = rememberPageNames(listOfNotNull(page))?.firstOrNull { it.page == page }
 
-private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean): PageName? = when (page.kind) {
+internal suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean): PageName? = when (page.kind) {
     NoteLinkKind.Lesson -> data.content.lessons().lessons.firstOrNull { it.id == page.id }?.let {
         PageName(page, it.title(french), false, Icons.Outlined.School, Res.string.lesson_kind, LessonRoute(it.id, lookedAt = true), it.level, data.content.grammarPoints().of(it.id)?.name(french)?.replaceFirstChar(Char::lowercase))
     }
@@ -152,6 +155,9 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     } ?: TenseGroup.of(page.id)?.let {
         PageName(page, "", false, Icons.Outlined.HourglassEmpty, Res.string.which_tense_title, WhichTenseRoute(it.id), it.level)
     } ?: if (page.id == COMPARE_NOTES) PageName(page, "", false, Icons.Outlined.Timeline, Res.string.grammar_title, CompareTensesRoute) else null
+    NoteLinkKind.GrammarWord -> data.deck.finder.wordMarker().allGrammarWords().firstOrNull { it.term == page.id }?.let {
+        PageName(page, it.term, false, Icons.Outlined.Style, Res.string.grammar_word_tag, GrammarWordRoute(it.term))
+    }
     NoteLinkKind.Ending -> PageName(page, "-${page.id}", true, Icons.Outlined.SwapHoriz, Res.string.gender_title, GenderRoute)
 }
 
@@ -180,8 +186,7 @@ private const val TITLE_LENGTH = 60
 /** The notes that belong to [page], the last changed first, at the end of what it shows; nothing without any. */
 @Composable
 fun NotesOnPage(page: NotePage, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
-    val data = appContainer()
-    val notes by produceState(emptyList<FreeNoteEntity>(), page) { data.deck.notes.observeOn(page).collect { value = it } }
+    val notes = keptWithPage("notes:${page.kind}:${page.id}", emptyList()) { it.deck.notes.observeOn(page) }
     if (notes.isEmpty()) return
     Column(modifier) {
         GroupHeading(stringResource(Res.string.notes_on_page))

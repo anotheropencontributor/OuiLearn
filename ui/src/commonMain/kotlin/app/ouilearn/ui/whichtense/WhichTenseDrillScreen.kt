@@ -15,7 +15,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -116,6 +115,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
@@ -123,6 +123,7 @@ import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.components.twoLineAnswer
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -138,6 +139,7 @@ import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.which_tense_among
 import app.ouilearn.ui.res.which_tense_meaning
+import app.ouilearn.ui.res.which_tense_meaning_two
 import app.ouilearn.ui.res.which_tense_not_among
 import app.ouilearn.ui.res.which_tense_question
 import app.ouilearn.ui.res.which_tense_title
@@ -280,12 +282,14 @@ fun WhichTenseDrillScreen(groups: String?, endless: Boolean, onBack: () -> Unit,
                         }
                     }
                 }
+                // Counted before this question, and kept with it: its own answer can be the one that typing starts after.
+                val wentWell = rememberSaveable(key) { setup.rightIn(question.group) }
                 CompositionLocalProvider(LocalAside provides aside) {
                     when (question) {
                         is TenseQuestion.InStory -> InStory(
                             asking, question, key, s,
                             // A harder one is chosen, unless the learner said that they want to type.
-                            typing = typingNow ?: ((aside?.harder != true || practice.answering != null) && practice.types(question.group, s.startLevel, remember(key) { setup.rightIn(question.group) })),
+                            typing = typingNow ?: ((aside?.harder != true || practice.answering != null) && practice.types(question.group, s.startLevel, wentWell)),
                             whole = rounds.ofMissed,
                             last = rounds.ofMissed || question.at == question.story.gaps.lastIndex,
                             rule, onTyping = { typingNow = it }, onOpenLink, onAnswered, onNext,
@@ -466,7 +470,7 @@ private fun InStory(
             ) { pick(choices[it]) }
         }
         if (!done) {
-            TextButton(onClick = { onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            TextButton(onClick = { stray = null; onTyping(!typing) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (typing) Res.string.words_choose_instead else Res.string.conj_type_instead), textAlign = TextAlign.Center)
             }
         }
@@ -480,16 +484,16 @@ private fun Explained(tenses: WhichTense, question: TenseQuestion.InStory, worth
     val why = whyOf(tenses, question)
     val usual = shown == question.answer
     if (usual) {
-        Text(why, style = body)
+        Text(quotesInFrench(why), style = body)
     } else {
-        tenses.note(shown)?.let { Text(said(it), style = body) }
-        Text(stringResource(Res.string.which_tense_usual, fr(question.answer.form.replaceFirstChar(Char::lowercase)), why), style = body)
+        tenses.note(shown)?.let { Text(quotesInFrench(said(it)), style = body) }
+        Text(quotesInFrench(stringResource(Res.string.which_tense_usual, fr(question.answer.form.replaceFirstChar(Char::lowercase)), why)), style = body)
     }
     // A reason that is about the word itself has said it all.
-    tenses.hint(question.gap)?.takeUnless { fr(question.gap.hint.orEmpty()).let { hint -> why.contains(hint, ignoreCase = true) } }?.let { Text(said(it), style = body) }
+    tenses.hint(question.gap)?.takeUnless { fr(question.gap.hint.orEmpty()).let { hint -> why.contains(hint, ignoreCase = true) } }?.let { Text(quotesInFrench(said(it)), style = body) }
     val other = (worth as? TypedTense.OtherTense)?.choice
-    if (other != null) tenses.note(other)?.let { Text(said(it), style = body) }
-    question.also.filter { it != shown }.forEach { also -> tenses.note(also)?.let { Text(said(it), style = body) } }
+    if (other != null) tenses.note(other)?.let { Text(quotesInFrench(said(it)), style = body) }
+    question.also.filter { it != shown }.forEach { also -> tenses.note(also)?.let { Text(quotesInFrench(said(it)), style = body) } }
 }
 
 /** The story as it stands: the verbs before this one are in, the one to answer is in a frame of colour, and those that follow wait in brackets. */
@@ -595,7 +599,8 @@ private fun WhichOne(question: TenseQuestion.WhichOne, key: String, settings: Se
         },
         ask = {
             val asked = if (french) fr(question.answer.means) else en(question.answer.en)
-            Ask(stringResource(Res.string.which_tense_meaning), asked, glance = false) { style -> Text(asked, style = style) }
+            val line = stringResource(if (choices.size == 2) Res.string.which_tense_meaning_two else Res.string.which_tense_meaning)
+            Ask(line, asked, glance = false) { style -> Text(asked, style = style) }
         },
     ) {
         Forms(
@@ -614,7 +619,7 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
     val style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontSize = 20.sp, lineHeight = 26.sp)
     val under = MaterialTheme.typography.bodySmall
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val room = (maxWidth - CHOICE_GAP * (forms.size - 1)) / forms.size - CHOICE_PADDING * 2
+        val room = (maxWidth - CHOICE_GAP * (forms.size - 1)) / forms.size - CHOICE_PADDING * 2 - MARK_ROOM
         val beside = maxWidth >= BESIDE_WIDTH && labelsFit(forms.map { it.first }, room, style, min = style.fontSize) && labelsFit(forms.map { it.second }, room, under, min = under.fontSize)
         val form = @Composable { at: Int, modifier: Modifier ->
             val (text, tense) = forms[at]
@@ -623,7 +628,7 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
                 answered = answered,
                 right = answered && at == right,
                 wrong = at == wrong,
-                contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
+                contentPadding = twoLineAnswer(CHOICE_PADDING),
                 shape = MaterialTheme.shapes.medium,
                 modifier = modifier.heightIn(min = 60.dp).then(if (at == 0 && !answered) Modifier.arrowsStartHere() else Modifier).rightAnswer(answered && at == right),
             ) {
@@ -647,6 +652,9 @@ private fun Forms(forms: List<Pair<String, String>>, answered: Boolean, right: I
 
 private val CHOICE_GAP = 8.dp
 private val CHOICE_PADDING = 12.dp
+
+/** What the key, and then the tick or the cross, takes beside a form. */
+private val MARK_ROOM = 32.dp
 
 /** The narrowest column that has its forms side by side. On a phone they are always one under the other. */
 private val BESIDE_WIDTH = 440.dp

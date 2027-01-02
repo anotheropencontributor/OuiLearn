@@ -40,7 +40,9 @@ import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
+import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.AgainTag
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -52,17 +54,18 @@ import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
+import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.quotesInFrench
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
-import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.link_addition
@@ -120,9 +123,12 @@ internal fun PhraseQuestionPage(vm: PhraseViewModel, settings: Settings, onOpen:
     LaunchedEffect(answer) {
         val a = answer ?: return@LaunchedEffect
         if (cued == a.right) return@LaunchedEffect
+        val first = cued == null
         cued = a.right
         feedback.answer(a.right)
         if (a.right) container.sounds.play(Sound.Correct, settings)
+        // Only after the answer, which it can give away.
+        if (first && settings.autoplay != Autoplay.Never) speak(q.item.term)
     }
 
     fun submit(given: String) = vm.answer(given, settings.strictAccents)
@@ -185,7 +191,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
     if (gap && example == null) return
     val shown = when {
         gap -> withBlank(example!!, stringResource(Res.string.phrase_blank))
-        q.exercise == PhraseExercise.InFrench -> en(q.item.meaning)
+        q.exercise == PhraseExercise.InFrench -> en(q.item.asked)
         else -> fr(q.item.term)
     }
     // A word with one job is shown at work; with several, the example might show another job than the
@@ -205,7 +211,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
         tags = {
             if (LocalAside.current == null) Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             if (repeat) {
-                Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+                AgainTag()
             }
         },
         under = when {
@@ -223,7 +229,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
         },
     ) { style ->
         when {
-            gap && answered -> FrenchText(highlighted(example!!), style, answered = true)
+            gap && answered -> FrenchText(highlighted(example!!, answerStyle()), style, answered = true)
             gap -> {
                 // Read aloud with a pause for the gap rather than the underscores.
                 val spoken = saidInFrench(withBlank(example!!, " … "))
@@ -245,16 +251,16 @@ private fun withBlank(example: PhraseExample, blank: String): String =
     fr(example.fr.substring(0, example.gapStart)) + blank + (if (example.elided && !blank.endsWith(' ')) " " else "") +
         fr(example.fr.substring(example.gapEnd))
 
-/** The example with the phrase in bold, or as it is when the phrase wasn't found in it. */
+/** The example with the phrase in bold, or in the [mark] of a question that is bold itself. As it is when the phrase wasn't found in it. */
 @Composable
-internal fun highlighted(example: PhraseExample): AnnotatedString {
+internal fun highlighted(example: PhraseExample, mark: SpanStyle = SpanStyle(fontWeight = FontWeight.SemiBold)): AnnotatedString {
     if (!example.hasGap) return AnnotatedString(fr(example.fr))
     val before = fr(example.fr.substring(0, example.gapStart))
     val missing = fr(example.missing)
     val after = fr(example.fr.substring(example.gapEnd))
     return buildAnnotatedString {
         append(before)
-        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(missing) }
+        withStyle(mark) { append(missing) }
         append(after)
     }
 }
@@ -309,7 +315,7 @@ private fun Feedback(
             }
         }
         picked.forEach { YourChoice(q, it) }
-        q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
+        q.item.note?.let { Text(quotesInFrench(fr(it)), style = MaterialTheme.typography.bodySmall) }
         // A gap's sentence is whole again in the question above.
         q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

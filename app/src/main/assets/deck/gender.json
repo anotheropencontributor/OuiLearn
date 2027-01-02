@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -1817,7 +1817,7 @@
      "term": "Norvège",
      "gender": "f",
      "en": "Norway",
-     "fr": "pays d'Europe du Nord"
+     "fr": "pays d’Europe du Nord"
     }
    ]
   },

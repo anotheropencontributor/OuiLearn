@@ -2,6 +2,153 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.4.0 (versionCode 35)
+
+The exercises read the right answer aloud, more changes can be taken back with **Undo**, and a backup opens with a double-click on a computer. Small faults in animations, large text, and low or wide windows are fixed. Your progress stays as it is.
+
+### Routines
+
+- If you rename a week, the whole routine now takes the new name. The next week used to bring the old one back.
+- With several routines in use, the page of a new step says which one it goes to, and routines without a name are numbered. **Add** on **Today** and **Progress** leads to your own routine, also when a class's routine comes first.
+- A long-term goal or a reminder that you remove can be put back with **Undo**, and so can what **Carry on with the rest** takes out.
+- If you add a reminder at a time that has one already, the app says so. Changing a reminder to such a time used to lose it.
+- The calendar for a routine's start date opens on the month of that date.
+- When you move the week in use, the page no longer offers to use it for a moment.
+- Names, buttons, and margins on the routine pages are tidier, above all with large text.
+- A correction to another week of a routine no longer offers to take you out of the week you are in.
+- A lesson or text you have done again stays done when its week is corrected, and **Undo** puts your routine back as it was.
+- A newer version of a routine keeps the lessons you still wanted to do again.
+- Routines pasted as a numbered list are read to the end.
+- The reminder no longer asks for flashcards when none are left for the day.
+
+### Practice, lessons, and reading
+
+- **Conjugation**, **Common mistakes**, and the practice of expressions, constructions, and linking words read the right answer aloud once you have answered, unless **Play automatically** is set to **Never**.
+- **Common mistakes** fills the gap in its question once you have answered, and has a speaker beside the answer.
+- In **Le or la?**, an article and its noun stay on one line.
+- Each question now opens at its top. With large text, the next one could open further down. After a mistake, the right answer is no longer half faded.
+- In **Small words**, the keyboard no longer covers the accents and **Check**.
+- In **Which tense?**, a question with answers to choose from no longer becomes a typed one when you turn the phone.
+- When you fill a gap in a lesson or in **Expressions**, your answer stands out in the sentence.
+- Your answers to the questions on a text stay when you turn its page.
+- **Read the lesson** opens a finished lesson at its top.
+- The listening controls line up with large text, and the message about a call while you listen is shorter.
+- Typed English answers are marked more fairly. Several meanings are right in any order, and so are "sb." and "sth.".
+- Two answers joined by "or" or « ou » are right when each one is.
+- In French answers, two swapped letters or missing hyphens count as close, and « qn » and « qch. » are right.
+- **Conjugation** accepts "he/she eats" and « il/elle mange ».
+- When a missing accent makes another word, the answer says what that word means.
+- A double tap no longer skips the end of a round or sorts a word you haven't seen.
+- A second tap on **Next** no longer skips a question in a lesson.
+- Lessons read the right sentence aloud after a mistake too, unless **Play automatically** is set to **Never**.
+- The voice stops when the next question comes up.
+- Going back to a lesson's text keeps your place in its questions.
+- A lesson's conversation stops for a call, or when headphones are unplugged.
+- The screen stays on while a lesson's conversation plays.
+- While a long paragraph is read aloud, the page follows the voice.
+- On a device without a French voice, you can turn to the next page of a long text after pressing **Listen**.
+- Note numbers and lines of stars in a text are no longer read aloud.
+- A text shared from another app can go to your texts in **Reading**.
+- On Android, you can also keep a long passage that you select in another app.
+- Questions stay where they are when you answer, in lessons, **Common mistakes**, and **Small words**.
+- The sentence you put in order stays readable once it is checked.
+- The reason for your answer to a question on a text always comes into view.
+- Typed answers about expressions, constructions, and linking words no longer count a synonym that doesn't fit the sentence.
+- **Le or la?** no longer gives the answer away in the meaning, and asks only one side of a word such as « voile » in a round.
+- In **Le or la?** and **Small words**, a missed question that comes back says **Again**.
+- **Common mistakes** shows the English under the French sentence.
+- At A1, **More of the common verbs** in **Conjugation** keeps to verbs of A1 and A2, apart from the most frequent ones.
+- At the end of a lesson, a missed reply shows what it answers.
+
+### Flashcards and settings
+
+- A study session you left open follows what you change in **Settings**: the times on the answer buttons, and cards of a direction or region you turn off.
+- With **Study region-specific cards** off, words of the other region no longer come back after you move up a level.
+- Choosing your level in **Settings** or after the level check also adds it to **Levels to study**.
+- Easier words mixed into your new cards keep to your **Card types**.
+- The level check in **Settings** ends with C1. It used to ask about a level after C2.
+- **Play automatically** says that exercises and lessons follow it too.
+- More English words follow the American or Canadian spelling, such as "learned", "inquiry", and "licorice".
+
+### Words, notes, and Browse
+
+- The page of a grammar word, such as « dont », has **Note**, like the page of any other word.
+- **Undo** after you add a list of words keeps the list as a draft, so you can correct a line and add it again.
+- With **Conjugated verb forms** on, a search in **All words** that finds no word offers to make a card of your own again.
+- If you open **Make cards from a list** while you write a card, the card stays as a draft, and no message covers the list.
+- In a wide window, the **m.** and **m./f.** tags show on the word that is open beside the list. The filters all look the same when they are chosen.
+- Long words in **All words** stay whole with large text.
+- The numbers in the list of families no longer move its choices as you reach for one.
+- Words you mark **I know it** before you study them come back spread over a year, so a whole level marked at once no longer returns in the same few weeks.
+- A search for a reflexive verb, such as « se lever », finds the verb first. English searches such as "have" and "I can" find the everyday word.
+- An everyday word comes before a rare one spelled like its English: "house" finds « maison » first.
+- A search that finds nothing suggests the nearest words.
+- Ticks in **Pick from a list** are kept when the system closes the app in the background.
+- Going back to a word, a common mistake, or a page that ends with your notes keeps your place.
+- Easier words that are opposites, such as « ci-dessus » and « ci-dessous », no longer start on the same day.
+- Passages shared from a browser come without the quotation marks around them.
+- Lists of words from Excel for Mac, Word, and notes apps are read with the right accents, and with more kinds of arrows, dashes, and bullets.
+
+### Animations and windows
+
+- Trainers, routines, and pasted routines move from one step to the next, as the tabs do.
+- Windows and sheets close smoothly whichever button closes them, and the page no longer flashes when one follows another.
+- Animations no longer play again when you come back to a page, and the next question no longer shows the colour of the last answer.
+- A tile or a week that you move stays over the others until it is in its place.
+- On tablets and computers, several pages use their empty space better. The open row of a list stays in view when the window gets lower, and the mouse wheel also scrolls the page from the sidebar.
+- The tour moves at the speed you chose for animations and keeps its buttons in view on small phones and phones on their side.
+- On a phone on its side, the page for a finished level uses the whole screen, and a message in setup no longer covers the button.
+- **Change this** on **Today** opens the daily limits themselves.
+- The calendar on **Progress** says whether you reached your goal on the day you choose. **Settings** says why the last level or kind of card stays on.
+- The search in Settings stays when you make the window narrower.
+- The margins in answers, tiles, notes, and panels are even.
+- In French, the counts on topics are no longer cut short on narrow phones.
+- On a tablet held upright, **Browse** no longer leaves half of the page empty beside your words.
+- On a phone on its side, **Today** no longer touches the top of the screen.
+- Every menu has round corners.
+- With a keyboard, going back from a trainer's choices returns to **Change**.
+- With large text, titles, sliders, headings, and long answers are no longer cut or broken inside a word.
+
+### Progress, setup, and backups
+
+- The question before a restore says more clearly what is replaced, and that your notes and the texts you added to **Reading** are kept. The same goes for the other messages about backups.
+- **Next 14 days** on **Progress** agrees with **Today** and keeps to your daily maximum.
+- The study calendar goes back to your first month.
+- Once you have studied for ten hours, your time is given in hours.
+- **Progress** no longer offers the first two weeks to learners back from a long break.
+- If your settings are lost but your progress isn't, setup asks only for your settings.
+- Setup keeps C2 when you press the level it suggested.
+- Before a restore, you see when the backup was made, and how many words were started in it and on this device.
+- When a backup can't be restored, the app says whether it is damaged, comes from a newer version, or isn't a backup.
+- Fixed an error on **Today** and **Progress** after a damaged backup was restored.
+
+### Phones and computers
+
+- On a computer, a backup opens with a double-click. OuiLearn still asks before it replaces your progress.
+- OuiLearn can start with the computer, so that your reminders come. Turn on **Start with the computer** in **Settings**, **General**. It is off until you do, and the portable versions don't have it.
+- A backup that you open during the tour is no longer lost. OuiLearn asks about it once the tour is over.
+- The tall widget has one line for reviews and one for new cards.
+- From Google Play, the widget, the reminders, and the shortcuts are now in the language you choose in the app, also when the phone is in another one.
+- The copy from the Microsoft Store has sharp icons on high-resolution screens.
+- On Linux, the `.rpm` brings in the libraries it needs, and the Flatpak shows its version.
+- On a Mac, you can choose the language of OuiLearn in System Settings.
+- Screen readers on phones read more of the French with a French voice, and pause at the gap in a question.
+- On Android, words are no longer read aloud into a call.
+- On Android 13 and later, the English meanings keep your phone's spelling when you use OuiLearn in French.
+- In a window on a tablet's desktop, notices no longer hide behind the window's own bar.
+- On Linux with more than one keyboard, shortcuts go by the one in use. With a French keyboard, Ctrl A could close OuiLearn.
+- On a computer, the window opens wholly on the screen after a change of scale or on a smaller screen.
+- On a computer, right-click menus look like the other menus.
+- On a computer, the words in search results have a right-click menu too.
+- On iPhone and iPad, a text read aloud goes on after its first paragraph, and other audio comes back up after a word.
+- On iPhone and iPad, the app says when automatic backups can't reach their folder, when reminders need your permission, and when a call has the sound.
+- On iPhone and iPad, the question about a file you picked always shows, and VoiceOver stays on the tour while it is open.
+
+### Content
+
+- Explained many more words that are easily mixed up, and fixed some inaccuracies in the word cards, lessons, and reading texts.
+- Corrected several texts of the French interface.
+
 ## 2.3.1 (versionCode 34)
 
 You can now use up to five routines at once, and a routine or a list of words that comes in a message is read more reliably. Building a sentence, adding a step, and **Undo** work better, and many small faults are gone. Your progress stays as it is.

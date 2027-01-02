@@ -16,15 +16,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -79,8 +81,9 @@ fun UnsavedNotice(unsaved: Boolean, retry: suspend () -> Boolean, content: @Comp
     var foot by remember { mutableIntStateOf(0) }
     Column(Modifier.fillPage().then(if (visible || foot > 0) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
         Column(Modifier.onSizeChanged { foot = it.height }) { Unfold(visible) { Notice(unsaved, retry) } }
-        // The notice stands under the status bar, so the page must not leave room for what it has taken of it.
-        Box(Modifier.weight(1f, fill = fillsPage).then(if (foot > 0) Modifier.consumeWindowInsets(WindowInsets.statusBars.atMost(foot)) else Modifier)) { content() }
+        // The notice stands under the status bar, or under the bar of a window on a tablet's desktop, so the
+        // page must not leave room for what it has taken of it.
+        Box(Modifier.weight(1f, fill = fillsPage).then(if (foot > 0) Modifier.consumeWindowInsets(WindowInsets.systemBars.only(WindowInsetsSides.Top).atMost(foot)) else Modifier)) { content() }
     }
 }
 
@@ -129,7 +132,7 @@ private fun Notice(unsaved: Boolean, retry: suspend () -> Boolean) {
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.large,
         modifier = Modifier
-            .statusBarsPadding()
+            .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top))
             .fillMaxWidth()
             .wrapContentWidth()
             .widthIn(max = ReadableWidth)

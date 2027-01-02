@@ -406,6 +406,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp, asked: MutableStateFlow<Str
                 }
             }
             LaunchedEffect(state) {
+                // Opened quietly, it has no frame or place to go by until the learner has it in front of them.
+                snapshotFlow { visible && !state.isMinimized }.first { it }
                 val opened = OpenedWindow(place).takeIf { linux }
                 snapshotFlow { Triple(state.placement, state.position, state.size) }.collectLatest {
                     delay(500)

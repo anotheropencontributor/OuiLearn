@@ -676,9 +676,11 @@ class StudyViewModel(
             )
         }
         cameUnseen = !onScreen
-        // The last card's answer would go on over this one.
-        speaker.stop()
-        if (onScreen) speakQuestion()
+        if (onScreen) {
+            // The last card's answer would go on over this one. Away from the page, the voice is another page's.
+            speaker.stop()
+            speakQuestion()
+        }
         watch(card)
     }
 

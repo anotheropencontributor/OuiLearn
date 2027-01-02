@@ -856,20 +856,39 @@ class StudyFlowTest {
 
     @Test
     fun theAnswerIsNotReadOverTheNextCard() = runBlocking(Dispatchers.Main) {
-        val voice = object : Speaker by NoSpeech {
-            override val speaking = MutableStateFlow<String?>(null)
-
-            override fun say(text: String, settings: Settings) { speaking.value = text }
-
-            override fun stop() { speaking.value = null }
-        }
+        val voice = Talking()
         settings.update { it.copy(autoplay = Autoplay.Never) }
         val vm = viewModel(speaker = voice)
+        vm.onScreen(true)
         vm.settled { !it.loading }
         vm.reveal()
         vm.speak("mot")
+        assertEquals("mot", voice.speaking.value)
         vm.answer()
         assertNull(voice.speaking.value)
+    }
+
+    /** The page over the session may be reading a text when the next card comes. */
+    @Test
+    fun aCardThatComesWhileThePageIsAwayLeavesTheVoiceAlone() = runBlocking(Dispatchers.Main) {
+        val voice = Talking()
+        val vm = viewModel(speaker = voice)
+        vm.onScreen(true)
+        val first = vm.settled { !it.loading }
+        vm.onScreen(false)
+        voice.speak("un texte", settings.current())
+        StudyRepository(db).mark(first.card!!.entryId, Flag.Mastered, settings.current())
+        vm.settled { it.entry != null && it.entry != first.entry }
+        assertEquals("un texte", voice.speaking.value)
+    }
+
+    /** A voice that goes on until it is stopped. */
+    private class Talking : Quiet() {
+        override val speaking = MutableStateFlow<String?>(null)
+
+        override fun say(text: String, settings: Settings) { speaking.value = text }
+
+        override fun stop() { speaking.value = null }
     }
 
     /** A letter typed after **Check** would stand under the verdict on the answer without it. */

@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.Constraints
@@ -272,7 +273,8 @@ internal fun footnoteStyle(): TextStyle = MaterialTheme.typography.bodyMedium.co
 
 /**
  * A paragraph with its speaker. A tap on a word opens its meaning, except while the voice reads: the text
- * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there.
+ * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there. [onLines]
+ * tells where its lines are meanwhile.
  */
 @Composable
 internal fun ParagraphRow(
@@ -288,6 +290,7 @@ internal fun ParagraphRow(
     facing: Dp?,
     gap: Dp,
     covered: Boolean,
+    onLines: (TextLayoutResult) -> Unit,
 ) {
     val style = readerStyle()
     val colors = MaterialTheme.colorScheme
@@ -310,7 +313,7 @@ internal fun ParagraphRow(
         text = {
             val lines: @Composable () -> Unit = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink)
+                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink, onTextLayout = onLines)
                     else MarkedText(fr(french), marks, style, onWord = onWord, color = ink)
                     // French under a line that isn't French, so it shows with the English hidden too.
                     footnote?.let {

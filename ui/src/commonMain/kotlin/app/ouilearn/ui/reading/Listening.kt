@@ -217,6 +217,9 @@ class Listening(
         return HeardPlace(now.at, on.start.char + into)
     }
 
+    /** How far into its paragraph the voice is, from 0 to 1. */
+    fun along(): Float = place().let { it.char.toFloat() / text.paragraphs.getOrNull(it.paragraph).orEmpty().length.coerceAtLeast(1) }.coerceIn(0f, 1f)
+
     private fun word(on: Spoken): Int? {
         speaker.lastSaid.value?.takeIf { it.text == on.text }?.let {
             tells = true

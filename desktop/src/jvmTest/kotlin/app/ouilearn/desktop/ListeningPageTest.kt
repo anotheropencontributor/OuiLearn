@@ -45,6 +45,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
@@ -61,6 +62,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import app.ouilearn.ui.platform.commandIsMeta
@@ -94,6 +96,7 @@ class ListeningPageTest {
 
     private class Voice : Speaker {
         override val speaking = MutableStateFlow<String?>(null)
+        override val lastSaid = MutableStateFlow<Said?>(null)
         var french = true
 
         @Volatile
@@ -552,6 +555,36 @@ class ListeningPageTest {
             waitFor("Page 3 of 5")
             assertFalse(shows("No French voice on this device"))
             assertFalse(shows("Stop listening"))
+        }
+    }
+
+    /** A paragraph pasted without breaks can be several times as tall as the page. */
+    @Test
+    fun thePageFollowsTheVoiceDownALongParagraph() {
+        val long = List(40) { "Phrase numéro ${it + 1}, il neige ce matin à Québec." }.joinToString(" ")
+        val id = runBlocking { container.texts.add(OwnText("La neige", listOf(OwnParagraph(long), OwnParagraph("La fin.")))) }
+        page(id, listen = true) {
+            waitFor("Paragraph 1 of 2")
+            fun top() = onAllNodes(isSelected() and hasText("Phrase numéro 1,", substring = true)).onFirst().fetchSemanticsNode().positionInRoot.y
+            fun says(part: Float) {
+                voice.lastSaid.value = Said(long, (long.length * part).toInt())
+                mainClock.advanceTimeBy(1_000)
+                waitForIdle()
+            }
+            says(0.05f)
+            val start = top()
+            says(0.1f)
+            assertEquals(start, top())
+            says(0.6f)
+            val further = top()
+            assertTrue(further < start - 200, "$start, $further")
+            // Scrolled by hand, the page stays where the learner put it.
+            onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { swipeDown(startY = 200f, endY = 500f) }
+            mainClock.advanceTimeBy(1_000)
+            val byHand = top()
+            assertTrue(byHand > further)
+            says(0.9f)
+            assertEquals(byHand, top())
         }
     }
 

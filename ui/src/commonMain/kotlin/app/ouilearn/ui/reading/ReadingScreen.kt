@@ -65,6 +65,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -155,6 +156,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -481,6 +483,41 @@ private fun ReadingPage(
                             led = false
                         }
                     }
+                    // Down a paragraph taller than the page, the line the voice is at stays in view too. Once the
+                    // learner scrolls, the page is theirs until the voice is taken elsewhere or comes to the next paragraph.
+                    val linesOf = remember(cueList) { mutableMapOf<Int, TextLayoutResult>() }
+                    LaunchedEffect(cueList, heard?.place, heard?.playing) {
+                        val now = heard?.takeIf { it.playing } ?: return@LaunchedEffect
+                        val index = head + now.at - onPage.firstParagraph
+                        var left: Pair<Int, Int>? = null
+                        while (true) {
+                            delay(LOOK_AGAIN_MS)
+                            if (led) {
+                                left = null
+                                continue
+                            }
+                            val stands = cueList.firstVisibleItemIndex to cueList.firstVisibleItemScrollOffset
+                            if (left != null && stands != left) break
+                            left = stands
+                            val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index } ?: continue
+                            val end = minOf(cueList.layoutInfo.viewportEndOffset, if (under && line != null) line.pixels - with(density) { line.fold.margin.roundToPx() } else Int.MAX_VALUE)
+                            if (item.size <= end - above) continue
+                            val lines = linesOf[now.at] ?: continue
+                            val along = vm.listening.along()
+                            val at = lines.getLineForOffset((along * lines.layoutInput.text.length).toInt())
+                            val top = item.offset + lines.getLineTop(at)
+                            val by = top - end * LINE_STANDS_AT
+                            if (top >= 0 && item.offset + lines.getLineBottom(at) <= end - above / 2) continue
+                            if (if (by > 0) !cueList.canScrollForward else !cueList.canScrollBackward) continue
+                            led = true
+                            try {
+                                if (animate) cueList.animateScrollBy(by) else cueList.scrollBy(by)
+                            } finally {
+                                led = false
+                            }
+                            left = null
+                        }
+                    }
                     if (at == shownPage) {
                         LaunchedEffect(cueList, heard?.at, heard?.playing) {
                             readsAlone = false
@@ -564,6 +601,7 @@ private fun ReadingPage(
                                             facing = englishWidth.takeIf { facing },
                                             gap = foldMargin * 2,
                                             covered = halfTaken,
+                                            onLines = { linesOf[n] = it },
                                         )
                                     }
                                 }
@@ -772,6 +810,9 @@ private val READER_WIDTH = 680.dp
 
 /** How far down the half above a fold a word stands whose panel has come up under it. */
 private const val WORD_STANDS_AT = 0.6f
+
+/** How far down the page the line being read is brought when it has left it. */
+private const val LINE_STANDS_AT = 0.25f
 
 /** Down to the foot of the title at the head of a text or a page of one. */
 private val TITLE_ROOM = 56.dp

@@ -172,4 +172,4 @@ private val NARROWEST = 10.dp
 
 /** A move by more than this part of the text is a jump, which slides. Anything less follows the voice. */
 private const val LEAP = 0.03f
-private const val LOOK_AGAIN_MS = 100L
+internal const val LOOK_AGAIN_MS = 100L

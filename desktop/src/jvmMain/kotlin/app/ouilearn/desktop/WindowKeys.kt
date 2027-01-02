@@ -21,6 +21,10 @@ import java.awt.event.KeyEvent
  * never as digits, so nothing that asks for 1 to 9 finds it. The place of the key is the same on every
  * layout, and Java tells it only as part of a longer text.
  *
+ * With several keyboards set up, Java on Linux also names every key after the first of them, whichever is in
+ * use. On a French keyboard listed after a US one, Ctrl and A arrived as Ctrl and Q, and closed the app. What
+ * the key writes is in the event too ([linuxCode]).
+ *
  * On a Mac, Java names the letters by what they write, and every other key by what a US keyboard has at
  * its place, so on a French keyboard ⌘ and - arrived as ⌘ and =. With ⌘ these keys go by what they write.
  *
@@ -42,6 +46,7 @@ internal class WindowKeys(
         // Ctrl 4 opens a page, and Java still says that it writes a 4.
         if (event.id == KeyEvent.KEY_TYPED) return used || (!mac && event.isControlDown && !alt)
         if (mac) quitKey.see(event)
+        if (linux) event.keyCode = linuxCode(event.keyCode, event.extendedKeyCode, placeOf(event))
         val command = if (mac) event.isMetaDown else event.isControlDown
         if (mac && command && !alt && !event.isControlDown && event.keyLocation != KeyEvent.KEY_LOCATION_NUMPAD) {
             event.keyCode = macCode(event.keyCode, event.keyChar)
@@ -83,6 +88,27 @@ internal class WindowKeys(
             place == LAST_DIGIT -> KeyEvent.VK_0
             else -> KeyEvent.VK_1 + place - FIRST_DIGIT
         }
+
+        /**
+         * The code of the key at [place] on the keyboard in use, where [code] may be from another one. Java's [extended]
+         * code goes by what the key writes, and is above all others for a letter that has no code, such as « é ».
+         * Where the keyboard writes another alphabet, the places of a US keyboard count, or Ctrl and C wouldn't copy.
+         */
+        fun linuxCode(code: Int, extended: Int, place: Int): Int = when {
+            extended == KeyEvent.VK_UNDEFINED || place !in WRITING_PLACES -> code
+            extended < NO_CODE -> extended
+            Character.UnicodeScript.of(extended - NO_CODE).let { it == Character.UnicodeScript.LATIN || it == Character.UnicodeScript.COMMON } -> KeyEvent.VK_UNDEFINED
+            else -> US_LETTERS.firstNotNullOfOrNull { (first, letters) -> letters.getOrNull(place - first) }?.let { KeyEvent.VK_A + (it - 'A') } ?: KeyEvent.VK_UNDEFINED
+        }
+
+        /** What Java adds to a letter to make its extended code. */
+        private const val NO_CODE = 0x01000000
+
+        /** The places of the keys that write, from 1 to the key right of the last letter, and the one beside the left Shift. */
+        private val WRITING_PLACES = (10..21) + (24..35) + (38..49) + (51..61) + 94
+
+        /** The three rows of letters on a US keyboard, each with the place of its first. */
+        private val US_LETTERS = listOf(24 to "QWERTYUIOP", 38 to "ASDFGHJKL", 52 to "ZXCVBNM")
 
         /** What a US keyboard writes with the keys of the app's shortcuts that aren't letters or digits, alone and with Shift. */
         private val US_KEYS = mapOf(

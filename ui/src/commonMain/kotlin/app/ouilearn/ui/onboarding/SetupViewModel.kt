@@ -47,9 +47,11 @@ internal enum class Pace(val newPerDay: Int, val goal: Int) { Light(8, 15), Stea
 /**
  * What setup saves, all at once: when the first word is answered, or on **Skip**, which keeps what was
  * chosen by then. The pace and the reminder start here and are changed on the page after the word.
+ * Someone [returning] knows the app, and isn't shown the tour.
  */
-internal fun Settings.setUp(level: Level, region: Region): Settings = copy(
+internal fun Settings.setUp(level: Level, region: Region, returning: Boolean = false): Settings = copy(
     onboarded = true,
+    tutorialSeen = tutorialSeen || returning,
     startLevel = level,
     region = region,
     newPerDay = Pace.Steady.newPerDay,
@@ -125,6 +127,20 @@ internal class SetupViewModel(private val data: DataServices, private val speake
         val first = _word.value
         heard = first?.entry?.id
         speaker.speak(text, first?.settings ?: Settings())
+    }
+
+    /** Saves the choices of someone whose progress is here already, who has no first word to answer. */
+    fun save(level: Level, region: Region, onSaved: () -> Unit) {
+        if (_saving.value) return
+        _saving.value = true
+        viewModelScope.launch {
+            try {
+                withContext(NonCancellable) { data.settings.update { it.setUp(level, region, returning = true) } }
+                onSaved()
+            } finally {
+                _saving.value = false
+            }
+        }
     }
 
     private var answered = false

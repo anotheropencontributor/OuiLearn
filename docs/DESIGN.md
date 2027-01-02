@@ -476,7 +476,7 @@ Many learners have a teacher as well, or a course book, so the parts of the app 
 
 Setup asks only what the first word needs, then teaches it:
 
-1. The interface language and the French to learn. **I have a backup** brings back earlier progress and skips the rest. If the settings were lost and the progress wasn't, the page says so, and a restore asks before it replaces anything.
+1. The interface language and the French to learn. **I have a backup** brings back earlier progress and skips the rest. If the settings were lost and the progress wasn't, the page says so, and a restore asks before it replaces anything. The level then leads to the last page, without a first word and without the tour, since this learner has had both.
 2. The level, in five plain descriptions. **Not sure? Check with a few words** shows up to three pages of six words, from the easiest up. The learner picks the ones they could use in a sentence. The first two are « bonjour » and « merci », which don't count, so that a beginner doesn't start with six strange words. The suggestion is the first level where they know fewer than two words in three, and the check stops once that is clear.
 3. One word: « oui » for a beginner, and a word of their own level for anyone else, chosen by hand to be useful and polite. A tip on the front says to try to recall the meaning first. A tip on the back says what the four answers do. Under the word are only its meaning and one example; the rest of a card's back comes with the next cards. The answer is saved as a real review, so Study then starts a beginner with « bonjour ».
 4. How much to study a day, and whether to have a reminder. The device asks about notifications only when the reminder is turned on.

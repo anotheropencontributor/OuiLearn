@@ -248,6 +248,31 @@ class SetupTest {
         }
     }
 
+    /** The settings were lost and the progress wasn't: there is no first card to have, and no tour to take. */
+    @Test
+    fun someoneWithProgressIsAskedForTheSettingsAlone() = withApp { app ->
+        runBlocking { learn(app, 1) }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Your cards and progress are still here. Only your settings need choosing again.")
+            click("Continue")
+            click("I can get by")
+            assertFalse(shows("Try a first card"))
+            click("Continue")
+            waitFor("How much a day?")
+            assertFalse(shows("That’s your first card"))
+            assertEquals(1, onAllNodes(hasText("How much a day?")).fetchSemanticsNodes().size)
+            click("Light")
+            click("Go to Today")
+            waitFor("Something else")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"))
+            val saved = settings(app)
+            assertEquals(listOf(true, Level.B1, 8, 15), listOf(saved.onboarded, saved.startLevel, saved.newPerDay, saved.dailyGoal))
+            assertEquals(1, reviews(app))
+        }
+    }
+
     @Test
     fun whatIsSaidOnTheFirstPageStaysInPlaceToo() = withApp { app ->
         val file = File(Files.createTempDirectory("backup").toFile(), "notes.txt").apply { writeText("bonjour") }

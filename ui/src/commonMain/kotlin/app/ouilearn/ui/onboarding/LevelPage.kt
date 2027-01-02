@@ -82,7 +82,9 @@ internal fun LevelPage(level: Level, suggested: Level?, enabled: Boolean, onLeve
         },
         foot = { MainButton(stringResource(Res.string.setup_learn_word), enabled, onContinue) },
     ) { twoColumns ->
-        SetupOptions(OFFERED, if (level == Level.C2) Level.C1 else level, enabled, onLevel) {
+        val chosen = if (level == Level.C2) Level.C1 else level
+        // The choice for C1 stands for C2 as well, so a press on what is chosen must not turn one into the other.
+        SetupOptions(OFFERED, chosen, enabled, onSelect = { if (it != chosen) onLevel(it) }) {
             when (it) {
                 Level.A1 -> stringResource(Res.string.setup_level_none) to stringResource(Res.string.setup_level_none_summary)
                 Level.A2 -> stringResource(Res.string.setup_level_basics) to levelSummary(it)

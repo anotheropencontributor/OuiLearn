@@ -28,6 +28,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
@@ -416,6 +417,28 @@ class SetupTest {
             assertTrue(shown.isNotEmpty())
             click("Back")
             waitFor("How much French do you know?")
+        }
+    }
+
+    /** C2 has no row of its own, so a press on the one it shares with C1 confirms it. */
+    @Test
+    fun aPressOnTheSuggestedLevelKeepsC2() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("Not sure? Check with a few words")
+            for (page in 1..3) {
+                waitFor("Page $page of 3, from easy to hard")
+                val words = onAllNodes(isToggleable())
+                repeat(words.fetchSemanticsNodes().size) { words[it].performSemanticsAction(SemanticsActions.OnClick) }
+                click("Next")
+            }
+            waitFor("Your answers suggest C2. You can still pick another level.")
+            click("I’m fluent")
+            assertTrue(shows("Your answers suggest C2. You can still pick another level."))
+            click("Skip")
+            waitFor("Something else")
+            assertEquals(Level.C2, settings(app).startLevel)
         }
     }
 

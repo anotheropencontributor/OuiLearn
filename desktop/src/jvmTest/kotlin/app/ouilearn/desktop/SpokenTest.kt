@@ -228,13 +228,13 @@ class SpokenTest {
         setContent {
             Column {
                 Text(saidInFrench("Exceptions: un avion, le camion", "un avion, le camion"))
-                GapText("We arrived late. → Nous _____ arrivés en retard.", "_____", TextStyle.Default, french = "Nous _____ arrivés en retard.")
+                GapText("Nous _____ arrivés en retard.", "_____", TextStyle.Default)
             }
         }
         fun french(text: String): List<String> = onNodeWithText(text).fetchSemanticsNode().config[SemanticsProperties.Text].single()
             .let { said -> said.spanStyles.filter { it.item.localeList != null }.map { said.text.substring(it.start, it.end) } }
         assertEquals(listOf("un avion, le camion"), french("Exceptions: un avion, le camion"))
-        assertEquals(listOf("Nous … arrivés en retard."), french("We arrived late. → Nous … arrivés en retard."))
+        assertEquals(listOf("Nous … arrivés en retard."), french("Nous … arrivés en retard."))
     }
 
     /** An English note is read in English but for what it quotes, also where its words can be tapped. */

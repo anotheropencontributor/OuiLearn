@@ -174,7 +174,7 @@ class SharedLookTest {
     /** Answers the question on the page, by choosing or by typing. The round has its own order, and a gap is read as a pause. */
     private fun DesktopComposeUiTest.answer(app: DesktopApp, right: Boolean) {
         val drills = runBlocking { app.container.content.mistakes() }.mistakes.first { it.id == "age" }.drills
-        val asked = drills.first { drill -> texts().any { it.text == Punctuation.typographic(drill.prompt.replace("___", "…")) } }
+        val asked = drills.first { drill -> texts().any { it.text == Punctuation.typographic(drill.prompt.substringAfter("→ ").replace("___", "…")) } }
         if (asked.isChoice) {
             click(Punctuation.typographic(if (right) asked.answer else asked.choices.first { it != asked.answer }))
         } else {

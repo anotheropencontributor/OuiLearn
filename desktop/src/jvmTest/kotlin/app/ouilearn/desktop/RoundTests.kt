@@ -119,8 +119,8 @@ abstract class RoundTests {
         press(button)
     }
 
-    /** A question as a screen reader has it, with a pause for its gap. */
-    protected fun heardAs(prompt: String) = plain(prompt.replace("___", "…"))
+    /** A question as a screen reader has it, with a pause for its gap. The English before an arrow is on a line of its own. */
+    protected fun heardAs(prompt: String) = plain(prompt.substringAfter("→ ").replace("___", "…"))
 
     /** A text from the decks and the same text on a page, in one form: pages have typographic quotes, their own spaces, and a slash for a comma after ? or !. */
     protected fun plain(text: String) =

@@ -91,7 +91,7 @@ class AnswersReadAloudTest : RoundTests() {
         waitForIdle()
     }
 
-    /** The gap is filled once it is answered, and only the French half of a question with English in it is read. */
+    /** The gap is filled once it is answered. The English half of a question is under the French one, and isn't read. */
     @Test
     fun aCommonMistake() {
         val drills = runBlocking { Mistakes.drills(container.content.mistakes().mistakes.filter { it.id == "age" }) }.map { it.drill }
@@ -108,7 +108,7 @@ class AnswersReadAloudTest : RoundTests() {
                 val spoken = Speaker.speakable(sentences[drill.prompt] ?: drill.answer)
                 assertEquals(spoken, voice.said.last())
                 if ("___" in drill.prompt) {
-                    assertTrue(plain("My brother is 30. → Mon frère a 30 ans.") in texts(), "${texts()}")
+                    assertTrue(texts().containsAll(listOf(plain("Mon frère a 30 ans."), "My brother is 30.")), "${texts()}")
                     assertFalse(texts().any { "___" in it })
                 }
                 leaveAndComeBack()

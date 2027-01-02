@@ -50,8 +50,8 @@ fun Modifier.readAs(words: String): Modifier = clearAndSetSemantics { text = Ann
 
 /** A question whose [french] has a [gap] to fill. A screen reader pauses for the gap, and doesn't read its underscores out. */
 @Composable
-fun GapText(text: String, gap: String, style: TextStyle, french: String = text) {
-    val spoken = saidInFrench(text.replace(gap, "…"), french.replace(gap, "…"))
+fun GapText(text: String, gap: String, style: TextStyle) {
+    val spoken = saidInFrench(text.replace(gap, "…"))
     Text(text, style = style, modifier = Modifier.clearAndSetSemantics { this.text = spoken })
 }
 

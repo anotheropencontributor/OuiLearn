@@ -80,7 +80,6 @@ import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
-import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
@@ -281,8 +280,11 @@ internal fun DrillCard(
         },
         typed = !drill.isChoice,
         ask = {
-            val prompt = show(drill.prompt)
-            val gap = Lessons.GAP in drill.prompt
+            // "My brother is 30. → Mon frère ___ 30 ans." is French to fill in, with what it means under it.
+            val french = drill.prompt.substringAfter(ARROW)
+            val meaning = drill.en ?: drill.prompt.takeIf { ARROW in it }?.substringBefore(ARROW)?.trim()
+            val prompt = show(french)
+            val gap = Lessons.GAP in french
             Ask(
                 line = when {
                     gap -> stringResource(Res.string.lesson_gap_prompt)
@@ -290,25 +292,20 @@ internal fun DrillCard(
                     else -> null
                 },
                 asked = prompt,
-                filled = if (gap) show(Lessons.fill(drill.prompt, drill.answer)) else prompt,
+                filled = if (gap) show(Lessons.fill(french, drill.answer)) else prompt,
                 // Not for a question such as "Which is correct?".
                 glance = gap || !drill.isChoice,
                 tags = if (!repeat) null else {
                     { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
                 },
-                under = drill.en?.let { text ->
+                under = meaning?.let { text ->
                     { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
                 },
             ) { style ->
                 when {
                     !gap -> Text(prompt, style = style)
-                    result == null -> GapText(prompt, Lessons.GAP, style, french = prompt.substringAfter(ARROW))
-                    // English words before the arrow have no page to open.
-                    ARROW in drill.prompt -> {
-                        val filled = filledIn(drill.prompt, Lessons.GAP, drill.answer, show)
-                        Text(saidInFrench(filled, filled.text.substringAfter(ARROW)), style = style)
-                    }
-                    else -> FrenchText(filledIn(drill.prompt, Lessons.GAP, drill.answer, show), style, answered = true)
+                    result == null -> GapText(prompt, Lessons.GAP, style)
+                    else -> FrenchText(filledIn(french, Lessons.GAP, drill.answer, show), style, answered = true)
                 }
             }
         },

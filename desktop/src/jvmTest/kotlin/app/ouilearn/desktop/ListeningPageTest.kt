@@ -543,6 +543,18 @@ class ListeningPageTest {
         }
     }
 
+    @Test
+    fun withoutAFrenchVoiceAPageCanStillBeTurned() {
+        voice.french = false
+        page(NECKLACE, listen = true, wide = true) {
+            waitFor("No French voice on this device")
+            press("3. Le bal")
+            waitFor("Page 3 of 5")
+            assertFalse(shows("No French voice on this device"))
+            assertFalse(shows("Stop listening"))
+        }
+    }
+
     /** Closing the panel leaves the end of the page in view, which says nothing about how far the learner got. */
     @Test
     fun leavingTheVoiceBeforeTheEndMarksNothingUntilThePageIsScrolled() {

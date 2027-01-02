@@ -293,7 +293,8 @@ private fun ReadingPage(
         fun turnTo(to: Int, atEnd: Boolean = false) {
             if (to !in pages.indices || to == shownPage) return
             // The voice goes along to the page the learner turns to, and brings it up itself.
-            if (heard != null) return vm.listening.moveTo(pages[to].firstParagraph)
+            // Without a voice there is nothing to take along, and the page is turned to read on by eye.
+            if (heard?.quiet == true) vm.listening.close() else if (heard != null) return vm.listening.moveTo(pages[to].firstParagraph)
             place.turnTo(to, atEnd)
         }
         // The list of the page in view, for Page Down and Page Up.

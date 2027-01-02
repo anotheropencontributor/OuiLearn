@@ -104,6 +104,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     val isEmpty get() = full.isEmpty()
 
+    /** Whether an article was typed, which makes the word French: « la house ». */
+    val hasArticle: Boolean get() = bare != full
+
     /** One or two letters are inside most words, so they only count where a word starts: "a" isn't in « chat », nor the "p" of « la p ». */
     private fun isIn(searchText: String, typed: String): Boolean =
         if (typed.length < 3 && typed.any { it.isLetterOrDigit() }) startsAWord(searchText, typed) else typed in searchText

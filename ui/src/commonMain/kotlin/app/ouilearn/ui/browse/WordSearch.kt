@@ -15,6 +15,7 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.Figures
@@ -168,6 +169,7 @@ private class WordSearch(private val input: SearchInputs) {
         val hits = found.hits
         currentCoroutineContext().ensureActive()
         if (asEnglish < 2) putAfterEnglish(hits)
+        if (order == BrowseSort.BestMatch && !search.hasArticle && hits.all { it.place != PLACE_WORD || isRare(it) } && hits.any(::isEverydayEnglish)) putRareAfterEveryday(hits)
         if (order == BrowseSort.BestMatch && lookup.singleWord && hits.any(::isPlaceMeant)) putAfterPlaces(hits)
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
@@ -293,6 +295,17 @@ private class WordSearch(private val input: SearchInputs) {
             ) {
                 found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING_LEAD, 1 + hit.place)
             }
+        }
+    }
+
+    private fun isRare(hit: Hit) = hit.row.level in RARE && !hit.row.custom
+
+    private fun isEverydayEnglish(hit: Hit) = hit.place == PLACE_FIRST_MEANING && hit.row.level in EVERYDAY && english?.meaningMatch(hit.row.gloss) == 0
+
+    /** "House" is « maison » before the music, "book" « livre » before a model's « book », and "river" « rivière » before « river », to rivet. */
+    private fun putRareAfterEveryday(found: MutableList<Hit>) {
+        for ((i, hit) in found.withIndex()) {
+            if (hit.place == PLACE_WORD) found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING, 1 + hit.tieBreak)
         }
     }
 
@@ -544,6 +557,10 @@ private const val PLACE_WORD_START = 9
 private const val PLACE_FORM_START = 10
 private const val PLACE_GRAMMAR_IN_PHRASE = 13
 private const val PLACE_FAMILY = 14
+
+/** The words that are meant first when what was typed is English, and the ones that are not. */
+private val EVERYDAY = setOf(Level.A1.name, Level.A2.name)
+private val RARE = setOf(Level.C1.name, Level.C2.name)
 
 /** Among the words typed whole: one with other accents, then one with other apostrophes, hyphens, or brackets. */
 private const val OTHER_ACCENTS = 4

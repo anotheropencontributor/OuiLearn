@@ -172,7 +172,20 @@ class BundledSearchTest {
         assertEquals("Chine", found("china").first())
         assertEquals("États-Unis", found("usa").first())
         assertEquals("dinde", found("turkey").first())
-        assertEquals("river", found("river").first())
+    }
+
+    /** « House » is the music and « book » a model's portfolio, while the English words are among the first anyone looks up. */
+    @Test
+    fun anEverydayWordComesBeforeARareOneSpelledLikeItsEnglish() = search {
+        for ((typed, term) in listOf("house" to "maison", "book" to "livre", "neck" to "cou", "river" to "rivière", "hand" to "main")) {
+            val shown = found(typed)
+            assertEquals(typed, term, shown.first())
+            assertTrue(typed, shown.indexOf(typed) in 1..4)
+        }
+        // With its article it is French, and so is one that isn't rare.
+        assertEquals("house", found("la house").first())
+        assertEquals("pain", found("pain").first())
+        assertEquals("large", found("large").first())
     }
 
     @Test

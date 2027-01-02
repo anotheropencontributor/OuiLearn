@@ -1436,9 +1436,9 @@
     </plurals>
     <string name="topics_put_in_focus">Choisir ce thème</string>
     <plurals name="topics_started_of">
-        <item quantity="one">%1$s sur %2$s commencé</item>
-        <item quantity="many">%1$s sur %2$s commencés</item>
-        <item quantity="other">%1$s sur %2$s commencés</item>
+        <item quantity="one">%1$s/%2$s commencé</item>
+        <item quantity="many">%1$s/%2$s commencés</item>
+        <item quantity="other">%1$s/%2$s commencés</item>
     </plurals>
     <string name="topics_in_focus_first">Choisi, passe en premier</string>
     <string name="topics_in_focus_mixed">Choisi, mêlé au reste</string>

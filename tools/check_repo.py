@@ -106,6 +106,8 @@ def check_strings(errors: list[tuple[str, str]]) -> None:
     # Compose Multiplatform fills in only numbered placeholders (%1$s, %2$d) and reads \' as a backslash.
     for label in ("values", "values-fr", "values-fr-rCA"):
         raw = (STRINGS_DIR / label / "strings.xml").read_text(encoding="utf-8")
+        for key in re.findall(r'name="(\w+)"[^>]*>[^<]*\*\*', raw):
+            errors.append(("Strings", f"{label}/strings.xml:{key} has **, which the app shows as it is: put a button's name in quotation marks"))
         for spec in sorted(set(FORMAT_SPEC.findall(raw.replace("%%", "")))):
             if not re.fullmatch(r"%\d+\$[ds]", spec):
                 errors.append(("Placeholders", f"{label}/strings.xml uses {spec}; write numbered placeholders such as %1$s or %1$d"))

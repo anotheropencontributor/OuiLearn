@@ -210,7 +210,7 @@ import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_paste
-import app.ouilearn.ui.res.routine_paste_body
+import app.ouilearn.ui.res.routine_paste_line
 import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
@@ -436,7 +436,7 @@ fun SettingsScreen(
         if (nav.query.isNotEmpty()) {
             CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
                 ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
-                ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_body), onPasteRoutine)
+                ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_line), onPasteRoutine)
             }
         }
         Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm, Modifier.onPlaced { limits.value = it }) }

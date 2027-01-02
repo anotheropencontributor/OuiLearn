@@ -381,6 +381,38 @@ class AndroidSpeakerTest {
     }
 
     @Test
+    fun aWordDuringACallStaysUnreadAndThePageHearsOfIt() {
+        val unread = mutableListOf<SpeechEnd>()
+        val listening = CoroutineScope(Dispatchers.Unconfined).launch { speaker.unread.collect { unread += it } }
+        audio.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
+        speaker.speak("bonjour", Settings())
+        settle()
+        assertEquals(emptyList<String>(), said)
+        assertNull(speaker.speaking.value)
+        assertEquals(listOf(SpeechEnd.Busy), unread)
+        listening.cancel()
+    }
+
+    @Test
+    fun aCallEndsAWordButNotTheTextReadAfterIt() {
+        reading = true
+        speaker.speak("bonjour", Settings())
+        settle()
+        val word = audio.lastAudioFocusRequest.listener
+        word.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        assertNull(speaker.speaking.value)
+        speaker.speak("demain", Settings())
+        settle()
+        val text = reading("Un.")
+        settle()
+        // The text takes the sound from the word, as another app would.
+        word.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        idle()
+        assertTrue(text.isActive)
+        assertEquals("Un.", speaker.speaking.value)
+    }
+
+    @Test
     fun aCallOrHeadphonesPulledOutEndAText() {
         reading = true
         val app = RuntimeEnvironment.getApplication()

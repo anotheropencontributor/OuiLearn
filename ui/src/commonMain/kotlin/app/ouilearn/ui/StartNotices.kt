@@ -69,10 +69,12 @@ internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes)
     val container = appContainer()
     val system = rememberSystemSettings()
     var voiceSaid by rememberSaveable { mutableStateOf(false) }
+    var busySaid by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(container) {
         container.speaker.unread.collect { why ->
-            if (voiceSaid) return@collect
-            voiceSaid = true
+            val busy = why == SpeechEnd.Busy
+            if (if (busy) busySaid else voiceSaid) return@collect
+            if (busy) busySaid = true else voiceSaid = true
             notes.sayUnread(why, system)
         }
     }

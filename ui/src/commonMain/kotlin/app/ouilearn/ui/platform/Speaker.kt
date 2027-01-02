@@ -48,8 +48,8 @@ interface Speaker {
     val lastSaid: StateFlow<Said?> get() = NOTHING_SAID
 
     /**
-     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice] or
-     * [SpeechEnd.Failed]. [read] returns that instead.
+     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice],
+     * [SpeechEnd.Failed], or [SpeechEnd.Busy]. [read] returns that instead.
      */
     val unread: Flow<SpeechEnd> get() = emptyFlow()
 

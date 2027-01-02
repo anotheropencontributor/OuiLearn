@@ -85,8 +85,11 @@ class AndroidSpeaker(private val context: Context) : Speaker {
 
     private val audio = context.getSystemService(AudioManager::class.java)
 
-    /** Lowers other apps' sound while a word is read. */
-    private val overOthers = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).build()
+    /** Lowers other apps' sound while a word is read. A call that comes in meanwhile ends the word. */
+    private val overOthers = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) {
+        // A text that is [read] right after a word takes the sound from it too, and has its own hold on it.
+        if (ending == null) stop()
+    }
     private val letOthersBack = Runnable { val _ = audio.abandonAudioFocusRequest(overOthers) }
 
     @Volatile
@@ -100,7 +103,11 @@ class AndroidSpeaker(private val context: Context) : Speaker {
             return
         }
         main.removeCallbacks(letOthersBack)
-        val _ = audio.requestAudioFocus(overOthers)
+        if (audio.requestAudioFocus(overOthers) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            stop()
+            _unread.tryEmit(SpeechEnd.Busy)
+            return
+        }
         begin(text, settings, null)
     }
 
@@ -297,9 +304,12 @@ private const val PART = "/"
 
 private const val WORDS_APART_MS = 1_000L
 
-private fun soundRequest(gain: Int) = AudioFocusRequest.Builder(gain).setAudioAttributes(
-    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
-)
+private fun soundRequest(gain: Int, onLost: () -> Unit) = AudioFocusRequest.Builder(gain)
+    .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+    .setOnAudioFocusChangeListener { change ->
+        if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) onLost()
+    }
+    .build()
 
 /**
  * Holds other apps' audio back while a text is read aloud, until it is [release]d. A call, or
@@ -308,11 +318,7 @@ private fun soundRequest(gain: Int) = AudioFocusRequest.Builder(gain).setAudioAt
  */
 private class AudioHold(private val context: Context, private val onLost: () -> Unit) {
     private val audio = context.getSystemService(AudioManager::class.java)
-    private val request = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-        .setOnAudioFocusChangeListener { change ->
-            if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) onLost()
-        }
-        .build()
+    private val request = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT, onLost)
     private val unplugged = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = onLost()
     }

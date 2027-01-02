@@ -1244,6 +1244,7 @@ lx-ascendance-noun	Elle est fière de son ascendance bretonne.	She's proud of he
 lx-ascendant-adj	Le planeur suit un courant ascendant.	The glider is following a rising current.
 lx-ascenseur-noun	L'ascenseur est en panne.	The lift is out of order.
 lx-ascension-noun	L'ascension de la montagne prend deux jours.	The ascent of the mountain takes two days.
+lx-ascension-noun	Le jeudi de l'Ascension est férié en France.	Ascension Day is a public holiday in France.
 lx-asexue-adj	Certaines plantes ont une reproduction asexuée.	Some plants have asexual reproduction.
 lx-ashram-noun	Elle a passé un mois dans un ashram.	She spent a month in an ashram.
 lx-asiatique-adj	Ma cousine est asiatique.	My cousin is Asian.
@@ -4227,7 +4228,7 @@ lx-con-adj	C'est trop con, on a raté le début du film.	It's so stupid, we miss
 lx-con-noun	Arrête de faire le con et aide-moi !	Stop acting like an idiot and help me!
 lx-conceder-verb	Je te concède que c'était une erreur.	I concede that it was a mistake.
 lx-concentration-noun	Le bruit m'a fait perdre ma concentration.	The noise made me lose my concentration.
-lx-concentre-noun	Ajoutez une cuillère de concentré de tomate.	Add a spoonful of tomato purée.
+lx-concentre-noun	Ajoutez une cuillère de concentré de tomate.	Add a spoonful of tomato purée (tomato paste).
 lx-concentre-noun	Ce livre est un concentré d'humour.	This book is a concentrated dose of humour.
 lx-concentrer-verb	Je n'arrive pas à me concentrer avec ce bruit.	I can't concentrate with this noise.
 lx-concept-noun	Ce concept est difficile à expliquer.	This concept is hard to explain.
@@ -9731,7 +9732,7 @@ lx-habituer-verb	Je me suis habitué au froid.	I've got used to the cold.
 lx-habituer-verb	Il faut habituer le chat à son panier.	You have to get the cat used to its basket.
 lx-hache-noun	Il coupe son bois à la hache.	He chops his wood with an axe.
 lx-hacher-verb	Hachez finement l'oignon.	Finely chop the onion.
-lx-hacher-verb	Il faut 500 grammes de bœuf haché.	You need 500 grams of minced beef.
+lx-hacher-verb	Il faut 500 grammes de bœuf haché.	You need 500 grams of minced beef (ground beef).
 lx-hachette-noun	Il fend le petit bois avec une hachette.	He splits the kindling with a hatchet.
 lx-hachis-noun	Ce soir, on mange du hachis de bœuf.	Tonight we're having minced beef.
 lx-hachoir-noun	Passez la viande au hachoir.	Put the meat through the mincer.
@@ -14161,7 +14162,8 @@ lx-paralyser-verb	La neige a paralysé la circulation.	The snow paralysed the tr
 lx-paralysie-noun	La maladie peut causer une paralysie du visage.	The disease can cause paralysis of the face.
 lx-paralytique-adj	Un vieil homme paralytique vivait au rez-de-chaussée.	An old paralytic man lived on the ground floor.
 lx-paramedical-adj	Le personnel paramédical est en grève.	The paramedical staff are on strike.
-lx-parametre-noun	Il faut modifier les paramètres du programme.	The program's parameters need to be changed.
+lx-parametre-noun	Il y a trop de paramètres à prendre en compte.	There are too many parameters to take into account.
+lx-parametre-noun	Il faut modifier les paramètres du programme.	The program's settings need to be changed.
 lx-paramilitaire-adj	Un groupe paramilitaire contrôle la région.	A paramilitary group controls the region.
 lx-parano-adj	Tu deviens parano !	You're getting paranoid!
 lx-paranoia-noun	Vérifier la porte dix fois, c'est de la paranoïa.	Checking the door ten times is paranoia.

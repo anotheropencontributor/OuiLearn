@@ -2164,7 +2164,7 @@ charmeur	nom	charmer
 abject	adjectif	abject, vile, despicable, contemptible
 grogne	nom	discontent, grumbling
 fesser	verbe	to spank; (Québec, informal) to hit
-hacher	verbe	to chop, to mince (steak haché: minced beef, burger)
+hacher	verbe	to chop, to mince (steak haché: minced beef, burger), to grind (US)
 standing	nom	standing, status; (de standing, de grand standing) luxury, upmarket (flat, building)
 manchot	nom	penguin; (un manchot, une manchote) one-armed person
 friction	nom	friction; rub, massage (with lotion)
@@ -2507,7 +2507,7 @@ démener	verbe	to go to a lot of trouble, to work hard; to thrash about
 soutirer	verbe	to extract, to get (money, information) out of; to rack (wine)
 ensorceler	verbe	to bewitch, to cast a spell on; to captivate, to enchant
 cachot	nom	dungeon, cell
-libéral	adjectif	liberal; (profession libérale) liberal profession, self-employed professional; (Libéral) Liberal (party)
+libéral	adjectif	liberal; (in economics) free-market; (profession libérale) liberal profession, self-employed professional; (Libéral) Liberal (party)
 accoster	verbe	to dock, to berth; to approach (someone), to accost
 swing	nom	swing (music, golf)
 titulaire	nom	holder (of a title, an account, a licence); permanent member of staff; first-team player
@@ -2625,7 +2625,7 @@ dénuer	verbe	(dénué de) devoid of, lacking
 crique	nom	cove, inlet
 gouverne	nom	(pour ta gouverne) for your information, for your guidance; control surface, rudder (of a plane)
 nationale	nom	main road, A road (route nationale)
-affût	nom	(à l'affût de) on the lookout for; hide, blind (for hunting); gun carriage
+affût	nom	(à l'affût de) on the lookout for; hide (UK, for hunting), blind (US); gun carriage
 gourer	verbe	to get it wrong, to make a mistake
 météore	nom	meteor
 reddition	nom	surrender, capitulation; (reddition de comptes) accountability
@@ -4099,7 +4099,7 @@ boyau	nom	gut, intestine; inner tube, tubular tyre; narrow passage
 leurrer	verbe	to deceive, to delude (se leurrer: to delude oneself)
 rediriger	verbe	to redirect
 grincement	nom	creak, squeak, grinding
-sympathiser	verbe	to get on well, to hit it off (with)
+sympathiser	verbe	to get on well, to hit it off (with); (Québec) to sympathise (with)
 abusif	adjectif	excessive, improper, unfair (licenciement abusif: unfair dismissal); abusive
 bille	nom	marble; ball (stylo à bille: ballpoint pen, roulement à billes: ball bearing)
 borné	adjectif	narrow-minded, obtuse; limited
@@ -4694,7 +4694,7 @@ relater	verbe	to relate, to recount
 septique	adjectif	septic (fosse septique: septic tank)
 réactif	adjectif	responsive, quick to react; reactive
 charognard	nom	scavenger, carrion feeder; (informal) vulture (person)
-concentré	nom	concentrate (concentré de tomate: tomato purée); (un concentré de) a concentrated dose of; (as an adjective) concentrated, focused
+concentré	nom	concentrate (concentré de tomate: tomato purée in the UK, tomato paste in the US); (un concentré de) a concentrated dose of; (as an adjective) concentrated, focused
 dépotoir	nom	dump, rubbish tip (UK)
 fissa	adverbe	fast, pronto
 fissurer	verbe	to crack; (se fissurer) to crack, to split
@@ -4829,7 +4829,7 @@ railler	verbe	to mock, to scoff at
 flétrir	verbe	to wither, to wilt, to fade; (literary) to condemn, to brand
 flush	nom	flush (in poker)
 impertinent	adjectif	impertinent, cheeky
-pruneau	nom	prune; (informal) bullet, slug
+pruneau	nom	prune; (Québec) fresh purple plum, prune plum; (informal) bullet, slug
 speaker	nom	announcer (on radio, at a stadium, dated); Speaker (of a parliament)
 commère	nom	gossip
 dérégler	verbe	to put out of order, to upset (a mechanism, the weather, one's sleep); (se dérégler) to go wrong
@@ -12060,3 +12060,9 @@ atelier	nom	workshop; studio (of an artist)
 expulser	verbe	to expel, to deport; to send off; to evict (a tenant)
 bénévole	adjectif	voluntary, unpaid; (un bénévole) volunteer
 spécialité	nom	speciality (UK), specialty (US)
+amygdale	nom	tonsil; amygdala (in the brain)
+ascension	nom	ascent, climb; (l'Ascension) the Ascension, Ascension Day
+cervical	adjectif	cervical (of the neck, or of the cervix)
+cellier	nom	storeroom (for food, wine etc.); (Québec) wine fridge, wine cooler
+insécurité	nom	insecurity, lack of safety
+paramètre	nom	parameter; (les paramètres) settings

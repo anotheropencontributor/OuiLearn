@@ -70,6 +70,9 @@ class LaunchTest {
         assertEquals(Launch.Keep(long), shared(long))
         // A browser puts the page's address under the words that were shared.
         assertEquals(Launch.LookUp("avoir beau"), shared("« avoir beau »\nhttps://example.org/article"))
+        assertEquals(Launch.Keep(long), shared("\"$long\"\nhttps://example.org/article#:~:text=Le%20cours"))
+        // Quotes inside it are the text's own.
+        assertEquals(Launch.Keep("\"Non\", dit-elle.\n\"Oui.\""), shared("\"Non\", dit-elle.\n\"Oui.\"\nhttps://example.org/article"))
         // The links of a longer text are part of it.
         val lesson = "À lire :\nhttps://example.org/un\nÀ écouter :\nhttps://example.org/deux\nÀ jeudi"
         assertEquals(Launch.Keep(lesson), shared(lesson))

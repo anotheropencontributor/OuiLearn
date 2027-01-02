@@ -93,13 +93,17 @@ sealed interface Launch {
         fun shared(text: CharSequence?): Launch {
             received(text)?.let { return it }
             val whole = text?.toString().orEmpty().replace("\r\n", "\n").replace('\r', '\n').trim()
-            val kept = if (isLink(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
+            val kept = if (isLink(whole.substringAfterLast('\n').trim())) unquoted(whole.substringBeforeLast('\n', "").trim()) else whole
             return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
         }
 
         /** [text] as a message, when it has a routine or a text for Reading in it. */
         fun received(text: CharSequence?): Received? =
             text?.toString()?.takeIf { RoutineCode.isIn(it) || OwnTextForm.isIn(it) }?.let(::Received)
+
+        /** A browser puts what was selected between straight quotes, over the address. */
+        private fun unquoted(text: String): String =
+            if (text.length > 2 && text.first() == '"' && text.last() == '"' && text.count { it == '"' } == 2) text.substring(1, text.length - 1).trim() else text
 
         private fun isLink(line: String): Boolean =
             line.none { it.isWhitespace() } && line.indexOf("://", startIndex = 1) in 1 until line.length - 3

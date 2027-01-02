@@ -662,6 +662,23 @@ class RoutinePagesTest {
         }
     }
 
+    /** The teacher sends the routine with a step more, and the lesson the learner chose to do again is still to do. */
+    @Test
+    fun aNewerVersionStillAsksForTheLessonToDoAgain() = withApp { app ->
+        app.container.lessonProgress.record("a2-train", LessonScore(10, 10))
+        // It was done on another day.
+        app.container.activityProgress.forgetToday(setOf(trip.items.last().step))
+        app.uses(trip.copy(items = trip.items.map { if (it.kind.named) it.copy(again = true) else it }))
+        val newer = trip.copy(items = trip.items + RoutineItem(RoutineKind.LeOuLa, 15))
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(newer)), onLaunchHandled = {}) }
+            waitFor("Do it again")
+            click("Use this routine")
+            waitFor { app.routine.items.size == newer.items.size }
+            assertTrue(app.routine.items.single { it.kind.named }.again)
+        }
+    }
+
     @Test
     fun whatIsLeftOutIsSaidAndTheSameRoutineOffersNothing() = withApp { app ->
         val more = trip.copy(items = trip.items + RoutineItem(RoutineKind.NamedText, 1, "a-text-of-later"))

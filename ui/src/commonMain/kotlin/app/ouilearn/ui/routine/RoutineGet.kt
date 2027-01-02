@@ -449,8 +449,6 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val same = s.routine.enabled && used != null
         val saved = s.savedRoutines.firstOrNull { it.samePlanAs(plan) }
         val left = saved ?: used
-        val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
-        val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         // One sent again under the same name is a newer version, as the weeks of a routine are.
         val older = s.routinesInUse.indexOfFirst { it.course == null && it.items.isNotEmpty() && isSameName(it.name, plan.name) }
         val newer = sent && !same && saved == null && s.routine.enabled && older >= 0
@@ -458,6 +456,10 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         // The one from last week may wait in My routines, where a copy for each week would pile up.
         val stored = if (sent && !same && saved == null && !newer) s.savedRoutines.firstOrNull { it.course == null && isSameName(it.name, plan.name) } else null
         val replaced = stored.takeUnless { both }
+        // A newer version leaves what was still to be done once more as it was.
+        val before = left ?: if (replaces) s.routinesInUse[older] else replaced
+        val again = chosen ?: before?.items.orEmpty().filter { old -> old.again && plan.items.any { it.step == old.step } }.map { it.step.key }
+        val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         val foot: (@Composable ColumnScope.() -> Unit)? = if (same || plan.items.isEmpty()) null else {
             {
                 val adds = new > 0 && room > 0

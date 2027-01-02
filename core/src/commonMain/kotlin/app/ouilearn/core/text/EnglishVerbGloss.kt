@@ -250,6 +250,7 @@ object EnglishVerbGloss {
         variant: EnglishVariant = EnglishVariant.UK,
     ): String? {
         val raw = cleanGloss(gloss) ?: return null
+        adverbFirst(raw)?.let { (adverb, rest) -> return translate("to $rest", tense, personIndex, impersonal, variant)?.let { withAdverb(it, adverb) } }
         // "To lie (say something untrue)" is regular: lied, not lay or lain.
         val untruth = gloss.orEmpty().contains("untrue", ignoreCase = true)
         val parts = raw.split(' ', limit = 2)
@@ -380,6 +381,7 @@ object EnglishVerbGloss {
      */
     fun otherForm(gloss: String?, form: VerbForm, variant: EnglishVariant = EnglishVariant.UK): String? {
         val raw = cleanGloss(gloss) ?: return null
+        adverbFirst(raw)?.let { (adverb, rest) -> return otherForm("to $rest", form, variant)?.let { withAdverb(it, adverb) } }
         val parts = raw.split(' ', limit = 2)
         val verb = parts[0].lowercase()
         if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' }) return null
@@ -407,6 +409,13 @@ object EnglishVerbGloss {
      */
     fun alsoAccepted(gloss: String?, tense: VerbTense, personIndex: Int, impersonal: Boolean = false): List<String> {
         val raw = cleanGloss(gloss) ?: return emptyList()
+        adverbFirst(raw)?.let { (adverb, rest) ->
+            val subject = if (impersonal) "it" else SUBJECTS[personIndex.coerceIn(0, 5)]
+            val shown = translate("to $rest", tense, personIndex, impersonal).orEmpty().removePrefix("(that) ").removePrefix("$subject ").split(" / ")
+            val others = alsoAccepted("to $rest", tense, personIndex, impersonal)
+            // « j'ai failli tomber » is "I nearly fell" as much as "I almost fell".
+            return others.map { withAdverb(it, adverb) } + (LEADING_ADVERBS - adverb).flatMap { other -> (shown + others).map { withAdverb(it, other) } }
+        }
         val parts = raw.split(' ', limit = 2)
         val verb = parts[0].lowercase()
         if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' } || verb == "can" || verb == "must") return emptyList()
@@ -435,6 +444,17 @@ object EnglishVerbGloss {
             else -> emptyList()
         }
     }
+
+    /** "almost" and "do something" for "to almost do something", or null: the verb to conjugate is the one after it. */
+    private fun adverbFirst(raw: String): Pair<String, String>? =
+        raw.split(' ', limit = 2).takeIf { it.size == 2 && it[0].lowercase() in LEADING_ADVERBS }?.let { it[0].lowercase() to it[1] }
+
+    /** "I almost did something / have almost done something": the adverb goes after the subject and the first auxiliary. */
+    private fun withAdverb(line: String, adverb: String): String = BEFORE_ADVERB.replace(line) { "${it.value}$adverb " }
+
+    private val LEADING_ADVERBS = setOf("almost", "nearly")
+    private val BEFORE_ADVERB =
+        Regex("""(?:^|(?<! he| she) / (?!she |one ))(?:\(that\) )?(?:let’s )?(?:(?:he / she / one|I|you|we|they|it) )?(?:(?:to have|having|while|used to|(?:am|is|are) going to|will|would|had|has|have|am|is|are|was|were|just) )?""")
 
     private fun ingForm(verb: String): String {
         lookupIrregular(verb)?.ing?.let { return it }

@@ -465,6 +465,14 @@ class FrenchConjugatorTest {
         assertEquals("que nous fussions partis", line("partir", VerbTense.SubjonctifPlusQueParfait, 3))
         assertEquals("qu’il se fût levé", line("se lever", VerbTense.SubjonctifPlusQueParfait, 2))
         assertEquals("il eut fallu", FrenchConjugator.conjugate("falloir")!!.tenses[VerbTense.PasseAnterieur]!!.single().spoken)
+        val almost = "to almost do something"
+        assertEquals("I almost did something / have almost done something", app.ouilearn.core.text.EnglishVerbGloss.translate(almost, VerbTense.PasseCompose, 0))
+        assertEquals("he / she / one almost did something / has almost done something", app.ouilearn.core.text.EnglishVerbGloss.translate(almost, VerbTense.PasseCompose, 2))
+        assertEquals("they had almost done something", app.ouilearn.core.text.EnglishVerbGloss.translate(almost, VerbTense.PlusQueParfait, 5))
+        assertEquals("we will almost do something", app.ouilearn.core.text.EnglishVerbGloss.translate(almost, VerbTense.FuturSimple, 3))
+        assertEquals("(that) you have almost done something", app.ouilearn.core.text.EnglishVerbGloss.translate(almost, VerbTense.SubjonctifPasse, 1))
+        assertEquals("to have almost done something", app.ouilearn.core.text.EnglishVerbGloss.otherForm(almost, VerbForm.InfinitifPasse))
+        assertEquals("having almost done something", app.ouilearn.core.text.EnglishVerbGloss.otherForm(almost, VerbForm.ParticipePasseCompose))
         assertEquals("I had spoken", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.PasseAnterieur, 0))
         assertEquals("(that) I had spoken", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.SubjonctifPlusQueParfait, 0))
         // The auxiliary is « avoir » or « être » in the passé simple and the imparfait du subjonctif, as the conjugator has them.

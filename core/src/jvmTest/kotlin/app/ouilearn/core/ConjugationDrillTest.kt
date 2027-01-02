@@ -225,6 +225,15 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun aVerbWithAlmostInItsMeaningIsConjugatedAfterIt() {
+        val almost = question("faillir", "to almost do something", VerbTense.PasseCompose, 0, inEnglish = true)
+        for (right in listOf("I almost did something", "I have almost done something", "I nearly did something", "I've nearly done something")) {
+            assertEquals(ConjugationResult.Correct, check(almost, right), right)
+        }
+        assertEquals(ConjugationResult.Wrong, check(almost, "I did something"))
+    }
+
+    @Test
     fun drillAsksOnlyTheChosenTensesAndSkipsVerbsItCannotDo() {
         val verbs = listOf(
             ConjugationVerb("a", "parler", "to speak"),

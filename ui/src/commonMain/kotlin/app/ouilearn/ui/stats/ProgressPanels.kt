@@ -120,6 +120,7 @@ import app.ouilearn.ui.res.progress_rule_answers
 import app.ouilearn.ui.res.progress_rule_forgotten
 import app.ouilearn.ui.res.progress_rule_mark
 import app.ouilearn.ui.res.progress_rule_not_yet
+import app.ouilearn.ui.res.progress_rule_small_words
 import app.ouilearn.ui.res.progress_share
 import app.ouilearn.ui.res.progress_slipping_help
 import app.ouilearn.ui.res.progress_small_words
@@ -227,7 +228,14 @@ internal fun KnownPanel(
             TextLink(stringResource(Res.string.progress_rule), showRule) { showRule = !showRule }
             Unfold(showRule) {
                 Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    listOf(Res.string.progress_rule_answers, Res.string.progress_rule_mark, Res.string.progress_rule_forgotten, Res.string.progress_rule_not_yet).forEach {
+                    listOfNotNull(
+                        Res.string.progress_rule_answers,
+                        Res.string.progress_rule_mark,
+                        // Nobody who started after the small words had cards needs to hear of it.
+                        Res.string.progress_rule_small_words.takeIf { smallWords > 0 },
+                        Res.string.progress_rule_forgotten,
+                        Res.string.progress_rule_not_yet,
+                    ).forEach {
                         Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

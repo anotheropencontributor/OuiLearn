@@ -821,7 +821,8 @@
     </plurals>
     <string name="progress_rule">What counts as known?</string>
     <string name="progress_rule_answers">A word counts once your answers take one of its cards past its first steps.</string>
-    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”. Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
+    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”.</string>
+    <string name="progress_rule_small_words">Small words such as « je » and « avec » were marked for you if you were past A1 when they got their own cards.</string>
     <string name="progress_rule_forgotten">Forgetting it later doesn’t take it away. The word comes back for review.</string>
     <string name="progress_rule_not_yet">Words you have only just started or marked “Not sure” are being learned, and ignored words don’t count.</string>
     <string name="progress_slipping_help">Forgotten at least twice in the last 30 days</string>

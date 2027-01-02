@@ -53,6 +53,7 @@ import java.nio.ByteBuffer
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -99,6 +100,21 @@ class ProgressTest {
             click("Back")
             click("Lessons and reading")
             waitFor("Stars and points")
+        }
+    }
+
+    /** They were marked when they got their cards, which a new learner was never there for. */
+    @Test
+    fun smallWordsAreExplainedOnlyToWhoeverHasSomeMarked() = withApp { app ->
+        val rule = "Small words such as"
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("What counts as known?")
+            waitFor("It counts straight away", substring = true)
+            assertFalse(shows(rule, substring = true))
+            runBlocking { app.container.study.setFlag("mot-je", Flag.Mastered, app.container.settings.current()) }
+            waitFor(rule, substring = true)
         }
     }
 

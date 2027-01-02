@@ -62,7 +62,7 @@ class AnswerChecker(
         sameMeaning: List<String> = emptyList(),
         mixedUp: List<String> = emptyList(),
     ): AnswerResult {
-        val typed = tidy(input)
+        val typed = read(input)
         withCapitalAccent(typed, entry)?.let { return slipped(checkFrench(it, entry, region, sameMeaning, mixedUp)) }
         val result = asWritten(typed, entry, region, sameMeaning, mixedUp)
         if (typed.isEmpty() || (result.verdict != Verdict.Wrong && result.verdict != Verdict.Close)) return result
@@ -275,16 +275,17 @@ class AnswerChecker(
      * for « ça », isn't what was heard.
      */
     fun checkHeard(input: String, entry: Entry, region: Region, soundsLike: List<String>, ruledOut: List<String> = emptyList()): AnswerResult {
-        withCapitalAccent(tidy(input), entry)?.let { return slipped(checkHeard(it, entry, region, soundsLike, ruledOut)) }
-        val result = asWritten(tidy(input), entry, region)
+        val typed = read(input)
+        withCapitalAccent(typed, entry)?.let { return slipped(checkHeard(it, entry, region, soundsLike, ruledOut)) }
+        val result = asWritten(typed, entry, region)
         if (result.verdict != Verdict.Close && result.verdict != Verdict.Wrong) return result
         // « slt » is read « salut », and either is what was heard.
         val inFull = Punctuation.inFull(entry.term)
         if (inFull != entry.term) {
-            val said = asWritten(tidy(input), entry.copy(term = inFull), region)
+            val said = asWritten(typed, entry.copy(term = inFull), region)
             if (said.verdict != Verdict.Wrong || said.accentsOnly) return said
         }
-        val body = splitArticle(tidy(input)).second
+        val body = splitArticle(typed).second
         fun among(words: List<String>) = words.any { normalize(it, accents = true) == normalize(body, accents = true) }
         return when {
             among(soundsLike) -> AnswerResult(Verdict.SameSound, entry.term)
@@ -316,8 +317,7 @@ class AnswerChecker(
         val figures = FIGURES.findAll(a).map { it.value }.toList()
         val near = candidates.firstOrNull { candidate ->
             val b = sentenceWords(candidate, keep)
-            val maxDist = if (b.length < 8) 1 else 2
-            b.length >= 4 && FIGURES.findAll(b).map { it.value }.toList() == figures && levenshtein(a, b) <= maxDist
+            FIGURES.findAll(b).map { it.value }.toList() == figures && isNear(a, b)
         }
         return if (near != null) AnswerResult(Verdict.Close, near) else AnswerResult(Verdict.Wrong, null)
     }
@@ -335,6 +335,9 @@ class AnswerChecker(
         val readings = formsOf(word)
         return readings.isNotEmpty() && entry.id !in readings
     }
+
+    /** [input] with someone and something abbreviated as the cards write them: dictionaries have « qn » and « qch. » too. */
+    private fun read(input: String): String = tidy(input).replace(SHORT_SOMEONE, "qqn").replace(SHORT_SOMETHING, "qqch")
 
     private fun isOwnForm(typed: String, entry: Entry): Boolean {
         val word = normalize(typed, accents = true)
@@ -418,7 +421,7 @@ class AnswerChecker(
 
         /** The masculine an adjective takes before a vowel or a mute h: « un bel arbre », « un vieil ami ». */
         private val BEFORE_A_VOWEL = mapOf("beau" to "bel", "nouveau" to "nouvel", "vieux" to "vieil", "fou" to "fol", "mou" to "mol")
-        private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"…]")
+        private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"“”„…]")
         private val GLUED_HOUR = Regex("(?<=\\d)\\s*h\\s*(?![\\p{L}])", RegexOption.IGNORE_CASE)
         private val GLUED_SIGN = Regex("(?<=\\d)\\s*([%€$])")
         private val CLOCK = Regex("(?<=\\d):(?=[0-5]\\d(?!\\d))")
@@ -442,6 +445,8 @@ class AnswerChecker(
         internal val GAP = Regex("\\s*(…|\\.{3})\\s*")
         private val SOMEONE = Regex("\\bquelqu'un\\b")
         private val SOMETHING = Regex("\\bquelque chose\\b")
+        private val SHORT_SOMEONE = Regex("(?<![\\p{L}-])(?:qqn\\.|qn\\b\\.?)", RegexOption.IGNORE_CASE)
+        private val SHORT_SOMETHING = Regex("(?<![\\p{L}-])(?:qqch\\.|qch\\b\\.?)", RegexOption.IGNORE_CASE)
         private val TYPED_PLACEHOLDER = Regex("\\b(qqn|qqch|quelqu'un|quelque chose)\\b", RegexOption.IGNORE_CASE)
 
         /** With the comma before it, so never the card « s'il vous plaît / s'il te plaît » itself. */
@@ -459,7 +464,7 @@ class AnswerChecker(
         private val SE = Regex("^(?:se |s')")
         private val LINK = Regex(" (?:de|à)$")
         private const val TRAILING_PUNCT = ".!?,;:…"
-        private val INNER_PUNCT = Regex("[,;:!?«»\"“”]")
+        private val INNER_PUNCT = Regex("[,;:!?«»\"“”„]")
         private val BRACKET = Regex("[()]")
         internal val MULTI_SPACE = Regex("\\s+")
         private val SPACE_AFTER_APOSTROPHE = Regex("(?<=\\p{L})' +(?=\\p{L})")
@@ -554,10 +559,23 @@ class AnswerChecker(
             return true
         }
 
-        /** Whether [typed] is a slip or two away from [expected], both normalised. */
+        /**
+         * Whether [typed] is a slip or two away from [expected], both normalised. Two letters that changed
+         * places are one slip, and so are the hyphens left out of a longer expression, however many it has.
+         */
         internal fun isNear(typed: String, expected: String): Boolean {
+            if (expected.length < 4) return false
             val maxDist = if (expected.length < 8) 1 else 2
-            return expected.length >= 4 && abs(typed.length - expected.length) <= maxDist && levenshtein(typed, expected) <= maxDist
+            return (abs(typed.length - expected.length) <= maxDist && levenshtein(typed, expected) <= maxDist) ||
+                isSwapped(typed, expected) || ('-' in expected && typed.replace('-', ' ') == expected.replace('-', ' '))
+        }
+
+        /** Whether [typed] is [expected] with two neighbouring letters the other way round: « maiosn » for « maison ». */
+        private fun isSwapped(typed: String, expected: String): Boolean {
+            if (typed.length != expected.length) return false
+            val at = typed.commonPrefixWith(expected).length
+            return at + 1 < typed.length && typed[at] == expected[at + 1] && typed[at + 1] == expected[at] &&
+                typed.regionMatches(at + 2, expected, at + 2, typed.length - at - 2)
         }
 
         fun levenshtein(a: String, b: String): Int {

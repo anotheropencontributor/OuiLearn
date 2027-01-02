@@ -105,12 +105,12 @@ private fun isChanged(c: Char): Boolean = when {
     // The accented letters of French are most of what comes here, and are none of these.
     c in 'À'..'ÿ' -> false
     else -> when (c) {
-        '’', '‘', 'ʼ', 'ʹ', '′', '´', 'İ', 'ı', '\u2010', '\u2011', in 'ﬀ'..'ﬄ' -> true
+        '’', '‘', '‛', 'ʼ', 'ˈ', 'ʹ', '′', '´', '＇', 'İ', 'ı', '\u2010', '\u2011', in 'ﬀ'..'ﬄ' -> true
         else -> c.isWhitespace() || c.category == CharCategory.NON_SPACING_MARK || c.category == CharCategory.FORMAT
     }
 }
 
-/** Marks keyboards type for an apostrophe: the curly one, the left quote, the modifier letter, primes and the accents typed alone. */
-private const val APOSTROPHE_LIKE = "’‘ʼʹ′`´"
+/** Marks keyboards type for an apostrophe: the curly one, the left quotes, the modifier letters, primes and the accents typed alone. */
+internal const val APOSTROPHE_LIKE = "’‘‛ʼˈʹ′`´＇"
 
 internal val LIGATURES: Map<Char, String> = mapOf('ﬀ' to "ff", 'ﬁ' to "fi", 'ﬂ' to "fl", 'ﬃ' to "ffi", 'ﬄ' to "ffl")

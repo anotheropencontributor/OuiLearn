@@ -61,5 +61,5 @@ object SentenceDiff {
         return these.mapIndexed { k, w -> DiffWord(w, matched[k] || a[k].isEmpty()) }
     }
 
-    private val PUNCT = Regex("[,;:!?.«»\"…]")
+    private val PUNCT = Regex("[,;:!?.«»\"“”„…]")
 }

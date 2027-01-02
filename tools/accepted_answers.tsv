@@ -6227,7 +6227,6 @@ lx-benefice-noun	earning
 lx-benefice-noun	earnings
 lx-beneficier-verb	to receive
 lx-benevolat-noun	volunteer work
-lx-benevole-adj	volunteer
 lx-bequille-noun	crutches
 lx-bercail-noun	fold
 lx-bercail-noun	home
@@ -8231,8 +8230,6 @@ lx-exposer-verb	to display
 lx-exposer-verb	to show
 lx-exposition-noun	exhibit
 lx-exprimer-verb	to voice
-lx-expulser-verb	to deport
-lx-expulser-verb	to evict
 lx-expulser-verb	to kick out
 lx-expulser-verb	to throw out
 lx-extensible-adj	extensible
@@ -9684,6 +9681,7 @@ lx-moule-noun	cake pan
 lx-moule-noun	cake tin
 lx-mouler-verb	to fit tightly
 lx-mourir-verb	to pass away
+lx-moustachu-adj	mustachioed
 lx-moustachu-adj	with a moustache
 lx-mouvoir-verb	to move about
 lx-moyen-adj	mediocre
@@ -11354,7 +11352,6 @@ lx-souvenir-verb	to recall
 lx-souvent-adv	frequently
 lx-specialement-adv	particularly
 lx-specialite-noun	major
-lx-specialite-noun	specialty
 lx-spectateur-noun	audience member
 lx-spectateur-noun	viewer
 lx-spherique-adj	spheric

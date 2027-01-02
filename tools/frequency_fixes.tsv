@@ -341,7 +341,7 @@ pâte	nom	pasta, noodles
 
 # Glosses whose first sense came from a rare or old etymology (panne as velvet, assiette as seat), and topic words.
 carrière	nom	career; quarry
-cadre	nom	executive, manager (in a company); setting, surroundings; frame (of a door or picture)
+cadre	nom	executive, manager (in a company); setting, surroundings; frame (of a door or picture); (dans le cadre de) as part of
 expérience	nom	experience; experiment
 formation	nom	training, education; formation
 mutation	nom	transfer (to another post or place); mutation
@@ -510,7 +510,7 @@ apprentissage	nom	learning; apprenticeship
 indemnité	nom	compensation, allowance; indemnity
 piqûre	nom	injection, jab (UK), shot; sting, bite
 sirop	nom	syrup; cough mixture
-wagon	nom	carriage, car (of a train)
+wagon	nom	carriage (UK), car (US, of a train)
 dépêcher	verbe	(se dépêcher) to hurry; to dispatch
 filer	verbe	to dash off, to run; (informal) to give; to spin (a thread); (Québec, informal, filer bien) to feel (well)
 foncer	verbe	to rush, to charge; to go for it; to darken (a colour)
@@ -987,7 +987,7 @@ précurseur	nom	precursor, forerunner; (signe précurseur) warning sign
 entier	adjectif	whole, entire
 double	adjectif	double; twofold; (le double) twice as much; (un double) copy, spare
 kaki	nom	persimmon; khaki
-turquoise	nom	turquoise
+turquoise	nom	turquoise (stone)
 pourpre	adjectif	crimson, purple-red
 mail	nom	email
 verbe	nom	verb; speech, way of speaking
@@ -8127,7 +8127,7 @@ concentrer	verbe	to concentrate; (se concentrer) to concentrate, to focus
 considérer	verbe	to consider, to regard; to think about
 exécuter	verbe	to carry out, to perform; to execute (put to death); (s'exécuter) to comply
 appartenir	verbe	(appartenir à) to belong to; (il appartient à) it is up to
-terrain	nom	ground, land; field, pitch (for sport); plot (of land)
+terrain	nom	ground, land; field, pitch (UK, for sport); plot (of land)
 déposer	verbe	to put down, to lay down; to drop off (someone); to deposit
 vaincre	verbe	to defeat, to overcome; to win
 correspondre	verbe	to correspond, to match (correspondre à); to write to each other
@@ -11182,7 +11182,7 @@ chiotte	nom	bog (UK), john (US), toilet; (slang, une chiotte) car
 code	nom	code; (le code de la route) traffic laws, the Highway Code (UK); (France, le code) driving theory test, written driving test
 cogneur	nom	hard hitter, bruiser
 colonie	nom	colony; (colonie de vacances) summer camp (for children)
-commissaire	nom	(police) superintendent, chief; commissioner (commissaire européen); curator (of an exhibition)
+commissaire	nom	(France, police) superintendent, chief; commissioner (commissaire européen); curator (of an exhibition)
 concurrent	nom	competitor (in business, in a contest)
 dribble	nom	dribble, dribbling (in sport)
 efficacité	nom	effectiveness; efficiency
@@ -12056,3 +12056,7 @@ figurant	nom	extra (in a film); bit player
 château	nom	castle; palace, large country house
 cidre	nom	cider (with alcohol)
 groupe	nom	group; band (of musicians)
+atelier	nom	workshop; studio (of an artist)
+expulser	verbe	to expel, to deport; to send off; to evict (a tenant)
+bénévole	adjectif	voluntary, unpaid; (un bénévole) volunteer
+spécialité	nom	speciality (UK), specialty (US)

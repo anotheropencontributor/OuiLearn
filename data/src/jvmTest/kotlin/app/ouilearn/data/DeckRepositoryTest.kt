@@ -303,6 +303,41 @@ class DeckRepositoryTest {
         }
     }
 
+    /** With the words of the real decks, as the lines of differences.json mark them. */
+    @Test
+    fun aWordThatOnlySharesSomeEnglishIsANearMiss() = runBlocking {
+        val close = mapOf(
+            "lx-arrestation-noun" to listOf("arrêt"), "lx-boule-noun" to listOf("balle", "ballon"), "lx-cabane-noun" to listOf("cabine"),
+            "lx-change-noun" to listOf("changement"), "lx-changement-noun" to listOf("change"), "lx-comptoir-noun" to listOf("guichet"),
+            "lx-guichet-noun" to listOf("comptoir"), "lx-sonnette-noun" to listOf("cloche"), "lx-gacher-verb" to listOf("ruiner"),
+            "lx-ruiner-verb" to listOf("gâcher"), "lx-porte-noun" to listOf("portière"), "lx-tarder-verb" to listOf("retarder"),
+            "lx-retarder-verb" to listOf("tarder"), "lx-benevole-adj" to listOf("volontaire"), "lx-volontaire-adj" to listOf("bénévole"),
+            "lx-hibou-noun" to listOf("chouette"), "lx-chouette-noun" to listOf("hibou"),
+        )
+        // The English on these cards is as right for the other word, if less usual.
+        val right = mapOf(
+            "lx-bise-noun" to listOf("bisou"), "lx-chanson-noun" to listOf("chant"), "lx-hauteur-noun" to listOf("taille"),
+            "lx-pile-noun" to listOf("batterie"), "lx-loi-noun" to listOf("droit"), "lx-empecher-verb" to listOf("prévenir"),
+            "lx-pouvoir-noun" to listOf("puissance"), "lx-deguisement-noun" to listOf("costume"),
+        )
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            suspend fun verdicts(pairs: Map<String, List<String>>) = pairs.flatMap { (id, words) ->
+                val card = repo.get(id)!!
+                words.map { typed ->
+                    val checker = AnswerChecker(formsOf = repo.answers.readingsOf(typed))
+                    "$id: $typed" to checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card, typed), repo.answers.mixedUp(card, typed)).verdict
+                }
+            }
+            assertEquals(emptyList<Any>(), verdicts(close).filter { it.second != Verdict.Close })
+            assertEquals(emptyList<Any>(), verdicts(right).filter { it.second != Verdict.Alternative && it.second != Verdict.SameEnglish })
+        } finally {
+            fresh.close()
+        }
+    }
+
     @Test
     fun theSingularOfAPluralTitleIsStillItsWord() = runBlocking {
         fun noun(id: String, term: String, vararg en: String, gender: Gender) =

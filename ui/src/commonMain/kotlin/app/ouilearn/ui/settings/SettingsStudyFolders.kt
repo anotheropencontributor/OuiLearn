@@ -75,6 +75,7 @@ import app.ouilearn.ui.res.settings_answer_mode
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_autoplay
+import app.ouilearn.ui.res.settings_autoplay_help
 import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_day_start
 import app.ouilearn.ui.res.settings_decks
@@ -614,6 +615,7 @@ internal fun PronunciationFolder(
         s.autoplay,
         Autoplay.entries,
         { autoplayLabel(it) },
+        help = stringResource(Res.string.settings_autoplay_help),
     ) { a -> vm.update { it.copy(autoplay = a) } }
     if (offersComputerVoice) {
         ChoiceRow(

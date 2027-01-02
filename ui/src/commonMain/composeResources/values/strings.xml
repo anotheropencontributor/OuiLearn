@@ -1040,6 +1040,7 @@
     <string name="settings_text_size">Card text size</string>
     <string name="settings_pronunciation">Audio and sound</string>
     <string name="settings_autoplay">Play automatically</string>
+    <string name="settings_autoplay_help">Exercises and lessons read the right answer aloud too, unless you choose “Never”.</string>
     <string name="autoplay_never">Never</string>
     <string name="autoplay_shown">When the French appears</string>
     <string name="autoplay_reveal">After showing the answer</string>

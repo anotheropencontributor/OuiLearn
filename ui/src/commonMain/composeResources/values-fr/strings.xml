@@ -1054,6 +1054,7 @@
     <string name="settings_text_size">Taille du texte des cartes</string>
     <string name="settings_pronunciation">Audio et son</string>
     <string name="settings_autoplay">Lecture automatique</string>
+    <string name="settings_autoplay_help">Les exercices et les leçons lisent aussi la bonne réponse à voix haute, sauf si vous choisissez « Jamais ».</string>
     <string name="autoplay_never">Jamais</string>
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>

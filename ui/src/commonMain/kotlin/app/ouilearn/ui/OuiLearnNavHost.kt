@@ -596,7 +596,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
-            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
+            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }, onRead = { nav.navigate(OwnTextRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
             NotReadDialog(openNotes)
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()

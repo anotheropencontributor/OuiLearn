@@ -12,7 +12,7 @@
     <string name="study_listening_show_word">Pas de son? Afficher le mot</string>
     <string name="entry_reset_title">Réinitialiser cette carte?</string>
     <string name="notes_take_title">Ajouter ces notes?</string>
-    <string name="keep_text_title">Garder ce texte dans Mes notes?</string>
+    <string name="keep_text_title">Garder ce texte?</string>
     <string name="entry_delete_title">Supprimer cette carte?</string>
     <string name="edit_gender_help">Si vous indiquez un genre, la carte montre un ou une, et « Le ou la? » peut vous interroger sur ce nom.</string>
     <string name="edit_discard_title">Abandonner les modifications?</string>

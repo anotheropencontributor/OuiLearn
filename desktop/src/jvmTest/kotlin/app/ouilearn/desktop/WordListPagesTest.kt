@@ -148,7 +148,7 @@ class WordListPagesTest {
     fun aListSharedFromAnotherAppCanBecomeCards() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.shared("une valise\tsuitcase\nla gare\tstation"), onLaunchHandled = {}) }
-            waitFor("Keep this text in My notes?")
+            waitFor("Keep this text?")
             click("Make cards")
             waitFor("Cards OuiLearn has · 2")
             // The second step goes back to the first, and says so.

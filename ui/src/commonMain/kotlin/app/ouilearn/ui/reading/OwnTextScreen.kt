@@ -178,7 +178,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the page for a text of the learner's own holds: a new one, the text [id] to change, or a
- * [received] message. It outlives a window that is turned or resized, which a saved state as long as
+ * [received] message or text. It outlives a window that is turned or resized, which a saved state as long as
  * a text can be wouldn't.
  */
 class OwnTextViewModel(private val data: DataServices, private val id: String?, received: String?, draft: String? = null) : ViewModel() {
@@ -191,7 +191,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     var level by mutableStateOf<Level?>(null)
 
     /** Whether the message in the field is shown as what it says, on a page too narrow to have both. */
-    var shown by mutableStateOf(received != null)
+    var shown by mutableStateOf(received != null && OwnTextForm.isIn(received))
 
     /** Whether the lines that can't be used are to be left out. */
     var leftOut by mutableStateOf(false)

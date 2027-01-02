@@ -42,7 +42,7 @@ sealed interface Launch {
 
     data object About : Launch
 
-    /** Text shared from another app that is too long to look up, for a note. */
+    /** Text shared from another app that is too long to look up, for a note or for Reading. */
     data class Keep(val text: String) : Launch
 
     /** A [message] shared from another app with a routine or a text for Reading in it. */
@@ -88,7 +88,7 @@ sealed interface Launch {
 
         /**
          * What to open for [text] shared from another app: a short line is looked up, and anything longer
-         * can be kept as a note. A routine or a text for Reading in it opens as one. An app that shares a text often puts its address under it, which goes.
+         * can be kept as a note or a text to read. A routine or a text for Reading in it opens as one. An app that shares a text often puts its address under it, which goes.
          */
         fun shared(text: CharSequence?): Launch {
             received(text)?.let { return it }

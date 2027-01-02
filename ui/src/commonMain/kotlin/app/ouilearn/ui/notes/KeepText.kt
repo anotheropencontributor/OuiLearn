@@ -65,6 +65,7 @@ import app.ouilearn.ui.res.list_file_empty
 import app.ouilearn.ui.res.list_file_failed
 import app.ouilearn.ui.res.list_file_large
 import app.ouilearn.ui.res.note_too_long
+import app.ouilearn.ui.res.own_add_button
 import app.ouilearn.ui.res.shared_file_kind
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.delay
@@ -72,9 +73,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.firstOrNull
 import org.jetbrains.compose.resources.stringResource
 
-/** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
+/**
+ * Asks what to keep a text shared from another app as: a note, which [onOpen] opens by its ID, or a text to
+ * read. One that looks like a list of words can become cards instead. [onRead] and [onCards] open the page for it.
+ */
 @Composable
-fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Unit) {
+fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onRead: () -> Unit, onOpen: (String) -> Unit) {
     // Android may close the app while the learner copies something elsewhere, and the question then comes back
     // with the page. What is too long for a note isn't kept: there is nothing to answer about it.
     var saved by rememberSaveable { mutableStateOf<String?>(null) }
@@ -108,16 +112,16 @@ fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Un
             ) { Text(stringResource(Res.string.keep_text_confirm), textAlign = TextAlign.Center) }
         },
         dismissButton = {
+            val list = remember(text) { WordList.isLikely(text) }
+            TextButton(
+                onClick = {
+                    close()
+                    notes.receive(text)
+                    if (list) onCards() else onRead()
+                },
+            ) { Text(stringResource(if (list) Res.string.keep_text_cards else Res.string.own_add_button), textAlign = TextAlign.Center) }
+            // Large text stacks the buttons in this order, and Cancel comes last.
             TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) }
-            if (WordList.isLikely(text)) {
-                TextButton(
-                    onClick = {
-                        close()
-                        notes.receive(text)
-                        onCards()
-                    },
-                ) { Text(stringResource(Res.string.keep_text_cards)) }
-            }
         },
     )
 }

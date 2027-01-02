@@ -40,6 +40,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
+import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
@@ -120,6 +121,18 @@ class AnswersReadAloudTest : RoundTests() {
                 assertEquals(null, voice.speaking.value, "it goes on over the next question")
             }
         }
+    }
+
+    @Test
+    fun aPhraseStopsAtTheNextSituation() = heard(page = { PractiseScreen("greet", onOpenSituation = {}, onBack = {}) }) {
+        waitFor("Show expressions")
+        press("Show expressions")
+        waitForIdle()
+        onAllNodes(hasContentDescription("Listen") and hasClickAction()).onFirst().performClick()
+        assertEquals(voice.said.single(), voice.speaking.value)
+        press("Next")
+        waitForIdle()
+        assertEquals(null, voice.speaking.value)
     }
 
     @Test

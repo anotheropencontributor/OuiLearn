@@ -162,6 +162,8 @@ class PractiseViewModel(
     }
 
     fun next() {
+        // A long phrase would go on over the next situation.
+        speaker.stop()
         // None comes back before the others have had their turn, nor twice in a row when there is more than one.
         val previous = _state.value?.situation
         if (asked.containsAll(suited)) asked.clear()

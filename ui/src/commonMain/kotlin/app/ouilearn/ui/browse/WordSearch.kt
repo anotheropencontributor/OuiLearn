@@ -199,18 +199,20 @@ private class WordSearch(private val input: SearchInputs) {
         if (!spelling.isLongEnough || figures != null || f.leavesOut) return emptyList()
         val context = currentCoroutineContext()
         val found = ArrayList<Pair<BrowseItem, Int>>()
-        fun take(item: BrowseItem, names: List<String>, gloss: String) {
+        // Only a word that is near is made into an item, as all of them are looked at after each letter.
+        fun take(names: List<String>, gloss: String, item: () -> BrowseItem) {
             val meanings = gloss.split(',', ';').map { it.substringBefore('(').trim().removePrefix("to ") }
             val closest = (names + meanings).mapNotNull { word -> spelling.slips(word)?.let { it * 2 + if (spelling.startsAlike(word)) 0 else 1 } }.minOrNull() ?: return
-            found += item to closest
+            found += item() to closest
         }
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             if (row.unlisted || row.type == EntryType.Sentence.name || !matchesFilters(row)) return@forEachIndexed
             val shown = terms[row.id] ?: row.term
-            take(BrowseItem.Entry(BrowseRow(row.copy(term = shown)), idx.sortKeys[row.id].orEmpty()), shown.split(SHOWN_PARTS) + row.term, row.gloss)
+            val names = if (shown.any { it in "/()" }) shown.split(SHOWN_PARTS) + row.term else listOf(shown, row.term)
+            take(names, row.gloss) { BrowseItem.Entry(BrowseRow(row.copy(term = shown)), idx.sortKeys[row.id].orEmpty()) }
         }
-        marker.allGrammarWords().filter { it.card == null && idx.sameWord(it.term) !in idx.deckTerms }.forEach { take(BrowseItem.Grammar(it), listOf(it.term), firstSense(it)) }
+        marker.allGrammarWords().filter { it.card == null && idx.sameWord(it.term) !in idx.deckTerms }.forEach { take(listOf(it.term), firstSense(it)) { BrowseItem.Grammar(it) } }
         val nearest = found.minOfOrNull { it.second / 2 }
         return found.filter { it.second / 2 == nearest }.sortedWith(compareBy({ it.second }, { it.first.levelOrdinal })).map { it.first }.distinctBy { it.displayTerm }.take(MOST_NEAR)
     }

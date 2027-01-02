@@ -24,16 +24,32 @@ class NearSpelling(typed: String) {
         in LONG..LONGEST -> 2
         else -> -1
     }
+    private val typedOf = IntArray(ALPHABET).also { counts -> letters.forEach { if (it in 'a'..'z') counts[it - 'a']++ } }
+    private val left = IntArray(ALPHABET)
 
     /** Whether enough was typed to guess from: a few letters are near too many words. */
     val isLongEnough: Boolean get() = most > 0
 
     /** The slips between what was typed and [word], null when there are too many for it to be a slip. */
     fun slips(word: String): Int? {
-        if (!isLongEnough || abs(word.length - letters.length) > most + EXTRA) return null
+        if (!isLongEnough || abs(word.length - letters.length) > most + EXTRA || hasTooManyOthers(word)) return null
         val other = lettersOf(word)
         if (abs(other.length - letters.length) > most) return null
         return slips(letters, other).takeIf { it <= most }
+    }
+
+    /**
+     * Whether [word] has more letters that weren't typed than slips allow. Nearly every word of the list does, and
+     * is ruled out here without the copies that leaving out its accents makes.
+     */
+    private fun hasTooManyOthers(word: String): Boolean {
+        typedOf.copyInto(left)
+        var others = 0
+        for (c in word) {
+            val i = if (c in 'A'..'Z') c - 'A' else c - 'a'
+            if (i in 0..<ALPHABET && --left[i] < 0 && ++others > most) return true
+        }
+        return false
     }
 
     /** Whether [word] starts with the letter typed, which few people get wrong. */
@@ -46,6 +62,7 @@ class NearSpelling(typed: String) {
         const val LONGEST = 40
         /** The spaces, apostrophes, and hyphens that a word can have beside its letters, and « œ », which is two. */
         const val EXTRA = 6
+        const val ALPHABET = 26
 
         fun lettersOf(text: String): String = BrowseSearch.letters(BrowseSearch.normalize(text, strictAccents = false))
 

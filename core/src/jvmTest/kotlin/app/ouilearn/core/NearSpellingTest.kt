@@ -38,6 +38,15 @@ class NearSpellingTest {
     }
 
     @Test
+    fun oneSearchGoesThroughManyWords() {
+        val spelling = NearSpelling("ecolle")
+        for (word in listOf("école", "ÉCOLE", "École !")) assertEquals(1, spelling.slips(word), word)
+        for (word in listOf("colline", "zzzzzz", "e.-c.-o.-l.-e.-s.-t.")) assertNull(spelling.slips(word), word)
+        assertEquals(1, spelling.slips("école"))
+        assertEquals(1, NearSpelling("oeuvr").slips("œuvre"))
+    }
+
+    @Test
     fun aFewLettersOrAWholeTextAreNotGuessedFrom() {
         assertFalse(NearSpelling("chie").isLongEnough)
         assertNull(slips("chie", "chien"))

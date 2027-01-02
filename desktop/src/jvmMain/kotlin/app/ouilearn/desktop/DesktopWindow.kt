@@ -611,9 +611,9 @@ fun ApplicationScope.AlreadyOpenWindow() {
     ) {
         WindowIcon()
         AtFullScale {
-            MaterialTheme(colorScheme = plainColours()) {
+            AppLook(Settings()) {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
                         Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
                         Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
                     }

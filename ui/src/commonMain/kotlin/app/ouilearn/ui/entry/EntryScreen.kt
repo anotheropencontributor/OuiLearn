@@ -75,6 +75,7 @@ import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.smallwords.WordGroup
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.Inflection
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -199,8 +200,8 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-/** The regional words [taught] beside a word, and what is known of the words [named] on its page. */
-data class WordsBeside(val taught: List<WordBeside>, val named: WordsNamed)
+/** The regional words [taught] beside a word, what is known of the words [named] on its page, and its [differences] from the ones it is mixed up with. */
+data class WordsBeside(val taught: List<WordBeside>, val named: WordsNamed, val differences: List<Pair<String, List<Entry>>>)
 
 data class EntryUi(
     val entry: Entry?,
@@ -211,6 +212,8 @@ data class EntryUi(
     val same: SameCards? = null,
     /** Null if it takes too long to wait for: the page then reads it itself. */
     val beside: WordsBeside? = null,
+    /** The forms that can't be guessed, null for a word without any, and like [beside] when they take too long. */
+    val forms: Inflection? = null,
 )
 
 /**
@@ -247,7 +250,7 @@ class EntryViewModel(
         .combine(
             deck.observe(id).map { entry ->
                 // Both go on after the wait, so that the page has them soon.
-                val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)) } }
+                val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it), deck.answers.differences(it)) } }
                 // From a large file, read once: the line of forms would push the rest of the page down.
                 val forms = entry?.let { viewModelScope.async { deck.answers.inflection(it) } }
                 withTimeoutOrNull(BESIDE_WAIT_MS) {
@@ -255,9 +258,9 @@ class EntryViewModel(
                     forms?.await()
                 }
                 // The words beside it are there at once, also where the forms take longer.
-                beside?.takeIf { it.isCompleted }?.await()
+                beside?.takeIf { it.isCompleted }?.await() to forms?.takeIf { it.isCompleted }?.await()
             },
-        ) { ui, beside -> ui.copy(beside = beside) }
+        ) { ui, (beside, forms) -> ui.copy(beside = beside, forms = forms) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val custom = id.startsWith(DeckRepository.CUSTOM_PREFIX)
@@ -597,7 +600,7 @@ private fun EntryPage(
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
-                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, past = conjugation == null, onExplicitSetting = onExplicitSetting)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, past = conjugation == null, onExplicitSetting = onExplicitSetting, inflection = state.forms)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })

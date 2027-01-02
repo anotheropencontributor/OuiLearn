@@ -311,7 +311,7 @@ fun EntryDetails(
             }
         }
 
-        if (differences) DifferencesSection(entry, onOpenEntry.takeIf { ownPage })
+        if (differences) DifferencesSection(entry, onOpenEntry.takeIf { ownPage }, beside?.differences.orEmpty())
     }
 }
 
@@ -367,6 +367,8 @@ fun EntryMeaning(
     /** Whether to show a passé composé that can't be guessed. A verb's page has it in the conjugations. */
     past: Boolean = true,
     onExplicitSetting: (() -> Unit)? = null,
+    /** The forms that can't be guessed, where the page has read them. */
+    inflection: Inflection? = null,
 ) {
     Column(
         modifier,
@@ -382,7 +384,7 @@ fun EntryMeaning(
             Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style, balanced = centred))
         }
         ExplicitPart(entry, settings, align, onExplicitSetting)
-        FormsLine(entry, settings, align, past)
+        FormsLine(entry, settings, align, past, inflection)
     }
 }
 
@@ -454,11 +456,14 @@ fun wordsNamed(entry: Entry): WordsNamed? {
     return read?.takeIf { it.first == entry }?.second
 }
 
-/** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the others open. */
+/**
+ * What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the
+ * others open. It starts with those [read] already: coming back to the page, a place near its end is lost if they come later.
+ */
 @Composable
-private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: String) -> Unit)?) {
+private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: String) -> Unit)?, read: List<Pair<String, List<Entry>>>) {
     val deck = appContainer().deck
-    val differences by produceState(emptyList<Pair<String, List<Entry>>>(), entry.id) { value = deck.answers.differences(entry) }
+    val differences by produceState(read, entry.id) { value = deck.answers.differences(entry) }
     if (differences.isEmpty()) return
     Section(stringResource(Res.string.section_mixed_up)) {
         // A card can have four of them, which would read as one paragraph if the gap didn't grow with the text.
@@ -473,9 +478,9 @@ private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: St
 
 /** The forms that can't be guessed from the headword: « belle », « yeux », « il est né ». */
 @Composable
-private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign, past: Boolean) {
+private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign, past: Boolean, read: Inflection?) {
     val deck = appContainer().deck
-    val inflection by produceState<Inflection?>(null, entry.id) { value = deck.answers.inflection(entry) }
+    val inflection by produceState(read, entry.id) { value = deck.answers.inflection(entry) }
     // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
     val otherSpelling = remember(entry.id) { entry.otherSpelling() }
     val forms = inflection

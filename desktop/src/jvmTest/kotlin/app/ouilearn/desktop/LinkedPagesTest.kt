@@ -293,6 +293,29 @@ class LinkedPagesTest {
         }
     }
 
+    /** A word's page, read down to its end, stands there again after one of its links. « une place » has much at its end that other files say. */
+    @Test
+    fun aWordsPageKeepsItsPlaceUnderALink() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.LookUp("place"), onLaunchHandled = {}) }
+            val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
+            fun place() = onAllNodes(page).onLast().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+            click("place")
+            waitFor("Topics")
+            waitForIdle()
+            onAllNodes(page).onLast().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }
+            waitForIdle()
+            val left = place()
+            assertTrue(left > 0)
+            onAllNodes(button("siège")).onLast().performSemanticsAction(SemanticsActions.OnClick)
+            waitUntil("the other page", timeoutMillis = 30_000) { onAllNodes(hasText("un siège")).fetchSemanticsNodes().isNotEmpty() }
+            click("Back")
+            waitFor("Topics")
+            waitForIdle()
+            assertEquals(left, place())
+        }
+    }
+
     /** The other words of a card open once it is answered. What was typed, its verdict, and the place on the page wait. */
     @Test
     fun anAnsweredCardOpensItsOtherWords() = withDesktopApp({ pastSetup(it).copy(firstDays = false, answerMode = AnswerMode.Type) }) { app ->

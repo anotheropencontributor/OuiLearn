@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
@@ -306,6 +307,9 @@ class StatsRepository(
             DaysStudied(streak(met, day.date(now)).current, studied, dates(met), studied.minOrNull())
         }
     }.distinctUntilChanged()
+
+    /** The study day's number, and the next one's as soon as it starts. */
+    fun day(): Flow<Long> = withDay { s, now -> flowOf(StudyDay(s.dayStartHour).dayNumber(now)) }.distinctUntilChanged()
 
     /** How many study days before today have a review. */
     fun daysStudiedBefore(): Flow<Int> = withDay { s, now ->

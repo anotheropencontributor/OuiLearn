@@ -177,6 +177,22 @@ class WideWindowsTest {
         }
     }
 
+    /** Without words that keep slipping, the ones being learned are one row, and would leave half of the page empty beside the ways to find a word. */
+    @Test
+    fun browseHasNoEmptyHalfOverTheTopics() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.buildQueue(settings).forEach { app.container.study.grade(it, Rating.Good, settings, 1_000, nowMillis()) }
+        }
+        runDesktopComposeUiTest(width = 1000, height = 1100) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            waitFor("Your words")
+            waitFor("Shopping and services")
+            assertTrue(at("Find by").top > at("Your words").bottom + 48f)
+        }
+    }
+
     private fun DesktopComposeUiTest.at(text: String, substring: Boolean = false): Rect = onAllNodes(hasText(text, substring)).onFirst().fetchSemanticsNode().boundsInRoot
 
     private fun window(change: (Settings) -> Settings = { it }, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =

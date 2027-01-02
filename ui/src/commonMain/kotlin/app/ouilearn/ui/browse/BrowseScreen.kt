@@ -293,7 +293,7 @@ fun BrowseScreen(
                             if (withTopics && !learned) {
                                 if (shown.lookedUp) YourWords(shown, notes = false, onOpen)
                                 FindBy(places, onOpen)
-                            } else if (twoColumns && learned && (!large || shown.slipping.isNotEmpty())) {
+                            } else if (twoColumns && learned && (!withTopics || shown.slipping.isNotEmpty())) {
                                 val three = large
                                 val columns = rememberFoldColumns(COLUMN_GAP)
                                 Row(columns.modifier, horizontalArrangement = Arrangement.spacedBy(if (three) COLUMN_GAP else columns.gap)) {

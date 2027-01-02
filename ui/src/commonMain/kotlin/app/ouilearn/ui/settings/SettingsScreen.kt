@@ -88,6 +88,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -363,9 +364,11 @@ fun SettingsScreen(
     val opened = LocalOpenedBackup.current
     LaunchedEffect(opened.file, opened.waits) {
         val file = opened.file?.takeIf { !opened.waits } ?: return@LaunchedEffect
+        opened.taken = true
         opened.file = null
         vm.pickedImport(file)
     }
+    DisposableEffect(opened) { onDispose { opened.taken = false } }
     val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
     val openSettingsLabel = stringResource(Res.string.action_open_settings)
     val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long

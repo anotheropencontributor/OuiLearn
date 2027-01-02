@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -26,10 +27,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.Launch
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.platform.rememberDayAndMonth
@@ -39,6 +42,7 @@ import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
@@ -188,6 +192,43 @@ class DesktopAppTest {
             }
             assertEquals(true, app.container.backupOffer?.answered?.value)
             assertTrue(FileKeyValueStore(File(folder, "backup_offer.json").path).boolean("answered", false))
+        } finally {
+            app.container.quit()
+            Locale.setDefault(before)
+        }
+    }
+
+    /** A new computer: the backup is opened with a double-click, and waits for setup and the tour. */
+    @Test
+    fun theStoreCopysOfferWaitsForAnOpenedBackup() {
+        InPlace.useAsMain()
+        val before = Locale.getDefault()
+        val folder = Files.createTempDirectory("ouilearn").toFile()
+        val app = DesktopApp(folder, "test", storeCopy = true)
+        val offer = "Keep a copy of your progress"
+        val question = "Replace progress on this device?"
+        try {
+            app.languages.defaultOnFirstSetup()
+            app.languages.setLanguage(AppLanguage.English)
+            app.start()
+            val backup = File(folder, "mine.ouilearn")
+            runBlocking {
+                withTimeout(180_000) { app.container.deckReady.first { it } }
+                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = true) }
+                app.container.backups.export(backup.path, null)
+            }
+            app.openedBackup.file = backup.path
+            runComposeUiTest {
+                setContent { CompositionLocalProvider(LocalOpenedBackup provides app.openedBackup) { Screens(app, Launch.Page(4), onLaunchHandled = {}) } }
+                fun shows(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+                waitUntil(timeoutMillis = 30_000) { shows(question) }
+                waitForIdle()
+                assertFalse(shows(offer))
+                onNodeWithText("Cancel").performClick()
+                waitForIdle()
+                onAllNodes(hasText("Browse") and hasClickAction()).onFirst().performClick()
+                waitUntil(timeoutMillis = 30_000) { shows(offer) }
+            }
         } finally {
             app.container.quit()
             Locale.setDefault(before)

@@ -26,6 +26,9 @@ class OpenedBackup {
 
     /** Whether Settings leaves it for later, as during the tour. */
     var waits by mutableStateOf(false)
+
+    /** Whether Settings has taken one and is still open. Nothing else asks over its question. */
+    var taken by mutableStateOf(false)
 }
 
 val LocalOpenedBackup = staticCompositionLocalOf { OpenedBackup() }

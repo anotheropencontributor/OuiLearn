@@ -782,6 +782,7 @@
     <string name="stats_reviews">Révisions</string>
     <string name="stats_reviews_all">Révisions au total</string>
     <string name="stats_minutes_all">Minutes au total</string>
+    <string name="stats_hours_all">Heures au total</string>
     <string name="stats_last_30">30 derniers jours</string>
     <string name="stats_forecast">14 prochains jours</string>
     <string name="stats_30_days_ago">Il y a 30 jours</string>

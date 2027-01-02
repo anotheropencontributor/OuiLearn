@@ -72,6 +72,7 @@ import app.ouilearn.ui.res.stats_forecast
 import app.ouilearn.ui.res.stats_in_14_days
 import app.ouilearn.ui.res.stats_last_30
 import app.ouilearn.ui.res.stats_lessons
+import app.ouilearn.ui.res.stats_hours_all
 import app.ouilearn.ui.res.stats_minutes_all
 import app.ouilearn.ui.res.stats_retention
 import app.ouilearn.ui.res.stats_reviews_all
@@ -164,6 +165,9 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
     }
 }
 
+/** From this many hours on, the time studied is given in hours. */
+private const val HOURS_FROM = 10
+
 @Composable
 private fun Figures(o: Overview) {
     Row(Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -173,7 +177,13 @@ private fun Figures(o: Overview) {
     }
     Row(Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Figure(stringResource(Res.string.stats_reviews_all), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
-        Figure(stringResource(Res.string.stats_minutes_all), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
+        // Thousands of minutes say little, and a few hours would stand still for days.
+        val hours = o.minutesStudied >= HOURS_FROM * 60
+        Figure(
+            stringResource(if (hours) Res.string.stats_hours_all else Res.string.stats_minutes_all),
+            grouped((if (hours) o.minutesStudied / 60 else o.minutesStudied).toInt()),
+            Modifier.weight(1f).fillMaxHeight(),
+        )
     }
 }
 

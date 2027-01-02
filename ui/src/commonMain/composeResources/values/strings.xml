@@ -791,6 +791,7 @@
     <string name="stats_reviews">Reviews</string>
     <string name="stats_reviews_all">Reviews in all</string>
     <string name="stats_minutes_all">Minutes in all</string>
+    <string name="stats_hours_all">Hours in all</string>
     <string name="stats_last_30">Last 30 days</string>
     <string name="stats_forecast">Next 14 days</string>
     <string name="stats_30_days_ago">30 days ago</string>

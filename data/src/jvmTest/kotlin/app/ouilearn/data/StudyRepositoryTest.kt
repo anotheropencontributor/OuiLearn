@@ -1061,6 +1061,22 @@ class StudyRepositoryTest {
         assertTrue("an answered card keeps its interval: $answered", answered in 150..220)
     }
 
+    /** At 80% a word marked as known has an interval of 600 days already, and at 70% one of over four years. */
+    @Test
+    fun aLowRetentionDoesNotSendKnownWordsYearsAway() = runBlocking {
+        installFrequency((1..900).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A1, term = "connu$it", en = listOf("known $it")) })
+        suspend fun waits(retention: Float, words: IntRange): List<Long> {
+            repo.setFlagAll(words.map { "k$it" }, Flag.Mastered, settings.copy(desiredRetention = retention), now = noon)
+            return words.flatMap { db.cards().forEntry("k$it") }.map { (it.due - noon) / day }
+        }
+        val fewer = waits(0.8f, 1..300)
+        assertTrue("80%: ${fewer.min()} to ${fewer.max()} days", fewer.min() in 175..220 && fewer.max() in 540..660)
+        val fewest = waits(0.7f, 301..600)
+        assertTrue("70%: ${fewest.min()} to ${fewest.max()} days", fewest.min() in 175..260 && fewest.max() in 1_200..1_850)
+        val more = waits(0.95f, 601..900)
+        assertTrue("95%: ${more.min()} to ${more.max()} days", more.min() in 60..85 && more.max() in 180..240)
+    }
+
     @Test
     fun hardWordsAreThoseForgottenTwiceRecently() = runBlocking {
         val now = System.currentTimeMillis()

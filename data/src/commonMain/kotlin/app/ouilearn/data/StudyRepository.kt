@@ -611,11 +611,14 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * The days until a card marked as known comes back. Fuzz alone brings a level marked in one evening back
      * within three weeks of half a year later, thousands of cards at once. So one that was never answered,
-     * whose interval is a guess anyway, can wait up to [MASTERED_SPREAD] times as long.
+     * whose interval is a guess anyway, can wait up to [MASTERED_SPREAD] times as long. Someone who asks for a low
+     * retention has an interval of years already, which is then the longest wait instead of being made longer.
      */
     private fun daysUntilKnownReturns(card: CardEntity, fsrs: Fsrs): Int {
         val days = fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card))
-        return if (card.reps > 0) days else (days * Random(seed(card)).nextDouble(1.0, MASTERED_SPREAD)).roundToInt()
+        if (card.reps > 0) return days
+        val soonest = minOf(days, MASTERED_STABILITY.roundToInt())
+        return Random(seed(card)).nextInt(soonest, maxOf(days, soonest * MASTERED_SPREAD) + 1)
     }
 
     /**
@@ -784,7 +787,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val SHAKY_STABILITY = 3.0
         const val SHAKY_SPREAD_DAYS = 3
         const val MASTERED_STABILITY = 180.0
-        const val MASTERED_SPREAD = 3.0
+        const val MASTERED_SPREAD = 3
         const val PRACTICE_WORDS = 20
 
         /** For this long after an answer, its word would still be fresh in the other direction. */

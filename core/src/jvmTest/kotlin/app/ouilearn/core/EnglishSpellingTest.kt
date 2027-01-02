@@ -213,6 +213,7 @@ class EnglishSpellingTest {
         val entry = Entry("t1", EntryType.Word, Level.A1, "la couleur", listOf("colour"))
         val checker = AnswerChecker()
         assertEquals(Verdict.Correct, checker.checkEnglish("color", entry).verdict)
+        for (typed in listOf("colourblind", "colorblind", "color-blind")) assertEquals(Verdict.Correct, checker.checkEnglish(typed, entry.copy(en = listOf("colour-blind"))).verdict, typed)
         assertEquals(Verdict.Correct, checker.checkEnglish("the colour", entry).verdict)
         assertEquals(Verdict.Close, checker.checkEnglish("colr", entry).verdict)
         val truck = Entry("t2", EntryType.Word, Level.A1, "le camion", listOf("lorry"))

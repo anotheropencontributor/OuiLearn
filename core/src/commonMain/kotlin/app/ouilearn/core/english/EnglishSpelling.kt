@@ -388,6 +388,7 @@ object EnglishSpelling {
         same("behavioral", "behavioural", "behavioural")
         same("neighborly", "neighbourly", "neighbourly")
         same("discoloration", "discolouration", "discolouration")
+        same("colorblind", "colourblind", "colourblind")
 
         // center / centre.
         listOf("cent", "supercent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch", "epicent", "amphitheat", "scept", "saltpet")

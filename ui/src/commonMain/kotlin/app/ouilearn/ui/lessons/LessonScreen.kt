@@ -328,6 +328,7 @@ private fun LessonPage(
         vm.refreshWords()
         onPauseOrDispose {}
     }
+    app.ouilearn.ui.platform.KeepScreenOn(ui.playingLine != null)
     // The conversation isn't read over another page, but a turned phone goes on with it.
     val turning = rememberIsRecreated()
     androidx.lifecycle.compose.LifecycleStartEffect(vm) {

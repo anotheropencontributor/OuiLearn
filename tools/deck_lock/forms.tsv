@@ -3105,6 +3105,7 @@ déployer
 déployez	lx-deployer-verb
 déposant	lx-deposer-verb
 dépose	lx-deposer-verb lx-depose-noun
+déposée	lx-deposer-verb
 déposés	lx-deposer-verb
 dépouiller	
 dépourvu	lx-depourvu-adj lx-depourvoir-verb
@@ -5933,6 +5934,8 @@ navet
 navigateur	
 navire	
 navires	lx-navire-noun
+navré	lx-navrer-verb lx-navre-adj
+navrée	lx-navrer-verb lx-navre-adj
 naît	lx-naitre-verb
 naître	
 naïf	
@@ -7516,6 +7519,7 @@ ranger	lx-ranger-verb lx-ranger-noun
 ranges	lx-ranger-verb
 rangez	lx-ranger-verb
 rangé	lx-ranger-verb lx-range-adj
+rangée	lx-rangee-noun lx-range-adj lx-ranger-verb
 ranime	lx-ranimer-verb
 ranimer	
 rap	
@@ -9011,6 +9015,7 @@ supportent	supporter
 supporter	supporter tp-supporter
 supporters	tp-supporter
 supportons	supporter
+supports	lx-support-noun
 suppose	lx-supposer-verb
 supposer	
 suppositions	lx-supposition-noun
@@ -9760,6 +9765,7 @@ viendrai	lx-venir-verb
 viendrais	lx-venir-verb
 viendrait	lx-venir-verb
 viendras	lx-venir-verb
+viendront	lx-venir-verb
 vienne	lx-venir-verb
 viennent	lx-venir-verb
 viennes	lx-venir-verb

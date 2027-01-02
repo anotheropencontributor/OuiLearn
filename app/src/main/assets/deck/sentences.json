@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 29,
+ "version": 30,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -301,6 +301,7 @@
    "en": [
     "There are thirty-two pupils in the class."
    ],
+   "notes": "« Il y a » is both 'there is' and 'there are'.",
    "tags": [
     "a1-counting"
    ],
@@ -967,6 +968,12 @@
    "synonyms": [
     {
      "term": "Mon fils a 6 ans."
+    },
+    {
+     "term": "Mon garçon a six ans."
+    },
+    {
+     "term": "Mon garçon a 6 ans."
     }
    ],
    "tags": [
@@ -1115,6 +1122,12 @@
     },
     {
      "term": "À quelle heure est-ce que le magasin ouvre ?"
+    },
+    {
+     "term": "Quand est-ce qu'ouvre le magasin ?"
+    },
+    {
+     "term": "À quelle heure est-ce qu'ouvre le magasin ?"
     },
     {
      "term": "Le magasin ouvre à quelle heure ?"
@@ -1972,6 +1985,15 @@
     },
     {
      "term": "Je voudrais 6 œufs, s'il vous plaît."
+    },
+    {
+     "term": "Je voudrais 6 œufs, s'il te plaît."
+    },
+    {
+     "term": "J'aimerais 6 œufs, s'il vous plaît."
+    },
+    {
+     "term": "J'aimerais 6 œufs, s'il te plaît."
     },
     {
      "term": "Six œufs, s'il vous plaît."
@@ -3407,6 +3429,24 @@
     },
     {
      "term": "Est-ce que vous avez fait votre choix ?"
+    },
+    {
+     "term": "Tu as choisi ?"
+    },
+    {
+     "term": "As-tu choisi ?"
+    },
+    {
+     "term": "Est-ce que tu as choisi ?"
+    },
+    {
+     "term": "Tu as décidé ?"
+    },
+    {
+     "term": "As-tu décidé ?"
+    },
+    {
+     "term": "Est-ce que tu as décidé ?"
     }
    ],
    "tags": [
@@ -3712,6 +3752,12 @@
     },
     {
      "term": "Je vais vous téléphoner demain."
+    },
+    {
+     "term": "Demain, je t'appelle."
+    },
+    {
+     "term": "Demain, je vous appelle."
     }
    ],
    "tags": [
@@ -5033,6 +5079,15 @@
     },
     {
      "term": "Vous auriez une chambre pour deux nuits ?"
+    },
+    {
+     "term": "Vous avez une chambre pour 2 nuits ?"
+    },
+    {
+     "term": "Avez-vous une chambre pour 2 nuits ?"
+    },
+    {
+     "term": "Est-ce que vous avez une chambre pour 2 nuits ?"
     }
    ],
    "tags": [
@@ -6331,6 +6386,12 @@
     },
     {
      "term": "On avait jamais vu la mer."
+    },
+    {
+     "term": "Nous n'avions encore jamais vu la mer."
+    },
+    {
+     "term": "On n'avait encore jamais vu la mer."
     }
    ],
    "tags": [
@@ -6799,6 +6860,9 @@
     },
     {
      "term": "Je ne partage pas votre avis."
+    },
+    {
+     "term": "Je suis en désaccord."
     }
    ],
    "tags": [
@@ -6862,6 +6926,12 @@
     },
     {
      "term": "Il faudrait que vous vous reposiez."
+    },
+    {
+     "term": "Tu devrais prendre du repos."
+    },
+    {
+     "term": "Vous devriez prendre du repos."
     }
    ],
    "tags": [
@@ -9322,6 +9392,9 @@
    "synonyms": [
     {
      "term": "Elle m'a dit être malade."
+    },
+    {
+     "term": "Elle m'a dit qu'elle est malade."
     }
    ],
    "tags": [
@@ -10263,13 +10336,16 @@
    "level": "B2",
    "term": "J'en ai par-dessus la tête de ces travaux.",
    "en": [
-    "I'm fed up to the back teeth with this building work."
+    "I've had it up to here with this building work."
    ],
    "register": "familier",
    "tags": [
     "b2-mood-idioms"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "I'm fed up to the back teeth with this building work."
+   ]
   },
   {
    "id": "ls-b2-mood-idioms-il-a-pete-les-plombs-en",
@@ -10962,6 +11038,90 @@
     },
     {
      "term": "Quand vous serez arrivées, appelez-moi."
+    },
+    {
+     "term": "Appelle-moi une fois arrivé."
+    },
+    {
+     "term": "Appelle-moi une fois arrivée."
+    },
+    {
+     "term": "Une fois arrivé, appelle-moi."
+    },
+    {
+     "term": "Une fois arrivée, appelle-moi."
+    },
+    {
+     "term": "Appelez-moi une fois arrivé."
+    },
+    {
+     "term": "Une fois arrivé, appelez-moi."
+    },
+    {
+     "term": "Appelez-moi lorsque vous serez arrivé."
+    },
+    {
+     "term": "Appelez-moi une fois que vous serez arrivé."
+    },
+    {
+     "term": "Téléphonez-moi quand vous serez arrivé."
+    },
+    {
+     "term": "Appelez-moi une fois arrivée."
+    },
+    {
+     "term": "Une fois arrivée, appelez-moi."
+    },
+    {
+     "term": "Appelez-moi lorsque vous serez arrivée."
+    },
+    {
+     "term": "Appelez-moi une fois que vous serez arrivée."
+    },
+    {
+     "term": "Téléphonez-moi quand vous serez arrivée."
+    },
+    {
+     "term": "Appelez-moi une fois arrivés."
+    },
+    {
+     "term": "Une fois arrivés, appelez-moi."
+    },
+    {
+     "term": "Appelez-moi lorsque vous serez arrivés."
+    },
+    {
+     "term": "Appelez-moi une fois que vous serez arrivés."
+    },
+    {
+     "term": "Téléphonez-moi quand vous serez arrivés."
+    },
+    {
+     "term": "Appelez-moi une fois arrivées."
+    },
+    {
+     "term": "Une fois arrivées, appelez-moi."
+    },
+    {
+     "term": "Appelez-moi lorsque vous serez arrivées."
+    },
+    {
+     "term": "Appelez-moi une fois que vous serez arrivées."
+    },
+    {
+     "term": "Téléphonez-moi quand vous serez arrivées."
+    },
+    {
+     "term": "Dès que tu seras arrivé, appelle-moi."
+    },
+    {
+     "term": "Une fois que tu seras arrivé, appelle-moi."
+    },
+    {
+     "term": "Dès que tu seras arrivée, appelle-moi."
+    },
+    {
+     "term": "Une fois que tu seras arrivée, appelle-moi."
     }
    ],
    "tags": [
@@ -11745,13 +11905,16 @@
    "level": "B2",
    "term": "Il faut toujours qu'elle mette son grain de sel.",
    "en": [
-    "She always has to stick her oar in."
+    "She always has to butt in with her opinion."
    ],
    "register": "familier",
    "tags": [
     "b2-food-idioms"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "She always has to stick her oar in."
+   ]
   },
   {
    "id": "ls-b2-food-idioms-j-ai-eu-ce-velo-pour",
@@ -12424,13 +12587,16 @@
    "level": "C1",
    "term": "Leur fils a la langue bien pendue.",
    "en": [
-    "Their son has the gift of the gab."
+    "Their son is quite a talker."
    ],
    "register": "familier",
    "tags": [
     "b2-character-idioms"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "Their son has the gift of the gab."
+   ]
   },
   {
    "id": "ls-b2-character-idioms-notre-voisin-c-est-une-bonne",
@@ -13016,7 +13182,7 @@
    "level": "C1",
    "term": "J'ai le seum.",
    "en": [
-    "I'm gutted."
+    "I'm so bitter about it."
    ],
    "register": "populaire",
    "region": "fr",
@@ -13024,7 +13190,10 @@
    "tags": [
     "c1-slang"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "I'm gutted."
+   ]
   },
   {
    "id": "ls-c1-slang-on-se-capte-plus-tard",
@@ -13032,7 +13201,7 @@
    "level": "C1",
    "term": "On se capte plus tard ?",
    "en": [
-    "Catch you later?"
+    "Shall we meet up later?"
    ],
    "register": "populaire",
    "region": "fr",
@@ -13040,7 +13209,10 @@
    "tags": [
     "c1-slang"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "Catch you later?"
+   ]
   },
   {
    "id": "ls-c1-slang-ca-me-saoule",
@@ -13048,7 +13220,7 @@
    "level": "C1",
    "term": "Ça me saoule.",
    "en": [
-    "It's doing my head in."
+    "It's really getting on my nerves."
    ],
    "register": "familier",
    "region": "fr",
@@ -13082,7 +13254,10 @@
    "tags": [
     "c1-slang"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "It's doing my head in."
+   ]
   },
   {
    "id": "ls-c1-adjective-place-c-est-un-ancien-hopital-transforme",
@@ -13302,6 +13477,24 @@
     },
     {
      "term": "Étant donné les circonstances, la réunion est repoussée."
+    },
+    {
+     "term": "Étant données les circonstances, la réunion est remise."
+    },
+    {
+     "term": "Étant données les circonstances, la réunion est repoussée."
+    },
+    {
+     "term": "Compte tenu des circonstances, la réunion est remise."
+    },
+    {
+     "term": "Compte tenu des circonstances, la réunion est repoussée."
+    },
+    {
+     "term": "Vu les circonstances, la réunion est remise."
+    },
+    {
+     "term": "Vu les circonstances, la réunion est repoussée."
     }
    ],
    "tags": [
@@ -16871,7 +17064,10 @@
    "tags": [
     "mistake:sympathique"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "He supports our cause."
+   ]
   },
   {
    "id": "mk-monnaie-je-n-ai-pas-assez-d",

@@ -72,7 +72,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 
 The amounts above suit most classes. The app takes higher ones too, so go over them only if the teacher asks.
 
-Steps for small words, for which tense, and for culture, texts that say “about culture”, and the topics `countries` and `places` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
+Steps for small words, for which tense, and for culture, texts that say “about culture”, and the topics `countries`, `places`, and `everyday-quebec` need OuiLearn 2.3.0 or later. An earlier version can't read a line it doesn't know, so if you use one, tell the teacher after the block that students should update first.
 
 The title after a lesson or a text is there for people to read. The app goes by the name before it.
 

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 91,
+ "version": 92,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2785,9 +2785,6 @@
     "body idioms",
     "food idioms",
     "talking and lies"
-   ],
-   "accept": [
-    "to put one's foot in one's mouth"
    ]
   },
   {
@@ -3366,7 +3363,6 @@
     "talking and lies"
    ],
    "accept": [
-    "not to beat around the bush",
     "to go straight to the point",
     "to get to the point",
     "to be direct",
@@ -3412,7 +3408,6 @@
     "reproach"
    ],
    "accept": [
-    "to beat around the bush",
     "to avoid the subject",
     "to avoid the issue",
     "to dodge the issue",
@@ -5349,8 +5344,8 @@
    ],
    "accept": [
     "to call it quits",
-    "to hang up one's skates",
-    "to give up a career"
+    "to give up a career",
+    "to hang up one's boots"
    ]
   },
   {
@@ -19120,6 +19115,7 @@
      "en": "I got sunburnt at the beach."
     }
    ],
+   "notes": "Sunstroke is « une insolation ».",
    "tags": [
     "weather and colour idioms",
     "coup de",
@@ -21299,7 +21295,7 @@
    "place": 294,
    "term": "être le dindon de la farce",
    "en": [
-    "to be the fall guy, to be the one who gets fooled"
+    "to be the one who gets fooled, to be the butt of the joke"
    ],
    "examples": [
     {
@@ -21314,12 +21310,12 @@
    "accept": [
     "to be duped",
     "to be taken for a ride",
-    "to be the butt of the joke",
     "to be fooled",
     "to get fooled",
     "to be the fool",
     "to be made a fool of",
-    "to be the sucker"
+    "to be the sucker",
+    "to be the fall guy"
    ]
   },
   {
@@ -21676,7 +21672,6 @@
     "everyday idioms"
    ],
    "accept": [
-    "to be of two minds",
     "to be on the fence",
     "to be undecided",
     "to hesitate",
@@ -22185,13 +22180,13 @@
    "place": 672,
    "term": "mettre son grain de sel",
    "en": [
-    "to stick one's oar in, to butt in with one's opinion"
+    "to stick one's oar in (UK), to put in one's two cents (US), to butt in with one's opinion"
    ],
    "register": "familier",
    "examples": [
     {
      "fr": "Il faut toujours qu'il mette son grain de sel.",
-     "en": "He always has to stick his oar in."
+     "en": "He always has to butt in with his opinion."
     }
    ],
    "tags": [
@@ -22200,7 +22195,6 @@
    ],
    "accept": [
     "to give one's two cents",
-    "to put in one's two cents",
     "to put one's two cents in",
     "to put one's oar in",
     "to interfere",
@@ -22219,12 +22213,12 @@
    "place": 454,
    "term": "mettre la main à la pâte",
    "en": [
-    "to lend a hand, to muck in"
+    "to lend a hand, to pitch in, to muck in (UK)"
    ],
    "examples": [
     {
      "fr": "Tout le monde a mis la main à la pâte pour la fête.",
-     "en": "Everyone mucked in for the party."
+     "en": "Everyone pitched in for the party."
     }
    ],
    "tags": [
@@ -22237,7 +22231,6 @@
     "to chip in",
     "to get one's hands dirty",
     "to help out",
-    "to pitch in",
     "to roll up one's sleeves",
     "to get stuck in",
     "to do one's bit",
@@ -22433,7 +22426,7 @@
    "place": 794,
    "term": "se lever du pied gauche",
    "en": [
-    "to get out of bed on the wrong side"
+    "to get out of bed on the wrong side (UK), to get up on the wrong side of the bed (US)"
    ],
    "examples": [
     {
@@ -22449,7 +22442,6 @@
    "accept": [
     "to get out of the wrong side of bed",
     "to get out of the wrong side of the bed",
-    "to get up on the wrong side of the bed",
     "to wake up on the wrong side of the bed",
     "to wake up in a bad mood",
     "to get up on the wrong side of bed",
@@ -22615,7 +22607,7 @@
    "place": 1035,
    "term": "avoir la main verte",
    "en": [
-    "to have green fingers"
+    "to have green fingers (UK), to have a green thumb (US)"
    ],
    "examples": [
     {
@@ -22638,7 +22630,6 @@
     "looks and character"
    ],
    "accept": [
-    "to have a green thumb",
     "to be good with plants",
     "to be green-fingered",
     "to be good at gardening"
@@ -22798,13 +22789,13 @@
    "place": 542,
    "term": "en avoir par-dessus la tête",
    "en": [
-    "to be fed up to the back teeth"
+    "to have had it up to here, to be fed up to the back teeth (UK)"
    ],
    "register": "familier",
    "examples": [
     {
      "fr": "J'en ai par-dessus la tête de ce bruit.",
-     "en": "I'm fed up to the back teeth with this noise."
+     "en": "I've had it up to here with this noise."
     }
    ],
    "tags": [
@@ -22817,7 +22808,6 @@
     "to be up to here",
     "to have had enough",
     "to be sick of",
-    "to have had it up to here",
     "to have had enough of",
     "to be sick of it"
    ],
@@ -23716,7 +23706,7 @@
    "place": 714,
    "term": "une goutte d'eau dans la mer",
    "en": [
-    "a drop in the ocean"
+    "a drop in the ocean, a drop in the bucket"
    ],
    "examples": [
     {
@@ -23728,7 +23718,6 @@
     "weather and colour idioms"
    ],
    "accept": [
-    "a drop in the bucket",
     "a drop of water in the ocean",
     "a drop in the sea",
     "a drop of water in the sea"
@@ -29041,9 +29030,6 @@
    "notes": "The first line of La Fontaine's « Le Loup et l'Agneau ».",
    "tags": [
     "proverbs"
-   ],
-   "accept": [
-    "might makes right"
    ]
   },
   {
@@ -30727,7 +30713,6 @@
     "annoyance"
    ],
    "accept": [
-    "to be at the end of one's rope",
     "to be exhausted",
     "to be at the end of one's strength",
     "to be at one's wits' end",
@@ -33936,12 +33921,12 @@
    "place": 73,
    "term": "mettre les petits plats dans les grands",
    "en": [
-    "to go all out (for guests), to push the boat out"
+    "to go all out (for guests), to push the boat out (UK)"
    ],
    "examples": [
     {
      "fr": "Pour l'anniversaire de sa mère, il a mis les petits plats dans les grands.",
-     "en": "For his mother's birthday, he pushed the boat out."
+     "en": "For his mother's birthday, he went all out."
     }
    ],
    "tags": [
@@ -34598,7 +34583,7 @@
    "place": 889,
    "term": "avoir la langue bien pendue",
    "en": [
-    "to have the gift of the gab"
+    "to have the gift of the gab (UK), to have the gift of gab (US)"
    ],
    "register": "familier",
    "examples": [
@@ -35190,7 +35175,7 @@
    "place": 164,
    "term": "une tempête dans un verre d'eau",
    "en": [
-    "a storm in a teacup"
+    "a storm in a teacup (UK), a tempest in a teapot (US)"
    ],
    "examples": [
     {
@@ -35204,7 +35189,6 @@
     "feelings"
    ],
    "accept": [
-    "a tempest in a teapot",
     "much ado about nothing",
     "a storm in a glass of water",
     "a tempest in a teacup",
@@ -35323,6 +35307,7 @@
      "en": "Their partnership didn't last long."
     }
    ],
+   "notes": "Without the negative, « faire long feu » is to come to nothing: « le projet a fait long feu ».",
    "tags": [
     "weather and colour idioms",
     "time phrases"
@@ -35577,7 +35562,7 @@
    "place": 785,
    "term": "mener (qqn) en bateau",
    "en": [
-    "to lead (someone) up the garden path, to string (someone) along"
+    "to string (someone) along, to lead (someone) up the garden path"
    ],
    "register": "familier",
    "examples": [
@@ -35927,7 +35912,7 @@
    "place": 478,
    "term": "être au bout du rouleau",
    "en": [
-    "to be at the end of one's tether, to be exhausted"
+    "to be at the end of one's tether (UK), to be at the end of one's rope (US), to be exhausted"
    ],
    "register": "familier",
    "examples": [
@@ -35946,7 +35931,6 @@
     "health and sleep"
    ],
    "accept": [
-    "to be at the end of one's rope",
     "to be burned out",
     "to be burnt out",
     "to be worn out",
@@ -36078,6 +36062,7 @@
      "card": "qc-etre-en-lendemain-de-veille"
     }
    ],
+   "notes": "Also « avoir la gueule de bois ».",
    "tags": [
     "body idioms",
     "food idioms",
@@ -36127,7 +36112,7 @@
    "place": 307,
    "term": "porter le chapeau",
    "en": [
-    "to take the blame, to carry the can"
+    "to take the blame, to carry the can (UK, Canada)"
    ],
    "register": "familier",
    "examples": [
@@ -37915,7 +37900,8 @@
    "term": "mieux vaut prévenir que guérir",
    "en": [
     "better safe than sorry",
-    "prevention is better than cure"
+    "prevention is better than cure",
+    "an ounce of prevention is worth a pound of cure"
    ],
    "examples": [
     {
@@ -37931,7 +37917,6 @@
     "proverbs"
    ],
    "accept": [
-    "an ounce of prevention is worth a pound of cure",
     "prevention is better than a cure",
     "it's better to be safe than sorry",
     "an ounce of prevention is better than a pound of cure",
@@ -38181,7 +38166,8 @@
    "place": 837,
    "term": "il n'y a pas de fumée sans feu",
    "en": [
-    "there's no smoke without fire"
+    "there's no smoke without fire",
+    "where there's smoke, there's fire"
    ],
    "examples": [
     {
@@ -38195,7 +38181,6 @@
    ],
    "accept": [
     "no smoke without fire",
-    "where there's smoke, there's fire",
     "there's no smoke without a fire",
     "there isn't smoke without fire",
     "where there's smoke there's a fire"
@@ -39355,7 +39340,6 @@
     "at a pinch",
     "if it comes to it",
     "if necessary",
-    "in a pinch",
     "if push comes to shove",
     "if pushed",
     "if absolutely necessary"
@@ -46344,6 +46328,7 @@
      "en": "She's been part of our team for a year."
     }
    ],
+   "notes": "To take an active part in something is « prendre part à ».",
    "tags": [
     "everyday basics"
    ],
@@ -50923,7 +50908,6 @@
     "looks and character"
    ],
    "accept": [
-    "to have a green thumb",
     "to be good with plants",
     "to be green-fingered",
     "to be good at gardening"
@@ -50995,9 +50979,6 @@
     "body idioms",
     "food idioms",
     "talking and lies"
-   ],
-   "accept": [
-    "to put one's foot in one's mouth"
    ]
   },
   {
@@ -77474,7 +77455,7 @@
    "place": 638,
    "term": "avoir les boules",
    "en": [
-    "to be really annoyed or upset, to be gutted",
+    "to be really annoyed or upset, to be gutted (UK)",
     "to be scared"
    ],
    "register": "familier",
@@ -77566,6 +77547,7 @@
      "card": "bonne-fete"
     }
    ],
+   "notes": "In Québec, people often say « bonne fête ! », which in France is for a name day.",
    "uses": [
     "good-news"
    ],
@@ -78004,7 +77986,7 @@
    "place": 56,
    "term": "cucul la praline",
    "en": [
-    "corny, soppy, twee"
+    "corny, soppy, twee (UK)"
    ],
    "register": "familier",
    "examples": [
@@ -78971,7 +78953,7 @@
    "place": 95,
    "term": "en avoir plein le dos (de)",
    "en": [
-    "to be fed up to the back teeth (with), to have had it up to here (with)"
+    "to have had it up to here (with), to be fed up (with)"
    ],
    "register": "familier",
    "examples": [
@@ -79006,7 +78988,8 @@
     "feelings"
    ],
    "accept": [
-    "to be sick and tired"
+    "to be sick and tired",
+    "to be fed up to the back teeth (with)"
    ]
   },
   {
@@ -80057,7 +80040,7 @@
    "examples": [
     {
      "fr": "Tu passes l'aspirateur et moi, je fais la poussière.",
-     "en": "You do the hoovering and I'll do the dusting."
+     "en": "You vacuum and I'll do the dusting."
     }
    ],
    "synonyms": [
@@ -80108,7 +80091,7 @@
    "place": 217,
    "term": "faire les boutiques",
    "en": [
-    "to go shopping, to go round the shops"
+    "to go shopping, to go round the shops (UK)"
    ],
    "examples": [
     {
@@ -83198,7 +83181,7 @@
    "examples": [
     {
      "fr": "On a taillé le bout de gras pendant une heure sur le trottoir.",
-     "en": "We stood chatting on the pavement (sidewalk) for an hour."
+     "en": "We stood chatting in the street for an hour."
     }
    ],
    "synonyms": [
@@ -91421,7 +91404,8 @@
     "to be turned down",
     "to get rejected",
     "to be rejected",
-    "to get shot down"
+    "to get shot down",
+    "to get knocked back (by someone you fancy)"
    ]
   },
   {
@@ -95091,12 +95075,12 @@
    "place": 559,
    "term": "au chaud",
    "en": [
-    "in the warm, warm"
+    "where it's warm, in the warm (UK)"
    ],
    "examples": [
     {
      "fr": "Reste au chaud, tu es malade.",
-     "en": "Stay in the warm, you're ill."
+     "en": "Stay where it's warm, you're ill."
     }
    ],
    "antonyms": [
@@ -95109,7 +95093,7 @@
     "health and sleep"
    ],
    "accept": [
-    "where it's warm"
+    "warm"
    ]
   },
   {
@@ -99500,7 +99484,7 @@
    "place": 103,
    "term": "au profit de",
    "en": [
-    "in aid of, for the benefit of",
+    "for the benefit of, in aid of (UK)",
     "in favour of"
    ],
    "examples": [
@@ -99997,6 +99981,7 @@
      "en": "It makes me sad to see you like this."
     }
    ],
+   "notes": "It's about feelings. To harm someone is « faire du mal à ».",
    "tags": [
     "feelings"
    ],

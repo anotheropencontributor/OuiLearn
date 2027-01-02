@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "license": "CC BY-SA 4.0",
  "reasons": {
   "du-de:masculine": {
@@ -55,7 +55,7 @@
    "fr": "« {x} » fait exception parmi les quantités et garde l'article : « des »."
   },
   "me-te-se:subject": {
-   "en": "The pronoun goes with the subject: « {x} … « {a} » ».",
+   "en": "The pronoun goes with the subject: « {x} … {a} ».",
    "fr": "Le pronom s'accorde avec le sujet : « {x} … {a} »."
   },
   "me-te-se:subject_vowel": {
@@ -63,7 +63,7 @@
    "fr": "Le pronom s'accorde avec le sujet, « {x} », et perd son e devant un son de voyelle : « {a} »."
   },
   "me-te-se:infinitive": {
-   "en": "Even before an infinitive, the pronoun goes with the subject: « {x} … « {a} » ».",
+   "en": "Even before an infinitive, the pronoun goes with the subject: « {x} … {a} ».",
    "fr": "Même devant un infinitif, le pronom s'accorde avec le sujet : « {x} … {a} »."
   },
   "me-te-se:infinitive_vowel": {
@@ -71,7 +71,7 @@
    "fr": "Même devant un infinitif, le pronom s'accorde avec le sujet, « {x} ». Devant un son de voyelle : « {a} »."
   },
   "me-te-se:gerund": {
-   "en": "Even after « en », the pronoun goes with the person who does it: « {x} … « {a} » ».",
+   "en": "Even after « en », the pronoun goes with the person who does it: « {x} … {a} ».",
    "fr": "Même après « en », le pronom s'accorde avec la personne qui agit : « {x} … {a} »."
   },
   "me-te-se:gerund_vowel": {
@@ -557,6 +557,10 @@
   "bon-bien:worse_p": {
    "en": "« Pire » means “worse” or, after an article, “the worst”. « {x} » is plural: « pires ».",
    "fr": "« Pire » veut dire « plus mauvais ». « {x} » est pluriel : « pires »."
+  },
+  "bon-bien:worse_set": {
+   "en": "A set phrase to learn whole: « {x} ».",
+   "fr": "Une expression à retenir en entier : « {x} »."
   },
   "bon-bien:set": {
    "en": "A set phrase to learn whole: « {x} ».",
@@ -3956,7 +3960,8 @@
    "word": "mauvais",
    "for": [
     "worse_s",
-    "worse_p"
+    "worse_p",
+    "worse_set"
    ],
    "en": "« Mauvais » is only “bad”: « un mauvais film ». For “worse”, there is another word.",
    "fr": "« Mauvais » ne compare pas : « un mauvais film ». Pour comparer, il faut un autre mot."
@@ -8759,7 +8764,7 @@
    "group": "du-de",
    "level": "B2",
    "fr": "Sa réponse était pleine ___ ironie.",
-   "en": "The answer was full of irony.",
+   "en": "His answer was full of irony.",
    "reason": "du-de:full_of_vowel",
    "point": "articles",
    "about": [
@@ -9134,7 +9139,7 @@
    "group": "du-de",
    "level": "C1",
    "fr": "Son discours est exempt ___ ambiguïté.",
-   "en": "The speech is free of ambiguity.",
+   "en": "His speech is free of ambiguity.",
    "reason": "du-de:full_of_vowel",
    "point": "articles",
    "about": [
@@ -9259,7 +9264,7 @@
    "group": "du-de",
    "level": "C1",
    "fr": "Ses arguments ne manquent pas ___ pertinence.",
-   "en": "The arguments aren't without relevance.",
+   "en": "His arguments aren't without relevance.",
    "reason": "du-de:full_of",
    "point": "articles",
    "about": [
@@ -20405,7 +20410,7 @@
   {
    "group": "y-en",
    "level": "A2",
-   "fr": "J'aime ces biscuits. J'___ ai mangé trop.",
+   "fr": "J'aime ces biscuits. J'___ ai trop mangé.",
    "en": "I like these biscuits. I've eaten too many.",
    "reason": "y-en:number",
    "point": "y-en",
@@ -33068,10 +33073,10 @@
    "level": "B2",
    "fr": "Dans le ___ des cas, on prendra un taxi.",
    "en": "If the worst comes to the worst, we'll take a taxi.",
-   "reason": "bon-bien:worse_s",
+   "reason": "bon-bien:worse_set",
    "point": "comparatif",
    "about": [
-    "cas"
+    "dans le pire des cas"
    ],
    "answer": "pire",
    "choices": [

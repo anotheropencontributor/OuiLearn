@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 72,
+ "version": 73,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -3419,6 +3419,7 @@
      "en": "The job needs someone versatile."
     }
    ],
+   "notes": "« Versatile » in French means 'fickle'. In Québec, « une polyvalente » is a secondary school.",
    "feminine": [
     "polyvalente"
    ]
@@ -4034,7 +4035,7 @@
    "examples": [
     {
      "fr": "Je me suis fait vacciner contre la grippe.",
-     "en": "I got my flu jab."
+     "en": "I got my flu vaccine."
     }
    ],
    "tags": [
@@ -6787,7 +6788,8 @@
      "fr": "Videz le cache de votre navigateur.",
      "en": "Clear your browser's cache."
     }
-   ]
+   ],
+   "notes": "« Un navigateur » or « une navigatrice » is also a sailor or a navigator."
   },
   {
    "id": "tp-reseaux-sociaux",
@@ -7200,7 +7202,8 @@
      "fr": "Il y a un vieux noyer au fond du jardin.",
      "en": "There's an old walnut tree at the bottom of the garden."
     }
-   ]
+   ],
+   "notes": "As a verb, « noyer » is to drown someone or something."
   },
   {
    "id": "tp-pecher",
@@ -7477,7 +7480,7 @@
    "place": 619,
    "term": "se présenter (à une élection)",
    "en": [
-    "to run (for office), to stand (in an election)"
+    "to stand for election (UK), to run for office (US)"
    ],
    "examples": [
     {
@@ -7490,13 +7493,15 @@
    ],
    "accept": [
     "to run for election",
-    "to stand for election",
     "to stand as a candidate",
     "to run as a candidate",
     "to be a candidate",
     "to run in an election",
     "to stand for office",
-    "to put oneself forward"
+    "to put oneself forward",
+    "to run",
+    "to stand",
+    "to stand in an election"
    ]
   },
   {
@@ -8162,7 +8167,7 @@
    "place": 255,
    "term": "bien s'entendre avec",
    "en": [
-    "to get on well with"
+    "to get on well with (UK), to get along well with (US)"
    ],
    "examples": [
     {
@@ -8187,7 +8192,6 @@
     "wanting and feeling"
    ],
    "accept": [
-    "to get along well with",
     "to get along with",
     "to get on with",
     "to be on good terms with",
@@ -12278,7 +12282,13 @@
     "bon-sens",
     "femme-au-foyer",
     "tutoiement",
-    "vouvoiement"
+    "vouvoiement",
+    "lx-grand-pere-noun",
+    "lx-grand-mere-noun",
+    "tp-belle-soeur",
+    "lx-copain-noun",
+    "lx-ami-noun",
+    "tp-grand-maman"
    ],
    "title_fr": "Se présenter et présenter quelqu’un",
    "summary_fr": "Nom, âge, famille, physique et caractère."
@@ -13013,7 +13023,8 @@
     "faire-ses-devoirs",
     "faire-son-lit",
     "sortir-les-poubelles",
-    "temps-libre"
+    "temps-libre",
+    "faire-la-vaisselle"
    ],
    "title_fr": "Vie quotidienne",
    "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes."
@@ -13477,7 +13488,14 @@
     "a-l-exterieur",
     "ou-vas-tu",
     "sortie-de-secours",
-    "pate-de-maisons"
+    "pate-de-maisons",
+    "lx-cafe-noun",
+    "lx-hotel-noun",
+    "lx-supermarche-noun",
+    "lx-parking-noun",
+    "lx-piscine-noun",
+    "lx-stade-noun",
+    "poste-de-police"
    ],
    "title_fr": "En ville",
    "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire."
@@ -13727,7 +13745,22 @@
     "bureau-de-poste",
     "salon-de-coiffure",
     "code-postal",
-    "c-est-tout"
+    "c-est-tout",
+    "lx-boulangerie-noun",
+    "lx-boucherie-noun",
+    "lx-epicerie-noun",
+    "lx-supermarche-noun",
+    "lx-pharmacie-noun",
+    "lx-fleuriste-noun",
+    "lx-marche-noun",
+    "grande-surface",
+    "marche-aux-puces",
+    "lx-vide-grenier-noun",
+    "qc-vente-de-garage",
+    "fr-bureau-de-tabac",
+    "qc-tabagie",
+    "robe-de-chambre",
+    "en-solde"
    ],
    "title_fr": "Achats et services",
    "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations."
@@ -13845,7 +13878,9 @@
     "il-pleut",
     "il-fait-nuit",
     "boule-de-neige",
-    "ski-de-fond"
+    "ski-de-fond",
+    "vague-de-chaleur",
+    "lever-de-soleil"
    ],
    "title_fr": "Météo et saisons",
    "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons."
@@ -14176,7 +14211,22 @@
     "montagnes-russes",
     "machine-a-coudre",
     "feu-de-camp",
-    "tapis-roulant"
+    "tapis-roulant",
+    "lx-musee-noun",
+    "lx-film-noun",
+    "hockey-sur-glace",
+    "tennis-de-table",
+    "gardien-de-but",
+    "lx-demi-finale-noun",
+    "planche-a-roulettes",
+    "lx-skateboard-noun",
+    "lx-snowboard-noun",
+    "lx-motoneige-noun",
+    "course-a-pied",
+    "qc-velo-de-montagne",
+    "canne-a-peche",
+    "centre-de-loisirs",
+    "combinaison-de-ski"
    ],
    "title_fr": "Sport et loisirs",
    "summary_fr": "Sports, jeux, passe-temps, sorties et vacances."
@@ -14524,7 +14574,20 @@
     "garde-du-corps",
     "perte-de-temps",
     "femme-au-foyer",
-    "lieu-de-travail"
+    "lieu-de-travail",
+    "lx-professeur-noun",
+    "lx-dentiste-noun",
+    "lx-facteur-noun",
+    "lx-caissier-noun",
+    "lx-boucher-noun",
+    "lx-pharmacien-noun",
+    "lx-soldat-noun",
+    "lx-juge-noun",
+    "lx-acteur-noun",
+    "lx-ambulancier-noun",
+    "prendre-sa-retraite",
+    "fr-professeur-des-ecoles",
+    "maitre-d-ecole"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -14907,7 +14970,21 @@
     "mere-porteuse",
     "soins-intensifs",
     "chirurgie-esthetique",
-    "enroue"
+    "enroue",
+    "lx-cheveu-noun",
+    "lx-microbe-noun",
+    "petit-doigt",
+    "fr-doigt-de-pied",
+    "tomber-malade",
+    "etre-allergique-a",
+    "avoir-de-la-fievre",
+    "saigner-du-nez",
+    "avoir-le-vertige",
+    "bon-retablissement",
+    "prendre-froid",
+    "lx-ambulancier-noun",
+    "tomber-enceinte",
+    "etre-au-regime"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital."
@@ -15182,7 +15259,10 @@
     "gilet-de-sauvetage",
     "tapis-roulant",
     "moyen-de-transport",
-    "poids-lourd"
+    "poids-lourd",
+    "tp-arret-de-bus",
+    "tomber-en-panne",
+    "bonne-route"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -15687,7 +15767,24 @@
     "jus-de-fruits",
     "oeuf-dur",
     "oeuf-au-plat",
-    "oeufs-brouilles"
+    "oeufs-brouilles",
+    "lx-dinde-noun",
+    "lx-canard-noun",
+    "lx-veau-noun",
+    "noix-de-coco",
+    "pain-grille",
+    "mais-souffle",
+    "qc-chien-chaud",
+    "mure-blackberry",
+    "qc-lime",
+    "fr-petit-dej",
+    "serviette-de-table",
+    "qc-lait-fouette",
+    "lx-milkshake-noun",
+    "fr-glace-a-l-eau",
+    "lx-nem-noun",
+    "pate-imperial",
+    "restauration-rapide"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -15997,7 +16094,19 @@
     "machine-a-coudre",
     "maison-de-campagne",
     "chambre-d-amis",
-    "papier-peint"
+    "papier-peint",
+    "lx-cuisine-noun",
+    "lx-douche-noun",
+    "lx-bain-noun",
+    "lx-four-noun",
+    "lx-frigo-noun",
+    "lx-refrigerateur-noun",
+    "lx-congelateur-noun",
+    "cuisiniere",
+    "serviette-de-bain",
+    "papier-hygienique",
+    "faire-la-poussiere",
+    "faire-la-vaisselle"
    ],
    "title_fr": "Logement et maison",
    "summary_fr": "Location, déménagement, pièces et petits travaux."
@@ -16153,7 +16262,11 @@
     "compte-en-banque",
     "piece-de-monnaie",
     "argent-de-poche",
-    "matiere-premiere"
+    "matiere-premiere",
+    "lx-recu-noun",
+    "en-especes",
+    "en-liquide",
+    "mettre-de-l-argent-de-cote"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."
@@ -16364,7 +16477,13 @@
     "legitime-defense",
     "arme-a-feu",
     "etat-civil",
-    "tueur-en-serie"
+    "tueur-en-serie",
+    "lx-passeport-noun",
+    "lx-visa-noun",
+    "lx-notaire-noun",
+    "poste-de-police",
+    "agent-de-police",
+    "lx-divorce-noun"
    ],
    "title_fr": "Droit et démarches",
    "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles."
@@ -16552,7 +16671,15 @@
     "lx-debrancher-verb",
     "faute-de-frappe",
     "page-d-accueil",
-    "fond-d-ecran"
+    "fond-d-ecran",
+    "tp-appli",
+    "tp-smartphone",
+    "tp-telephone-intelligent",
+    "lx-spam-noun",
+    "courrier-electronique",
+    "lettre-d-information",
+    "mettre-en-ligne",
+    "hors-ligne"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
@@ -16764,7 +16891,10 @@
     "composteur",
     "chataignier",
     "platane",
-    "compostage"
+    "compostage",
+    "lx-ciel-noun",
+    "chute-d-eau",
+    "ver-de-terre"
    ],
    "title_fr": "Nature et environnement",
    "summary_fr": "Climat, pollution, recyclage et monde naturel."
@@ -16954,7 +17084,9 @@
     "poisson-rouge",
     "ours-polaire",
     "etoile-de-mer",
-    "raton-laveur"
+    "raton-laveur",
+    "cochon-d-inde",
+    "ver-de-terre"
    ],
    "title_fr": "Animaux",
    "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes."
@@ -17128,7 +17260,9 @@
     "populisme",
     "colonialisme",
     "participatif",
-    "concertation"
+    "concertation",
+    "lx-loi-noun",
+    "homme-politique"
    ],
    "title_fr": "Politique et institutions",
    "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique."
@@ -17419,7 +17553,14 @@
     "mal-du-pays",
     "fou-rire",
     "ame-soeur",
-    "etat-d-esprit"
+    "etat-d-esprit",
+    "etre-en-colere",
+    "enerve",
+    "stresse",
+    "lx-deprime-adj",
+    "de-bonne-humeur",
+    "de-mauvaise-humeur",
+    "remonter-le-moral"
    ],
    "title_fr": "Sentiments et relations",
    "summary_fr": "Humeurs, émotions, amitié, amour et conflits."
@@ -17706,7 +17847,17 @@
     "point-d-interrogation",
     "point-d-exclamation",
     "trait-d-union",
-    "annee-scolaire"
+    "annee-scolaire",
+    "lx-francais-adj",
+    "lx-enseignant-noun",
+    "maternelle",
+    "calculatrice",
+    "qc-aiguisoir",
+    "gomme-a-effacer",
+    "lx-parenthese-noun",
+    "lx-guillemet-noun",
+    "fr-professeur-des-ecoles",
+    "maitre-d-ecole"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."
@@ -18303,7 +18454,11 @@
     "visite-guidee",
     "piece-de-theatre",
     "chateau-fort",
-    "oeuvre-d-art"
+    "oeuvre-d-art",
+    "lx-instrument-noun",
+    "lx-photo-noun",
+    "lx-photographe-noun",
+    "lx-bande-annonce-noun"
    ],
    "title_fr": "Arts et culture",
    "summary_fr": "Livres, théâtre, cinéma, musique, musées, et les mots pour parler d’un récit ou d’un poème."

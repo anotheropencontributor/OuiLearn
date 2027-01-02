@@ -120,7 +120,11 @@ fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) 
  * Applies the stored language on Android 12 and older (newer versions do this themselves), then,
  * when the interface is English, the chosen English spelling ([EnglishChoice]).
  */
-fun AppLanguage.Companion.wrap(base: Context): Context = withEnglishSpelling(base, withLanguage(base))
+fun AppLanguage.Companion.wrap(base: Context): Context {
+    // The spelling follows the phone's own languages, which have to be known first.
+    val _ = phoneTags(base)
+    return withEnglishSpelling(base, withLanguage(base))
+}
 
 /**
  * [app] in the language chosen now, for what shows outside the app's own pages: the widget, the
@@ -129,7 +133,8 @@ fun AppLanguage.Companion.wrap(base: Context): Context = withEnglishSpelling(bas
  */
 fun AppLanguage.Companion.now(app: Context): Context {
     val chosen = current(app)
-    val locales = if (chosen == AppLanguage.System) systemLocales(app) else LocaleList.forLanguageTags(chosen.tag)
+    val phones = systemLocales(app)
+    val locales = if (chosen == AppLanguage.System) phones else LocaleList.forLanguageTags(chosen.tag)
     val locale = frenchLocale(locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(app)).country)
     Locale.setDefault(locale)
     return app.createConfigurationContext(onlyLanguage(locale))
@@ -236,7 +241,7 @@ fun EnglishChoice.Companion.startAfresh(activity: Activity) {
 }
 
 internal actual fun systemEnglish(): EnglishVariant {
-    val locales = Resources.getSystem().configuration.locales
+    val locales = PhoneCountry.languages
     val first = if (locales.isEmpty) null else locales.get(0)
     if (first != null && first.language == "en" && first.country.isNotEmpty()) return EnglishVariant.forCountry(first.country)
     if (PhoneCountry.inCanada()) return EnglishVariant.Canada
@@ -250,7 +255,7 @@ internal actual fun systemEnglish(): EnglishVariant {
  */
 private fun systemLocales(context: Context): LocaleList =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        context.getSystemService(LocaleManager::class.java)?.systemLocales ?: Resources.getSystem().configuration.locales
+        context.getSystemService(LocaleManager::class.java)?.systemLocales?.also { PhoneCountry.reported = it } ?: PhoneCountry.languages
     } else {
         Resources.getSystem().configuration.locales
     }

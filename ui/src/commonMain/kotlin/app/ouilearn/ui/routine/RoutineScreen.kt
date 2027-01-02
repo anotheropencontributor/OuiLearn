@@ -135,6 +135,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsTyped
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.onOneLine
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -491,6 +492,7 @@ private fun InUse(s: Settings, name: String, several: Boolean, onChange: () -> U
             modifier = Modifier.padding(end = CHANGE_SIDE),
             gap = 0.dp,
             reach = CHANGE_SIDE,
+            lower = IN_USE_MARGINS.middleDrop,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(if (several) stringResource(Res.string.routines_active) else name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
@@ -510,6 +512,8 @@ private fun InUse(s: Settings, name: String, several: Boolean, onChange: () -> U
 /** The room at each side of the word **Change**, which stands level with the words of the panel when it is under them. */
 private val CHANGE_SIDE = 12.dp
 
+internal val IN_USE_MARGINS = PaddingValues(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp)
+
 /** The blue panel of the routine in use. */
 @Composable
 internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
@@ -520,7 +524,7 @@ internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
         colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer),
         border = panelOutline(),
     ) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = 10.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, content = content)
+        Row(Modifier.padding(IN_USE_MARGINS), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }
 

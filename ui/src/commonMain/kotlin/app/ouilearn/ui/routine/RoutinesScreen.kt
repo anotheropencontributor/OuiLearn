@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -85,6 +86,7 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberFoldColumns
@@ -214,7 +216,7 @@ private fun InUseNow(routine: Routine) {
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        if (routine.enabled) Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(Spacing.m))
+        if (routine.enabled) Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.offset(y = IN_USE_MARGINS.middleDrop).padding(Spacing.m))
     }
 }
 

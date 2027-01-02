@@ -96,7 +96,8 @@ fun PanelButtons(modifier: Modifier = Modifier, spacing: Dp = 8.dp, equal: Boole
  * than its longest word. At large text sizes on a phone, a heading beside a count or a button was
  * otherwise broken in the middle of its words. With [oneLine], [end] goes under it as soon as [main]
  * would need a second line beside it. A text button gives as its [reach] the room at the side of its
- * words, so that those and not its edge stand level with the rest of the page.
+ * words, so that those and not its edge stand level with the rest of the page. [lower] is how far under
+ * the middle of the line [end] stands beside [main]: see [middleDrop].
  */
 @Composable
 fun EndOrUnder(
@@ -107,6 +108,7 @@ fun EndOrUnder(
     alignment: Alignment.Vertical = Alignment.CenterVertically,
     oneLine: Boolean = false,
     reach: Dp = 0.dp,
+    lower: Dp = 0.dp,
     main: @Composable () -> Unit,
 ) {
     Layout(listOf(main, end), modifier) { (mains, ends), constraints ->
@@ -120,7 +122,7 @@ fun EndOrUnder(
             val height = maxOf(first.height, last?.height ?: 0, constraints.minHeight)
             layout(width, height) {
                 first.placeRelative(0, alignment.align(first.height, height))
-                last?.placeRelative(width + reach.roundToPx() - last.width, alignment.align(last.height, height))
+                last?.placeRelative(width + reach.roundToPx() - last.width, alignment.align(last.height, height) + lower.roundToPx())
             }
         } else {
             layout(width, first.height + under.roundToPx() + (last?.height ?: 0)) {

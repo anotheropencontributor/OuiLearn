@@ -249,7 +249,7 @@ fun TrainerCard(
         }
         val margins = if (label == null) headlineMargins() else TitledMargins
         if (low && onChange == null) {
-            return@Surface EndOrUnder({ start() }, Modifier.padding(margins), gap = Spacing.l, under = 6.dp + Spacing.s) { says() }
+            return@Surface EndOrUnder({ start() }, Modifier.padding(margins), gap = Spacing.l, under = 6.dp + Spacing.s, lower = margins.middleDrop) { says() }
         }
         // The buttons stay at the foot of a card that the one beside it makes taller.
         Column(Modifier.padding(margins), verticalArrangement = Arrangement.SpaceBetween) {

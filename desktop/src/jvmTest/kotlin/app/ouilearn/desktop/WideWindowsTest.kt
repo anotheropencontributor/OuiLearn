@@ -118,6 +118,21 @@ class WideWindowsTest {
         assertTrue(tile.height < 200f, "$tile")
     }
 
+    /** The tile beside the card is as high as the card, whose title has less room over it than its text has under it. */
+    @Test
+    fun startIsInTheMiddleOfItsCard() = window({ it.copy(todayTiles = listOf(TodayTile.Mistakes.name)) }) { _, resize ->
+        resize(1280, 800)
+        click("Common mistakes")
+        waitFor("Start")
+        for (width in listOf(1280, 1000)) {
+            resize(width, 800)
+            val tile = onNode(hasText("Le or la?") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+            val start = onNode(hasText("Start") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+            assertTrue(start.top < at("From mistakes", substring = true).bottom, "Start is beside the text at $width")
+            assertEquals(tile.center.y, start.center.y, 1f, "at $width")
+        }
+    }
+
     /** The blue card would be as tall as both sentences, and half empty. */
     @Test
     fun whatAddsSmallWordsToTheDayIsBesideTheSentences() = window({ it.copy(todayTiles = listOf(TodayTile.SmallWords.name)) }) { _, resize ->
@@ -162,7 +177,7 @@ class WideWindowsTest {
         }
     }
 
-    private fun DesktopComposeUiTest.at(text: String): Rect = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
+    private fun DesktopComposeUiTest.at(text: String, substring: Boolean = false): Rect = onAllNodes(hasText(text, substring)).onFirst().fetchSemanticsNode().boundsInRoot
 
     private fun window(change: (Settings) -> Settings = { it }, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
         withDesktopApp({ change(pastSetup(it).copy(firstDays = false)) }) { app ->

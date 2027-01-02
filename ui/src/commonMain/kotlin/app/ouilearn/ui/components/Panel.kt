@@ -91,6 +91,12 @@ fun headlineMargins(inset: Dp = Spacing.l): PaddingValues {
     return PaddingValues(start = inset, end = inset, top = (inset - over).coerceAtLeast(0.dp), bottom = inset)
 }
 
+/**
+ * These margins have less room over the first line than under the last, so the middle of what they hold is over
+ * the middle of the card. What stands at the end of the card is this much lower, in the middle of what is seen.
+ */
+internal val PaddingValues.middleDrop: Dp get() = (calculateBottomPadding() - calculateTopPadding()) / 2
+
 /** The part of a headline's line that is over its capitals. */
 private const val OVER_CAPITALS = 0.3f
 

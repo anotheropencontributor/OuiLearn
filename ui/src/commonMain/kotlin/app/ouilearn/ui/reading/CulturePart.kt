@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -67,6 +68,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.saidInFrench
@@ -216,7 +218,7 @@ internal fun CultureCard(text: ReadingText, read: Boolean, modifier: Modifier, o
                     Text(stringResource(Res.string.reading_card_written, text.minutes), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
                 }
             }
-            if (read) Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.reading_read), tint = colors.primary)
+            if (read) Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.reading_read), tint = colors.primary, modifier = Modifier.offset(y = TitledMargins.middleDrop))
         }
     }
 }

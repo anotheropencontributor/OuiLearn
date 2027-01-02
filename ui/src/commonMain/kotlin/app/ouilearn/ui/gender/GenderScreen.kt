@@ -13,6 +13,7 @@ package app.ouilearn.ui.gender
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -120,6 +122,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headlineMargins
+import app.ouilearn.ui.components.middleDrop
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
@@ -575,8 +578,9 @@ private fun Section(title: String) {
 private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
     val browse = stringResource(Res.string.gender_browse_ending)
     Panel(onClick = onClick, modifier = modifier.semantics { onClick(label = browse, action = null) }) {
+        val margins = headlineMargins()
         Row(
-            Modifier.fillMaxHeight().padding(headlineMargins()),
+            Modifier.fillMaxHeight().padding(margins),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // From the top in a card that the one beside it makes taller, with the arrows level.
@@ -602,7 +606,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
                 }
             }
             Spacer(Modifier.width(8.dp))
-            app.ouilearn.ui.components.Chevron()
+            Box(Modifier.offset(y = margins.middleDrop)) { app.ouilearn.ui.components.Chevron() }
         }
     }
 }

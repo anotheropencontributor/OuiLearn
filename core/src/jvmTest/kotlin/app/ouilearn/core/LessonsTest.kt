@@ -294,6 +294,15 @@ class LessonsTest {
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(cause, "grace à", strictAccents = true))
     }
 
+    /** « dit il » without its hyphen is one of the choices, and a typed gap says the same of it as a picked one. */
+    @Test
+    fun aHyphenCountsWhereTheChoicesDifferByIt() {
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "dit-il", fr = "« Je reviens », ___.", choices = listOf("dit-il", "dit il", "il dit"))
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, "Dit-il"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "dit  il "))
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap.copy(choices = listOf("dit-il", "il dit")), "dit il"))
+    }
+
     /** « il fut » and « il fût » are two forms, so one typed for the other isn't a slip of the accent. */
     @Test
     fun aWrongChoiceTypedInAGapIsWrong() {

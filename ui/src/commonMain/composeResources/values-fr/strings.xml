@@ -2543,7 +2543,7 @@
     <string name="conj_answer_card_help">Pensez à la réponse, retournez la carte et dites si vous la saviez</string>
     <string name="conj_verbs_title">Verbes</string>
     <string name="conj_common_verbs">Davantage de verbes courants</string>
-    <string name="conj_common_verbs_help">Une question sur cinq porte sur l’un des 50 verbes les plus courants, comme être, avoir, aller et faire, et les autres sur des verbes jusqu’au niveau B1. Activé par défaut jusqu’au B1.</string>
+    <string name="conj_common_verbs_help">Une question sur cinq porte sur l’un des 50 verbes les plus courants, comme être, avoir, aller et faire, et les autres sur des verbes situés au plus un niveau au-dessus du vôtre, sans dépasser le B1. Activé par défaut jusqu’au B1.</string>
     <string name="conj_tenses_title">Temps</string>
     <string name="conj_tenses_help">Choisissez-en au moins un. Les questions mélangent les temps choisis. Tant que vous n’y touchez pas, ils suivent votre niveau.</string>
     <string name="conj_tenses_for_level">Reprendre les temps recommandés pour le niveau %1$s</string>

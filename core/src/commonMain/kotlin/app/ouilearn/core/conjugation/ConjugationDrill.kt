@@ -142,6 +142,8 @@ class ConjugationDrill(
     private val meanings: VerbMeanings = VerbMeanings.NONE,
     /** The tenses of the levels beside the learner's, which come up now and then. Null for a drill without them. */
     val beside: TensesBeside? = null,
+    /** With [commonVerbsFirst], the highest level of the verbs that aren't among the most frequent, see [commonUpTo]. */
+    private val upTo: Level = COMMON_UP_TO,
 ) {
     private val tenses = (tenses.ifEmpty { DEFAULT_TENSES }).let { chosen -> VerbTense.entries.filter { it in chosen } }
     private val pool = verbs.distinctBy { it.id }.toMutableList()
@@ -156,7 +158,7 @@ class ConjugationDrill(
      * most frequent first, and the lower of two random positions is used.
      *
      * With [commonVerbsFirst], one question in [COMMON_EVERY] uses one of the [COMMON_TOP] most frequent
-     * verbs, and the others come from verbs up to [COMMON_UP_TO]. A handful of irregular verbs make up
+     * verbs, and the others come from verbs up to [upTo]. A handful of irregular verbs make up
      * most of what people say, so they are worth far more practice than the thousands of rare ones.
      *
      * A question whose [ConjugationQuestion.key] is in [asked] is only asked again when others are hard to find.
@@ -170,7 +172,7 @@ class ConjugationDrill(
             val candidates = when {
                 !commonVerbsFirst -> pool
                 topTurn -> pool.take(COMMON_TOP)
-                else -> pool.filter { it.level <= COMMON_UP_TO }.ifEmpty { pool }
+                else -> pool.filter { it.level <= upTo }.ifEmpty { pool }
             }
             val index = minOf(random.nextInt(candidates.size), random.nextInt(candidates.size))
             val verb = candidates[index]
@@ -321,8 +323,11 @@ class ConjugationDrill(
         /** With common verbs first: how many of the most frequent verbs count as the top ones. */
         const val COMMON_TOP = 50
 
-        /** With common verbs first: the highest level the other questions draw from. */
+        /** With common verbs first: the highest level the other questions draw from, whatever the learner's. */
         val COMMON_UP_TO = Level.B1
+
+        /** The same for a learner at [level]: one level above it, as in Le or la, so that a beginner isn't asked for « exciter » or « vomir ». */
+        fun commonUpTo(level: Level): Level = if (level < COMMON_UP_TO) LevelMix.harder(level) else COMMON_UP_TO
 
         /** Common verbs first is on by default for learners whose level is at most this one. */
         val COMMON_BY_DEFAULT_UP_TO = Level.B1

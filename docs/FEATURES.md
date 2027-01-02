@@ -191,7 +191,7 @@ Code: `ui/conjugation`, `core/conjugation`.
 
 Practice of verb forms, in rounds or without an end, opened from **Practice** in Learn, from a tile on Today, and from the search.
 
-`TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first. `ConjugationDrill` asks about a verb, a tense the learner picked, and a person, with `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions. **More of the common verbs** (`ConjugationChoices.commonVerbs`) is on by default while the learner's level is B1 or below. One question in five then uses one of the 50 most frequent verbs at any level, and the others come from verbs up to B1, whatever levels the learner studies.
+`TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first. `ConjugationDrill` asks about a verb, a tense the learner picked, and a person, with `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions. **More of the common verbs** (`ConjugationChoices.commonVerbs`) is on by default while the learner's level is B1 or below. One question in five then uses one of the 50 most frequent verbs at any level, and the others come from verbs up to one level above the learner's, and no higher than B1 (`ConjugationDrill.commonUpTo`), whatever levels they study.
 
 Until the learner ticks or unticks a tense, the tenses follow their level (`ConjugationDrill.defaultTenses`, through `ConjugationChoices.tensesFor`), and the card is named after it:
 

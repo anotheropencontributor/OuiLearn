@@ -275,7 +275,7 @@ class ConjugationViewModel(
             else -> _verbs.value.orEmpty()
         }
         if (verbs.isEmpty()) return null
-        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings, asks.beside)
+        return ConjugationDrill(verbs, asks.tenses, asks.mode, asks.direction, asks.common, EnglishChoice.variant, meanings, asks.beside, ConjugationDrill.commonUpTo(_level.value))
     }
 
     /** The round as text, for a page Android may close; empty when there is none. See [restore]. */

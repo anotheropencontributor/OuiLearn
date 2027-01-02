@@ -334,6 +334,20 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun commonVerbsGoNoFurtherThanALevelAboveTheLearners() {
+        assertEquals(listOf(Level.A2, Level.B1, Level.B1, Level.B1), listOf(Level.A1, Level.A2, Level.B1, Level.C1).map(ConjugationDrill::commonUpTo))
+        // The top 50 are asked whatever their level.
+        val levels = List(50) { Level.B1 } + List(50) { Level.A2 } + List(50) { Level.B1 }
+        val verbs = levels.mapIndexed { i, level -> ConjugationVerb("v$i", "parler", "to speak", level) }
+        val drill = ConjugationDrill(verbs, setOf(VerbTense.Present), ConjugationMode.Conjugate, commonVerbsFirst = true, upTo = ConjugationDrill.commonUpTo(Level.A1))
+        val random = Random(6)
+        repeat(200) { i ->
+            val index = drill.next(random)!!.verbId.removePrefix("v").toInt()
+            assertEquals(if (i % ConjugationDrill.COMMON_EVERY == 0) Level.B1 else Level.A2, levels[index], "question $i: v$index")
+        }
+    }
+
+    @Test
     fun bothSpellingsOfEclotCount() {
         val q = question("éclore", "to hatch", VerbTense.Present, 2)
         assertEquals(ConjugationResult.Correct, check(q, "éclôt"))

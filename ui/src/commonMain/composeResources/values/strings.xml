@@ -2481,7 +2481,7 @@
     <string name="conj_answer_card_help">Think of the answer, turn the card, and say whether you knew it</string>
     <string name="conj_verbs_title">Verbs</string>
     <string name="conj_common_verbs">More of the common verbs</string>
-    <string name="conj_common_verbs_help">One question in five uses one of the 50 most common verbs, such as être, avoir, aller, and faire, and the rest come from verbs up to B1. On by default up to B1.</string>
+    <string name="conj_common_verbs_help">One question in five uses one of the 50 most common verbs, such as être, avoir, aller, and faire, and the rest come from verbs at most one level above yours, and no higher than B1. On by default up to B1.</string>
     <string name="conj_tenses_title">Tenses</string>
     <string name="conj_tenses_help">Pick at least one. The questions mix the tenses you pick. Until you change them, they follow your level.</string>
     <string name="conj_tenses_for_level">Use the tenses recommended for %1$s</string>

@@ -649,7 +649,7 @@ private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, coun
     }
     val streak = today.streak.current
     val streakSaid = pluralStringResource(Res.plurals.streak_days, streak, grouped(streak))
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
         Text(line, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
         if (streak > 0) {
             Row(Modifier.clearAndSetSemantics { contentDescription = streakSaid }, verticalAlignment = Alignment.CenterVertically) {

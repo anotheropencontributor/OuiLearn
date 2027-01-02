@@ -495,7 +495,7 @@ internal fun TodayScreen(
                             .fillMaxSize()
                             .verticalScroll(scroll)
                             .padding(horizontal = Spacing.l)
-                            .padding(top = Spacing.xs, bottom = bottom),
+                            .padding(top = if (low) Spacing.m else Spacing.xs, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         // On a phone what is left goes to the gaps. Anywhere else the tiles take it.

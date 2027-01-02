@@ -460,7 +460,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
             val cueScroll = rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = 20.dp, vertical = if (low) 8.dp else 20.dp),
+                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = if (aboutUnder) 16.dp else 20.dp, vertical = if (low) 8.dp else 20.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

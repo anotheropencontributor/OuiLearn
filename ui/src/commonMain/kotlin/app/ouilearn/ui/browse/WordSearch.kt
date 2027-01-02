@@ -148,8 +148,11 @@ private class WordSearch(private val input: SearchInputs) {
     // "Hair" is English as it stands, and « haïr » only without its accent, so it goes after what means "hair".
     private val english = if (hasAccents || search.isEmpty || figures != null) null else BrowseSearch(query, strictAccents = true)
 
-    /** The query is the first meaning of a card, so what it is in French without its accents goes after. */
-    private var isEnglish = false
+    /**
+     * How well the query is the first meaning of a card, as [BrowseSearch.meaningMatch] says it: 0, 1 for "have" and "to have",
+     * or 2 when it is none. What it is in French without its accents goes after such a card.
+     */
+    private var asEnglish = 2
 
     /**
      * A row that is shown, with what its place in the list depends on, worked out once: for Best
@@ -164,7 +167,7 @@ private class WordSearch(private val input: SearchInputs) {
         val found = find(phrases)
         val hits = found.hits
         currentCoroutineContext().ensureActive()
-        if (isEnglish) putAfterEnglish(hits)
+        if (asEnglish < 2) putAfterEnglish(hits)
         if (order == BrowseSort.BestMatch && lookup.singleWord && hits.any(::isPlaceMeant)) putAfterPlaces(hits)
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
@@ -245,6 +248,8 @@ private class WordSearch(private val input: SearchInputs) {
             said -> Hit(shown, key, PLACE_FIRST_MEANING, 0)
             // After a card written as typed.
             byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) OTHER_LETTERS else 1)
+            // « Se lever » is on the card of « lever », which goes before « se lever du pied gauche ».
+            row.isWord && row.gender == null && byText != PLACE_WORD && search.isReflexiveOf(row.term) -> Hit(shown, key, PLACE_WORD, OTHER_LETTERS + 1)
             // The page has all of what was typed, and the others only a word of it. « À b » is « à bientôt » before « au revoir ».
             byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) ->
                 Hit(shown, key, PLACE_WORD_IN_PHRASE, if (byText == PLACE_WORD_START) -2 else -1)
@@ -266,8 +271,10 @@ private class WordSearch(private val input: SearchInputs) {
                     else -> Hit(shown, key, byText, OTHER_ACCENTS + sentence)
                 }
             }
-            byText == PLACE_FIRST_MEANING -> {
-                if (english?.meaningMatch(row.gloss) == 0) isEnglish = true
+            byText == PLACE_FIRST_MEANING || byText == PLACE_FIRST_MEANING_LEAD -> {
+                val match = english?.meaningMatch(row.gloss) ?: 2
+                // « A part » is « à part » before it is "a part".
+                if (match == 0 || ' ' !in query.trim()) asEnglish = minOf(asEnglish, match)
                 Hit(shown, key, byText, 0)
             }
             byText == PLACE_OTHER_FORM -> Hit(shown, key, byText, search.formMatch(row.gloss))
@@ -282,7 +289,7 @@ private class WordSearch(private val input: SearchInputs) {
         val asTyped = marker.lookup(query, suggestions = false, strictAccents = true).entries.mapTo(HashSet()) { it.id }
         for ((i, hit) in found.withIndex()) {
             if (hit.place == PLACE_WORD && hit.tieBreak in OTHER_ACCENTS until OTHER_LETTERS ||
-                hit.place == PLACE_FORM && hit.row.id !in asTyped && english?.meaningMatch(hit.row.gloss) != 0 && !search.isAMeaning(textOf(hit.row))
+                hit.place == PLACE_FORM && hit.row.id !in asTyped && (english?.meaningMatch(hit.row.gloss) ?: 2) > asEnglish && !search.isAMeaning(textOf(hit.row))
             ) {
                 found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING_LEAD, 1 + hit.place)
             }

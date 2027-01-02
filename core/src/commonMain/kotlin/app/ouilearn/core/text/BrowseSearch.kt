@@ -78,6 +78,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         full.replace(BRACKETED, " ").split('/').mapNotNull { it.tidy() }.map { ARTICLE.replaceFirst(it, "") }.filter { it.isNotEmpty() }
     }
 
+    /** The verb typed with its pronoun, « lever » for « se lever » and « moquer » for « se moquer de »: most are on the card of the verb alone. */
+    private val reflexive: String? = if (accented.length > LONGEST_NAME) null else REFLEXIVE_VERB.matchEntire(accented)?.groupValues?.get(1)
+
     /** The query as [names] and [phraseMeanings] give the phrases of a card, with its accents. */
     val phrases: Set<String> by lazy {
         if (accented.length > LONGEST_NAME) emptySet() else spellings(accented, strictAccents = true).flatMapTo(LinkedHashSet()) { names(it) + it }
@@ -258,6 +261,12 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return text in typed || meanings(text, head = true).any { it in typed }
     }
 
+    /** Whether [term] is the verb that was typed with its pronoun, or that verb with « se ». An accent left out doesn't count, unless they are strict. */
+    fun isReflexiveOf(term: String): Boolean {
+        val verb = normalize(reflexive ?: return false, strictAccents)
+        return REFLEXIVE.replaceFirst(normalize(term, strictAccents), "") == verb
+    }
+
     /** Whether [term] is the plural of the query, by its spelling: « vacances » for « vacance », or for « une vacance ». */
     fun isSingularOf(term: String, strictAccents: Boolean): Boolean {
         if (isEmpty) return false
@@ -428,7 +437,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         fun names(term: String): Set<String> {
             val out = LinkedHashSet<String>()
             for (reading in readings(normalize(term, strictAccents = true))) {
-                for (part in reading.substringBefore(" +").split('/')) {
+                for (part in reading.substringBefore(" +").removeSuffix(OF_OR_THAT).split('/')) {
                     val whole = part.replace(OUTER_DOTS, "").tidy() ?: continue
                     val phrase = TAIL.replace(ARTICLE.replaceFirst(whole.replace(SOMEONE, "qqn").replace(SOMETHING, "qqch"), ""), "")
                     val verb = REFLEXIVE.replaceFirst(phrase, "")
@@ -487,6 +496,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private val SUBJECT = Regex("^(?:je|tu|il|elle|on|nous|vous|ils|elles) +")
         /** Not the « si » of « s'il vous plaît ». */
         private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'(?!ils? )")
+        /** « Se lever », « m'appeler », « se moquer de ». */
+        private val REFLEXIVE_VERB = Regex("^(?:(?:se|me|te) +|[smt]')([\\p{L}-]+(?:er|ir|ïr|re))(?: +(?:de|à|a))?$")
+        /** Goes after « se rendre compte », which is the whole of the phrase. */
+        private const val OF_OR_THAT = " de / que"
         private val TAIL = Regex("(?: +(?:à|a|de|avec|sur|pour|contre))? +(?:qqn|qqch)$")
         /** A comma or a semicolon outside brackets. */
         private val BETWEEN_MEANINGS = Regex("[,;](?![^(]*\\))")

@@ -194,6 +194,9 @@ class BundledSearchTest {
         assertEquals("poil", found("hair").first())
         assertEquals("chauve-souris", found("bat").first { it != "battre" })
         assertTrue(found("hair").run { indexOf("haïr") > indexOf("cheveu") })
+        assertTrue(found("have").run { indexOf("hâve") > indexOf("avoir") })
+        // The verb typed is the French and the English at once.
+        assertTrue(found("invite").run { first() == "inviter" && indexOf("invité / invitée") < 5 })
         // « Café » is what "cafe" is short of an accent.
         assertEquals("café", found("cafe").first())
         assertEquals("été", found("ete").first())
@@ -370,6 +373,29 @@ class BundledSearchTest {
         assertTrue("me" in found("from me"))
         // « On a invité » and « il a hérité », on their way.
         for (typed in listOf("on a in", "il a her", "il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
+    }
+
+    @Test
+    fun anEnglishSentenceHasNoFrenchInIt() = search {
+        for (typed in listOf("i'm hungry", "i'm tired")) assertFalse(typed, "me" in found(typed))
+        for (typed in listOf("i don't know", "i don't understand")) assertFalse(typed, "don" in found(typed))
+        assertFalse("are" in found("how are you"))
+        assertFalse("do" in found("do you speak English"))
+        assertEquals("pouvoir", found("i can").first())
+        assertEquals("devoir", found("i must").first())
+        assertEquals("don", found("don").first())
+    }
+
+    @Test
+    fun aReflexiveVerbComesBeforeItsExpressions() = search {
+        for ((typed, verb) in listOf("se lever" to "lever", "s'habiller" to "habiller", "se tromper" to "tromper", "se depecher" to "dépêcher", "m'inquiéter" to "inquiéter")) {
+            assertEquals(typed, verb, found(typed).first())
+        }
+        // The ones with a card of their own keep their place.
+        assertEquals("se moquer", found("se moquer de").first())
+        assertEquals("se souvenir", found("se souvenir de").first())
+        assertEquals("se rendre compte de / que", found("se rendre compte").first())
+        assertEquals("se servir de", found("se servir de").first())
     }
 
     /** The card of a small word has its first meaning only, and the word's own page has every use. */

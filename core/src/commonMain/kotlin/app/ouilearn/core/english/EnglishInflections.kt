@@ -27,6 +27,8 @@ object EnglishInflections {
         val word = said.substringBefore(' ')
         val rest = said.substring(word.length)
         if (word in BE && said != text && rest.isNotEmpty()) return states(rest.trim(), ofIt = opened.startsWith("it "))
+        // "I can" isn't "to can", and a card says "can".
+        if (said != text && rest.isEmpty()) MODALS[word]?.let { return listOf(it) }
         val verbs = (IRREGULAR[word] ?: regular(word)).map { "to $it$rest" }
         val adjective = if (rest.isEmpty()) listOfNotNull(COMPARED[word]) else emptyList()
         // "I need" and "I'm tired", but not a word typed alone, which is a search for itself.
@@ -65,6 +67,8 @@ object EnglishInflections {
     private val SUBJECT = Regex("^(?:i|you|he|she|it|we|they) (?=.)")
 
     private val BE = setOf("am", "is", "are", "was", "were", "be", "been", "being")
+
+    private val MODALS = mapOf("can" to "can", "could" to "can", "must" to "must")
 
     private val ARTICLES = setOf("a", "an", "the")
 

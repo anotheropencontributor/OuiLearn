@@ -451,6 +451,25 @@ class SeveralRoutinesTest {
         }
     }
 
+    /** The page would stand for the first routine then, and **Save** would put the step into none. */
+    @Test
+    fun theStepPageOfARoutineTakenOutOfUseCloses() = withApp { app ->
+        app.uses(club)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Club")
+            waitFor("Small words")
+            click("Add a step")
+            click("Linking words")
+            waitFor("A step in “Club”")
+            runBlocking { app.container.routines.pause(1) }
+            waitFor { !shows("Save") && shows("Expressions and idioms") }
+            assertEquals(own.items, app.settings.routine.items)
+        }
+    }
+
     private fun DesktopComposeUiTest.texts(): List<String> =
         onAllNodes(hasText("", substring = true)).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { text -> text.text.replace('\u00A0', ' ') } }
 

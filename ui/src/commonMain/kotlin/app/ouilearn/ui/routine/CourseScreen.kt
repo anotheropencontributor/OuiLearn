@@ -73,6 +73,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings
+import app.ouilearn.data.usedAs
 import app.ouilearn.data.weekInUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -282,6 +283,10 @@ private fun BackWhenGone(gone: Boolean, onBack: () -> Unit) {
     val back by rememberUpdatedState(onBack)
     LaunchedEffect(gone) { if (gone) back() }
 }
+
+/** The same for the page that adds a step to the routine in use with the number [beside], which an **Undo** can take out of use meanwhile. */
+@Composable
+internal fun BackWhenGone(own: Settings?, beside: Int?, onBack: () -> Unit) = BackWhenGone(own != null && own.usedAs(beside) == null, onBack)
 
 /** The same for a page about one [week] of a routine, such as the one that adds a step to it. */
 @Composable

@@ -1019,6 +1019,7 @@ class AnswerCheckerTest {
     fun onesStandsForMyYourHis() {
         assertEquals(Verdict.Correct, english("to break your back", "to break one's back"))
         assertEquals(Verdict.Correct, english("to break one's back", "to break one's back"))
+        assertEquals(Verdict.Correct, english("salt & pepper", "salt and pepper"))
         assertEquals(Verdict.Correct, english("to enjoy yourself", "to enjoy oneself"))
         assertEquals(Verdict.Correct, english("to enjoy themself", "to enjoy oneself"))
         assertEquals(Verdict.Wrong, english("my", "their"))

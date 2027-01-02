@@ -216,7 +216,7 @@ internal object EnglishAnswers {
 
     /** A typed or accepted English answer, in lower case, without the marks that don't change it. */
     private fun english(text: String): String =
-        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " ").replace(SHORT_STOP, "$1"), accents = false)
+        normalize(plainCharacters(text).replace("&", " and ").replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " ").replace(SHORT_STOP, "$1"), accents = false)
 
     private val ANY_BRACKET = Regex("\\([^)]*\\)|\\[[^\\]]*]")
     /** The labels and the French form before a meaning: "to get on someone's nerves" is typed without the (informal) of its card. */

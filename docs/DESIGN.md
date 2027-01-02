@@ -510,6 +510,7 @@ Typed answers are compared after normalising case, punctuation, and whitespace. 
 - An accent that comes as a separate mark joins its letter, as in text copied from a PDF on a Mac.
 - Every kind of apostrophe and space becomes a plain one.
 - Characters that show nothing, such as a zero-width space left by pasting, don't count.
+- In an English answer, "&" is "and".
 
 A missing accent is accepted with a warning (unless strict accents are on), except where it makes another word, such as *ou* for *où* or *sur* for *sûr*, or one of a lesson exercise's wrong choices, such as *fut* for *fût*. *Oe* for *œ* is accepted with the same warning even with strict accents, since that is how most keyboards type it. « A bientôt » for « À bientôt » has the warning too: many French people leave the accent off a capital, and the French keyboard of Windows has no key for « À ». In lower case, « a » is another word. A space after an apostrophe is ignored. The same rules hold in Conjugation, the phrase trainers, lessons, and Common mistakes (`AnswerChecker.accentVerdict`), and **Strict accents** covers them all.
 

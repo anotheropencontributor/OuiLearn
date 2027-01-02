@@ -48,10 +48,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -160,6 +162,8 @@ class PickWordsViewModel(
     private val study: StudyRepository,
     private val triageHistory: TriageHistory,
     private val known: String? = null,
+    /** The words that were ticked when the system closed the app over the page. */
+    ticked: List<String>? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PickUi())
     val state: StateFlow<PickUi> = _state.asStateFlow()
@@ -169,7 +173,8 @@ class PickWordsViewModel(
     init {
         viewModelScope.launch {
             load()
-            if (known != null) select(_state.value.words.filter { it.level == known }.map { it.id })
+            if (ticked != null) select(ticked.intersect(_state.value.words.mapTo(HashSet()) { it.id }).toList())
+            else if (known != null) select(_state.value.words.filter { it.level == known }.map { it.id })
         }
     }
 
@@ -187,6 +192,9 @@ class PickWordsViewModel(
         val wordIds = words.mapTo(HashSet(words.size)) { it.id }
         _state.update { it.copy(loading = false, words = words, selected = it.selected.filterTo(HashSet()) { id -> id in wordIds }) }
     }
+
+    /** The ticked words for a page that is made again. Null until they are read, and where they are too many for a saved state. */
+    fun kept(): String? = _state.value.takeIf { !it.loading }?.selected?.joinToString(",")?.takeIf { it.length <= MOST_KEPT }
 
     fun toggle(id: String) = _state.update { s -> s.copy(selected = if (id in s.selected) s.selected - id else s.selected + id) }
 
@@ -259,13 +267,23 @@ class PickWordsViewModel(
     }
 }
 
+/** The ticks the page was left with, and those it has now. */
+private class Ticked(val before: String?) {
+    var now: () -> String? = { before }
+}
+
+/** The length of the ticked words' IDs in a saved state, which the system limits for all pages together. */
+private const val MOST_KEPT = 50_000
+
 /**
  * Every easier word in one list, to tick the ones to learn, mark as known or hide. With [known], it
  * opens on that level with all its words ticked, for a learner who seems to know them.
  */
 @Composable
 fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, known: String? = null) {
-    val vm = appViewModel { PickWordsViewModel(it.deck, it.deckReady, it.settings, it.study, it.triageHistory, known) }
+    val ticked = rememberSaveable(saver = Saver<Ticked, String>(save = { it.now() }, restore = { Ticked(it) })) { Ticked(null) }
+    val vm = appViewModel { PickWordsViewModel(it.deck, it.deckReady, it.settings, it.study, it.triageHistory, known, ticked.before?.split(",")) }
+    SideEffect { ticked.now = vm::kept }
     val ui by vm.state.collectAsStateWithLifecycle()
     // Back from a word's page, the list drops words that were added or sorted there.
     var opened by rememberSaveable { mutableStateOf(false) }

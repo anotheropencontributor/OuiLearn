@@ -489,17 +489,12 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         val current = slider.get(s).coerceIn(range.start, range.endInclusive)
                         var local by androidx.compose.runtime.remember(current) { androidx.compose.runtime.mutableFloatStateOf(current) }
                         Column(Modifier.fillMaxWidth()) {
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(stringResource(if (pages) appSizeName() else slider.title), style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    slider.format(local),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
+                            EndOrUnder(
+                                end = { Text(slider.format(local), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) },
+                                modifier = Modifier.fillMaxWidth(),
+                                gap = Spacing.s,
+                                alignment = Alignment.Top,
+                            ) { Text(stringResource(if (pages) appSizeName() else slider.title), style = MaterialTheme.typography.bodyLarge) }
                             StepSlider(
                                 value = local,
                                 steps = steps,

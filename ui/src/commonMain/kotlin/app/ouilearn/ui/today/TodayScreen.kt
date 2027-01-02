@@ -719,7 +719,10 @@ private fun SectionHeading(text: String, buttons: @Composable RowScope.() -> Uni
         under = 0.dp,
         // The last word ends where the panels do; the button around it reaches into the margin.
         reach = BUTTON_SIDE,
-    ) { GroupHeading(text) }
+    ) {
+        // Two lines of large text are taller than the button, and would touch the panels over and under them.
+        GroupHeading(text, Modifier.padding(vertical = if (largeText()) Spacing.s else 0.dp))
+    }
 }
 
 /** The heading of the practice tiles with its buttons, and the [tiles] under it. It has other words in the [first] days. */

@@ -63,6 +63,7 @@ import app.ouilearn.core.whichtense.TenseGroup
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InWindow
 import app.ouilearn.ui.components.LocalPageWindow
@@ -426,14 +427,17 @@ private fun FirstDay(day: Int?, none: StringResource, onPick: (Int?) -> Unit) = 
 @Composable
 private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () -> Unit, days: Set<Int>, onDay: (Int) -> Unit, said: String) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            GroupHeading(stringResource(title), Modifier.weight(1f))
-            if (reset != null) {
-                TextButton(onClick = onReset, contentPadding = PaddingValues(start = 20.dp), modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(reset), style = MaterialTheme.typography.titleMedium)
+        EndOrUnder(
+            end = {
+                if (reset != null) {
+                    TextButton(onClick = onReset, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(reset), style = MaterialTheme.typography.titleMedium)
+                    }
                 }
-            }
-        }
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            under = 0.dp,
+        ) { GroupHeading(stringResource(title)) }
         DayButtons(days, Modifier.bleed(DAY_INSET), fill = true, onToggle = onDay)
         Text(said, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     }

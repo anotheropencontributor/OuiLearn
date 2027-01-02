@@ -67,6 +67,7 @@ import app.ouilearn.ui.components.SquareTiles
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
@@ -286,7 +287,7 @@ private fun NextPractice(planned: Step?, lesson: Lesson?, onOpen: (Any) -> Unit,
     val say = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.practice_next), style = MaterialTheme.typography.labelLarge)
-            Text(
+            WholeText(
                 title,
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },

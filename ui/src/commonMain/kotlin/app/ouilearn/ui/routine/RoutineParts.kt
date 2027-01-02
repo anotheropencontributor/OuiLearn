@@ -233,7 +233,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             onEdit = { editing = it },
             onRemove = { reminders.remove(s.reminderTimes[it]) },
             onAdd = { editing = -1 },
-            modifier = Modifier.padding(top = Spacing.s),
+            modifier = Modifier.padding(vertical = Spacing.s),
         )
         // Without a routine to go by, the reminders come every day.
         if (s.routine.enabled) SwitchRow(stringResource(Res.string.routine_remind_routine_days), s.routine.remindOnRoutineDaysOnly) { on -> vm.routine { it.copy(remindOnRoutineDaysOnly = on) } }

@@ -86,7 +86,7 @@ fun PlaceRow(
 }
 
 /** Large text takes twice the lines or more, so a line that is whole at the usual size isn't cut short. */
-private const val LARGE_LINES = 5
+private const val LARGE_LINES = 7
 
 /** How far a [PlaceRow] keeps what it holds from its edges, so a press shows around it. A page takes as much off its own margin. */
 val PLACE_INSET = 8.dp

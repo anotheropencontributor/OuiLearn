@@ -124,6 +124,7 @@ import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TitledMargins
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WrappingRow
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
@@ -521,7 +522,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, known: Know
                 style = MaterialTheme.typography.labelLarge,
             )
             Column {
-                Text(
+                WholeText(
                     saidInFrench(fr(text.title)),
                     style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                     modifier = Modifier.semantics { heading() },
@@ -585,6 +586,8 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
                 layout(row.width, (row.height - over - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, -over) }
             },
             under = 0.dp,
+            // A second line of the heading would stand on the text under it.
+            oneLine = true,
             reach = Spacing.s,
         ) { GroupHeading(stringResource(Res.string.own_texts)) }
         if (none) Text(stringResource(Res.string.own_none), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

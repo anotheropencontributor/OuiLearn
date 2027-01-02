@@ -90,6 +90,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.search.SettingsSearch
 import app.ouilearn.ui.components.ChipRows
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ScrollCueBox
@@ -258,6 +259,8 @@ fun <T> ChoiceRow(
         colors = RowColors,
         supportingContent = { Text(current) },
         trailingContent = trailing,
+        // An arrow stands in the middle of its row, as in every list, and not at the top of a long one.
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.clickable(role = Role.Button) { open = true },
     )
     if (open) {
@@ -340,10 +343,11 @@ fun SliderRow(
     if (!visible(title, summary)) return
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         val shown = format(local)
-        Row {
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            Text(shown, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
-        }
+        EndOrUnder(
+            end = { Text(shown, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) },
+            gap = Spacing.s,
+            alignment = Alignment.Top,
+        ) { Text(title, style = MaterialTheme.typography.bodyLarge) }
         summary?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
         }

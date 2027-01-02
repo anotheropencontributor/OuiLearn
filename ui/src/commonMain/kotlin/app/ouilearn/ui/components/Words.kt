@@ -812,7 +812,7 @@ private fun WordHeading(ui: WordSheetUi, onSpeak: (String) -> Unit, close: (@Com
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
+            WholeText(
                 saidInFrench(fr(ui.term)),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.weight(1f),

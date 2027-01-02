@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -96,8 +97,8 @@ fun ReminderTimesRow(
                     InputChip(
                         selected = false,
                         onClick = { onEdit(index) },
-                        modifier = Modifier.chipHeight(),
-                        label = { Text(formatted) },
+                        modifier = Modifier.chipHeight(over = 4.dp),
+                        label = { Text(formatted, Modifier.padding(vertical = 4.dp)) },
                         leadingIcon = {
                             Icon(
                                 Icons.Outlined.Schedule,
@@ -119,8 +120,8 @@ fun ReminderTimesRow(
             if (times.size < MAX_REMINDER_TIMES) {
                 AssistChip(
                     onClick = onAdd,
-                    modifier = Modifier.chipHeight(),
-                    label = { Text(stringResource(Res.string.reminder_add)) },
+                    modifier = Modifier.chipHeight(over = 4.dp),
+                    label = { Text(stringResource(Res.string.reminder_add), Modifier.padding(vertical = 4.dp)) },
                     leadingIcon = {
                         Icon(
                             Icons.Outlined.Add,

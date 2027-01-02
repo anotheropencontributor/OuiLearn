@@ -375,7 +375,7 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
             Column {
                 if (titled) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr(ui.topic.title(french)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                        WholeText(fr(ui.topic.title(french)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
                         ReportTopic(ui.topic)
                     }
                 }

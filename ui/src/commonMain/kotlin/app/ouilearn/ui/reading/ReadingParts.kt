@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.VerdictTitle
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.en
@@ -218,7 +219,7 @@ internal fun TextHead(text: ReadingText) {
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Text(
+            WholeText(
                 saidInFrench(fr(text.title)),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },

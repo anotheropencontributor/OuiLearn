@@ -493,7 +493,7 @@ private fun AnswerChip(text: String, chosen: Boolean, region: Region = Region.Al
         selected = chosen,
         onClick = onClick,
         label = {
-            Column(Modifier.padding(vertical = CHIP_PADDING), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(text)
                 if (under) RegionTag(region)
             }

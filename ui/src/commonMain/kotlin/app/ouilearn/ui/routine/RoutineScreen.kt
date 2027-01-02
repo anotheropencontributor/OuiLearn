@@ -421,9 +421,7 @@ private fun RoutineChips(inUse: List<Routine>, shown: Int?, onChoose: (Int?) -> 
     val wide = LocalWideLayout.current
     val within = Modifier.padding(top = Spacing.m)
     val chip = @Composable { at: Int, modifier: Modifier, lines: Int ->
-        // Two lines would touch the edges of the chip.
-        val over = if (lines > 1) 4.dp else 0.dp
-        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], Modifier.padding(vertical = over), maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide, over = over)
+        ChoiceChip(inUse[at].beside == shown, { onChoose(inUse[at].beside) }, { Text(names[at], maxLines = lines, overflow = TextOverflow.Ellipsis) }, modifier, tick = wide)
     }
     if (wide || largeText()) ChipRows(within) { names.indices.forEach { chip(it, Modifier, 2) } }
     else if (pointsWithMouse()) ChipRows(within) { names.indices.forEach { chip(it, Modifier.widthIn(max = CHIP_WIDEST), 1) } }

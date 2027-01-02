@@ -330,8 +330,11 @@ private class WordSearch(private val input: SearchInputs) {
 
     /** "House" is « maison » before the music, "book" « livre » before a model's « book », and "river" « rivière » before « river », to rivet. */
     private fun putRareAfterEveryday(found: MutableList<Hit>) {
+        val hasOne = found.any { it.place == PLACE_WORD }
         for ((i, hit) in found.withIndex()) {
             if (hit.place == PLACE_WORD) found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING, 1 + hit.tieBreak)
+            // « Brider » has the form « bride » too, and stays behind it.
+            else if (hasOne && hit.place == PLACE_FORM && isRare(hit)) found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING, 3 + OTHER_LETTERS)
         }
     }
 

@@ -183,6 +183,11 @@ class BundledSearchTest {
             assertEquals(typed, term, shown.first())
             assertTrue(typed, shown.indexOf(typed) in 1..4)
         }
+        // A rare verb with that form stays behind the word itself.
+        for ((typed, verb) in listOf("bride" to "brider", "ride" to "rider", "toque" to "toquer")) {
+            val shown = found(typed)
+            assertTrue("$typed: ${shown.take(5)}", shown.indexOf(typed) in 1..<shown.indexOf(verb))
+        }
         // With its article it is French, and so is one that isn't rare.
         assertEquals("house", found("la house").first())
         assertEquals("pain", found("pain").first())

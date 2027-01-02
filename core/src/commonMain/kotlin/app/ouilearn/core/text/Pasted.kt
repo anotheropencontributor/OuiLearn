@@ -67,10 +67,10 @@ internal fun unquoted(line: String): String = line.replace(QUOTE, "").trim()
 
 /**
  * [text] without what can't be seen and changes how the rest is shown or found: control characters,
- * marks of direction, and zero-width spaces, but for one that stands between two words. The joiner that holds an emoji together stays. What only
- * looks like French letters in a PDF is written with them, since no word with « e » and an accent apart,
- * or with « ﬁ » as one sign, is found in the decks. An accent or a prime typed for an apostrophe
- * becomes one.
+ * marks of direction, zero-width spaces, but for one that stands between two words, and the sign left
+ * in the place of a picture. The joiner that holds an emoji together stays. What only looks like French
+ * letters in a PDF is written with them, since no word with « e » and an accent apart, or with « ﬁ » as
+ * one sign, is found in the decks. An accent or a prime typed for an apostrophe becomes one.
  */
 fun plainLine(text: String): String {
     val whole = joinedAccents(text)
@@ -103,4 +103,4 @@ private const val MOST_MARKS = 40
 private const val MARKS = "> \t\n\u000B\u000C\r"
 private val LINE_END = Regex("""(?:\r\n|\n)\u000C?|[\r\u000B\u000C\u0085\u2028\u2029]""")
 private val QUOTE = Regex("^>[>\\s]*")
-private val UNSEEN = setOf('\u200B', '\u200E', '\u200F', '\u2060', '\uFEFF', '\u00AD', '\u061C') + ('\u202A'..'\u202E') + ('\u2066'..'\u2069')
+private val UNSEEN = setOf('\u200B', '\u200E', '\u200F', '\u2060', '\uFEFF', '\u00AD', '\u061C', '\uFFFC') + ('\u202A'..'\u202E') + ('\u2066'..'\u2069')

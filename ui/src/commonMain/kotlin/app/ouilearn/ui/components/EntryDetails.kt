@@ -54,6 +54,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ouilearn.core.answer.otherSpelling
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeTarget
@@ -460,7 +461,8 @@ private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: St
     val differences by produceState(emptyList<Pair<String, List<Entry>>>(), entry.id) { value = deck.answers.differences(entry) }
     if (differences.isEmpty()) return
     Section(stringResource(Res.string.section_mixed_up)) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // A card can have four of them, which would read as one paragraph if the gap didn't grow with the text.
+        Column(verticalArrangement = Arrangement.spacedBy(with(LocalDensity.current) { 8.sp.toDp() })) {
             differences.forEach { (text, others) ->
                 Text(fr(text), style = MaterialTheme.typography.bodyMedium)
                 if (onOpenEntry != null) LinkChips(others.map { AppLink(LinkKind.Word, it.id, it.term) }) { onOpenEntry(it.id, it.label) }

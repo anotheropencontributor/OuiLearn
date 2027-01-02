@@ -826,6 +826,14 @@ class StudyFlowTest {
         assertNotNull(session.settled { it.revealed }.answer)
     }
 
+    /** A letter typed after **Check** would stand under the verdict on the answer without it. */
+    @Test
+    fun theAnswerShownIsTheOneThatWasChecked() = runBlocking(Dispatchers.Main) {
+        val checked = checkAnd { onTyped("mots bleus") }.settled { it.revealed }
+        assertEquals("mot", checked.typed)
+        assertNotNull(checked.answer)
+    }
+
     /** Opens a session, checks what is typed, does [then] before the check is through, and waits for its end. */
     private suspend fun checkAnd(then: StudyViewModel.() -> Unit): StudyViewModel {
         val forms = SlowWordForms()

@@ -305,7 +305,7 @@ class LessonViewModel(
 
     fun next(fromIndex: Int) {
         val s = _state.value
-        if (s.stage != LessonStage.Practise || s.round.index != fromIndex) return
+        if (s.stage != LessonStage.Practise || s.round.index != fromIndex || answeredAt != fromIndex) return
         if (!s.round.isLast) {
             _state.update { it.copy(round = it.round.next()) }
             return

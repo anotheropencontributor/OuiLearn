@@ -432,7 +432,8 @@ class StudyViewModel(
             val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
             // The card can change, or its answer be shown, while the first check reads its files.
             if (_state.value.card != card || _state.value.revealed || _state.value.typed.isBlank()) return@launch
-            _state.update { it.copy(answer = result, typedWord = typedWord) }
+            // What was typed meanwhile wasn't checked, and would stand under the verdict on another answer.
+            _state.update { it.copy(answer = result, typed = s.typed, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
             reveal()
         }

@@ -450,9 +450,9 @@ object GenderTrainer {
         if (reach != null) add(exceptions.filter { levels[it.term to it.gender]?.let(reach::contains) == true }.shuffled(random), size / 5 - picked.size - if (alone) 0 else 1)
         if (!alone) add(exceptions.shuffled(random), size / 5 - picked.size)
         // « la mort » is an exception and changes meaning with its gender: once in a round is enough.
+        // So is « le voile » without « la voile »: whoever has just answered one knows the other.
         val other = doubles.filter { d -> picked.values.none { it.term == d.term } }
-        add(other.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
-        add(other.shuffled(random), if (size >= 10) 2 - picked.values.count { it.kind == GenderQuestion.Kind.Double } else 0)
+        add((other.filter { it.id in missed }.shuffled(random) + other.shuffled(random)).distinctBy { it.term }, if (size >= 10) 2 else 0)
 
         // Words that change meaning with gender are only asked with their meaning, and an exception
         // already in the round isn't asked twice.

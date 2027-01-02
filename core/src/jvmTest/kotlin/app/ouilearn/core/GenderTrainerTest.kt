@@ -335,6 +335,16 @@ class GenderTrainerTest {
     }
 
     @Test
+    fun aRoundAsksOneSideOfAWordThatChangesMeaning() {
+        val bothMissed = file.doubles.take(1).flatMap { listOf("d:${it.term}:m", "d:${it.term}:f") }.toSet()
+        for (missed in listOf(emptySet(), bothMissed)) repeat(300) { seed ->
+            val doubles = GenderTrainer.round(file, emptyList(), missed, 20, Random(seed)).filter { it.kind == GenderQuestion.Kind.Double }
+            assertEquals(2, doubles.map { it.term }.distinct().size, "seed $seed: ${doubles.map { it.id }}")
+            if (missed.isNotEmpty()) assertTrue(doubles.any { it.id in missed }, "seed $seed")
+        }
+    }
+
+    @Test
     fun aLevelWidensTheRoundBeyondTheMostFrequentWords() {
         val pool = (1..3000).map { GenderQuestion("w$it", "mot$it", m, "word $it", level = if (it <= 2000) Level.B1 else Level.C2) }
         fun index(q: GenderQuestion) = q.id.removePrefix("w").toIntOrNull()

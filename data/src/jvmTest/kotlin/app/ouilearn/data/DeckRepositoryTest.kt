@@ -263,6 +263,34 @@ class DeckRepositoryTest {
         }
     }
 
+    /** Two words with the same English and not the same thing: the card's brackets say which, so the other is a near miss. */
+    @Test
+    fun aWordForAnotherThingIsANearMiss() = runBlocking {
+        val ids = setOf(
+            "lx-donneur-noun", "lx-donateur-noun", "lx-gouttiere-noun", "lx-caniveau-noun", "lx-palme-noun", "lx-paume-noun",
+            "lx-arene-noun", "qc-arena", "lx-temporal-adj", "lx-temporel-adj", "lx-boussole-noun", "lx-compas-noun",
+        )
+        val entries = listOf("frequency", "core").flatMap { DeckParser.parse(SourceAssets().read("deck/$it.json")).entries }.filter { it.id in ids }
+        val cards = entries.associateBy { it.id }
+        assertEquals(ids, cards.keys)
+        DeckInstaller(db).install(Deck(id = "extra", version = 1, name = "Extra", license = "CC BY-SA 4.0", entries = entries))
+        suspend fun check(typed: String, id: String): Verdict {
+            val card = cards.getValue(id)
+            return AnswerChecker(formsOf = deck.answers.readingsOf(typed))
+                .checkFrench(typed, card, Region.France, deck.answers.sameMeaning(card, typed), deck.answers.mixedUp(card, typed)).verdict
+        }
+        val nearMisses = listOf(
+            "donneur" to "lx-donateur-noun", "gouttière" to "lx-caniveau-noun", "paume" to "lx-palme-noun",
+            "arène" to "qc-arena", "temporal" to "lx-temporel-adj",
+        )
+        nearMisses.forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.Close, check(typed, id)) }
+        // Right for the English the card shows, if less usual: whoever gives money is a donor too.
+        listOf("donateur" to "lx-donneur-noun", "aréna" to "lx-arene-noun", "compas" to "lx-boussole-noun", "boussole" to "lx-compas-noun")
+            .forEach { (typed, id) -> assertEquals("$typed for $id", Verdict.SameEnglish, check(typed, id)) }
+        // "Donor" is still right for both.
+        listOf("lx-donneur-noun", "lx-donateur-noun").forEach { assertEquals(Verdict.Correct, AnswerChecker().checkEnglish("donor", cards.getValue(it)).verdict) }
+    }
+
     @Test
     fun aWordWithTheSameEnglishIsMarkedFairly() = runBlocking {
         val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json"))

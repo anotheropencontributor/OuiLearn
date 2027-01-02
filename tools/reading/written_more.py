@@ -540,7 +540,7 @@ MORE_WRITTEN = [
         note="The script of a podcast (« un balado », in Québec). The programme is invented, but the architect, the dates, and the letter to the newspaper are real. Notice how a careful storyteller marks what is only claimed, with the conditionnel (« serait », is supposed to be) or a verb such as « affirme-t-elle », and what is only likely, with « sans doute » (no doubt, probably).",
         glossary=[("clignotant", "indicator, turn signal"), ("bouchon", "traffic jam"), ("devise", "motto"), ("croîs", "grow (croître)"),
                   ("coup de théâtre", "dramatic twist"), ("balado", "podcast (Québec)"), ("points de suspension", "dots, an ellipsis (…)"),
-                  ("y aller de", "to come out with, to contribute"), ("plaques d'immatriculation", "number plates (UK), licence plates (US)"), ("se faire l'écho de", "to report, to spread"),
+                  ("y aller de", "to come out with, to contribute"), ("plaques d'immatriculation", "number plates (UK), license plates (US)"), ("se faire l'écho de", "to report, to spread"),
                   ("tenir de", "to get (something) from, to have heard from"), ("bel et bien", "really, well and truly"), ("lis", "lilies"), ("cousues", "sewn (coudre)"),
                   ("couture", "seam"), ("d'autant mieux que", "all the better because"), ("tourtière", "meat pie (Québec)"), ("Taché", "the architect's surname"),
                   ("au complet", "in full"), ("lys", "lily (also spelt lis)"), ("voyage", "travels (voyager)")],

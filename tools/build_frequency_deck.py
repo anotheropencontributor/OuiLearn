@@ -3987,7 +3987,6 @@ CARD_NOTES = {
     ("compter", "verbe"): "« La ville compte deux millions d'habitants » is 'the city has two million inhabitants'.",
     ("formule", "nom"): "« Une formule de politesse » is a polite phrase, such as the one that ends a letter.",
     ("entrée", "nom"): "In the US and Canada, an 'entrée' in English is the main course. In French that is « le plat principal ».",
-    ("agenda", "nom"): "False friend: the agenda of a meeting is « l'ordre du jour ».",
     ("casserole", "nom"): "False friend: it is the pan, not a dish baked in the oven.",
     ("cave", "nom"): "False friend: a cave in the rock is « une grotte ».",
     ("petite-fille", "nom"): "Without the hyphen, « une petite fille » is a little girl.",

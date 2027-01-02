@@ -25,8 +25,11 @@ import kotlinx.cinterop.objcPtr
 import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryAmbient
@@ -71,6 +74,8 @@ class IosSpeaker : Speaker {
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
     private val _lastSaid = MutableStateFlow<Said?>(null)
     override val lastSaid: StateFlow<Said?> = _lastSaid.asStateFlow()
+    private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
+    override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
     private var current: AVSpeechUtterance? = null
 
     /** What [current] owes its answer to, when it is part of a text being [read]. */
@@ -108,7 +113,11 @@ class IosSpeaker : Speaker {
         if (_speaking.value == text) return stop()
         // The session is kept from one word to the next, or music would jump up and down between them.
         hush()
-        val _ = playSession(AVAudioSessionCategoryOptionDuckOthers)
+        if (!playSession(AVAudioSessionCategoryOptionDuckOthers)) {
+            quietSession()
+            _unread.tryEmit(SpeechEnd.Busy)
+            return
+        }
         begin(text, settings, voice(accent(settings)), null)
     }
 

@@ -29,6 +29,7 @@ import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.data.rescue.Rescue
 import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.BackupFolders
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
 import app.ouilearn.ui.platform.appFolder
@@ -39,6 +40,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okio.Path.Companion.toPath
 import platform.Foundation.NSBundle
 import platform.Foundation.NSNotificationCenter
@@ -121,6 +123,13 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
     override val remindersSetAhead = true
 
     override suspend fun autoBackupNow(): Boolean = autoBackups.run()
+
+    override suspend fun backupFolderLost(): Boolean {
+        val s = settings.current()
+        if (!s.autoBackup || s.autoBackupFolder.isEmpty()) return false
+        // Off the main thread, as iCloud Drive can take a while.
+        return withContext(Dispatchers.IO) { !BackupFolders.opens(s.autoBackupFolder) }
+    }
 
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)

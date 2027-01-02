@@ -187,6 +187,17 @@ object BackupFolders {
         }
     }
 
+    /** Whether the [folder] is there and lets the app in. After a move to a new iPhone, its bookmark opens nothing. */
+    fun opens(folder: String): Boolean {
+        val url = resolve(folder) ?: return false
+        val scoped = url.startAccessingSecurityScopedResource()
+        try {
+            return url.path?.let { NSFileManager.defaultManager.contentsOfDirectoryAtPath(it, null) } != null
+        } finally {
+            if (scoped) url.stopAccessingSecurityScopedResource()
+        }
+    }
+
     /**
      * The folder a bookmark text points to, or null when it is gone. [onStale] is handed the folder
      * when iOS says the bookmark has aged, as after the folder was renamed or moved: it still

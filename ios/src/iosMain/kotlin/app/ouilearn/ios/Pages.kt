@@ -73,6 +73,7 @@ import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
+import app.ouilearn.ui.StartNotices
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
@@ -795,6 +796,9 @@ class Pages internal constructor(private val services: IosContainer) {
     /** Setup is on the page after the first word, when the app already counts as set up. The tour waits for it too. */
     private var setupShows by mutableStateOf(false)
 
+    /** Today is in front, where the app may say what the device doesn't let it do. */
+    private var todayShows by mutableStateOf(false)
+
     /** Whether the tour stands over the pages, and the page of it that shows. */
     private var touring = false
     private val tourPage = mutableIntStateOf(0)
@@ -830,7 +834,15 @@ class Pages internal constructor(private val services: IosContainer) {
                 host.open(page, Page(MovedRoute(), this@Pages))
             }
         }
-        if (shows) DisposableEffect(Unit) { onDispose { cameForToday = false } }
+        if (shows) {
+            DisposableEffect(Unit) {
+                todayShows = true
+                onDispose {
+                    todayShows = false
+                    cameForToday = false
+                }
+            }
+        }
     }
 
     private var skipSetup = false
@@ -874,6 +886,8 @@ class Pages internal constructor(private val services: IosContainer) {
                 if (waited && !tourDue && openedBackup.file != null) deliver()
             }
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
+            val nothingAsked = todayShows && settings.onboarded && settings.tutorialSeen && settings.movedSeen && !setupShows && waiting.isEmpty() && openedBackup.file == null
+            StartNotices(settings, nothingAsked, openNotes)
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
                 val scope = rememberCoroutineScope()

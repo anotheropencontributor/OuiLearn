@@ -65,7 +65,7 @@ internal fun OpenNotes.sayUnread(why: SpeechEnd, system: SystemSettings) {
  * nothing else has a question for the learner.
  */
 @Composable
-internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes) {
+fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes) {
     val container = appContainer()
     val system = rememberSystemSettings()
     var voiceSaid by rememberSaveable { mutableStateOf(false) }

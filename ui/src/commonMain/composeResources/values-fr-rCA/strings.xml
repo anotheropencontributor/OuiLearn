@@ -47,6 +47,7 @@
     <string name="which_tense_title">Quel temps choisir?</string>
     <string name="which_tense_question">Quel temps convient à l’histoire?</string>
     <string name="which_tense_meaning">Ces phrases sont toutes correctes. Laquelle veut dire ceci?</string>
+    <string name="which_tense_meaning_two">Ces deux phrases sont correctes. Laquelle veut dire ceci?</string>
     <string name="which_tense_link">Quel temps choisir? %1$s</string>
     <string name="compare_tenses_practise">S’entraîner : Quel temps choisir?</string>
     <string name="info_which_tense_title">Quel temps choisir?</string>

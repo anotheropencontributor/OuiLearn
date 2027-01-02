@@ -139,6 +139,7 @@ import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.which_tense_among
 import app.ouilearn.ui.res.which_tense_meaning
+import app.ouilearn.ui.res.which_tense_meaning_two
 import app.ouilearn.ui.res.which_tense_not_among
 import app.ouilearn.ui.res.which_tense_question
 import app.ouilearn.ui.res.which_tense_title
@@ -598,7 +599,8 @@ private fun WhichOne(question: TenseQuestion.WhichOne, key: String, settings: Se
         },
         ask = {
             val asked = if (french) fr(question.answer.means) else en(question.answer.en)
-            Ask(stringResource(Res.string.which_tense_meaning), asked, glance = false) { style -> Text(asked, style = style) }
+            val line = stringResource(if (choices.size == 2) Res.string.which_tense_meaning_two else Res.string.which_tense_meaning)
+            Ask(line, asked, glance = false) { style -> Text(asked, style = style) }
         },
     ) {
         Forms(

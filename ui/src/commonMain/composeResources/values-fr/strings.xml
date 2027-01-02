@@ -1836,6 +1836,7 @@
     <string name="which_tense_round">Environ 10 questions</string>
     <string name="which_tense_question">Quel temps convient à l’histoire ?</string>
     <string name="which_tense_meaning">Ces phrases sont toutes correctes. Laquelle veut dire ceci ?</string>
+    <string name="which_tense_meaning_two">Ces deux phrases sont correctes. Laquelle veut dire ceci ?</string>
     <string name="which_tense_wrong_form">Le bon temps, mais pas la bonne forme</string>
     <string name="which_tense_usual">La réponse la plus courante est « %1$s ». %2$s</string>
     <string name="which_tense_not_among">Cette question ne porte pas sur ce temps : %1$s.</string>

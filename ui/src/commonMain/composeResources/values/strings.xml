@@ -1810,6 +1810,7 @@
     <string name="which_tense_round">About 10 questions</string>
     <string name="which_tense_question">Which tense fits the story?</string>
     <string name="which_tense_meaning">These are all good French. Which one says this?</string>
+    <string name="which_tense_meaning_two">Both are good French. Which one says this?</string>
     <string name="which_tense_wrong_form">The right tense, but not its form</string>
     <string name="which_tense_usual">“%1$s” is the usual answer. %2$s</string>
     <string name="which_tense_not_among">This question doesn’t ask about that tense: %1$s.</string>

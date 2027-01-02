@@ -168,7 +168,7 @@ private fun WeekPlan(week: CourseWeek, named: Map<RoutineStep, Named>, modifier:
         Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.xs)) {
             week.items.forEachIndexed { i, item ->
                 if (i > 0) PlaceDivider()
-                StepLine(item.kind.stepIcon, stepName(item.step, titles).title, stepDetail(item, named, mine = false, done = false), days = itemDays(item, Routine.ALL_DAYS, today = null))
+                StepLine(item.kind.stepIcon, stepName(item.step, titles).shown(), stepDetail(item, named, mine = false, done = false), days = itemDays(item, Routine.ALL_DAYS, today = null))
             }
         }
     }

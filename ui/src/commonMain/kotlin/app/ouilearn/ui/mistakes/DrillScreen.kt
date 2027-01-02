@@ -53,6 +53,7 @@ import app.ouilearn.ui.components.EndRound
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
@@ -78,6 +79,7 @@ import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
@@ -298,9 +300,13 @@ internal fun DrillCard(
                 },
             ) { style ->
                 when {
-                    !gap || result == null -> Text(prompt, style = style)
+                    !gap -> Text(prompt, style = style)
+                    result == null -> GapText(prompt, Lessons.GAP, style, french = prompt.substringAfter(ARROW))
                     // English words before the arrow have no page to open.
-                    ARROW in drill.prompt -> Text(filledIn(drill.prompt, Lessons.GAP, drill.answer, show), style = style)
+                    ARROW in drill.prompt -> {
+                        val filled = filledIn(drill.prompt, Lessons.GAP, drill.answer, show)
+                        Text(saidInFrench(filled, filled.text.substringAfter(ARROW)), style = style)
+                    }
                     else -> FrenchText(filledIn(drill.prompt, Lessons.GAP, drill.answer, show), style, answered = true)
                 }
             }

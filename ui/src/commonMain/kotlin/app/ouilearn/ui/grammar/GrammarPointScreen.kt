@@ -266,7 +266,7 @@ private fun Quote(quote: GrammarQuote, text: ReadingText, onOpen: () -> Unit) {
         Column(Modifier.padding(TitledMargins), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(saidInFrench(fr(quote.shown(text.paragraphs[quote.paragraph].fr))), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(
-                listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
+                saidInFrench(listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "), fr(text.title)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

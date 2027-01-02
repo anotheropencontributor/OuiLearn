@@ -82,6 +82,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -556,7 +557,7 @@ private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, maxL
         StepMark(status.complete)
         Box(Modifier.weight(1f)) {
             HeldPlace(titles == null && kind.needsOf) {
-                Text(fr(line), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+                Text(if (name.french) saidInFrench(fr(line), name.title) else AnnotatedString(fr(line)), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
             }
         }
         if (!kind.named && status.done > 0) {
@@ -581,7 +582,7 @@ private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>?, modi
         StepMark(status.complete)
         HeldPlace(nameless) {
             Column {
-                Text(name.title, style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else most, overflow = TextOverflow.Ellipsis)
+                Text(name.shown(), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else most, overflow = TextOverflow.Ellipsis)
                 // A lesson or text takes two lines once its name is there.
                 if (whose == null) Detail(name.detail ?: name.title.takeIf { nameless && status.item.kind.named }, count)
                 else WhoseLine(listOfNotNull(name.detail.takeUnless { status.item.kind.named }?.let { fr(it) }, count), whose, whose.asked[status.item.step].orEmpty(), under = most > 1)

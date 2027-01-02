@@ -222,7 +222,7 @@ private fun StepRow(status: ItemStatus, name: StepName, named: Boolean, muted: B
         val title = @Composable {
             HeldPlace(!named && status.item.kind.needsOf) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
+                    Text(name.shown(), style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
                     name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
                 }
             }

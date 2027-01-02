@@ -50,7 +50,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -98,6 +97,7 @@ import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.EndlessOverview
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.LocalAside
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
@@ -557,9 +557,7 @@ private fun Question(
             ) { style ->
                 if (result != null) FrenchText(filledSentence(question, shown), style, answered = true)
                 else {
-                    // Read aloud with a pause for the gap rather than the underscores.
-                    val spoken = saidInFrench(gap.replace(GAP, "…"))
-                    Text(gap, style = style, modifier = Modifier.clearAndSetSemantics { text = spoken })
+                    GapText(gap, GAP, style)
                 }
             }
         },

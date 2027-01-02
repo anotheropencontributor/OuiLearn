@@ -545,8 +545,8 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, howMany: MutableInt
             file.doubles.take(shown - rows).forEach { d ->
                 part(keptWithNext = true) {
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
-                        Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+                        Text(saidInFrench("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", "le ${d.term}"), style = MaterialTheme.typography.bodyLarge)
+                        Text(saidInFrench("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", "la ${d.term}"), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
                 part { HorizontalDivider() }
@@ -593,14 +593,15 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                WholeText(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, MaterialTheme.typography.bodyLarge)
+                WholeText(saidInFrench(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }), MaterialTheme.typography.bodyLarge)
                 rule.note?.let { note ->
                     // English with French words in it, so it is spaced as French is.
                     Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (rule.exceptions.isNotEmpty()) {
+                    val exceptions = rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }
                     WholeText(
-                        stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }),
+                        saidInFrench(stringResource(Res.string.gender_exceptions, exceptions), exceptions),
                         MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.primary),
                     )
                 }

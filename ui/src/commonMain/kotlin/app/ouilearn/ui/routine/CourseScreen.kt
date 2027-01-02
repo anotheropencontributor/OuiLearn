@@ -470,7 +470,7 @@ private fun WeekSteps(vm: RoutineViewModel, dated: Boolean, shown: RoutineStep?,
             val presses = remember { MutableInteractionSource() }
             StepLine(
                 item.kind.stepIcon,
-                stepName(item.step, names.mapValues { it.value.title }).title,
+                stepName(item.step, names.mapValues { it.value.title }).shown(),
                 stepDetail(item, names, mine = false, done = item.step in finished && !item.again),
                 Modifier.clip(MaterialTheme.shapes.medium)
                     .background(if (item.step == shown) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)

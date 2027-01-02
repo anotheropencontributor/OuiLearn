@@ -229,6 +229,7 @@ fun WhichTenseScreen(open: String?, onBack: () -> Unit, onPractise: (groups: Str
                         stringResource(Res.string.compare_tenses_title),
                         { onOpenLink(AppLink(LinkKind.CompareTenses, "", "")) },
                         detail = stringResource(Res.string.compare_tenses_line),
+                        frenchDetail = true,
                     )
                 },
                 worth = { layout ->
@@ -348,7 +349,7 @@ private fun ColumnScope.HowItWorks(tenses: WhichTense, onOpenLink: (AppLink) -> 
     GroupHeading(stringResource(Res.string.which_tense_how))
     TenseGroup.entries.forEach { group ->
         var open by rememberSaveable { mutableStateOf(false) }
-        FoldRow(null, stringResource(group.title), open, { open = !open }, detail = fr(group.example.first)) {
+        FoldRow(null, stringResource(group.title), open, { open = !open }, detail = fr(group.example.first), frenchDetail = true) {
             HowOneWorks(group, tenses, pages[group].orEmpty(), onOpenLink, onOpenNote)
         }
     }

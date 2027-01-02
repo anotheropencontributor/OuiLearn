@@ -171,10 +171,10 @@ class SharedLookTest {
         return (1425 until 1440).any { x -> (120 until 880).map { shot[x, it].luminance() }.let { it.max() - it.min() } > 0.02f }
     }
 
-    /** Answers the question on the page, by choosing or by typing. The round has its own order. */
+    /** Answers the question on the page, by choosing or by typing. The round has its own order, and a gap is read as a pause. */
     private fun DesktopComposeUiTest.answer(app: DesktopApp, right: Boolean) {
         val drills = runBlocking { app.container.content.mistakes() }.mistakes.first { it.id == "age" }.drills
-        val asked = drills.first { drill -> texts().any { it.text == Punctuation.typographic(drill.prompt) } }
+        val asked = drills.first { drill -> texts().any { it.text == Punctuation.typographic(drill.prompt.replace("___", "…")) } }
         if (asked.isChoice) {
             click(Punctuation.typographic(if (right) asked.answer else asked.choices.first { it != asked.answer }))
         } else {

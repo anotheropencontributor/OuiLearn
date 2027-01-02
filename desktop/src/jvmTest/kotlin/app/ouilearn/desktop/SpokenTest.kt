@@ -64,11 +64,13 @@ import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.readAs
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.unfolds
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
@@ -216,6 +218,21 @@ class SpokenTest {
         region = Region.Quebec
         waitForIdle()
         assertEquals("fr-CA", language("Elle rentre à la maison."))
+    }
+
+    /** A line that says something in English around its French is marked for the French alone, and a gap is a pause rather than five underscores. */
+    @Test
+    fun onlyTheFrenchOfALineIsMarkedAndAGapIsAPause() = runComposeUiTest {
+        setContent {
+            Column {
+                Text(saidInFrench("Exceptions: un avion, le camion", "un avion, le camion"))
+                GapText("We arrived late. → Nous _____ arrivés en retard.", "_____", TextStyle.Default, french = "Nous _____ arrivés en retard.")
+            }
+        }
+        fun french(text: String): List<String> = onNodeWithText(text).fetchSemanticsNode().config[SemanticsProperties.Text].single()
+            .let { said -> said.spanStyles.filter { it.item.localeList != null }.map { said.text.substring(it.start, it.end) } }
+        assertEquals(listOf("un avion, le camion"), french("Exceptions: un avion, le camion"))
+        assertEquals(listOf("Nous … arrivés en retard."), french("We arrived late. → Nous … arrivés en retard."))
     }
 
     @Test

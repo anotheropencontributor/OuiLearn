@@ -92,7 +92,7 @@ private fun PointList(points: GrammarPoints, open: String?, onCompare: () -> Uni
             // The page that has all the tenses side by side comes before the points on each of them.
             if (group.id == TENSES) {
                 item(key = "compare") {
-                    PlaceRow(null, stringResource(Res.string.compare_tenses_title), stringResource(Res.string.compare_tenses_line), onCompare)
+                    PlaceRow(null, stringResource(Res.string.compare_tenses_title), stringResource(Res.string.compare_tenses_line), onCompare, frenchLine = true)
                     PlaceDivider()
                 }
             }

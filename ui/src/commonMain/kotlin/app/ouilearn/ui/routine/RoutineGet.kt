@@ -503,12 +503,12 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
             Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
                 plan.items.forEachIndexed { i, item ->
                     if (i > 0) PlaceDivider()
-                    val title = stepName(item.step, named.mapValues { it.value.title }).title
+                    val name = stepName(item.step, named.mapValues { it.value.title })
                     // As it is now, or will be once the routine is used: a day that has passed means at once.
                     val then = used?.items?.firstOrNull { same && it.step == item.step } ?: item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step })
                     StepLine(
                         item.kind.stepIcon,
-                        title,
+                        name.shown(),
                         stepDetail(item, named, mine = false, done = item.step in finished),
                         days = itemDays(then, plan.days, day),
                     ) {
@@ -522,7 +522,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                             onClick = { chosen = if (on) again - item.step.key else again + item.step.key },
                             label = { Text(label) },
                             // Several can stand on the page, so a screen reader hears which one this is.
-                            modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s).semantics { contentDescription = "$label, $title" },
+                            modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s).semantics { contentDescription = "$label, ${name.title}" },
                             tick = true,
                         )
                     }

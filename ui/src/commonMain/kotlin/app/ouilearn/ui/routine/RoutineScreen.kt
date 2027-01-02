@@ -379,7 +379,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
                     val first = today?.let { item.waitsFor(it.today, routine.course != null) }?.takeUnless { isDone }
                     StepLine(
                         item.kind.stepIcon,
-                        stepName(item.step, names.mapValues { it.value.title }).title,
+                        stepName(item.step, names.mapValues { it.value.title }).shown(),
                         listOfNotNull(stepDetail(item, names, mine = true, done = isDone), alsoIn(item.step, inUse, vm.beside)).joinToString(" · "),
                         Modifier.clip(MaterialTheme.shapes.medium)
                             .background(if (item.step == shown) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)

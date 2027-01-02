@@ -53,6 +53,23 @@ fun saidInFrench(text: AnnotatedString): AnnotatedString {
 @Composable
 fun saidInFrench(text: String): AnnotatedString = saidInFrench(remember(text) { AnnotatedString(text) })
 
+/** [text] with its French [part] marked the same way, for a line with English around it: « Exceptions: un avion ». */
+@Composable
+fun saidInFrench(text: String, part: String): AnnotatedString = saidInFrench(remember(text) { AnnotatedString(text) }, part)
+
+@Composable
+fun saidInFrench(text: AnnotatedString, part: String): AnnotatedString {
+    val tag = LocalRegion.current.frenchTag
+    return remember(text, part, tag) {
+        // The French comes last in most of these lines, and the words before it can hold the same letters.
+        val at = text.text.lastIndexOf(part)
+        buildAnnotatedString {
+            append(text)
+            if (at >= 0) addStyle(SpanStyle(localeList = LocaleList(tag)), at, at + part.length)
+        }
+    }
+}
+
 /**
  * English deck text as a screen shows it, with the apostrophes and quotation marks the interface's
  * own English has. Text that can hold French as well (a note, an explanation, a title in either

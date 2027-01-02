@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -88,6 +89,7 @@ import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.fillPage
 import app.ouilearn.ui.components.focusedWithKeyboard
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
@@ -260,7 +262,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () ->
     val presses = remember { MutableInteractionSource() }
     StepLine(
         kind.stepIcon,
-        title,
+        AnnotatedString(title),
         detail,
         Modifier.clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick),
     ) { Chevron(presses = presses) }
@@ -347,7 +349,8 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(fr(choice.title), style = MaterialTheme.typography.titleMedium)
+            val title = fr(choice.title)
+            Text(if (choice.step.kind == RoutineKind.NamedText) saidInFrench(title) else AnnotatedString(title), style = MaterialTheme.typography.titleMedium)
             val detail = (listOfNotNull(choice.detail.takeIf { choice.own }, choice.level?.name?.takeIf { level || choice.own }, choice.detail.takeIf { !choice.own }) + choice.text?.let { about(it) }.orEmpty())
                 .joinToString(" · ").replaceFirstChar(Char::uppercase).let { listOfNotNull(it.ifEmpty { null }, finished) }.joinToString(" · ")
             if (detail.isNotEmpty()) Quiet(detail)

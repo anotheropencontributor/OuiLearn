@@ -119,6 +119,9 @@ abstract class RoundTests {
         press(button)
     }
 
+    /** A question as a screen reader has it, with a pause for its gap. */
+    protected fun heardAs(prompt: String) = plain(prompt.replace("___", "…"))
+
     /** A text from the decks and the same text on a page, in one form: pages have typographic quotes, their own spaces, and a slash for a comma after ? or !. */
     protected fun plain(text: String) =
         Punctuation.typographic(text).filter { it.category != CharCategory.FORMAT }.replace(Regex("[\\u00A0\\u202F]"), " ").replace(Regex("(?<=[?!]), "), "/").replace(" / ", "/")

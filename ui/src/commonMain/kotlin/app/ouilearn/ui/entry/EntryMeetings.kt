@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.frenchUi
@@ -214,8 +215,9 @@ private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> U
         // The English and the source are one target, tall enough to tap without spreading the lines.
         Column(Modifier.bleed(Spacing.s).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(en(sentence.en), style = MaterialTheme.typography.bodyMedium)
+            val from = stringResource(if (sentence.source.lesson) Res.string.word_meet_lesson else Res.string.word_meet_text, title)
             Text(
-                stringResource(if (sentence.source.lesson) Res.string.word_meet_lesson else Res.string.word_meet_text, title),
+                if (sentence.source.lesson) AnnotatedString(from) else saidInFrench(from, title),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

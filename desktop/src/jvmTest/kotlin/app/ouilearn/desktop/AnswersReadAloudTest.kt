@@ -93,7 +93,7 @@ class AnswersReadAloudTest : RoundTests() {
             waitFor("1 of ${drills.size}")
             val listen = hasContentDescription("Listen") and hasClickAction()
             drills.indices.forEach { at ->
-                val drill = drills.single { plain(it.prompt) in texts() }
+                val drill = drills.single { heardAs(it.prompt) in texts() }
                 assertEquals(at, voice.said.size, "${voice.said}")
                 assertTrue(onAllNodes(listen).fetchSemanticsNodes().isEmpty())
                 if (drill.isChoice) press(drill.answer) else type(drill.answer)

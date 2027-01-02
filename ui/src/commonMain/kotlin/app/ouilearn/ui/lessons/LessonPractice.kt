@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.GapText
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
@@ -138,6 +139,8 @@ internal fun PractisePage(
 
 /** The Check button, among the positions of the words. */
 private const val CHECK = -1
+
+private const val GAP = "_____"
 
 @Composable
 internal fun ExerciseCard(
@@ -232,7 +235,7 @@ internal fun ExerciseCard(
         ask = {
             val gap = exercise.type == ExerciseType.Gap
             val shown = when (exercise.type) {
-                ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, "_____"))
+                ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, GAP))
                 ExerciseType.Reply -> fr(exercise.line.orEmpty())
                 ExerciseType.Build, ExerciseType.Translate -> en(exercise.en)
             }
@@ -266,7 +269,8 @@ internal fun ExerciseCard(
             ) { style ->
                 when {
                     gap && result != null -> FrenchText(filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer), style, answered = true)
-                    gap || exercise.type == ExerciseType.Reply -> FrenchText(shown, style, answered = result != null)
+                    gap -> GapText(shown, GAP, style)
+                    exercise.type == ExerciseType.Reply -> FrenchText(shown, style, answered = result != null)
                     else -> Text(shown, style = style)
                 }
             }

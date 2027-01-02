@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rowKey
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
@@ -384,7 +385,7 @@ private fun Marked(text: String, right: Boolean) {
         if (right) {
             FrenchText(text, style, answered = true, color = MaterialTheme.colorScheme.onSurface)
         } else {
-            Text(text, style = style.copy(textDecoration = TextDecoration.LineThrough), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(saidInFrench(text), style = style.copy(textDecoration = TextDecoration.LineThrough), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

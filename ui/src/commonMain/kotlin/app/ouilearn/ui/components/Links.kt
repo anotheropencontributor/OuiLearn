@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -212,7 +213,10 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
                 onClick = { onOpen(link) },
                 modifier = Modifier.chipHeight(over = 6.dp),
                 // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
-                label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
+                label = {
+                    val shown = if (link.asWritten) link.label else fr(link.label)
+                    Text(if (link.kind == LinkKind.Word || link.kind == LinkKind.Reading || link.kind == LinkKind.GrammarWord) saidInFrench(shown) else AnnotatedString(shown), modifier = Modifier.padding(vertical = 6.dp))
+                },
                 leadingIcon = {
                     Icon(
                         link.kind.routine?.activity?.icon ?: when (link.kind) {

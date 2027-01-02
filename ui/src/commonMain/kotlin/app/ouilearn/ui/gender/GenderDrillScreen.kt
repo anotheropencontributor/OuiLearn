@@ -37,9 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -104,6 +102,7 @@ import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -480,8 +479,9 @@ private fun RuleReason(rule: EndingRule) {
     FrenchHeading(rule.examples.joinToString(", ") { inOneLine(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current))
     rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
+        val exceptions = rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }
         Text(
-            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { inOneLine(it.term, it.gender) }),
+            saidInFrench(stringResource(Res.string.gender_exceptions, exceptions), exceptions),
             style = MaterialTheme.typography.bodySmall,
         )
     }
@@ -507,12 +507,12 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
                     right = right,
                     wrong = wrong,
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
-                    modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
+                    modifier = (if (index == 0 && picked == null) share.arrowsStartHere() else share).heightIn(min = 72.dp).rightAnswer(right),
                 ) {
                     // The tick or the cross takes the key's place, which does nothing once answered.
                     if (right || wrong) AnswerMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
                     Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
+                        Text(saidInFrench(labels[index]), style = labelStyle, textAlign = TextAlign.Center)
                         Text(names[index], style = nameStyle)
                     }
                 }

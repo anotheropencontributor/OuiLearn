@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import app.ouilearn.ui.platform.hearsStatesOnly
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.folder_collapsed
@@ -45,6 +47,13 @@ import org.jetbrains.compose.resources.stringResource
  * the row, its name included.
  */
 fun Modifier.readAs(words: String): Modifier = clearAndSetSemantics { text = AnnotatedString(words) }
+
+/** A question whose [french] has a [gap] to fill. A screen reader pauses for the gap, and doesn't read its underscores out. */
+@Composable
+fun GapText(text: String, gap: String, style: TextStyle, french: String = text) {
+    val spoken = saidInFrench(text.replace(gap, "…"), french.replace(gap, "…"))
+    Text(text, style = style, modifier = Modifier.clearAndSetSemantics { this.text = spoken })
+}
 
 /** Keeps the room of words that aren't read yet: while it is [waiting] nothing is drawn there, and a screen reader hears nothing. */
 fun Modifier.heldBack(waiting: Boolean): Modifier = if (waiting) alpha(0f).clearAndSetSemantics {} else this

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -230,7 +231,11 @@ fun EndChoices(onMissed: (() -> Unit)?, onward: Pair<String, () -> Unit>?, onDon
 /** How a round went: [right] out of [asked], a [line] on what that means, and at the end of the row what it earned. */
 @Composable
 fun EndScore(right: Int, asked: Int, line: String?, earned: (@Composable () -> Unit)? = null) {
-    EndTitle(stringResource(Res.string.round_score, right, asked), line, earned)
+    val score = stringResource(Res.string.round_score, right, asked)
+    // What was earned goes under them where the score would need a second line beside it.
+    EndOrUnder(end = { earned?.invoke() }, modifier = Modifier.fillMaxWidth(), gap = if (earned == null) 0.dp else Spacing.l, under = Spacing.s) {
+        EndWords(score, line, Modifier.width(IntrinsicSize.Max))
+    }
 }
 
 /**
@@ -253,16 +258,21 @@ fun RoundScore(right: Int, asked: Int, allRight: Boolean) =
 @Composable
 fun EndTitle(title: String, line: String?, earned: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp).linesToSize(),
-                modifier = Modifier.semantics { heading() },
-                autoSize = WholeWords(min = 16.sp, max = 28.sp),
-            )
-            if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        Box(Modifier.weight(1f)) { EndWords(title, line) }
         earned?.invoke()
+    }
+}
+
+@Composable
+private fun EndWords(title: String, line: String?, modifier: Modifier = Modifier) {
+    Column {
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp).linesToSize(),
+            modifier = modifier.semantics { heading() },
+            autoSize = WholeWords(min = 16.sp, max = 28.sp),
+        )
+        if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

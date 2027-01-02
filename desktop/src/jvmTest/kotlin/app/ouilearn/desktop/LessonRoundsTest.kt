@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -24,6 +26,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
 import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lesson
@@ -87,6 +90,20 @@ class LessonRoundsTest : RoundTests() {
                     waitForIdle()
                 }
             }
+        }
+    }
+
+    /** At the largest text size, the stars left the score and its line a column of single words. */
+    @Test
+    fun theStarsGoUnderTheScoreWhereTheyWouldBreakIt() {
+        val lesson = lesson(plainLesson)
+        play({
+            CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) { LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }
+        }, width = 320, height = 2000) {
+            practise(lesson, missed = setOf(0, 1, 4))
+            val score = onNodeWithText("${lesson.exercises.size - 3} out of ${lesson.exercises.size}").fetchSemanticsNode().boundsInRoot
+            val stars = onNode(hasContentDescription("1 of 3 stars")).fetchSemanticsNode().boundsInRoot
+            assertTrue(stars.top >= score.bottom && stars.left < score.right, "$score $stars")
         }
     }
 

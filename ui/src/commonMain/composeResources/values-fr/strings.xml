@@ -1225,7 +1225,6 @@
     <string name="selfcheck_b1">Raconter mon week-end et donner mon avis, même en cherchant mes mots</string>
     <string name="selfcheck_b2">Comprendre l’essentiel d’un film ou des infos, et défendre un point de vue face à un francophone</string>
     <string name="selfcheck_c1">Lire des romans et travailler en français ; il me manque surtout des expressions et des nuances</string>
-    <string name="selfcheck_c2">Comprendre pratiquement tout, argot et jeux de mots compris</string>
     <string name="selfcheck_step_prompt">Niveau %1$s (%2$d sur %3$d) · Pouvez-vous lire et dire ce genre de phrase à l’aise ?</string>
     <string name="selfcheck_start_here">Commencer à ce niveau</string>
     <string name="selfcheck_too_easy">Oui, niveau suivant</string>

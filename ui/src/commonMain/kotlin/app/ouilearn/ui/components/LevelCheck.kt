@@ -49,7 +49,6 @@ import app.ouilearn.ui.res.selfcheck_apply
 import app.ouilearn.ui.res.selfcheck_b1
 import app.ouilearn.ui.res.selfcheck_b2
 import app.ouilearn.ui.res.selfcheck_c1
-import app.ouilearn.ui.res.selfcheck_c2
 import app.ouilearn.ui.res.selfcheck_current
 import app.ouilearn.ui.res.selfcheck_restart
 import app.ouilearn.ui.res.selfcheck_result
@@ -68,18 +67,18 @@ private data class LevelSample(
     val canDo: StringResource,
 )
 
+/** C2 has none: someone who is at ease with C1 is there. */
 private val levelSamples = listOf(
     LevelSample(Level.A1, "Bonjour, je m’appelle Marc et j’habite à Lyon.", Res.string.selfcheck_a1),
     LevelSample(Level.A2, "Hier, je suis allé au marché pour acheter du pain et des pommes.", Res.string.selfcheck_a2),
     LevelSample(Level.B1, "Je pense qu’il faudrait partir plus tôt si on veut éviter les bouchons.", Res.string.selfcheck_b1),
     LevelSample(Level.B2, "Bien que le projet semble ambitieux, les premiers résultats restent encourageants.", Res.string.selfcheck_b2),
     LevelSample(Level.C1, "À force de remettre cette décision au lendemain, on finit par manquer le coche.", Res.string.selfcheck_c1),
-    LevelSample(Level.C2, "Quoi qu’il en soit, cette démarche s’avère pour le moins contre-productive.", Res.string.selfcheck_c2),
 )
 
 /**
  * A check of the learner's level, opened from Settings > Content: it goes through French sentences from A1 to
- * C2, and the first one they couldn't understand and say themselves gives the level suggested.
+ * C1, and the first one they couldn't understand and say themselves gives the level suggested, or C2 when there is none.
  */
 @Composable
 fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> Unit) {

@@ -56,6 +56,14 @@ class SettingsChoicesTest {
         assertTrue(shows("Cancel"))
     }
 
+    /** A page for C2 had "Yes, next level" too, with no level after it, and the same result either way. */
+    @Test
+    fun theLevelCheckEndsWithC1() = settings({ it }) {
+        click("Not sure? Check your level")
+        repeat(5) { click("Yes, next level") }
+        waitFor("Set level to C2")
+    }
+
     private fun settings(change: (Settings) -> Settings, test: DesktopComposeUiTest.(DesktopApp) -> Unit) = withDesktopApp({ change(pastSetup(it).copy(firstDays = false)) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 3000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

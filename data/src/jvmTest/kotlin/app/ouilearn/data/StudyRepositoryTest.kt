@@ -820,6 +820,13 @@ class StudyRepositoryTest {
         assertTrue("sorting goes through every type", repo.untriaged(words, limit = 20).any { it.startsWith("Expression") })
     }
 
+    @Test
+    fun aLevelLeftOutIsStudiedOnceItIsTheLearners() {
+        val few = settings.copy(startLevel = Level.A2, levels = setOf(Level.A2))
+        assertEquals(setOf(Level.A2, Level.B1), few.withStartLevel(Level.B1).levels)
+        assertEquals(setOf(Level.A2), few.withStartLevel(Level.A2).levels)
+    }
+
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
 
     /** Met on the day before `noon + day`, and not due again for a while. */

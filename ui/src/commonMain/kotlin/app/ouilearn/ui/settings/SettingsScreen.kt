@@ -634,7 +634,7 @@ fun SettingsScreen(
             onDismiss = { levelCheckDialog = false },
             onApply = { level ->
                 levelCheckDialog = false
-                vm.update { it.copy(startLevel = level) }
+                vm.update { it.withStartLevel(level) }
             },
         )
     }

@@ -297,4 +297,4 @@ The total has the words that can come up (`CardDao.observeLevelProgress`):
 
 The page about a finished level is shown once, and the level is then kept in `Settings.finishedLevels` (key `finished_levels`, in backups). From then on it stays finished, whatever words an update or another region adds or moves out. The new words count on Progress and come as new cards like any other. Only a learner who takes back marks or resets words until fewer than half are known has the level open again, and is told anew. An easier level the learner mostly marked as known or ignored is kept without a page.
 
-`StudyRepository.moveUp` changes `startLevel` and adds the level to `Settings.levels`, or a learner who had left it out would get none of its words. It never lowers the level.
+`StudyRepository.moveUp` changes `startLevel` and adds the level to `Settings.levels` (`Settings.withStartLevel`), or a learner who had left it out would get none of its words. It never lowers the level. **Your level** in Settings and the level check add the level in the same way.

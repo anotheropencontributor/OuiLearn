@@ -721,15 +721,14 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
-     * Moves the learner up to [to], in the levels they study as well: with it left out there, as after
-     * choosing only a few in Settings, no new word of it would come. A learner who is there already, or
+     * Moves the learner up to [to] ([Settings.withStartLevel]). A learner who is there already, or
      * further, stays where they are.
      */
     suspend fun moveUp(settings: SettingsRepository, to: Level) {
         val from = settings.current().startLevel
         if (to <= from) return
         levelChanged(from, to)
-        settings.update { it.copy(startLevel = to, levels = it.levels + to) }
+        settings.update { it.withStartLevel(to) }
     }
 
     /** Keeps the learner at their level, so that [to] isn't offered again ([Offer.HigherLevel]). */

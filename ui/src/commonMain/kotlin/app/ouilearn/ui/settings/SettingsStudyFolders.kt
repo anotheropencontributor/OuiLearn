@@ -444,7 +444,7 @@ internal fun ContentFolder(
         s.startLevel,
         Level.entries,
         { "${it.name} · ${levelTitle(it)}" },
-    ) { l -> vm.update { it.copy(startLevel = l) } }
+    ) { l -> vm.update { it.withStartLevel(l) } }
     ActionRow(
         stringResource(Res.string.selfcheck_title),
         stringResource(Res.string.settings_level_check_summary),

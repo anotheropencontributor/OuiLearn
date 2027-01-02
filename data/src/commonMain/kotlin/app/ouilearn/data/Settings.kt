@@ -314,6 +314,12 @@ data class Settings(
     /** The learner's own number of easier words a day, which another pace leaves as it is. */
     fun withEasierPerDay(count: Int): Settings = if (count == easierShown) this else copy(easierPerDay = count, easierFollowsPace = false)
 
+    /**
+     * Another level, in the levels studied as well: with it left out there, as after choosing only a few in
+     * Settings, no new word of it would come.
+     */
+    fun withStartLevel(level: Level): Settings = copy(startLevel = level, levels = levels + level)
+
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)
 

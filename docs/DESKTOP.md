@@ -118,7 +118,7 @@ Java names some keys of a French or a Canadian keyboard by its own rules, so `Wi
 ### The mouse
 
 - Icon buttons show their name when the mouse rests on them.
-- Right-clicking a word in Browse, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
+- Right-clicking a word in Browse, among the search results, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
 - Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too, and on Today the menu that moves a practice tile. A word in a sentence built from tiles has the same menu.
 - Long lists and pages have a scrollbar to drag. On a page that keeps to a column, the scrollbar is at the window's edge, and the wheel also works over the empty space at the sides.
 - The French on a word's page, in a lesson, and in a text in Reading can be selected and copied. A click on a word still opens its meaning. A right-click on a paragraph or an example has **Copy the French**, which copies all of it.

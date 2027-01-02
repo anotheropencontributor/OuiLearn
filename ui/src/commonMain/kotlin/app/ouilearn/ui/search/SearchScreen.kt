@@ -98,6 +98,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
@@ -126,6 +127,8 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WordMenu
+import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
@@ -133,6 +136,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -212,6 +216,8 @@ data class WordHit(
     val region: Region? = null,
     /** The word whose page has [term], when that is a sentence. */
     val of: String? = null,
+    /** How it stands among the cards, for its right-click menu. */
+    val row: EntryRow? = null,
 ) {
     /** Its page's name beside the results. */
     val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
@@ -310,8 +316,8 @@ class SearchViewModel(
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
                     // « j'ai soif » for "I'm thirsty", with the word whose page it is on beside its meaning.
-                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term) }
-                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
+                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term, row = row) }
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional(), row = row)
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
@@ -842,15 +848,23 @@ private fun Place(place: SearchPlace, onOpen: (SearchPlace) -> Unit) {
 
 @Composable
 private fun WordRow(word: WordHit, part: ListPart, open: Boolean, onWord: (WordHit) -> Unit) {
-    PlaceRow(
-        part.icon,
-        fr(word.term),
-        listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
-        { onWord(word) },
-        french = true,
-        open = open,
-        lines = 1,
-    )
+    val menu = {
+        word.id?.let { id ->
+            val card = word.row?.menuState()
+            WordMenuState(id, word.term, canAdd = card?.canAdd == true, flag = card?.flag)
+        }
+    }
+    WordMenu(menu, onOpen = { onWord(word) }) {
+        PlaceRow(
+            part.icon,
+            fr(word.term),
+            listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
+            { onWord(word) },
+            french = true,
+            open = open,
+            lines = 1,
+        )
+    }
 }
 
 @Composable

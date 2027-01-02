@@ -574,18 +574,20 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             val text = step.text
             val own = text.own
             val form = if (own != null) own.level?.name else levelAndForm(text)
+            // An everyday text is called a text by its form already.
+            val kind = if (own == null && text.form == ReadingForm.Everyday) form?.replaceFirstChar { it.uppercase() } else listOfNotNull(stringResource(Res.string.today_text), form).joinToString(" · ")
             val minutes = readingTime(text, brief)
             // The title in English says most about a text. In a French app it is French already.
             val english = text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }
             if (step.short) return StepText(
                 Icons.Outlined.AutoStories,
-                listOfNotNull(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
+                listOfNotNull(kind, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
                 fr(text.title),
                 english,
             )
             StepText(
                 Icons.Outlined.AutoStories,
-                listOfNotNull(stringResource(if (text.culture == null) Res.string.today_text else Res.string.culture_title), if (text.culture == null) form else text.level.name, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
+                listOfNotNull(if (text.culture == null) kind else stringResource(Res.string.culture_title), text.level.name.takeIf { text.culture != null }, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 listOfNotNull(english, minutes).joinToString(" · ").takeIf { !short },
                 why = step.known?.let { if (short) knownWords(it) else knownWhy(it) },

@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -1204,6 +1205,19 @@ class TodayTest {
             click("Reading")
             waitFor("You already know ${known.known} words in it, so it comes next.")
             assertTrue(shows("Next at your level") && shows(title))
+        }
+    }
+
+    /** The form of an everyday text has the word already, where a story's doesn't. */
+    @Test
+    fun nextForYouCallsATextATextOnce() = withApp({ it.copy(startLevel = Level.A2, firstDays = false) }) { app ->
+        val everyday = runBlocking { app.container.content.reading().texts.first { it.form == ReadingForm.Everyday && it.culture == null && it.level == Level.A2 } }
+        app.container.lastActivity.choose(LastActivity(ActivityKind.Reading, everyday.id), studyDay(app))
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor(everyday.title)
+            assertTrue(shows("A2 everyday text", substring = true))
+            assertFalse(shows("Text · A2", substring = true))
         }
     }
 

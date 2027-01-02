@@ -1679,6 +1679,24 @@
    "text": "« Un pédicure » treats the skin and nails of the feet, and « un podologue » how you stand and walk. In France, one person is usually both.",
    "either": {"lx-pedicure-noun": ["podologue"], "lx-podologue-noun": ["pédicure"]}},
   {"words": ["lx-sycomore-noun", "platane"],
-   "text": "In the UK, a sycamore is « un sycomore », a kind of maple. In the US, a sycamore is a kind of « platane »."}
+   "text": "In the UK, a sycamore is « un sycomore », a kind of maple. In the US, a sycamore is a kind of « platane »."},
+  {"words": ["en-ce-moment", "a-ce-moment-la"],
+   "text": "« En ce moment » is now, or these days. « À ce moment-là » is another moment, past or future."},
+  {"words": ["a-temps", "etre-a-l-heure"],
+   "text": "« À temps » is before it's too late. « Être à l'heure » is to come at the time that was set."},
+  {"words": ["par-chance", "par-hasard"],
+   "text": "« Par chance » is luckily. « Par hasard » only says that nobody planned it, whether it's good or bad."},
+  {"words": ["en-douce", "en-douceur"],
+   "text": "« En douce » is on the sly. « En douceur » is gently."},
+  {"words": ["mettre-au-jour", "tp-mettre-a-jour"],
+   "text": "« Mettre au jour » is to bring something hidden to light. « Mettre à jour » is to update."},
+  {"words": ["a-vie", "en-vie"],
+   "text": "« À vie » is for life: « une carte à vie ». « En vie » is alive."},
+  {"words": ["tous-les-jours", "toute-la-journee"],
+   "text": "« Tous les jours » is every day. « Toute la journée » is all day, from morning to evening."},
+  {"words": ["au-fait", "en-effet"],
+   "text": "« Au fait » brings up a new subject: by the way. « En effet » confirms or explains what was just said. Actually is « en fait »."},
+  {"words": ["mettre-au-point", "tp-faire-le-point"],
+   "text": "« Mettre au point » is to work on something until it's ready. « Faire le point » is to stop and see where things stand."}
  ]
 }

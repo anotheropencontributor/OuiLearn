@@ -744,7 +744,7 @@
    "place": 177,
    "term": "s'en prendre à",
    "en": [
-    "to have a go at (someone), to attack (someone)",
+    "to attack (someone), to have a go at someone (UK)",
     "to take it out on (someone)"
    ],
    "pos": "verbe pronominal",
@@ -2751,7 +2751,7 @@
    "place": 411,
    "term": "mettre les pieds dans le plat",
    "en": [
-    "to put one's foot in it",
+    "to put one's foot in it (UK), to put one's foot in one's mouth",
     "to bring up an awkward subject bluntly"
    ],
    "register": "familier",
@@ -3249,7 +3249,7 @@
    "place": 31,
    "term": "faire la grasse matinée",
    "en": [
-    "to sleep in, to have a lie-in"
+    "to sleep in, to have a lie-in (UK)"
    ],
    "examples": [
     {
@@ -3329,7 +3329,7 @@
    "place": 446,
    "term": "ne pas y aller par quatre chemins",
    "en": [
-    "not to beat about the bush, to get straight to the point"
+    "not to beat about the bush (UK), not to beat around the bush (US), to get straight to the point"
    ],
    "examples": [
     {
@@ -3382,7 +3382,7 @@
    "place": 31,
    "term": "tourner autour du pot",
    "en": [
-    "to beat about the bush"
+    "to beat about the bush (UK), to beat around the bush (US)"
    ],
    "examples": [
     {
@@ -3774,7 +3774,7 @@
    "place": 731,
    "term": "avoir un poil dans la main",
    "en": [
-    "to be bone idle, to be lazy"
+    "to be lazy, to be bone idle (UK)"
    ],
    "register": "familier",
    "region": "fr",
@@ -4974,7 +4974,7 @@
    "place": 231,
    "term": "faire les magasins",
    "en": [
-    "to go shopping, to go round the shops"
+    "to go shopping, to go round the shops (UK)"
    ],
    "examples": [
     {
@@ -5317,7 +5317,7 @@
    "place": 867,
    "term": "accrocher ses patins",
    "en": [
-    "to retire, to hang up one's boots"
+    "to retire, to hang up one's skates (Canada)"
    ],
    "register": "familier",
    "region": "qc",
@@ -21650,7 +21650,7 @@
    "place": 141,
    "term": "se tâter",
    "en": [
-    "to be in two minds, to dither"
+    "to be in two minds (UK), to be of two minds (US), to dither"
    ],
    "register": "familier",
    "examples": [
@@ -29029,7 +29029,8 @@
    "place": 920,
    "term": "la raison du plus fort est toujours la meilleure",
    "en": [
-    "might is right"
+    "might is right",
+    "might makes right"
    ],
    "examples": [
     {
@@ -30709,7 +30710,7 @@
    "place": 149,
    "term": "être à bout",
    "en": [
-    "to be at the end of one's tether, to be worn out"
+    "to be at the end of one's tether (UK), to be at the end of one's rope (US), to be worn out"
    ],
    "examples": [
     {
@@ -39339,7 +39340,7 @@
    "place": 139,
    "term": "à la limite",
    "en": [
-    "at a push, if need be"
+    "if need be, at a push (UK), in a pinch (US)"
    ],
    "examples": [
     {
@@ -50900,7 +50901,7 @@
    "term": "avoir le pouce vert",
    "region": "qc",
    "en": [
-    "to have green fingers"
+    "to have green fingers (UK), to have a green thumb (US)"
    ],
    "variants": [
     {
@@ -50973,7 +50974,7 @@
    "register": "familier",
    "region": "qc",
    "en": [
-    "to put one's foot in it"
+    "to put one's foot in it (UK), to put one's foot in one's mouth"
    ],
    "variants": [
     {
@@ -91399,7 +91400,7 @@
    "place": 876,
    "term": "prendre un râteau",
    "en": [
-    "to get turned down, to get knocked back (by someone you fancy)"
+    "to get turned down (by someone you like), to get knocked back (UK)"
    ],
    "register": "familier",
    "region": "fr",
@@ -91500,7 +91501,7 @@
    "place": 51,
    "term": "c'est du pipeau",
    "en": [
-    "it's a load of rubbish, it's all lies"
+    "it's all lies, it's a load of rubbish (UK)"
    ],
    "register": "familier",
    "region": "fr",

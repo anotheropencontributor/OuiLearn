@@ -209,9 +209,10 @@ class SessionCards(private val practice: Boolean = false) {
         if (forget) answers.forEach { if (it.id == id) it.forgotten = true }
     }
 
-    /** Drops the new cards of the words [ids] that are still to come. */
-    fun removeNew(ids: Set<String>) {
-        queue.removeAll { it.entryId in ids && it.state == CardState.New }
+    /** Drops the cards still to come that [leaves] says yes to, and says whether there were any. */
+    fun removeAll(leaves: (CardEntity) -> Boolean): Boolean {
+        val queued = queue.removeAll(leaves)
+        return learning.removeAll(leaves) || queued
     }
 
     /** Forgets the answers to word [id], and marks on it, as ones to undo: it was changed since, and undoing would put the old state back. */

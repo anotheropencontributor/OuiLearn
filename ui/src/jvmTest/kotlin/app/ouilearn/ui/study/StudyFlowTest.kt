@@ -40,10 +40,12 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.StudyDirections
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.appClock
+import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -830,6 +832,38 @@ class StudyFlowTest {
         val tomorrow = today(due = 19, fresh = 15).copy(reviewedToday = 0)
         assertEquals("left open into another day", Onward(batch = Batch(34, left = 34)), onwardFrom(StudyMode.All, tomorrow, noMore = false))
         assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
+    }
+
+    /** Settings can be opened with the session left on its tab. */
+    @Test
+    fun aSettingChangedMeanwhileCountsForTheSessionLeftOpen() = runBlocking(Dispatchers.Main) {
+        fun old(word: String, direction: Direction) = CardEntity(
+            entryId = word, direction = direction, state = CardState.Review, stability = 30.0, difficulty = 5.0,
+            due = nowMillis() - 1.days.inWholeMilliseconds, lastReview = nowMillis() - 30.days.inWholeMilliseconds, reps = 5, introducedAt = nowMillis() - 90.days.inWholeMilliseconds,
+        )
+        settings.update { it.copy(newPerDay = 0) }
+        db.cards().upsertAll(listOf("w1", "w2").map { old(it, Direction.Recognition) } + listOf("w3", "w4").map { old(it, Direction.Production) })
+        val vm = open()
+        val first = vm.state.value
+        assertEquals(4, first.remaining)
+
+        settings.update { it.copy(desiredRetention = 0.8f) }
+        val later = vm.settled { it.settings.desiredRetention == 0.8f && it.intervals != first.intervals }
+        assertTrue(later.intervals.getValue(Rating.Good) > first.intervals.getValue(Rating.Good))
+        assertEquals("the card stays", first.cardToken, later.cardToken)
+
+        val kept = first.card!!.direction
+        val off = if (kept == Direction.Recognition) StudyDirections.FrenchToEnglish else StudyDirections.EnglishToFrench
+        settings.update { it.copy(directions = off) }
+        vm.settled { it.remaining == 2 }
+        assertEquals(kept, vm.answer().card?.direction)
+        assertTrue(vm.answer().finished)
+
+        // Turned back on, its cards are the day's again.
+        settings.update { it.copy(directions = StudyDirections.Both) }
+        vm.settled { it.settings.directions == StudyDirections.Both }
+        vm.more()
+        assertEquals(2, vm.settled { it.card != null }.remaining)
     }
 
     /** The first check of a session reads large files. Someone who goes back to flipping meanwhile has the card as it was. */

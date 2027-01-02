@@ -287,7 +287,7 @@ class SessionCardsTest {
     fun easierWordsTurnedOffLeaveUnlessAlreadyStudied() {
         val session = session(review("a"), fresh("b"), review("c"), fresh("d"))
         session.next(0)
-        session.removeNew(setOf("b", "c"))
+        session.removeAll { it.entryId in setOf("b", "c") && it.state == CardState.New }
         assertEquals(listOf("c", "d"), List(2) { session.next(0).id() })
     }
 

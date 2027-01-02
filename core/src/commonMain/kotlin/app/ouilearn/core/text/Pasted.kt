@@ -36,7 +36,10 @@ fun withLineEnds(message: String): String = message.replace(LINE_END, "\n")
 
 /** Whether [line] is the `:end` of a text or a routine, whatever a program put around it. */
 fun isEndLine(line: String): Boolean =
-    '|' !in line && line.length <= END.length + 8 && line.filter { it.isLetterOrDigit() || it == ':' }.lowercase() == END
+    '|' !in line && line.length <= END.length + 8 && line.replace(LIST_NUMBER, "").filter { it.isLetterOrDigit() || it == ':' }.lowercase() == END
+
+/** What a numbered list has before a line. */
+private val LIST_NUMBER = Regex("^\\s*\\d{1,3}[.)]\\s*(?=\\D)")
 
 /** Whether nothing stands before [at] in its line of [message] but marks such as a quote or a bullet. */
 internal fun startsLine(message: String, at: Int): Boolean {

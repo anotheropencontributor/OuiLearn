@@ -309,6 +309,8 @@ class CourseFormTest {
         assertEquals(plain, read("**week 1 | 2027-01-25 | Le passé**", "*every day* | flashcards", "**Mon** | `topic` | `food` | 10"))
         assertEquals(plain, read("| week 1 | 2027-01-25 | Le passé |", "| --- | --- | --- | --- |", "| every day | flashcards | | |", "| Mon | topic | food | 10 |"))
         assertEquals(emptyList(), CourseForm.read("| OuiLearn-routine:2: |\n| course | A |\n| week 1 |\n| :end |", names)?.errors)
+        val numbered = listOf("OuiLearn-routine:2:", "course | French 102, winter", "week 1", "Mon | topic | food | 10", ":end").mapIndexed { i, line -> "${i + 97}. $line" }
+        assertEquals(read("week 1", "Mon | topic | food | 10"), CourseForm.read(numbered.joinToString("\n"), names))
         // What the learner wrote in a subject stays in what is saved.
         val marked = Course("A", listOf(CourseWeek(1, about = "*si* et « que »")))
         assertEquals(marked, CourseForm.ofSaved("A", CourseForm.saved(marked, names)))

@@ -538,6 +538,7 @@ private fun ReadingPage(
                     val rightPage = if (facing && line != null) with(density) { (line.length - line.pixels).toDp() } else 0.dp
                     val foldMargin = line?.fold?.margin ?: 0.dp
                     val englishWidth = rightPage - foldMargin - 20.dp
+                    val foot = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp
                     ReaderColumn(full = facing) {
                         LazyScrollCueBox(
                             state = cueList,
@@ -548,7 +549,7 @@ private fun ReadingPage(
                         ) {
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
-                                contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
+                                contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = foot),
                                 verticalArrangement = Arrangement.spacedBy(PARAGRAPHS_APART),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
@@ -625,7 +626,7 @@ private fun ReadingPage(
                                         val n = offset + i
                                         // The number keys answer the first question still open on this page.
                                         val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in answers }
-                                        QuestionCard(q, key = "${text.id}-$visit-$n", picked = answers[n], english = english, keys = n == first) {
+                                        QuestionCard(q, key = "${text.id}-$visit-$n", picked = answers[n], english = english, keys = n == first, foot = foot, room = { cueList.layoutInfo.viewportSize.height }) {
                                             answers = answers + (n to it)
                                         }
                                     }

@@ -664,6 +664,28 @@ class ListeningPageTest {
         goTo(why)
     }
 
+    /** Answered at the foot of the screen, a question had its reason below it, or under the bar of a text with pages. */
+    @Test
+    fun theReasonOfAnAnswerComesIntoView() {
+        for (id in listOf(MILKMAID, NECKLACE)) page(id) {
+            val text = runBlocking { container.content.reading().texts.first { it.id == id } }
+            val region = runBlocking { container.settings.current() }.region
+            val question = text.pages.first().questions.first()
+            val answer = hasText(Punctuation.display(question.answer, region)) and hasClickAction()
+            val list = onAllNodes(hasScrollToIndexAction()).onFirst()
+            waitFor("Listen")
+            list.performScrollToNode(answer)
+            val foot = list.fetchSemanticsNode().boundsInRoot.bottom - if (text.pages.size > 1) 96 else 32
+            val at = onAllNodes(answer).onFirst().fetchSemanticsNode()
+            list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, at.positionInRoot.y + at.size.height - foot) }
+            waitForIdle()
+            onAllNodes(answer).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitForIdle()
+            val why = onNode(hasText(Punctuation.display(question.why, region))).fetchSemanticsNode()
+            assertTrue(why.positionInRoot.y + why.size.height <= foot, "$id ${why.positionInRoot}")
+        }
+    }
+
     private companion object {
         /** « La laitière et le pot au lait », in five paragraphs. */
         const val MILKMAID = "laitiere-simple"

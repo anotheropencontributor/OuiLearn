@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -490,11 +492,18 @@ private fun SourceNote(text: ReadingText) {
 
 /** A comprehension question: pick an answer, then see which was right and the line that says so. [picked] is null until then. */
 @Composable
-internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, english: Boolean, keys: Boolean, onPick: (String) -> Unit) {
+internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, english: Boolean, keys: Boolean, foot: Dp, room: () -> Int, onPick: (String) -> Unit) {
     val choices = remember(key) { Choices.order(q.choices, key) }
     val colors = MaterialTheme.colorScheme
+    // At the foot of the screen, the reason would come in below it. One that was there before stays where the page was left.
+    val reason = remember(key) { BringIntoViewRequester() }
+    var fresh by remember(key) { mutableStateOf(false) }
+    var height by remember(key) { mutableIntStateOf(0) }
+    val below = with(LocalDensity.current) { foot.toPx() }
     fun pick(choice: String) {
-        if (picked == null) onPick(choice)
+        if (picked != null) return
+        fresh = true
+        onPick(choice)
     }
     val active = keys && picked == null
     AnswerKeys(count = choices.size, choosing = true, onChoose = { pick(choices[it]) }, onNext = null, enabled = active)
@@ -512,12 +521,13 @@ internal fun QuestionCard(q: ReadingQuestion, key: String, picked: String?, engl
         }
         picked?.let { answer ->
             val good = answer == q.answer
+            LaunchedEffect(height > 0) { if (fresh && height > 0) reason.bringIntoView(Rect(0f, 0f, 1f, minOf(height + below, room().toFloat()))) }
             Surface(
                 color = verdictContainer(good),
                 contentColor = verdictInk(good),
                 shape = MaterialTheme.shapes.medium,
                 border = panelOutline(),
-                modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                modifier = Modifier.fillMaxWidth().bringIntoViewRequester(reason).onSizeChanged { height = it.height }.entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     VerdictTitle(good, stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect))

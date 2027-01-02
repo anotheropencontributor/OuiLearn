@@ -32,7 +32,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -94,6 +93,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sheetEnd
 import app.ouilearn.ui.components.shownTitle
@@ -137,6 +137,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.AddToDay
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.stringResource
 
 /** How many contrasts the card names. A longer list would be read by nobody. */
@@ -404,15 +405,16 @@ internal fun GroupSheet(group: TenseGroup, tenses: WhichTense, onDismiss: () -> 
 /** The grammar points, the lessons, and the common mistakes on each contrast. */
 @Composable
 private fun pagesOn(tenses: WhichTense): Map<TenseGroup, List<AppLink>> {
-    val content = appContainer().content
     val french = frenchUi()
-    val rules by produceState(emptyMap<TenseGroup, List<GrammarPoint>>(), tenses) {
-        val all = content.grammarPoints()
-        value = TenseGroup.entries.associateWith { group -> tenses.points(group).mapNotNull { all.point(it) } }
+    val rules = keptWithPage("tense-rules", emptyMap<TenseGroup, List<GrammarPoint>>()) { data ->
+        flow {
+            val all = data.content.grammarPoints()
+            emit(TenseGroup.entries.associateWith { group -> tenses.points(group).mapNotNull { all.point(it) } })
+        }
     }
     val points = rules.mapValues { (_, those) -> those.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) } }
-    val lessons by produceState(emptyList<Lesson>()) { value = content.lessons().lessons.filter { it.practice.tenseGroups.isNotEmpty() } }
-    val mistakes by produceState(emptyList<Mistake>()) { value = content.mistakes().mistakes.filter { it.practice.tenseGroups.isNotEmpty() } }
+    val lessons = keptWithPage("tense-lessons", emptyList<Lesson>()) { data -> flow { emit(data.content.lessons().lessons.filter { it.practice.tenseGroups.isNotEmpty() }) } }
+    val mistakes = keptWithPage("tense-mistakes", emptyList<Mistake>()) { data -> flow { emit(data.content.mistakes().mistakes.filter { it.practice.tenseGroups.isNotEmpty() }) } }
     val slips = mistakes.map { it.practice.tenseGroups to AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }
     return remember(points, lessons, slips, french) {
         val taught = lessons.map { it.practice.tenseGroups to AppLink(LinkKind.Lesson, it.id, it.title(french)) }

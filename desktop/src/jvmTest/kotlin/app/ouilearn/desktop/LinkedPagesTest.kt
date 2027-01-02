@@ -304,8 +304,13 @@ class LinkedPagesTest {
         repeat(3) { app.container.deck.notes.add(if (it == 0) NOTE else "Another note $it", "Since, or for a time that goes on.", links = listOf(NoteLinkKind.GrammarWord to "depuis")) }
     }
 
-    /** Opens the page of [word], which ends with [at], goes to its end, follows [link] to a page with [then] on it, and comes back. */
-    private fun keepsItsPlace(word: String, at: String, link: String, then: String, height: Int = 915, before: suspend (DesktopApp) -> Unit = {}) =
+    /** The page of a common mistake ends with where to go next. */
+    @Test
+    fun aMistakesPageKeepsItsPlaceUnderALesson() =
+        keepsItsPlace("faim", at = "Eat at a restaurant", link = "Eat at a restaurant", then = "More options", height = 560, through = "Avoir faim, soif, peur, raison")
+
+    /** Opens the page of [word], or the one it leads to [through] a link, which ends with [at], goes to its end, follows [link] to a page with [then] on it, and comes back. */
+    private fun keepsItsPlace(word: String, at: String, link: String, then: String, height: Int = 915, through: String? = null, before: suspend (DesktopApp) -> Unit = {}) =
         withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
             runBlocking { before(app) }
             runDesktopComposeUiTest(width = 412, height = height) {
@@ -313,6 +318,7 @@ class LinkedPagesTest {
                 val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
                 fun place() = onAllNodes(page).onLast().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
                 click(word)
+                through?.let { click(it) }
                 waitFor(at)
                 waitForIdle()
                 onAllNodes(page).onLast().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }

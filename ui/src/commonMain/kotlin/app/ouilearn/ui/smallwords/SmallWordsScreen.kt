@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keptWithPage
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
@@ -150,6 +151,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.today.AddToDay
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -429,10 +431,9 @@ internal fun RuleSheet(group: WordGroup, places: List<Place>, words: SmallWords,
 /** The lessons and the common mistakes that lead to each group. */
 @Composable
 private fun pagesOn(): Map<WordGroup, List<AppLink>> {
-    val content = appContainer().content
     val french = frenchUi()
-    val lessons by produceState(emptyList<Lesson>()) { value = content.lessons().lessons }
-    val mistakes by produceState(emptyList<Mistake>()) { value = content.mistakes().mistakes }
+    val lessons = keptWithPage("words-lessons", emptyList<Lesson>()) { data -> flow { emit(data.content.lessons().lessons) } }
+    val mistakes = keptWithPage("words-mistakes", emptyList<Mistake>()) { data -> flow { emit(data.content.mistakes().mistakes) } }
     val slips = mistakes.map { it to AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) }
     return remember(lessons, slips, french) {
         val taught = lessons.map { it.practice to AppLink(LinkKind.Lesson, it.id, it.title(french)) } + slips.map { (mistake, link) -> mistake.practice to link }

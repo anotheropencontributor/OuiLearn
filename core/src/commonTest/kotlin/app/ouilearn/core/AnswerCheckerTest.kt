@@ -585,6 +585,14 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun formsTypedWithAnOrAreRightWhenEachOneIs() {
+        val friend = oasis.copy(id = "ami", term = "ami", feminine = listOf("amie"), gender = Gender.Masculine)
+        for (typed in listOf("ami ou amie", "un ami ou une amie")) assertEquals(Verdict.Correct, checker.checkFrench(typed, friend, Region.France).verdict, typed)
+        assertEquals(Verdict.Wrong, checker.checkFrench("ami ou chat", friend, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("tôt ou tar", inLove.copy(term = "tôt ou tard"), Region.France).verdict)
+    }
+
+    @Test
     fun formsTypedWithACommaAreRightWhenEachOneIs() {
         assertEquals(Verdict.Correct, checker.checkFrench("ami, amie", friend, Region.France).verdict)
         assertEquals(Verdict.Correct, checker.checkFrench("un ami, une amie", friend, Region.France).verdict)
@@ -866,6 +874,9 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, english("to clear (a table, a desk), to tidy", "to clear (a table, a desk)", "to tidy"))
         assertEquals(Verdict.Correct, english("house,", "house", "home"))
         assertEquals(Verdict.Close, english("house, houme", "house", "home"))
+        assertEquals(Verdict.Correct, english("a house or home", "house", "home"))
+        assertEquals(Verdict.Close, english("house or houme", "house", "home"))
+        assertEquals(Verdict.Wrong, english("house or garden", "house", "home"))
         assertEquals(Verdict.Correct, english("lulled, dulled", "dulled, lulled"))
         assertEquals(Verdict.Correct, english("attached, fond of, attached to", "attached to, fond of", "attached"))
         assertEquals(Verdict.Wrong, english("house, garden", "house", "home"))

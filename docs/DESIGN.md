@@ -532,7 +532,7 @@ A question is right whichever way French asks it: « Tu as des enfants ? », « 
 - In dictation none of this counts: only the words that were heard are right.
 - An answer without « ne » stays wrong. People leave it out when they speak, but the cards teach the full form.
 
-In English, a construction is right without the small word it ends in ("to decide" for "to decide to"), and a compound with or without its space. The other number ("dogs" for "dog"), an -ing form, or the verb for a noun is a near miss. An English word that is another card's meaning is wrong even when it is a letter away, since a learner who types "house" for "horse" didn't mistype. Half a proverb is wrong.
+In English, a construction is right without the small word it ends in ("to decide" for "to decide to"), and a compound with or without its space. The other number ("dogs" for "dog"), an -ing form, or the verb for a noun is a near miss. An English word that is another card's meaning is wrong even when it is a letter away, since a learner who types "house" for "horse" didn't mistype. Half a proverb is wrong. Several answers typed at once are right when each one is, with a comma, a slash, or an "or" between them, and the same holds in French.
 
 ### Regional forms
 

@@ -74,10 +74,11 @@ internal object EnglishAnswers {
             }
             return AnswerResult(if (same == null) Verdict.Close else Verdict.Correct, onCard(same ?: right.first()))
         }
-        // Several meanings typed at once, "house, home" or "house / home", are right when each one is. So
+        // Several meanings typed at once, "house, home", "house / home", or "house or home", are right when each one is. So
         // they are read before the near misses: "lulled, dulled" is a letter or two from "dulled, lulled".
         val parts = if (whole) emptyList() else topLevelParts(input).flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else it.split(SLASH) }
             .filter { it.any(Char::isLetterOrDigit) }
+            .let { if (it.size > 1 || whole || ANY_BRACKET.containsMatchIn(input)) it else typed.split(OR) }
         val several = if (parts.size > 1) parts.map { check(it, entry, isWord, opposites) }.maxBy { SEVERITY[it.verdict.ordinal] } else null
         if (several?.verdict == Verdict.Correct) return several
         if (opposites.any { check(input, it, isWord).verdict == Verdict.Correct }) return AnswerResult(Verdict.Wrong, null)
@@ -236,6 +237,7 @@ internal object EnglishAnswers {
     /** What a comma cuts off a longer phrase: "a grumpy, unsociable person", "if I were you, I'd…". */
     private val UNFINISHED = setOf("i'd", "would", "stubbornly", "a grumpy", "by someone else's decision")
     private val ARTICLE = Regex("^(?:an?|the) ")
+    private const val OR = " or "
     private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)
     /**
      * "A or b" with one word each side. "A hundred or so", "more or less" and "somehow or other"

@@ -187,6 +187,9 @@ class AnswerChecker(
         primary.firstOrNull { (candidate, _) -> bodies.any { isClose(it, candidate, keepArticle = phrase) } }?.let { (candidate, _) ->
             return AnswerResult(if (isOtherWord(word, entry)) Verdict.Wrong else Verdict.Close, candidate)
         }
+        // « Ami ou amie » is both forms, as « ami, amie » is. It comes last, since « tôt ou tard » is one expression.
+        val either = typed.split(OR).filter { it.isNotBlank() }
+        if (either.size > 1) return either.map { checkWord(it, entry, region, sameMeaning, mixedUp) }.maxBy { SEVERITY[it.verdict.ordinal] }
         return AnswerResult(Verdict.Wrong, null)
     }
 
@@ -434,6 +437,8 @@ class AnswerChecker(
 
         /** What may stand between two forms typed at once: a slash, a comma or a semicolon. */
         internal val LIST = Regex("\\s*[/,;]\\s*")
+
+        private val OR = Regex("\\s+ou\\s+", RegexOption.IGNORE_CASE)
 
         /** How far each verdict is from right, so that the worst of several answers stands. */
         internal val SEVERITY = Verdict.entries.map {

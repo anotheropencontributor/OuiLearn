@@ -54,9 +54,12 @@ import platform.UIKit.UIWindowLevelNormal
 import platform.UIKit.UIWindowScene
 import platform.UniformTypeIdentifiers.UTTypeData
 import platform.UniformTypeIdentifiers.UTTypeFolder
+import platform.darwin.DISPATCH_TIME_NOW
 import platform.darwin.NSObject
+import platform.darwin.dispatch_after
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
+import platform.darwin.dispatch_time
 
 // Files are paths or file URLs on iOS. A new backup or export is written to a temporary file first,
 // then handed to the system's export sheet, where the learner picks where it goes (Files, iCloud
@@ -265,6 +268,18 @@ object IosDocumentFiles : DocumentFiles<String> {
     }
 }
 
+/**
+ * Runs [then] once [picker] has left the screen, or after a second at most. UIKit drops an alert that is shown
+ * while the picker is still on its way out, and a small backup is read before that.
+ */
+private fun onceGone(picker: UIViewController, tries: Int = 20, then: () -> Unit) {
+    if (tries == 0 || picker.presentingViewController == null) return then()
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, LOOK_AGAIN), dispatch_get_main_queue()) { onceGone(picker, tries - 1, then) }
+}
+
+/** In nanoseconds. */
+private const val LOOK_AGAIN = 50_000_000L
+
 // UIKit holds a picker's delegate weakly, so the open pickers' delegates are kept here. A companion
 // object of an Objective-C subclass can't hold fields.
 private val live = mutableSetOf<PickerDelegate>()
@@ -276,8 +291,10 @@ private class PickerDelegate(
 ) : NSObject(), UIDocumentPickerDelegateProtocol {
     override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) {
         live.remove(this)
-        onPicked(didPickDocumentsAtURLs)
-        onClosed()
+        onceGone(controller) {
+            onPicked(didPickDocumentsAtURLs)
+            onClosed()
+        }
     }
 
     override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {

@@ -6307,7 +6307,6 @@ lx-blondinet-noun	blonde girl
 lx-blondir-verb	to brown
 lx-blottir-verb	to snuggle
 lx-blouse-noun	white coat
-lx-blush-noun	blush
 lx-bobonne-noun	wife
 lx-boeuf-noun	steer
 lx-boite-noun	employer
@@ -6745,7 +6744,6 @@ lx-circuler-verb	to run
 lx-circuler-verb	to travel
 lx-cite-noun	council estate
 lx-cite-noun	town
-lx-citronnade-noun	lemonade
 lx-clair-adj	bright
 lx-clairement-adv	obviously
 lx-clairement-adv	plainly
@@ -7365,7 +7363,6 @@ lx-demolir-verb	to knock down
 lx-demolir-verb	to tear down
 lx-demon-noun	daemon
 lx-demon-noun	devil
-lx-demonte-pneu-noun	tire iron
 lx-demonter-verb	to disassemble
 lx-demonter-verb	to take apart
 lx-demontrer-verb	to show
@@ -7382,7 +7379,6 @@ lx-depannage-noun	roadside repair
 lx-depanner-verb	to fix
 lx-depanner-verb	to help
 lx-depart-noun	leaving
-lx-depassement-noun	passing
 lx-depasser-verb	to go beyond
 lx-depasser-verb	to go over
 lx-depasser-verb	to pass
@@ -9126,7 +9122,6 @@ lx-irrecuperable-adj	beyond help
 lx-isole-adj	remote
 lx-isole-adj	secluded
 lx-isolement-noun	seclusion
-lx-isoloir-noun	voting booth
 lx-itineraire-noun	directions
 lx-ivre-adj	intoxicated
 lx-ivre-adj	drunken
@@ -9140,7 +9135,6 @@ lx-jalousie-noun	envy
 lx-jaloux-adj	envious
 lx-jamaicain-adj	of Jamaica
 lx-jamais-adv	not ever
-lx-jambiere-noun	shinguard
 lx-jante-noun	wheelrim
 lx-jaquette-noun	jacket
 lx-jardin-noun	back garden
@@ -9340,7 +9334,6 @@ lx-lourd-adj	loaded with
 lx-ludique-adj	playful
 lx-luire-verb	to gleam
 lx-luire-verb	to glow
-lx-luminaire-noun	light fixture
 lx-lunaire-adj	absurd
 lx-lunette-noun	eyeglasses
 lx-lunette-noun	specs
@@ -10438,6 +10431,7 @@ lx-psychopathe-noun	psycho
 lx-psychotrope-noun	psychoactive drug
 lx-puant-adj	stinky
 lx-pub-noun	commercial
+lx-publiciste-noun	publicist
 lx-publicitaire-adj	publicity
 lx-puce-noun	bullet
 lx-puce-noun	microchip
@@ -11312,7 +11306,6 @@ lx-soudain-adv	all at once
 lx-soudainement-adv	all of a sudden
 lx-soude-noun	lye
 lx-souffler-verb	to take a breather
-lx-souffre-douleur-noun	punching bag
 lx-souffrir-verb	to be in pain
 lx-souiller-verb	to profane
 lx-souiller-verb	to blacken

@@ -328,6 +328,8 @@ class PhraseDrillTest {
             Triple(PhraseKind.Constructions, "ce n'est pas la peine de + infinitif", "rien ne sert de + infinitif"),
             Triple(PhraseKind.Expressions, "se faire des cheveux blancs", "se faire du souci"),
             Triple(PhraseKind.Expressions, "bon gré mal gré", "à contrecœur"),
+            Triple(PhraseKind.Expressions, "être sur son trente-et-un", "tiré à quatre épingles"),
+            Triple(PhraseKind.Expressions, "c'est bon", "c'est carré"),
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
             Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
             Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),

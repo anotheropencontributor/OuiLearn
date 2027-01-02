@@ -485,7 +485,7 @@ class PhraseDrill(
 
         private fun glosses(item: PhraseItem): Set<String> =
             item.meanings.flatMap { it.split(';', ',') }
-                .map { it.replace(BRACKETS, "").lowercase().trim().removePrefix("to ").trim() }
+                .map { it.replace(BRACKETS, "").lowercase().trim().removePrefix("to ").removePrefix("be ").trim() }
                 .filter { it.length > 1 }
                 .toSet()
 

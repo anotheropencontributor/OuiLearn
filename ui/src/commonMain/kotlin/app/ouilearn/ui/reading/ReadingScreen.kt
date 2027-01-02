@@ -92,6 +92,7 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.collectOnceInPlace
+import app.ouilearn.ui.components.headlineMargins
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -678,7 +679,12 @@ private fun ReadingPage(
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
             val taken = reached + answers.size
             if (book && halfTaken) OverviewPanel(true, readFirst = false) { Box(Modifier.fillMaxSize()) { otherHalf() } }
-            else Overview(beside, foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null) {
+            else Overview(
+                beside,
+                foot = if (heard == null) { { ListenButton({ listenHere() }, Modifier.fillMaxWidth()) } } else null,
+                // A text of the learner's own starts with its title, the others with their level.
+                above = if (text.own != null) headlineMargins(20.dp).calculateTopPadding() else 20.dp,
+            ) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
             if (paged && !panel && heard == null && !(under && sheet != null)) {

@@ -81,6 +81,7 @@ import app.ouilearn.core.reading.HeardPlace
 import app.ouilearn.data.TextSpeeds
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.Tip
@@ -363,7 +364,7 @@ private fun NoVoice(listening: Listening, ground: Color) {
                 }
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        PanelButtons {
             val open = system.hasSpeechSettings
             FilledTonalButton(
                 onClick = {

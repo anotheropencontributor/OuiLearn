@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.TitledMargins
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
@@ -356,7 +357,7 @@ private fun LazyListScope.groups(vm: WordListViewModel, check: ListCheck) {
         item(key = "look") { GroupHeading(stringResource(Res.string.list_look, grouped(look.size)), Modifier.padding(bottom = Spacing.m)) }
         itemsIndexed(look, key = { i, _ -> "look$i" }) { i, item ->
             Panel(Modifier.fillMaxWidth().padding(bottom = if (i == look.lastIndex) Spacing.xl else Spacing.m)) {
-                Box(Modifier.padding(Spacing.l)) { LookAt(vm, check, item) }
+                Box(Modifier.padding(TitledMargins)) { LookAt(vm, check, item) }
             }
         }
     }

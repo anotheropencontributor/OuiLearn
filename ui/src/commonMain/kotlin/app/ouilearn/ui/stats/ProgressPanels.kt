@@ -200,7 +200,8 @@ internal fun KnownPanel(
                 },
                 note = {
                     val lines = listOf(marked to Res.plurals.progress_marked, smallWords to Res.plurals.progress_small_words).filter { it.first > 0 }
-                    if (lines.isNotEmpty()) Column {
+                    // As far apart as the two lines of one that wraps.
+                    if (lines.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         for ((counted, line) in lines) Text(fr(pluralStringResource(line, counted, grouped(counted))), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },

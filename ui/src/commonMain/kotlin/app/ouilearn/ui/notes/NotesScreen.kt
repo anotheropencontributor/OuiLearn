@@ -334,7 +334,9 @@ private fun NoteCard(line: NoteLine, search: NoteSearch?, modifier: Modifier, ye
 
 @Composable
 private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
-    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    // A title has more room over its letters than the text under it has below.
+    val lift = if (line.title.isBlank()) 0.dp else 2.dp
+    Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m - lift, bottom = Spacing.m + lift), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         val start = search?.line(line.text) ?: noteStart(line.text, between = "\n")
         val title = line.title.ifBlank { start }
         EndOrUnder(

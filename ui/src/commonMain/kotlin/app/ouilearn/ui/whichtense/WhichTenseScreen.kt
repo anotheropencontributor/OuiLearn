@@ -90,6 +90,7 @@ import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.TrainerScaffold
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -288,7 +289,8 @@ private fun ColumnScope.Setup(practice: WhichTensePractice, level: Level, onChoo
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    // The words of these buttons stand level with the headings, not the edges of their room to touch.
+    FlowRow(Modifier.bleed(Spacing.m), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (groups.size < TenseGroup.entries.size) {
             TextButton(onClick = { onChoose(practice.copy(groups = TenseGroup.entries.toSet())) }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.words_all))

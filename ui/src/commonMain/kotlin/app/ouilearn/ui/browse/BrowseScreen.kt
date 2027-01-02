@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -495,13 +496,14 @@ private fun CountTile(group: WordGroup, count: Int, oneLine: Boolean, icon: Bool
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(COUNT_GAP),
         ) {
+            // The room over the figures in their line is larger than what is under the name, and would push both down.
             if (oneLine) {
-                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(COUNT_GAP)) {
+                Row(Modifier.weight(1f).offset(y = (-2).dp), horizontalArrangement = Arrangement.spacedBy(COUNT_GAP)) {
                     number(Modifier.alignByBaseline())
                     name(Modifier.alignByBaseline())
                 }
             } else {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f).offset(y = (-3).dp)) {
                     number(Modifier)
                     name(Modifier)
                 }

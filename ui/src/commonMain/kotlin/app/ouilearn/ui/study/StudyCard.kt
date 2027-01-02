@@ -352,7 +352,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
+                CardLead(state, scroll, least = if (afloat && underSwitch) (if (low) 0.dp else 12.dp) else if (state.easier) 8.dp else 24.dp)
                 front(state, false)
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
                 Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))

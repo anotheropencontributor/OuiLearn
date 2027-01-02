@@ -201,7 +201,7 @@ private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> U
     val shown = fr(sentence.fr)
     val title = fr(if (frenchUi()) sentence.source.titleFr ?: sentence.source.title else sentence.source.title)
     Column(
-        Modifier.fillMaxWidth().drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }.padding(start = Spacing.l),
+        Modifier.fillMaxWidth().drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }.padding(start = Spacing.l, bottom = BELOW),
     ) {
         FrenchText(
             emphasised(shown, sentence, fr(sentence.fr.substring(sentence.start, sentence.end))),
@@ -212,8 +212,8 @@ private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> U
             ),
             answered = true,
         )
-        // The English and the source are one target, tall enough to tap without spreading the lines.
-        Column(Modifier.bleed(Spacing.s).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // The English and the source are one target, tall enough to tap without spreading the lines or making the bar longer.
+        Column(Modifier.bleed(Spacing.s, BELOW).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = BELOW), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(en(sentence.en), style = MaterialTheme.typography.bodyMedium)
             val from = stringResource(if (sentence.source.lesson) Res.string.word_meet_lesson else Res.string.word_meet_text, title)
             Text(
@@ -224,6 +224,9 @@ private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> U
         }
     }
 }
+
+/** How far the bar beside a sentence goes on under its last line, and how far its target reaches past it. */
+private val BELOW = 3.dp
 
 /**
  * [shown] with the word in bold. Its place was found in the sentence as the deck has it, and spacing

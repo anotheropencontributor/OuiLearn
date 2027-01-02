@@ -100,6 +100,7 @@ private val PAIRED_WIDTH = 1440.dp
 private val PAIRED_FROM = 1040.dp
 
 private val OVERVIEW_WIDTH = 328.dp
+private val OVERVIEW_INSET = 20.dp
 
 /** The narrowest a panel gets where it takes the room beside a column in the middle of the page. */
 private val OVERVIEW_MIN_WIDTH = 240.dp
@@ -433,7 +434,8 @@ fun OverviewBox(modifier: Modifier = Modifier, content: @Composable BoxScope.() 
  * buttons: [level] gives the middle of that row, as a distance down from the top of the window, and
  * a panel short enough rises until its own middle is there. A taller one keeps to the corner.
  *
- * What is at the panel's own [foot] stays in view while the rest scrolls.
+ * What is at the panel's own [foot] stays in view while the rest scrolls. [above] is the room over what
+ * it starts with, which is less for a headline.
  */
 @Composable
 fun Overview(
@@ -442,6 +444,7 @@ fun Overview(
     readFirst: Boolean = true,
     level: () -> Float? = { null },
     foot: (@Composable () -> Unit)? = null,
+    above: Dp = OVERVIEW_INSET,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     OverviewPanel(beside, modifier, readFirst, level) {
@@ -449,12 +452,12 @@ fun Overview(
         Column {
             ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.weight(1f, fill = false), showArrow = false) {
                 Column(
-                    Modifier.fillMaxWidth().verticalScroll(scroll).padding(20.dp),
+                    Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = OVERVIEW_INSET, end = OVERVIEW_INSET, top = above, bottom = OVERVIEW_INSET),
                     verticalArrangement = Arrangement.spacedBy(Spacing.xl),
                     content = content,
                 )
             }
-            foot?.let { Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) { it() } }
+            foot?.let { Box(Modifier.fillMaxWidth().padding(start = OVERVIEW_INSET, end = OVERVIEW_INSET, bottom = OVERVIEW_INSET)) { it() } }
         }
     }
 }

@@ -179,7 +179,7 @@ fun NoteContents(
                 ScrollCueBox(scroll, ground, Modifier.fillMaxSize(), showArrow = false) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l)) {
                         Row(Modifier.onSizeChanged { head = it.height }, verticalAlignment = Alignment.Top) {
-                            Column(Modifier.weight(1f).padding(top = Spacing.m)) {
+                            Column(Modifier.weight(1f).padding(top = Spacing.s)) {
                                 TitleField(editor, Modifier.focusRequester(titleFocus).onFocusChanged {
                                     inTitle = it.isFocused
                                     if (inTitle) {

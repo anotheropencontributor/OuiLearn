@@ -93,6 +93,27 @@ class SpreadTest {
         assertNull(Spread.offer(waiting = 0, dailyGoal = 0, most = 200))
     }
 
+    /** The first bar of the next days on Progress is the number on Today, and what today has no room for comes after it. */
+    @Test
+    fun theNextDaysBeginWithTheReviewsOnToday() = runBlocking {
+        suspend fun forecast(settings: Settings) = StatsRepository(db, store(settings)).overview().first().forecast
+        waiting(24)
+        // The other direction of the first word is due too, and has to wait for a day without it.
+        val other = db.cards().forEntry("w1").first { it.direction == Direction.Production }
+        db.cards().upsert(other.copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = now - 9 * DAY, due = now - DAY, introducedAt = now - 60 * DAY))
+
+        val open = forecast(settings)
+        assertEquals(today(settings).dueNow, open.first())
+        assertEquals(listOf(24, 1, 0), open.take(3))
+        assertEquals("the daily maximum", listOf(10, 10, 5, 0), forecast(settings.copy(maxReviewsPerDay = 10)).take(4))
+        assertEquals("spread over the days", listOf(5, 5, 5, 5, 5, 0), forecast(spread(5)).take(6))
+
+        val card = db.cards().forEntry("w1").first { it.direction == Direction.Recognition }
+        repo.grade(card, Rating.Easy, settings, 1_000, now)
+        assertEquals(today(settings).dueNow, forecast(settings).first())
+        assertEquals("the word answered comes back the other way round tomorrow", listOf(23, 1), forecast(settings).take(2))
+    }
+
     @Test
     fun itIsAskedOnceForABreak() = runBlocking {
         waiting(60)

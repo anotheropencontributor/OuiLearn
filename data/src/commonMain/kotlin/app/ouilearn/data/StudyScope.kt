@@ -24,6 +24,7 @@ import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.StartedCount
+import app.ouilearn.data.db.Upcoming
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -67,8 +68,8 @@ fun CardDao.observeLearningDue(scope: StudyScope, until: Long, dayStart: Long): 
 fun CardDao.observeDueWordCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
     observeDueWordCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
-fun CardDao.observeUpcoming(scope: StudyScope, until: Long): Flow<List<Long>> =
-    observeUpcoming(until, scope.directions, scope.regions, scope.includeMastered)
+fun CardDao.observeUpcoming(scope: StudyScope, last: Long, until: Long, dayStart: Long): Flow<List<Upcoming>> =
+    observeUpcoming(last, until, dayStart, scope.directions, scope.regions, scope.includeMastered)
 
 /**
  * New cards, the ones asked for first. [directions] can narrow the learner's own, and [sentences] leave the sentences out.

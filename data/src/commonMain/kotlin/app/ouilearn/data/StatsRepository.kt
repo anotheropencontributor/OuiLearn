@@ -141,6 +141,7 @@ private data class Fresh(val alone: Int, val beside: Int, val anyLeft: Boolean)
 
 data class Overview(
     val daily: List<Pair<LocalDate, Int>>,
+    /** The reviews of today and the days after it, as they would be offered ([Forecast]). */
     val forecast: List<Int>,
     val minutesStudied: Long,
     val totalReviews: Int,
@@ -335,18 +336,16 @@ class StatsRepository(
         val scope = StudyScope(s)
         combine(
             observeGoalHistory(),
-            db.cards().observeUpcoming(scope, until = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY))),
+            combine(
+                db.cards().observeUpcoming(scope, last = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY)), until = day.end(now), dayStart = day.start(now)),
+                study.observeDue(s, now),
+            ) { cards, due -> Forecast.of(cards, due, Spread.mostReviews(s, due.spread), FORECAST_DAYS) { day.dayNumber(it) - day.dayNumber(now) } },
             db.cards().observeMaturity(StudyRepository.SETTLED_STABILITY),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),
-        ) { history, upcoming, cards, matureReviews, passes ->
+        ) { history, forecast, cards, matureReviews, passes ->
             val days = history.quarters
             val byDay = day.byDay(days).mapValues { it.value.count }
-            val forecast = IntArray(FORECAST_DAYS)
-            for (due in upcoming) {
-                val offset = (day.dayNumber(due) - day.dayNumber(today)).toInt().coerceAtLeast(0)
-                if (offset < FORECAST_DAYS) forecast[offset]++
-            }
             val met = history.met(day, s.dailyGoal)
             val calendar = calendar(byDay, today)
             Overview(
@@ -354,7 +353,7 @@ class StatsRepository(
                     val date = today.minus(back, DateTimeUnit.DAY)
                     date to (byDay[date.toEpochDays()] ?: 0)
                 },
-                forecast = forecast.toList(),
+                forecast = forecast,
                 minutesStudied = days.sumOf { it.millis } / 60_000,
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,

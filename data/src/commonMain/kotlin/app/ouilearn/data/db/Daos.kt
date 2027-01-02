@@ -952,15 +952,17 @@ interface CardDao {
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
     fun observeIntroducedSince(since: Long, until: Long): Flow<Int>
 
+    /** The cards due before [last], soonest first, and whether each has to wait for another day because of its word ([Upcoming.busy]). */
     @Query(
         """
-        SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
+        SELECT c.entryId, c.due, EXISTS ($SIBLING_BUSY) AS busy FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state != 'New' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
             AND c.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
-            AND c.due < :until
-        """
+            AND c.due < :last
+        ORDER BY c.due
+        """,
     )
-    fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+    fun observeUpcoming(last: Long, until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Upcoming>>
 
     /**
      * How many cards there are of each kind, by state, mark, and whether they are [settled] or more

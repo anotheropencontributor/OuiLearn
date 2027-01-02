@@ -71,7 +71,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -413,7 +413,7 @@ fun TutorialDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 16.dp, top = maxOf(16.dp, WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp), end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
+                        .padding(start = 16.dp, top = maxOf(16.dp, WindowInsets.systemBars.asPaddingValues().calculateTopPadding() + 8.dp), end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     // Room for the longest page, with the top of the tab it is about still in sight.

@@ -14,9 +14,13 @@ package app.ouilearn.ui.routine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Celebration
@@ -132,7 +136,7 @@ fun RoutineCelebration() {
     }
     Box(Modifier.fillMaxSize()) {
         burst?.let { Confetti(trigger = "routine-$it", modifier = Modifier.fillMaxSize()) }
-        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp)) { RoutineDone(left) }
+        PassingNote(day, Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Top)).padding(start = 16.dp, top = 16.dp, end = 16.dp)) { RoutineDone(left) }
     }
 }
 

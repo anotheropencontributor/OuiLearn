@@ -101,7 +101,7 @@ Within that, **New card order** (`Settings.newCardOrder`) decides.
 
 ## Which cards can come up
 
-A card with a priority skips the level, type, region, deck, and topic filters, since the learner asked for it. Once learned, it keeps coming back for review, even if it belongs to the region the learner doesn't study. Cards from the topics deck otherwise appear only if their topic is focused.
+A card with a priority skips the level, type, region, deck, and topic filters, since the learner asked for it. Once learned, it keeps coming back for review, even if it belongs to the region the learner doesn't study. A learner who moves up asks for nothing: the words they have started get a priority on their English to French card alone, so that it still comes (`CardDao.keepOtherDirections`). Words of a region they don't study get none, and lose it when that region is turned off (`StudyRepository.scopeChanged`). Cards from the topics deck otherwise appear only if their topic is focused.
 
 When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, with an Excluded tag. Including one gives it a priority, which `EntryRow.priority` shows. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). When a deck update moves a word the learner has started to the other region, `DeckInstaller` includes it, so its reviews go on. Ignored words show in topic lists with their tag. The topic list's **Add 5 to my cards** button leaves out both kinds.
 

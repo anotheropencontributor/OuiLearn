@@ -725,9 +725,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * further, stays where they are.
      */
     suspend fun moveUp(settings: SettingsRepository, to: Level) {
-        val from = settings.current().startLevel
-        if (to <= from) return
-        levelChanged(from, to)
+        val before = settings.current()
+        if (to <= before.startLevel) return
+        scopeChanged(before, before.withStartLevel(to))
         settings.update { it.withStartLevel(to) }
     }
 
@@ -735,11 +735,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     suspend fun stay(settings: SettingsRepository, to: Level) = settings.update { it.copy(declinedOffers = it.declinedOffers + Offer.HigherLevel.key(to)) }
 
     /**
-     * To call when the learner's level goes from [from] to [to], by an offer or in Settings. Words they
-     * have started keep coming back in the other direction.
+     * To call when the learner's level or regions change, by an offer or in Settings. Words they have started
+     * keep coming back in the other direction when they move up, unless they don't study the word's region.
      */
-    suspend fun levelChanged(from: Level, to: Level) {
-        if (to > from) saver.save { db.cards().keepOtherDirections(from.name, to.name) }
+    suspend fun scopeChanged(before: Settings, now: Settings) {
+        val regions = now.regionsToStudy
+        val added = regions - before.regionsToStudy.toSet()
+        val removed = before.regionsToStudy - regions.toSet()
+        if (now.startLevel <= before.startLevel && added.isEmpty() && removed.isEmpty()) return
+        saver.save {
+            if (removed.isNotEmpty()) db.cards().releaseOtherDirections(regions.map { it.name })
+            if (now.startLevel > before.startLevel) db.cards().keepOtherDirections(before.startLevel.name, now.startLevel.name, regions.map { it.name })
+            if (added.isNotEmpty()) db.cards().keepOtherDirections(Level.A1.name, now.startLevel.name, added.map { it.name })
+        }
     }
 
     suspend fun reset(entryId: String) {

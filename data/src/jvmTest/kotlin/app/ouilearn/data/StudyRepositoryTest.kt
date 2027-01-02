@@ -788,7 +788,7 @@ class StudyRepositoryTest {
     fun wordsComingBackAfterMovingUpGoBetweenTheNewOnes() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         (1..20).forEach { startYesterday("w$it") }
-        repo.levelChanged(Level.A2, Level.B1)
+        repo.scopeChanged(settings, settings.withStartLevel(Level.B1))
         val b1 = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = false)
         val (met, unmet) = Direction.Production to Direction.Recognition
         assertEquals(listOf(met, unmet, met, unmet, met, unmet), repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }.map { it.direction })
@@ -800,14 +800,43 @@ class StudyRepositoryTest {
     fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
-        repo.levelChanged(Level.A2, Level.B1)
+        repo.scopeChanged(settings, settings.withStartLevel(Level.B1))
         val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.A2, Level.B1), mixEasierWords = false)
         val queue = repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }
         assertEquals("w1" to Direction.Production, queue.first().let { it.entryId to it.direction })
         assertTrue("the rest are the new level's words", queue.drop(1).all { it.entryId.startsWith("b") })
 
-        repo.levelChanged(Level.B1, Level.A2)
+        repo.scopeChanged(b1, b1.withStartLevel(Level.A2))
         assertEquals("moving down changes nothing", 0, card("w2", Direction.Production).priority)
+    }
+
+    /** Nobody asked for the card that moving up puts first, so it goes by the learner's region like any other. */
+    @Test
+    fun aRegionTurnedOffTakesTheOtherDirectionsOfItsWordsToo() = runBlocking {
+        val ville = Entry(id = "q1", type = EntryType.Word, level = Level.A2, term = "dépanneur", en = listOf("convenience store"), region = Region.Quebec)
+        val asked = ville.copy(id = "q2", term = "tuque", en = listOf("winter hat"))
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(ville, asked)))
+        startYesterday("q1")
+        startYesterday("w1")
+        repo.prioritise("q2")
+        startYesterday("q2")
+        val both = settings.copy(studyOtherRegion = true, newPerDay = 20, mixEasierWords = false)
+        val b1 = both.withStartLevel(Level.B1)
+        val one = b1.copy(studyOtherRegion = false)
+        suspend fun first(settings: Settings) = repo.buildQueue(settings, now = noon + day).filter { it.priority > 0 }.map { it.entryId }.toSet()
+
+        repo.scopeChanged(both, b1)
+        assertEquals(setOf("q1", "q2", "w1"), first(b1))
+        repo.scopeChanged(b1, one)
+        assertEquals(setOf("q2", "w1"), first(one))
+        assertEquals(0, card("q1", Direction.Production).priority)
+        repo.scopeChanged(one, b1)
+        assertEquals(setOf("q1", "q2", "w1"), first(b1))
+
+        // Moving up with the region off leaves its words alone.
+        repo.unprioritise("q1")
+        repo.scopeChanged(both.copy(studyOtherRegion = false), one)
+        assertEquals(0, card("q1", Direction.Production).priority)
     }
 
     @Test

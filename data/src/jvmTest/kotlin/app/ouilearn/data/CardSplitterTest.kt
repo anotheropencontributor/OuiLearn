@@ -186,7 +186,7 @@ class CardSplitterTest {
     fun aCopyCountsAsStartedWhenTheLevelGoesUp() = runBlocking {
         learn("fin-de-semaine")
         split()
-        StudyRepository(db).levelChanged(Level.A2, Level.B1)
+        StudyRepository(db).scopeChanged(Settings(startLevel = Level.A2), Settings(startLevel = Level.B1))
         assertEquals("its other direction still comes", 1, card("week-end", Direction.Production).priority)
     }
 

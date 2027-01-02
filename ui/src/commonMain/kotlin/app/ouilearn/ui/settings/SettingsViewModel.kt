@@ -111,8 +111,8 @@ class SettingsViewModel(
     private val addPassedLessonSentences: suspend () -> Unit = {},
     /** Gives every word a listening card, for when listening cards are turned on. */
     private val addListeningCards: suspend () -> Unit = {},
-    /** Keeps the words already started going when the learner's level changes. */
-    private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
+    /** Keeps the words already started going when the learner's level or regions change. */
+    private val scopeChanged: suspend (before: Settings, now: Settings) -> Unit = { _, _ -> },
     /** Notes that the learner chose to pause the cards of a region. */
     private val regionPaused: suspend () -> Unit = {},
     /** Notes that the learner chose fewer new cards a day. */
@@ -163,7 +163,7 @@ class SettingsViewModel(
             val before = settingsRepo.current()
             settingsRepo.update(transform)
             val now = settingsRepo.current()
-            if (now.startLevel != before.startLevel) levelChanged(before.startLevel, now.startLevel)
+            scopeChanged(before, now)
             if (!now.regionsToStudy.containsAll(before.regionsToStudy)) regionPaused()
             if (now.newPerDay < before.newPerDay) newLowered()
         }

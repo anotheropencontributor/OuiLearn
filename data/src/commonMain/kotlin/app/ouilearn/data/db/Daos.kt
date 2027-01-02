@@ -579,17 +579,28 @@ interface CardDao {
     /**
      * Puts the other directions of words already started, from level [from] up to but not at [to],
      * first among new cards. The queue otherwise leaves cards below the learner's level for last, so
-     * moving up from [from] to [to] would strand them.
+     * moving up from [from] to [to] would strand them. Only words of [regions] do, as the priority would
+     * bring the others back into the reviews too.
      */
     @Query(
         """
         UPDATE cards SET priority = 1 WHERE state = 'New' AND flag = 'None' AND priority = 0 AND direction = 'Production'
-            AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to)
+            AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to AND region IN (:regions))
             AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition'
                 AND (s.introducedAt IS NOT NULL OR s.reps > 0) AND s.flag != 'Ignored')
         """
     )
-    suspend fun keepOtherDirections(from: String, to: String)
+    suspend fun keepOtherDirections(from: String, to: String, regions: List<String>)
+
+    /** Takes back what [keepOtherDirections] did for words of none of [regions]. Nobody asked for those, so they wait with the rest of their region. */
+    @Query(
+        """
+        UPDATE cards SET priority = 0 WHERE priority = $LISTED AND direction = 'Production'
+            AND entryId IN (SELECT id FROM entries WHERE region NOT IN (:regions))
+            AND entryId IN (SELECT entryId FROM cards WHERE direction = 'Recognition' AND priority = 0)
+        """
+    )
+    suspend fun releaseOtherDirections(regions: List<String>)
 
     @Query("UPDATE cards SET flag = :flag WHERE entryId = :entryId")
     suspend fun setFlag(entryId: String, flag: Flag)

@@ -111,6 +111,7 @@ The exercises read the right answer aloud, more changes can be taken back with *
 
 ### Progress, setup, and backups
 
+- The question before a restore says more clearly what is replaced, and that your notes and the texts you added to **Reading** are kept. The same goes for the other messages about backups.
 - **Next 14 days** on **Progress** agrees with **Today** and keeps to your daily maximum.
 - The study calendar goes back to your first month.
 - Once you have studied for ten hours, your time is given in hours.

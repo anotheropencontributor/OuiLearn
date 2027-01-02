@@ -178,7 +178,7 @@ class StartProblemTest {
         setContent { if (app == null) StartProblemPage(start) { app = it } }
         waitFor("Nothing seems to be missing.")
         onNodeWithText("Reviews", substring = true).assertTextContains("1")
-        onNodeWithText("Your notes and texts").assertTextContains("1")
+        onNodeWithText("Your notes and the texts you added to Reading").assertTextContains("1")
         // Nothing the learner never had is listed.
         onNodeWithText("Texts read").assertDoesNotExist()
         onNodeWithText("Continue with this progress").performClick()

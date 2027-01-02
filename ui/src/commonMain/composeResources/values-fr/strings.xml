@@ -663,9 +663,9 @@
     <string name="notes_last_week">La semaine dernière</string>
     <string name="notes_earlier">Plus anciennes</string>
     <string name="notes_take">Récupérer les notes d’une sauvegarde</string>
-    <string name="notes_take_help">Ajoute les notes d’une sauvegarde aux vôtres sans rien changer d’autre</string>
+    <string name="notes_take_help">Ajoute les notes d’une sauvegarde, et les textes que vous aviez ajoutés dans Lecture, à ceux de cet appareil. Votre progression reste telle quelle.</string>
     <string name="notes_take_title">Ajouter ces notes ?</string>
-    <string name="notes_take_only">Seules les notes viennent de cette sauvegarde. Votre progression reste telle quelle.</string>
+    <string name="notes_take_only">Les notes de la sauvegarde, et les textes que vous aviez ajoutés dans Lecture, s’ajoutent à ceux de cet appareil. Votre progression reste telle quelle.</string>
     <plurals name="notes_take_added">
         <item quantity="one">%1$d note à ajouter</item>
         <item quantity="many">%1$d notes à ajouter</item>
@@ -1110,9 +1110,9 @@
     <string name="settings_folder_motion">Mouvements et confettis</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
-    <string name="backup_export_help">Progression, historique des révisions, notes, vos propres textes et cartes, routines et réglages</string>
+    <string name="backup_export_help">Progression, historique des révisions, notes, textes que vous avez ajoutés dans Lecture, vos propres cartes, routines et réglages</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
-    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes et vos textes</string>
+    <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes et les textes que vous avez ajoutés dans Lecture</string>
     <string name="backup_encrypt">Protéger par un mot de passe</string>
     <string name="backup_encrypt_help">Chiffrement AES-256. Un mot de passe perdu ne peut pas être récupéré.</string>
     <string name="backup_password">Mot de passe</string>
@@ -1123,7 +1123,7 @@
     <string name="backup_wrong_password">Mot de passe incorrect, ou fichier endommagé</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, l’historique de vos révisions, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
+    <string name="backup_confirm_body">La sauvegarde remplacera la progression, l’historique des révisions, vos propres cartes, les routines et les réglages sur cet appareil. Vos notes actuelles et les textes que vous avez ajoutés dans Lecture seront conservés, en plus de ceux de la sauvegarde. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
     <string name="restore_in_backup">Dans la sauvegarde</string>
     <string name="restore_on_device">Sur cet appareil</string>
     <string name="backup_replace">Remplacer</string>
@@ -1137,7 +1137,7 @@
     </plurals>
     <string name="restore_copy_title">Revenir à la progression d’avant une restauration</string>
     <string name="restore_copy_last">Dernière copie : %1$s</string>
-    <string name="restore_copy_body">Vous retrouverez la progression, l’historique de vos révisions, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes et vos textes restent, et une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
+    <string name="restore_copy_body">Vous retrouverez la progression, l’historique de vos révisions, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes actuelles et les textes que vous avez ajoutés dans Lecture seront conservés, en plus de ceux de la copie. Une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s mot commencé</item>
         <item quantity="many">%1$s mots commencés</item>
@@ -1627,7 +1627,7 @@
     <string name="reset_title">Réinitialiser OuiLearn</string>
     <string name="reset_summary">Effacer toute la progression et les réglages, et recommencer depuis la configuration</string>
     <string name="reset_confirm_title">Tout effacer ?</string>
-    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, vos textes, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
+    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, les textes que vous avez ajoutés dans Lecture, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
     <string name="reset_copies">Les copies enregistrées avant une restauration sont supprimées aussi.</string>
     <string name="reset_backup_first">Exporter d’abord une sauvegarde</string>
     <string name="reset_understand">Je comprends que c’est irréversible</string>
@@ -3390,7 +3390,7 @@
     <string name="damaged_found">Voici ce qui est encore lisible :</string>
     <string name="damaged_nothing">OuiLearn n’y a plus rien trouvé de lisible.</string>
     <string name="damaged_words">Mots étudiés ou marqués</string>
-    <string name="damaged_notes">Vos notes et vos textes</string>
+    <string name="damaged_notes">Vos notes et les textes que vous avez ajoutés dans Lecture</string>
     <string name="damaged_last">Dernière : %1$s</string>
     <string name="damaged_missing">Il en manque %1$s</string>
     <string name="damaged_missing_more">Il en manque %1$s, peut-être plus</string>

@@ -236,7 +236,7 @@ OuiLearn doesn’t sync between devices, but a backup moves your progress, your 
 
 On a computer you can also double-click the file. OuiLearn then asks before it replaces anything. With a portable version, right-click the file, choose **Open with**, and pick `OuiLearn.exe`.
 
-This works between phones and computers in both directions. The new device needs the same version of OuiLearn or a later one. Restoring replaces the progress on the device you restore to, and keeps notes that are only there. OuiLearn saves a copy of what it replaces first, and **Go back to before a restore** in **Backups and data** brings that back. To bring over your notes and nothing else, choose **Get notes from a backup** instead.
+This works between phones and computers in both directions. The new device needs the same version of OuiLearn or a later one. Restoring replaces the progress on the device you restore to, and keeps the notes there and the texts you added to **Reading**. OuiLearn saves a copy of what it replaces first, and **Go back to before a restore** in **Backups and data** brings that back. To bring over only your notes and those texts, choose **Get notes from a backup** instead.
 
 ## After an update
 

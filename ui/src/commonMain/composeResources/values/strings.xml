@@ -680,9 +680,9 @@
     <string name="notes_last_week">Last week</string>
     <string name="notes_earlier">Earlier</string>
     <string name="notes_take">Get notes from a backup</string>
-    <string name="notes_take_help">Adds the notes in a backup to yours and changes nothing else</string>
+    <string name="notes_take_help">Adds the notes in a backup, and the texts you added to Reading, to those on this device. Your progress stays as it is.</string>
     <string name="notes_take_title">Add these notes?</string>
-    <string name="notes_take_only">Only the notes come from this backup. Your progress stays as it is.</string>
+    <string name="notes_take_only">This adds the notes in the backup, and the texts you added to Reading, to those on this device. Your progress stays as it is.</string>
     <plurals name="notes_take_added">
         <item quantity="one">%1$d note to add</item>
         <item quantity="other">%1$d notes to add</item>
@@ -1100,9 +1100,9 @@
     <string name="settings_folder_motion">Animations and confetti</string>
 
     <string name="backup_export">Export backup</string>
-    <string name="backup_export_help">Progress, review history, notes, your own texts and cards, routines, and settings</string>
+    <string name="backup_export_help">Progress, review history, notes, the texts you added to Reading, your own cards, routines, and settings</string>
     <string name="backup_import">Restore backup</string>
-    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes and texts</string>
+    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes and the texts you added to Reading</string>
     <string name="backup_encrypt">Protect with a password</string>
     <string name="backup_encrypt_help">AES-256 encryption. There is no way to recover a lost password.</string>
     <string name="backup_password">Password</string>
@@ -1113,7 +1113,7 @@
     <string name="backup_wrong_password">Wrong password, or the file is damaged</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, review history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
+    <string name="backup_confirm_body">The backup will replace the progress, review history, own cards, routines, and settings on this device. Your existing notes, and the texts you added to Reading, are kept alongside those in the backup. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
     <string name="restore_in_backup">In the backup</string>
     <string name="restore_on_device">On this device</string>
     <string name="backup_replace">Replace</string>
@@ -1126,7 +1126,7 @@
     </plurals>
     <string name="restore_copy_title">Go back to before a restore</string>
     <string name="restore_copy_last">Last copy: %1$s</string>
-    <string name="restore_copy_body">This brings back the progress, review history, own cards, routines, and settings of that time. Your notes and texts stay, and what you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
+    <string name="restore_copy_body">This brings back the progress, review history, own cards, routines, and settings of that time. Your existing notes, and the texts you added to Reading, are kept alongside those in the copy. What you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s word started</item>
         <item quantity="other">%1$s words started</item>
@@ -1604,7 +1604,7 @@
     <string name="reset_title">Reset OuiLearn</string>
     <string name="reset_summary">Erase all progress and settings, and start again from setup</string>
     <string name="reset_confirm_title">Erase everything?</string>
-    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, texts, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
+    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, the texts you added to Reading, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
     <string name="reset_copies">The copies saved before a restore are deleted too.</string>
     <string name="reset_backup_first">Export a backup first</string>
     <string name="reset_understand">I understand this can’t be undone</string>
@@ -3301,7 +3301,7 @@
     <string name="damaged_found">This can still be read:</string>
     <string name="damaged_nothing">OuiLearn found nothing in it that can still be read.</string>
     <string name="damaged_words">Words studied or marked</string>
-    <string name="damaged_notes">Your notes and texts</string>
+    <string name="damaged_notes">Your notes and the texts you added to Reading</string>
     <string name="damaged_last">Last one: %1$s</string>
     <string name="damaged_missing">%1$s missing</string>
     <string name="damaged_missing_more">%1$s missing, maybe more</string>

@@ -43,8 +43,16 @@
         <item>Impossible de lire ce fichier</item>
     </string-array>
     <string-array name="backup_unsupported_languages">
-        <item>That isn’t an OuiLearn backup, or it was made by a newer version</item>
-        <item>Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</item>
+        <item>That isn’t an OuiLearn backup</item>
+        <item>Ce n’est pas une sauvegarde OuiLearn</item>
+    </string-array>
+    <string-array name="backup_newer_languages">
+        <item>This backup was made by a newer version of OuiLearn. Update the app on this device, then try again.</item>
+        <item>Cette sauvegarde vient d’une version plus récente de OuiLearn. Mettez l’application à jour sur cet appareil, puis réessayez.</item>
+    </string-array>
+    <string-array name="backup_damaged_languages">
+        <item>This backup is damaged or incomplete. Copy the file to this device again, or use another backup.</item>
+        <item>Cette sauvegarde est endommagée ou incomplète. Copiez de nouveau le fichier sur cet appareil, ou utilisez une autre sauvegarde.</item>
     </string-array>
     <string-array name="restore_not_saved_languages">
         <item>Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</item>

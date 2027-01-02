@@ -86,6 +86,7 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
      */
     private fun read(open: () -> InputStream): Backup = damagedIfIo {
         BackupFile.decodeJson(
+            start = open().use { it.readUpTo(BackupFile.NAMED_WITHIN) }.decodeToString(),
             header = { parse(BackupFile.BackupHeader.serializer(), open) },
             backup = { parse(Backup.serializer(), open) },
         )
@@ -98,7 +99,7 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
     private inline fun <T> damagedIfIo(block: () -> T): T = try {
         block()
     } catch (e: java.io.IOException) {
-        throw BackupException.Unsupported("Damaged backup")
+        throw BackupException.Damaged()
     }
 
     /** A stream that refuses to give more than [MAX_JSON_BYTES], so a crafted file can't fill the memory. */
@@ -139,13 +140,13 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
 
     private fun decrypt(bytes: ByteArray, password: CharArray): ByteArray {
         // A file cut short (an interrupted copy or download) can't even hold the header.
-        if (bytes.size < HEADER_BYTES + TAG_BITS / 8) throw BackupException.Unsupported("Damaged backup")
+        if (bytes.size < HEADER_BYTES + TAG_BITS / 8) throw BackupException.Damaged()
         val buffer = ByteBuffer.wrap(bytes)
         buffer.position(MAGIC.size)
         val version = buffer.get()
-        if (version != ENCRYPTED_VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
+        if (version != ENCRYPTED_VERSION) throw BackupException.Newer()
         val rounds = buffer.int
-        if (rounds !in BackupFile.ITERATIONS) throw BackupException.Unsupported("Damaged backup header")
+        if (rounds !in BackupFile.ITERATIONS) throw BackupException.Damaged()
         val salt = ByteArray(SALT_BYTES).also(buffer::get)
         val iv = ByteArray(IV_BYTES).also(buffer::get)
         return try {

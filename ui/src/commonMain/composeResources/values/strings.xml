@@ -1109,7 +1109,7 @@
     <string name="backup_password_short">At least 8 characters</string>
     <string name="backup_password_mismatch">The passwords don’t match</string>
     <string name="backup_password_title">This backup is encrypted</string>
-    <string name="backup_wrong_password">Wrong password</string>
+    <string name="backup_wrong_password">Wrong password, or the file is damaged</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
     <string name="backup_confirm_body">Your current progress, review history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
@@ -1139,7 +1139,9 @@
     <string name="restore_copy_failed_confirm">Restore without a copy</string>
     <string name="backup_failed">The file couldn’t be saved. Try another folder.</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
-    <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
+    <string name="backup_unsupported">That isn’t an OuiLearn backup</string>
+    <string name="backup_newer">This backup was made by a newer version of OuiLearn. Update the app on this device, then try again.</string>
+    <string name="backup_damaged">This backup is damaged or incomplete. Copy the file to this device again, or use another backup.</string>
     <string name="restore_not_saved">Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</string>
     <string name="anki_export">Export to Anki</string>
     <string name="anki_export_help">A text file Anki can import (File → Import)</string>
@@ -1589,7 +1591,7 @@
         <item quantity="one">No automatic backup for %1$d day. Choose the folder again or back up now.</item>
         <item quantity="other">No automatic backup for %1$d days. Choose the folder again or back up now.</item>
     </plurals>
-    <string name="auto_backup_failed">Couldn’t save to that folder. Choose it again.</string>
+    <string name="auto_backup_failed">Couldn’t save to that folder. It may be full or gone. Choose it again, or choose another one.</string>
     <string name="backup_folder_lost">Automatic backups can’t reach their folder</string>
     <string name="auto_backup_kept">Nothing to back up yet. The backups already in this folder were left as they are.</string>
     <string name="store_backup_title">Keep a copy of your progress</string>

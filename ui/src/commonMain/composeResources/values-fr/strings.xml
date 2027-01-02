@@ -1119,7 +1119,7 @@
     <string name="backup_password_short">Au moins 8 caractères</string>
     <string name="backup_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="backup_password_title">Cette sauvegarde est chiffrée</string>
-    <string name="backup_wrong_password">Mot de passe incorrect</string>
+    <string name="backup_wrong_password">Mot de passe incorrect, ou fichier endommagé</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
     <string name="backup_confirm_body">Votre progression, l’historique de vos révisions, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
@@ -1152,7 +1152,9 @@
     <string name="restore_copy_failed_confirm">Restaurer sans copie</string>
     <string name="backup_failed">Impossible d’enregistrer le fichier. Essayez un autre dossier.</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
-    <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
+    <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn</string>
+    <string name="backup_newer">Cette sauvegarde vient d’une version plus récente de OuiLearn. Mettez l’application à jour sur cet appareil, puis réessayez.</string>
+    <string name="backup_damaged">Cette sauvegarde est endommagée ou incomplète. Copiez de nouveau le fichier sur cet appareil, ou utilisez une autre sauvegarde.</string>
     <string name="restore_not_saved">Impossible de restaurer la sauvegarde. Rien n’a été modifié. Votre appareil manque peut-être d’espace.</string>
     <string name="anki_export">Exporter vers Anki</string>
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
@@ -1612,7 +1614,7 @@
         <item quantity="many">Aucune sauvegarde automatique depuis %1$d jours. Choisissez de nouveau le dossier ou sauvegardez maintenant.</item>
         <item quantity="other">Aucune sauvegarde automatique depuis %1$d jours. Choisissez de nouveau le dossier ou sauvegardez maintenant.</item>
     </plurals>
-    <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
+    <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Il est peut-être plein ou introuvable. Choisissez-le de nouveau, ou choisissez-en un autre.</string>
     <string name="backup_folder_lost">Les sauvegardes automatiques n’ont plus accès à leur dossier</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>

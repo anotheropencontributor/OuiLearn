@@ -18,7 +18,13 @@ import kotlinx.serialization.json.Json
 sealed class BackupException(message: String) : Exception(message) {
     class PasswordRequired : BackupException("This backup is encrypted")
     class WrongPassword : BackupException("Wrong password or damaged file")
-    class Unsupported(detail: String) : BackupException(detail)
+
+    /** Not a backup, unless it is one of the next two, which a learner can do something about. */
+    open class Unsupported(detail: String) : BackupException(detail)
+    class Newer : Unsupported("Made by a newer version of OuiLearn")
+
+    /** A backup that was cut short or changed on its way, as by a download that stopped. */
+    class Damaged : Unsupported("Damaged backup")
 }
 
 /**
@@ -73,6 +79,9 @@ object BackupFile {
     /** How many bytes from the start of a file [looksLikeBackup] needs. */
     const val START_BYTES = 16
 
+    /** The name of the format is the first thing in the JSON, so it is within this many characters or bytes. */
+    internal const val NAMED_WITHIN = 64
+
     /** The mark some text editors put at the start of a UTF-8 file they save: U+FEFF, as bytes and as text. */
     internal val BYTE_ORDER_MARK = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
     private const val BYTE_ORDER_MARK_TEXT = "\uFEFF"
@@ -116,29 +125,31 @@ object BackupFile {
     fun decodeJson(file: String): Backup {
         if (file.length > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup file is too large")
         val text = file.removePrefix(BYTE_ORDER_MARK_TEXT)
-        return decodeJson({ json.decodeFromString(BackupHeader.serializer(), text) }, { json.decodeFromString(Backup.serializer(), text) })
+        return decodeJson(text.take(NAMED_WITHIN), { json.decodeFromString(BackupHeader.serializer(), text) }, { json.decodeFromString(Backup.serializer(), text) })
     }
 
     /**
      * [decodeJson] with the parsing left to the caller, who reads the JSON without its byte-order mark:
      * [header] reads only the format and version, and [backup] the whole backup once those are known.
+     * JSON that can't be read and has the name of the format in its [start] is a damaged backup.
      */
-    internal fun decodeJson(header: () -> BackupHeader, backup: () -> Backup): Backup {
+    internal fun decodeJson(start: String, header: () -> BackupHeader, backup: () -> Backup): Backup {
+        fun unread() = if (Backup.FORMAT in start) BackupException.Damaged() else BackupException.Unsupported("Not an OuiLearn backup")
         val header = try {
             header()
         } catch (e: SerializationException) {
-            throw BackupException.Unsupported("Not an OuiLearn backup")
+            throw unread()
         } catch (e: IllegalArgumentException) {
-            throw BackupException.Unsupported("Not an OuiLearn backup")
+            throw unread()
         }
         if (header.format != Backup.FORMAT || header.version < 1) throw BackupException.Unsupported("Not an OuiLearn backup")
-        if (header.version > Backup.NEWEST_VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
+        if (header.version > Backup.NEWEST_VERSION) throw BackupException.Newer()
         return try {
             backup()
         } catch (e: SerializationException) {
-            throw BackupException.Unsupported("Not an OuiLearn backup")
+            throw unread()
         } catch (e: IllegalArgumentException) {
-            throw BackupException.Unsupported("Not an OuiLearn backup")
+            throw unread()
         }
     }
 }

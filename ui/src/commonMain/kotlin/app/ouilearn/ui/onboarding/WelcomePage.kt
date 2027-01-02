@@ -61,6 +61,8 @@ import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.backup_damaged_languages
+import app.ouilearn.ui.res.backup_newer_languages
 import app.ouilearn.ui.res.backup_unreadable_languages
 import app.ouilearn.ui.res.backup_unsupported_languages
 import app.ouilearn.ui.res.onboarding_language
@@ -258,6 +260,8 @@ private val SettingsMessage.languages: StringArrayResource?
     get() = when (this) {
         SettingsMessage.BackupUnreadable -> Res.array.backup_unreadable_languages
         SettingsMessage.BackupUnsupported -> Res.array.backup_unsupported_languages
+        SettingsMessage.BackupNewer -> Res.array.backup_newer_languages
+        SettingsMessage.BackupDamaged -> Res.array.backup_damaged_languages
         SettingsMessage.RestoreNotSaved -> Res.array.restore_not_saved_languages
         else -> null
     }

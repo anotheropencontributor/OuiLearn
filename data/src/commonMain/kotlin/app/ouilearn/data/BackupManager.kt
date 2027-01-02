@@ -378,6 +378,8 @@ class BackupManager<F>(
     /** Reads a backup, refusing a file that isn't one before reading up to [BackupFile.MAX_JSON_BYTES] of it. */
     private fun read(source: F): ByteArray {
         val start = files.readStart(source, BackupFile.START_BYTES)
+        // An export or a download that came to nothing leaves an empty file.
+        if (start.isEmpty()) throw BackupException.Damaged()
         if (!BackupFile.looksLikeBackup(start)) throw BackupException.Unsupported("Not an OuiLearn backup")
         val all = files.readStart(source, BackupFile.MAX_JSON_BYTES + 1)
         if (all.size > BackupFile.MAX_JSON_BYTES) throw BackupException.Unsupported("Backup file is too large")

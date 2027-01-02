@@ -341,6 +341,12 @@ class BackupManagerTest {
         assertTrue(failure is BackupException.Unsupported)
     }
 
+    @Test
+    fun anEmptyFileIsADamagedBackup() = runBlocking {
+        val empty = File.createTempFile("empty", ".ouilearn", tempDir())
+        assertTrue(runCatching { manager.import(empty, null) }.exceptionOrNull() is BackupException.Damaged)
+    }
+
     /** The pages that show dates would stop on them. */
     @Test
     fun daysOutsideTheCalendarAreLeftOut() = runBlocking {

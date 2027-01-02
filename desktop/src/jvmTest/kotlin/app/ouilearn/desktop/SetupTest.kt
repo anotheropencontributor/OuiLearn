@@ -285,7 +285,7 @@ class SetupTest {
                 waitFor("Your cards and progress are still here. Only your settings need choosing again.")
                 click("I have a backup")
                 click("Replace")
-                waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
+                waitFor("That isn’t an OuiLearn backup")
                 staysInPlace("$width")
             }
         }
@@ -545,7 +545,7 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("I have a backup")
-            waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
+            waitFor("That isn’t an OuiLearn backup")
             assertFalse(settings(app).onboarded)
             click("Continue")
             waitFor("How much French do you know?")

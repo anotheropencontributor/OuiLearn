@@ -74,6 +74,8 @@ enum class SettingsMessage {
     BackupFailed,
     BackupUnreadable,
     BackupUnsupported,
+    BackupNewer,
+    BackupDamaged,
 
     /** The device had no room for the restore, and nothing was changed. */
     RestoreNotSaved,
@@ -368,7 +370,7 @@ class SettingsViewModel(
                 if (source is RestoreSource.File) _prompt.value = BackupPrompt.ImportPassword(source.uri, wrong = true)
                 null
             } catch (e: BackupException) {
-                SettingsMessage.BackupUnsupported
+                e.toMessage()
             } catch (e: RestoreNotSavedException) {
                 SettingsMessage.RestoreNotSaved
             } catch (e: Exception) {
@@ -453,6 +455,12 @@ class SettingsViewModel(
 
 /** How long Settings waits to hear whether the card comes, while a busy database keeps it from answering. */
 internal const val OFFER_WAIT_MILLIS = 1_000L
+
+private fun BackupException.toMessage(): SettingsMessage = when (this) {
+    is BackupException.Newer -> SettingsMessage.BackupNewer
+    is BackupException.Damaged -> SettingsMessage.BackupDamaged
+    else -> SettingsMessage.BackupUnsupported
+}
 
 /** No after [OFFER_WAIT_MILLIS] without an answer. After a no there is no yes, which would move the list under a finger. */
 internal fun Flow<Boolean>.inTime(): Flow<Boolean> = flow {

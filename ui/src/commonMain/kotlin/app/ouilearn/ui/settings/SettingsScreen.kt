@@ -188,9 +188,11 @@ import app.ouilearn.ui.res.reset_failed
 import app.ouilearn.ui.res.restore_copy_back
 import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
+import app.ouilearn.ui.res.backup_damaged
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
 import app.ouilearn.ui.res.backup_imported_notes_kept
+import app.ouilearn.ui.res.backup_newer
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.direction_en_fr
@@ -969,6 +971,8 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
+        SettingsMessage.BackupNewer -> Res.string.backup_newer
+        SettingsMessage.BackupDamaged -> Res.string.backup_damaged
         SettingsMessage.RestoreNotSaved -> Res.string.restore_not_saved
         SettingsMessage.ResetFailed -> Res.string.reset_failed
         SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
